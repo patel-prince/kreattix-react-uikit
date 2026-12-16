@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import type { BoxOwnProps } from "../Box";
 import type {
   ButtonColor,
   ButtonIconPosition,
@@ -7,6 +8,11 @@ import type {
   ButtonSize,
   ButtonVariant,
 } from "../Button";
+import type { ContainerOwnProps } from "../Container";
+import type { DividerOwnProps } from "../Divider";
+import type { FlexOwnProps } from "../Flex";
+import type { GridOwnProps } from "../Grid";
+import type { StackOwnProps } from "../Stack";
 
 export type ThemeMode = "light" | "dark";
 
@@ -63,22 +69,22 @@ export interface ThemeComponents {
     };
   };
   Box?: {
-    defaultProps?: Record<string, unknown>;
+    defaultProps?: Partial<BoxOwnProps>;
   };
   Container?: {
-    defaultProps?: Record<string, unknown>;
+    defaultProps?: Partial<ContainerOwnProps>;
   };
   Divider?: {
-    defaultProps?: Record<string, unknown>;
+    defaultProps?: Partial<DividerOwnProps>;
   };
   Flex?: {
-    defaultProps?: Record<string, unknown>;
+    defaultProps?: Partial<FlexOwnProps>;
   };
   Grid?: {
-    defaultProps?: Record<string, unknown>;
+    defaultProps?: Partial<GridOwnProps>;
   };
   Stack?: {
-    defaultProps?: Record<string, unknown>;
+    defaultProps?: Partial<StackOwnProps>;
   };
 }
 
