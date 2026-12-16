@@ -45,7 +45,13 @@ export type BoxSizeValue =
   | 1000
   | "screen"
   | "full"
-  | "auto";
+  | "auto"
+  | "xs"
+  | "sm"
+  | "md"
+  | "lg"
+  | "xl"
+  | "2xl";
 
 export interface BoxOwnProps<T extends ElementType = "div"> {
   as?: T;

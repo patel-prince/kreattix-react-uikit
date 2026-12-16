@@ -65,6 +65,9 @@ export interface ThemeComponents {
   Box?: {
     defaultProps?: Record<string, unknown>;
   };
+  Container?: {
+    defaultProps?: Record<string, unknown>;
+  };
   Flex?: {
     defaultProps?: Record<string, unknown>;
   };

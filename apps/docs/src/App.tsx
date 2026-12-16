@@ -12,6 +12,7 @@ import {
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
+import { ContainerPage } from "./ContainerPage";
 import { FlexPage } from "./FlexPage";
 import { GridPage } from "./GridPage";
 import { IconButtonPage } from "./IconButtonPage";
@@ -43,7 +44,15 @@ const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
   const [page, setPage] = useState<
-    "button" | "icon-button" | "button-group" | "box" | "flex" | "stack" | "grid" | "colors"
+    | "button"
+    | "icon-button"
+    | "button-group"
+    | "box"
+    | "flex"
+    | "stack"
+    | "grid"
+    | "container"
+    | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
@@ -236,6 +245,14 @@ export default function App() {
               onClick={() => setPage("grid")}
             >
               Grid
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "container" ? "solid" : "outline"}
+              color={page === "container" ? "primary" : "neutral"}
+              onClick={() => setPage("container")}
+            >
+              Container
             </Button>
             <Button
               size="sm"
@@ -634,6 +651,8 @@ export default function App() {
           <StackPage />
         ) : page === "grid" ? (
           <GridPage />
+        ) : page === "container" ? (
+          <ContainerPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>

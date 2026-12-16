@@ -113,7 +113,7 @@
   margin: var(--kx-m-xs);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 576px) {
   .p-responsive {
     padding: var(--kx-p-sm, var(--kx-p-xs));
   }
@@ -1148,4 +1148,119 @@
 }
 .z-50 {
   z-index: 50;
+}
+
+/* Breakpoint Sizes */
+.w-xs {
+  width: 480px;
+}
+.w-sm {
+  width: 540px;
+}
+.w-md {
+  width: 768px;
+}
+.w-lg {
+  width: 1024px;
+}
+.w-xl {
+  width: 1280px;
+}
+.w-2xl {
+  width: 1440px;
+}
+
+.minW-xs {
+  min-width: 480px;
+}
+.minW-sm {
+  min-width: 540px;
+}
+.minW-md {
+  min-width: 768px;
+}
+.minW-lg {
+  min-width: 1024px;
+}
+.minW-xl {
+  min-width: 1280px;
+}
+.minW-2xl {
+  min-width: 1440px;
+}
+
+.maxW-xs {
+  max-width: 480px;
+}
+.maxW-sm {
+  max-width: 540px;
+}
+.maxW-md {
+  max-width: 768px;
+}
+.maxW-lg {
+  max-width: 1024px;
+}
+.maxW-xl {
+  max-width: 1280px;
+}
+.maxW-2xl {
+  max-width: 1440px;
+}
+
+.h-xs {
+  height: 480px;
+}
+.h-sm {
+  height: 540px;
+}
+.h-md {
+  height: 768px;
+}
+.h-lg {
+  height: 1024px;
+}
+.h-xl {
+  height: 1280px;
+}
+.h-2xl {
+  height: 1440px;
+}
+
+.minH-xs {
+  min-height: 480px;
+}
+.minH-sm {
+  min-height: 540px;
+}
+.minH-md {
+  min-height: 768px;
+}
+.minH-lg {
+  min-height: 1024px;
+}
+.minH-xl {
+  min-height: 1280px;
+}
+.minH-2xl {
+  min-height: 1440px;
+}
+
+.maxH-xs {
+  max-height: 480px;
+}
+.maxH-sm {
+  max-height: 540px;
+}
+.maxH-md {
+  max-height: 768px;
+}
+.maxH-lg {
+  max-height: 1024px;
+}
+.maxH-xl {
+  max-height: 1280px;
+}
+.maxH-2xl {
+  max-height: 1440px;
 }

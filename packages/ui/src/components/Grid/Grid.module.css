@@ -35,7 +35,7 @@
 .cols-responsive {
   grid-template-columns: var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr)));
 }
-@media (min-width: 640px) {
+@media (min-width: 576px) {
   .cols-responsive {
     grid-template-columns: var(
       --kx-grid-cols-sm,
@@ -179,7 +179,7 @@
 .gap-responsive {
   gap: var(--kx-gap-xs, 0px);
 }
-@media (min-width: 640px) {
+@media (min-width: 576px) {
   .gap-responsive {
     gap: var(--kx-gap-sm, var(--kx-gap-xs, 0px));
   }

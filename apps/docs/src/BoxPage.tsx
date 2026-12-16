@@ -20,6 +20,13 @@ const SIZES: BoxSizeValue[] = [
   "screen",
   "full",
   "auto",
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+  "2xl",
+  0,
   8,
   16,
   24,
@@ -472,7 +479,18 @@ export function BoxPage() {
                     value={s.val}
                     onChange={(e) => {
                       const v = e.target.value;
-                      if (v === "" || v === "screen" || v === "full" || v === "auto") {
+                      if (
+                        v === "" ||
+                        v === "screen" ||
+                        v === "full" ||
+                        v === "auto" ||
+                        v === "xs" ||
+                        v === "sm" ||
+                        v === "md" ||
+                        v === "lg" ||
+                        v === "xl" ||
+                        v === "2xl"
+                      ) {
                         s.set(v);
                       } else {
                         s.set(Number(v) as BoxSizeValue);
@@ -606,7 +624,7 @@ export function BoxPage() {
               ],
               [
                 "w / h / minW / maxW / minH / maxH",
-                "'screen' | 'full' | 'auto' | 8..80 | 100..1000",
+                "'screen' | 'full' | 'auto' | 'xs'..'2xl' | 0 | 8..80 | 100..1000",
                 "—",
               ],
             ].map(([prop, type, def]) => (

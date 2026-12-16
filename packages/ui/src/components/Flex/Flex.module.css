@@ -162,7 +162,7 @@
   gap: var(--kx-gap-xs);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 576px) {
   .direction-responsive {
     flex-direction: var(--kx-fd-sm, var(--kx-fd-xs));
   }

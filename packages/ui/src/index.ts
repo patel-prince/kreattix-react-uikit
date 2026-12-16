@@ -4,6 +4,7 @@ export const VERSION = "0.1.0";
 export * from "./components/Box";
 export * from "./components/Button";
 export * from "./components/ButtonGroup";
+export * from "./components/Container";
 export * from "./components/Flex";
 export * from "./components/Grid";
 export * from "./components/IconButton";
