@@ -13,6 +13,7 @@ import type { DividerOwnProps } from "../Divider";
 import type { FlexOwnProps } from "../Flex";
 import type { GridOwnProps } from "../Grid";
 import type { HeadingOwnProps } from "../Heading";
+import type { InputOwnProps } from "../Input";
 import type { StackOwnProps } from "../Stack";
 import type { TextOwnProps } from "../Text";
 
@@ -87,6 +88,9 @@ export interface ThemeComponents {
   };
   Heading?: {
     defaultProps?: Partial<HeadingOwnProps>;
+  };
+  Input?: {
+    defaultProps?: Partial<InputOwnProps>;
   };
   Stack?: {
     defaultProps?: Partial<StackOwnProps>;

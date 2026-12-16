@@ -18,6 +18,7 @@ import { FlexPage } from "./FlexPage";
 import { GridPage } from "./GridPage";
 import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
+import { InputPage } from "./InputPage";
 import { StackPage } from "./StackPage";
 import { TextPage } from "./TextPage";
 
@@ -58,6 +59,7 @@ export default function App() {
     | "divider"
     | "text"
     | "heading"
+    | "input"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -283,6 +285,14 @@ export default function App() {
               onClick={() => setPage("heading")}
             >
               Heading
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "input" ? "solid" : "outline"}
+              color={page === "input" ? "primary" : "neutral"}
+              onClick={() => setPage("input")}
+            >
+              Input
             </Button>
             <Button
               size="sm"
@@ -689,6 +699,8 @@ export default function App() {
           <TextPage />
         ) : page === "heading" ? (
           <HeadingPage />
+        ) : page === "input" ? (
+          <InputPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>
