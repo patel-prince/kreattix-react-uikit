@@ -65,7 +65,6 @@ export function ButtonGroupPage() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 300px",
-            gap: 20,
             border: "1px solid var(--kx-border)",
             borderRadius: "var(--kx-radius-lg)",
             overflow: "hidden",
@@ -310,7 +309,7 @@ export function ButtonGroupPage() {
       {/* IconButton Group */}
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>With IconButtons</h2>
-        <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
           <ButtonGroup variant="outline" color="neutral">
             <IconButton icon={<LuAlignLeft />} aria-label="Align Left" />
             <IconButton icon={<LuAlignCenter />} aria-label="Align Center" />

@@ -110,7 +110,7 @@ export function IconButtonPage() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 300px",
-            gap: 20,
+            height: 460,
             border: "1px solid var(--kx-border)",
             borderRadius: "var(--kx-radius-lg)",
             overflow: "hidden",
@@ -123,6 +123,8 @@ export function IconButtonPage() {
               justifyContent: "center",
               padding: 40,
               backgroundColor: "var(--kx-surface)",
+              overflow: "auto",
+              minWidth: 0,
             }}
           >
             <IconButton
@@ -142,6 +144,7 @@ export function IconButtonPage() {
             style={{
               padding: 18,
               borderLeft: "1px solid var(--kx-border)",
+              overflowY: "auto",
               display: "flex",
               flexDirection: "column",
               gap: 12,

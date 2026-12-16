@@ -125,6 +125,7 @@ export function ButtonPage() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 300px",
+            height: 460,
             border: "1px solid var(--kx-border)",
             borderRadius: "var(--kx-radius-lg)",
             overflow: "hidden",
@@ -137,6 +138,8 @@ export function ButtonPage() {
               justifyContent: "center",
               padding: 40,
               backgroundColor: "var(--kx-surface)",
+              overflow: "auto",
+              minWidth: 0,
             }}
           >
             <Button
@@ -166,6 +169,7 @@ export function ButtonPage() {
             style={{
               padding: 18,
               borderLeft: "1px solid var(--kx-border)",
+              overflowY: "auto",
               display: "flex",
               flexDirection: "column",
               gap: 12,

@@ -68,6 +68,9 @@ export interface ThemeComponents {
   Flex?: {
     defaultProps?: Record<string, unknown>;
   };
+  Stack?: {
+    defaultProps?: Record<string, unknown>;
+  };
 }
 
 export interface ThemeProviderProps {

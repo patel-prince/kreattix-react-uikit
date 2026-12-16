@@ -17,7 +17,12 @@ export type BoxColor = "text" | "muted" | "primary" | "success" | "warning" | "d
 export type BoxRadius = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
 export type BoxShadow = "none" | "sm" | "md" | "lg";
 export type BoxDisplay = "block" | "inline-block" | "flex" | "inline-flex" | "grid" | "none";
+export type BoxOverflow = "auto" | "hidden" | "scroll" | "visible";
+export type BoxPosition = "static" | "relative" | "absolute" | "fixed" | "sticky";
+export type BoxInset = 0;
+export type BoxZIndex = 0 | 10 | 20 | 30 | 40 | 50;
 export type BoxSizeValue =
+  | 0
   | 8
   | 16
   | 24
@@ -64,7 +69,20 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   radius?: BoxRadius;
   shadow?: BoxShadow;
   border?: boolean;
+  borderTop?: boolean;
+  borderRight?: boolean;
+  borderBottom?: boolean;
+  borderLeft?: boolean;
+  position?: BoxPosition;
+  top?: BoxInset;
+  right?: BoxInset;
+  bottom?: BoxInset;
+  left?: BoxInset;
+  zIndex?: BoxZIndex;
   display?: BoxDisplay;
+  overflow?: BoxOverflow;
+  overflowX?: BoxOverflow;
+  overflowY?: BoxOverflow;
   w?: BoxSizeValue;
   h?: BoxSizeValue;
   minW?: BoxSizeValue;
@@ -102,15 +120,6 @@ function getResponsiveVars(
   };
 }
 
-function resolveSize(value?: BoxSizeValue, axis: "w" | "h" = "w"): string | undefined {
-  if (value === undefined) return undefined;
-  if (value === "screen") return axis === "w" ? "100vw" : "100vh";
-  if (value === "full") return "100%";
-  if (value === "auto") return "auto";
-  if (typeof value === "number") return value < 10 ? `${value}rem` : `${value}px`;
-  return value;
-}
-
 export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
   const {
     as,
@@ -134,7 +143,20 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     radius,
     shadow,
     border,
+    borderTop,
+    borderRight,
+    borderBottom,
+    borderLeft,
+    position,
+    top,
+    right,
+    bottom,
+    left,
+    zIndex,
     display,
+    overflow,
+    overflowX,
+    overflowY,
     w,
     h,
     minW,
@@ -155,7 +177,20 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     radius ? styles[`radius-${radius}`] : "",
     shadow ? styles[`shadow-${shadow}`] : "",
     display ? styles[`display-${display}`] : "",
+    overflow ? styles[`overflow-${overflow}`] : "",
+    overflowX ? styles[`overflowX-${overflowX}`] : "",
+    overflowY ? styles[`overflowY-${overflowY}`] : "",
     border ? styles.border : "",
+    borderTop ? styles.borderTop : "",
+    borderRight ? styles.borderRight : "",
+    borderBottom ? styles.borderBottom : "",
+    borderLeft ? styles.borderLeft : "",
+    position ? styles[`position-${position}`] : "",
+    top !== undefined ? styles[`top-${top}`] : "",
+    right !== undefined ? styles[`right-${right}`] : "",
+    bottom !== undefined ? styles[`bottom-${bottom}`] : "",
+    left !== undefined ? styles[`left-${left}`] : "",
+    zIndex !== undefined ? styles[`z-${zIndex}`] : "",
     w !== undefined ? styles[`w-${w}`] : "",
     h !== undefined ? styles[`h-${h}`] : "",
     minW !== undefined ? styles[`minW-${minW}`] : "",

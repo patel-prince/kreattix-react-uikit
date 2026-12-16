@@ -6,4 +6,5 @@ export * from "./components/Button";
 export * from "./components/ButtonGroup";
 export * from "./components/Flex";
 export * from "./components/IconButton";
+export * from "./components/Stack";
 export * from "./components/ThemeProvider";

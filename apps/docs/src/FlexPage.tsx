@@ -69,14 +69,13 @@ export function FlexPage() {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 300px",
-            gap: 20,
             height: 400,
             border: "1px solid var(--kx-border)",
             borderRadius: "var(--kx-radius-lg)",
             overflow: "hidden",
           }}
         >
-          <Box p={6} bg="surface" style={{ overflow: "auto", minWidth: 0 }}>
+          <Box p={6} bg="surface" overflow="auto" minW={0}>
             <Flex
               direction={direction}
               align={align || undefined}
@@ -103,7 +102,9 @@ export function FlexPage() {
             direction="column"
             gap={3}
             p={4}
-            style={{ borderLeft: "1px solid var(--kx-border)", fontSize: 13, overflowY: "auto" }}
+            borderLeft
+            overflowY="auto"
+            style={{ fontSize: 13 }}
           >
             <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               <span>Direction</span>
@@ -223,7 +224,7 @@ export function FlexPage() {
         </div>
 
         {/* Collapsible Code Bar */}
-        <Box mt={3} radius="md" border style={{ overflow: "hidden" }}>
+        <Box mt={3} radius="md" border overflow="hidden">
           <Flex
             justify="between"
             align="center"
@@ -285,7 +286,7 @@ export function FlexPage() {
             Fixed
           </Flex.Item>
         </Flex>
-        <Box mt={3} radius="md" border style={{ overflow: "hidden" }}>
+        <Box mt={3} radius="md" border overflow="hidden">
           <Flex
             justify="between"
             align="center"

@@ -1,11 +1,20 @@
 import { useState } from "react";
 import { LuRotateCcw } from "react-icons/lu";
-import { Box, Button, ButtonGroup, IconButton, ThemeProvider, VERSION } from "@kreattix/react-ui";
+import {
+  Button,
+  ButtonGroup,
+  Flex,
+  IconButton,
+  Stack,
+  ThemeProvider,
+  VERSION,
+} from "@kreattix/react-ui";
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
 import { FlexPage } from "./FlexPage";
 import { IconButtonPage } from "./IconButtonPage";
+import { StackPage } from "./StackPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -33,7 +42,7 @@ const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
   const [page, setPage] = useState<
-    "button" | "icon-button" | "button-group" | "box" | "flex" | "colors"
+    "button" | "icon-button" | "button-group" | "box" | "flex" | "stack" | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
@@ -149,22 +158,20 @@ export default function App() {
       }}
     >
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <header
-          style={{
-            position: "sticky",
-            top: 0,
-            zIndex: 20,
-            backgroundColor: "var(--kx-bg)",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 16,
-            marginBottom: 32,
-            paddingTop: 12,
-            paddingBottom: 16,
-            borderBottom: "1px solid var(--kx-border)",
-          }}
+        <Flex
+          as="header"
+          position="sticky"
+          top={0}
+          zIndex={20}
+          bg="body"
+          justify="between"
+          align="center"
+          wrap="wrap"
+          gap={4}
+          mb={8}
+          pt={3}
+          pb={4}
+          borderBottom
         >
           <div>
             <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>@kreattix/react-ui</h1>
@@ -215,6 +222,14 @@ export default function App() {
             </Button>
             <Button
               size="sm"
+              variant={page === "stack" ? "solid" : "outline"}
+              color={page === "stack" ? "primary" : "neutral"}
+              onClick={() => setPage("stack")}
+            >
+              Stack
+            </Button>
+            <Button
+              size="sm"
               variant={page === "colors" ? "solid" : "outline"}
               color={page === "colors" ? "primary" : "neutral"}
               onClick={() => setPage("colors")}
@@ -243,35 +258,33 @@ export default function App() {
               {theme === "light" ? "Dark Mode" : "Light Mode"}
             </Button>
           </div>
-        </header>
+        </Flex>
 
         {showSettings && (
-          <div
+          <Flex
+            position="fixed"
+            top={0}
+            right={0}
+            bottom={0}
+            left={0}
+            zIndex={50}
+            justify="end"
             onClick={() => setShowSettings(false)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              backgroundColor: "rgba(0, 0, 0, 0.45)",
-              zIndex: "var(--kx-z-modal)" as unknown as number,
-              display: "flex",
-              justifyContent: "flex-end",
-            }}
+            style={{ backgroundColor: "rgba(0, 0, 0, 0.45)" }}
           >
-            <Box
+            <Stack
               as="aside"
               bg="body"
               p={6}
               h="full"
-              onClick={(e) => e.stopPropagation()}
+              borderLeft
+              shadow="lg"
+              overflowY="auto"
+              gap={4}
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
               style={{
                 width: 340,
                 maxWidth: "90vw",
-                borderLeft: "1px solid var(--kx-border)",
-                display: "flex",
-                flexDirection: "column",
-                gap: 18,
-                overflowY: "auto",
-                boxShadow: "var(--kx-shadow-lg)",
                 fontSize: 13,
               }}
             >
@@ -594,8 +607,8 @@ export default function App() {
                   Done
                 </Button>
               </div>
-            </Box>
-          </div>
+            </Stack>
+          </Flex>
         )}
 
         {page === "button" ? (
@@ -608,6 +621,8 @@ export default function App() {
           <BoxPage />
         ) : page === "flex" ? (
           <FlexPage />
+        ) : page === "stack" ? (
+          <StackPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>
