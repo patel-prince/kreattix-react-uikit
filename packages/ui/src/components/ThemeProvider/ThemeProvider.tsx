@@ -62,6 +62,9 @@ export interface ThemeComponents {
       radius?: ButtonRadius;
     };
   };
+  Box?: {
+    defaultProps?: Record<string, unknown>;
+  };
 }
 
 export interface ThemeProviderProps {

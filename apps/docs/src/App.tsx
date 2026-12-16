@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LuRotateCcw } from "react-icons/lu";
-import { Button, ButtonGroup, IconButton, ThemeProvider, VERSION } from "@kreattix/react-ui";
+import { Box, Button, ButtonGroup, IconButton, ThemeProvider, VERSION } from "@kreattix/react-ui";
+import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
 import { IconButtonPage } from "./IconButtonPage";
@@ -30,7 +31,9 @@ const RAINBOW_SCALES = [
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
-  const [page, setPage] = useState<"button" | "icon-button" | "button-group" | "colors">("button");
+  const [page, setPage] = useState<"button" | "icon-button" | "button-group" | "box" | "colors">(
+    "button",
+  );
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
@@ -195,6 +198,14 @@ export default function App() {
             </Button>
             <Button
               size="sm"
+              variant={page === "box" ? "solid" : "outline"}
+              color={page === "box" ? "primary" : "neutral"}
+              onClick={() => setPage("box")}
+            >
+              Box
+            </Button>
+            <Button
+              size="sm"
               variant={page === "colors" ? "solid" : "outline"}
               color={page === "colors" ? "primary" : "neutral"}
               onClick={() => setPage("colors")}
@@ -237,15 +248,16 @@ export default function App() {
               justifyContent: "flex-end",
             }}
           >
-            <aside
+            <Box
+              as="aside"
+              bg="body"
+              p={6}
+              h="full"
               onClick={(e) => e.stopPropagation()}
               style={{
                 width: 340,
                 maxWidth: "90vw",
-                height: "100%",
-                backgroundColor: "var(--kx-bg)",
                 borderLeft: "1px solid var(--kx-border)",
-                padding: 24,
                 display: "flex",
                 flexDirection: "column",
                 gap: 18,
@@ -573,7 +585,7 @@ export default function App() {
                   Done
                 </Button>
               </div>
-            </aside>
+            </Box>
           </div>
         )}
 
@@ -583,6 +595,8 @@ export default function App() {
           <IconButtonPage />
         ) : page === "button-group" ? (
           <ButtonGroupPage />
+        ) : page === "box" ? (
+          <BoxPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>

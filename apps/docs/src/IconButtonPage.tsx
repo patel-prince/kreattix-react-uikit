@@ -410,6 +410,81 @@ export function IconButtonPage() {
           ))}
         </div>
       </section>
+
+      {/* Props API */}
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+            fontSize: 13,
+            border: "1px solid var(--kx-border)",
+          }}
+        >
+          <thead>
+            <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
+              <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
+                Prop
+              </th>
+              <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
+                Type
+              </th>
+              <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
+                Default
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ["icon", "ReactNode", "— (required)"],
+              ["aria-label", "string", "— (required)"],
+              ["variant", "'solid' | 'outline' | 'ghost'", "'solid'"],
+              [
+                "color",
+                "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+                "'primary'",
+              ],
+              ["size", "'sm' | 'md' | 'lg'", "'md'"],
+              ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
+              ["loading", "boolean", "false"],
+              ["loadingIcon", "ReactNode", "Built-in spinner"],
+              ["disabled", "boolean", "false"],
+            ].map(([prop, type, def]) => (
+              <tr key={prop}>
+                <td
+                  style={{
+                    padding: "8px 12px",
+                    borderBottom: "1px solid var(--kx-border)",
+                    fontFamily: "var(--kx-font-mono)",
+                  }}
+                >
+                  {prop}
+                </td>
+                <td
+                  style={{
+                    padding: "8px 12px",
+                    borderBottom: "1px solid var(--kx-border)",
+                    fontFamily: "var(--kx-font-mono)",
+                    color: "var(--kx-text-muted)",
+                  }}
+                >
+                  {type}
+                </td>
+                <td
+                  style={{
+                    padding: "8px 12px",
+                    borderBottom: "1px solid var(--kx-border)",
+                    fontFamily: "var(--kx-font-mono)",
+                  }}
+                >
+                  {def}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </div>
   );
 }

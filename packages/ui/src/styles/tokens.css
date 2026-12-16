@@ -350,6 +350,9 @@
   --kx-radius-sm: 0.25rem;
   --kx-radius-md: 0.375rem;
   --kx-radius-lg: 0.5rem;
+  --kx-radius-xl: 0.75rem;
+  --kx-radius-2xl: 1rem;
+  --kx-radius-3xl: 1.5rem;
   --kx-radius-full: 9999px;
 
   --kx-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -366,9 +369,9 @@
 }
 
 [data-theme="dark"] {
-  --kx-bg: var(--kx-slate-900);
-  --kx-surface: var(--kx-slate-800);
-  --kx-surface-hover: var(--kx-slate-700);
+  --kx-bg: var(--kx-slate-950);
+  --kx-surface: var(--kx-slate-900);
+  --kx-surface-hover: var(--kx-slate-800);
   --kx-text: var(--kx-slate-50);
   --kx-text-muted: var(--kx-slate-400);
   --kx-border: var(--kx-slate-700);

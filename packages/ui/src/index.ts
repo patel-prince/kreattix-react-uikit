@@ -1,6 +1,7 @@
 import "./styles/styles.css";
 
 export const VERSION = "0.1.0";
+export * from "./components/Box";
 export * from "./components/Button";
 export * from "./components/ButtonGroup";
 export * from "./components/IconButton";
