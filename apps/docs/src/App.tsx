@@ -4,6 +4,7 @@ import { Box, Button, ButtonGroup, IconButton, ThemeProvider, VERSION } from "@k
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
+import { FlexPage } from "./FlexPage";
 import { IconButtonPage } from "./IconButtonPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
@@ -31,9 +32,9 @@ const RAINBOW_SCALES = [
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
-  const [page, setPage] = useState<"button" | "icon-button" | "button-group" | "box" | "colors">(
-    "button",
-  );
+  const [page, setPage] = useState<
+    "button" | "icon-button" | "button-group" | "box" | "flex" | "colors"
+  >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
@@ -203,6 +204,14 @@ export default function App() {
               onClick={() => setPage("box")}
             >
               Box
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "flex" ? "solid" : "outline"}
+              color={page === "flex" ? "primary" : "neutral"}
+              onClick={() => setPage("flex")}
+            >
+              Flex
             </Button>
             <Button
               size="sm"
@@ -597,6 +606,8 @@ export default function App() {
           <ButtonGroupPage />
         ) : page === "box" ? (
           <BoxPage />
+        ) : page === "flex" ? (
+          <FlexPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>
