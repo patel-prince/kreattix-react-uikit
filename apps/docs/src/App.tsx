@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { LuRotateCcw } from "react-icons/lu";
-import { Button, ThemeProvider, VERSION } from "@kreattix/react-ui";
+import { Button, IconButton, ThemeProvider, VERSION } from "@kreattix/react-ui";
 import { ButtonPage } from "./ButtonPage";
+import { IconButtonPage } from "./IconButtonPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -28,7 +29,7 @@ const RAINBOW_SCALES = [
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
-  const [page, setPage] = useState<"button" | "colors">("button");
+  const [page, setPage] = useState<"button" | "icon-button" | "colors">("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
@@ -152,6 +153,8 @@ export default function App() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexWrap: "wrap",
+            gap: 16,
             marginBottom: 32,
             paddingTop: 12,
             paddingBottom: 16,
@@ -159,12 +162,9 @@ export default function App() {
           }}
         >
           <div>
-            <h1 style={{ fontSize: 24, fontWeight: 700, margin: 0 }}>
-              @kreattix/react-ui — Color Palette
-            </h1>
-            <p style={{ fontSize: 14, color: "var(--kx-text-muted)", marginTop: 4 }}>
-              v{VERSION} · 22 scales · 242 shades generated via{" "}
-              <code>color-mix(in oklch, ...)</code> · Click any swatch to copy
+            <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>@kreattix/react-ui</h1>
+            <p style={{ fontSize: 13, color: "var(--kx-text-muted)", marginTop: 4 }}>
+              v{VERSION} · Enterprise React UI Kit & Design System
             </p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -175,6 +175,14 @@ export default function App() {
               onClick={() => setPage("button")}
             >
               Button
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "icon-button" ? "solid" : "outline"}
+              color={page === "icon-button" ? "primary" : "neutral"}
+              onClick={() => setPage("icon-button")}
+            >
+              IconButton
             </Button>
             <Button
               size="sm"
@@ -331,11 +339,11 @@ export default function App() {
                           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                             <span style={{ fontWeight: 500 }}>{item.label}</span>
                             {item.value !== item.def && (
-                              <Button
+                              <IconButton
                                 size="sm"
                                 variant="ghost"
                                 color="neutral"
-                                title={`Reset ${item.label}`}
+                                aria-label={`Reset ${item.label}`}
                                 onClick={() => item.set(item.def)}
                                 icon={<LuRotateCcw size={12} />}
                               />
@@ -564,6 +572,8 @@ export default function App() {
 
         {page === "button" ? (
           <ButtonPage />
+        ) : page === "icon-button" ? (
+          <IconButtonPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>

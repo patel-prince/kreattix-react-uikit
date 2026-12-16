@@ -43,6 +43,14 @@ export interface ThemeComponents {
       iconPosition?: ButtonIconPosition;
     };
   };
+  IconButton?: {
+    defaultProps?: {
+      variant?: ButtonVariant;
+      color?: ButtonColor;
+      size?: ButtonSize;
+      radius?: ButtonRadius;
+    };
+  };
 }
 
 export interface ThemeProviderProps {

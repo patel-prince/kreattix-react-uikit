@@ -78,13 +78,21 @@ export function Button(rawProps: ButtonProps) {
         ) : (
           <span className={styles.spinner} aria-hidden="true" />
         ))}
-      {!loading && icon && iconPosition === "start" && icon}
+      {!loading && icon && iconPosition === "start" && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+      )}
       {loading && loadingText ? (
         <span className={styles.loadingDots}>{loadingText}</span>
       ) : (
         children
       )}
-      {!loading && icon && iconPosition === "end" && icon}
+      {!loading && icon && iconPosition === "end" && (
+        <span className={styles.icon} aria-hidden="true">
+          {icon}
+        </span>
+      )}
     </BaseButton>
   );
 }
