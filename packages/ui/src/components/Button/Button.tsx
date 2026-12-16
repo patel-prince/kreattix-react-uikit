@@ -1,5 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { useComponentProps, useTheme } from "../ThemeProvider";
 import styles from "./Button.module.css";
 
 export type ButtonVariant = "solid" | "outline" | "ghost";
@@ -21,26 +22,40 @@ export interface ButtonProps extends Omit<ComponentPropsWithoutRef<typeof BaseBu
   iconPosition?: ButtonIconPosition;
 }
 
-export function Button({
-  variant = "solid",
-  color = "primary",
-  size = "md",
-  radius = "md",
-  loading = false,
-  loadingIcon,
-  loadingText,
-  fullWidth = false,
-  icon,
-  iconPosition = "start",
-  disabled,
-  className,
-  children,
-  ...props
-}: ButtonProps) {
+export function Button(rawProps: ButtonProps) {
+  const {
+    variant,
+    color,
+    size,
+    radius,
+    loading,
+    loadingIcon,
+    loadingText,
+    fullWidth,
+    icon,
+    iconPosition,
+    disabled,
+    className,
+    children,
+    ...props
+  } = useComponentProps("Button", rawProps, {
+    variant: "solid",
+    color: "primary",
+    size: "md",
+    radius: "md",
+    iconPosition: "start",
+    loading: false,
+    fullWidth: false,
+  });
+
+  const { components } = useTheme();
+  const hasExplicitRadius =
+    rawProps.radius !== undefined || components?.Button?.defaultProps?.radius !== undefined;
+
   const classes = [
     styles.button,
     styles[size],
-    styles[`radius-${radius}`],
+    hasExplicitRadius ? styles[`radius-${radius}`] : "",
     styles[`${variant}-${color}`],
     fullWidth ? styles.fullWidth : "",
     className ?? "",
@@ -50,10 +65,10 @@ export function Button({
 
   return (
     <BaseButton
+      {...props}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={classes}
-      {...props}
     >
       {loading &&
         (loadingIcon ? (

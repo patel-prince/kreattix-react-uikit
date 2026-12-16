@@ -4,8 +4,8 @@
   justify-content: center;
   gap: var(--kx-space-2);
   font-family: var(--kx-font-sans);
-  font-weight: var(--kx-font-medium);
-  border-radius: var(--kx-radius-md);
+  font-weight: var(--kx-btn-font-weight, var(--kx-font-medium));
+  border-radius: var(--kx-btn-radius, var(--kx-radius-md));
   border: 1px solid transparent;
   cursor: pointer;
   transition:
@@ -51,19 +51,19 @@
 
 /* Sizes */
 .sm {
-  height: 32px;
+  height: calc(32px * var(--kx-scale, 1));
   padding: 0 var(--kx-space-3);
   font-size: var(--kx-text-xs);
 }
 
 .md {
-  height: 38px;
+  height: calc(38px * var(--kx-scale, 1));
   padding: 0 var(--kx-space-4);
   font-size: var(--kx-text-sm);
 }
 
 .lg {
-  height: 44px;
+  height: calc(44px * var(--kx-scale, 1));
   padding: 0 var(--kx-space-5);
   font-size: var(--kx-text-md);
 }

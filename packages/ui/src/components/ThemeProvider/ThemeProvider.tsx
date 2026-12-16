@@ -1,0 +1,160 @@
+import { createContext, useContext } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import type {
+  ButtonColor,
+  ButtonIconPosition,
+  ButtonRadius,
+  ButtonSize,
+  ButtonVariant,
+} from "../Button";
+
+export type ThemeMode = "light" | "dark";
+
+export interface ThemeColors {
+  primary?: string;
+  success?: string;
+  warning?: string;
+  danger?: string;
+  info?: string;
+}
+
+export interface ThemeRadius {
+  sm?: string;
+  md?: string;
+  lg?: string;
+}
+
+export interface ThemeFontSize {
+  xs?: string;
+  sm?: string;
+  md?: string;
+  lg?: string;
+}
+
+export interface ThemeComponents {
+  Button?: {
+    radius?: string;
+    fontWeight?: string;
+    defaultProps?: {
+      variant?: ButtonVariant;
+      color?: ButtonColor;
+      size?: ButtonSize;
+      radius?: ButtonRadius;
+      iconPosition?: ButtonIconPosition;
+    };
+  };
+}
+
+export interface ThemeProviderProps {
+  theme?: ThemeMode;
+  colors?: ThemeColors;
+  radius?: ThemeRadius;
+  fontFamily?: string;
+  fontSize?: ThemeFontSize;
+  spacing?: number;
+  scale?: number;
+  components?: ThemeComponents;
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}
+
+export interface ThemeContextValue {
+  theme: ThemeMode;
+  components?: ThemeComponents;
+}
+
+const ThemeContext = createContext<ThemeContextValue>({
+  theme: "light",
+});
+
+export function useTheme(): ThemeContextValue {
+  return useContext(ThemeContext);
+}
+
+export function useComponentProps<
+  K extends keyof ThemeComponents,
+  P extends object,
+  D extends Partial<P>,
+>(
+  componentName: K,
+  props: P,
+  fallbackDefaults: D,
+): Omit<P, keyof D> & { [Key in keyof D]-?: NonNullable<D[Key]> } {
+  const { components } = useTheme();
+  const themeDefaults = (components?.[componentName] as { defaultProps?: Partial<P> } | undefined)
+    ?.defaultProps;
+
+  const definedProps = Object.fromEntries(
+    Object.entries(props as Record<string, unknown>).filter(([, value]) => value !== undefined),
+  ) as Partial<P>;
+
+  return {
+    ...fallbackDefaults,
+    ...themeDefaults,
+    ...definedProps,
+  } as unknown as Omit<P, keyof D> & { [Key in keyof D]-?: NonNullable<D[Key]> };
+}
+
+export function ThemeProvider({
+  theme = "light",
+  colors,
+  radius,
+  fontFamily,
+  fontSize,
+  spacing,
+  scale,
+  components,
+  children,
+  className,
+  style,
+}: ThemeProviderProps) {
+  const effectiveSpace = scale ?? spacing;
+  const cssVars: Record<string, string | undefined> = {
+    "--kx-primary": colors?.primary,
+    "--kx-success": colors?.success,
+    "--kx-warning": colors?.warning,
+    "--kx-danger": colors?.danger,
+    "--kx-info": colors?.info,
+    "--kx-radius-sm": radius?.sm,
+    "--kx-radius-md": radius?.md,
+    "--kx-radius-lg": radius?.lg,
+    "--kx-font-sans": fontFamily,
+    "--kx-scale": scale !== undefined ? String(scale) : undefined,
+    "--kx-text-xs": fontSize?.xs ?? (scale !== undefined ? `${0.75 * scale}rem` : undefined),
+    "--kx-text-sm": fontSize?.sm ?? (scale !== undefined ? `${0.875 * scale}rem` : undefined),
+    "--kx-text-md": fontSize?.md ?? (scale !== undefined ? `${1 * scale}rem` : undefined),
+    "--kx-text-lg": fontSize?.lg ?? (scale !== undefined ? `${1.125 * scale}rem` : undefined),
+    ...(effectiveSpace !== undefined
+      ? {
+          "--kx-space-1": `${0.25 * effectiveSpace}rem`,
+          "--kx-space-2": `${0.5 * effectiveSpace}rem`,
+          "--kx-space-3": `${0.75 * effectiveSpace}rem`,
+          "--kx-space-4": `${1 * effectiveSpace}rem`,
+          "--kx-space-5": `${1.25 * effectiveSpace}rem`,
+          "--kx-space-6": `${1.5 * effectiveSpace}rem`,
+          "--kx-space-8": `${2 * effectiveSpace}rem`,
+          "--kx-space-10": `${2.5 * effectiveSpace}rem`,
+          "--kx-space-12": `${3 * effectiveSpace}rem`,
+        }
+      : {}),
+    "--kx-btn-radius": components?.Button?.radius,
+    "--kx-btn-font-weight": components?.Button?.fontWeight,
+  };
+
+  const definedVars = Object.fromEntries(
+    Object.entries(cssVars).filter(([, value]) => value !== undefined),
+  );
+
+  return (
+    <ThemeContext.Provider value={{ theme, components }}>
+      <div
+        data-theme={theme}
+        className={className}
+        style={{ ...definedVars, ...style } as CSSProperties}
+      >
+        {children}
+      </div>
+    </ThemeContext.Provider>
+  );
+}

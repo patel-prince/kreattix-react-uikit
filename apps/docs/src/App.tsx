@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button, VERSION } from "@kreattix/react-ui";
+import { LuRotateCcw } from "react-icons/lu";
+import { Button, ThemeProvider, VERSION } from "@kreattix/react-ui";
 import { ButtonPage } from "./ButtonPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
@@ -29,6 +30,18 @@ const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 export default function App() {
   const [page, setPage] = useState<"button" | "colors">("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [showSettings, setShowSettings] = useState(false);
+  const [editorScope, setEditorScope] = useState<"global" | "component">("global");
+  const [globalTab, setGlobalTab] = useState<"color" | "size" | "style">("color");
+  const [primaryColor, setPrimaryColor] = useState("#4f46e5");
+  const [successColor, setSuccessColor] = useState("#16a34a");
+  const [warningColor, setWarningColor] = useState("#d97706");
+  const [dangerColor, setDangerColor] = useState("#dc2626");
+  const [infoColor, setInfoColor] = useState("#0284c7");
+  const [globalRadius, setGlobalRadius] = useState(6);
+  const [scale, setScale] = useState(1);
+  const [btnRadiusOverride, setBtnRadiusOverride] = useState("");
+  const [btnWeightOverride, setBtnWeightOverride] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
 
   const copyToken = (token: string) => {
@@ -98,10 +111,29 @@ export default function App() {
   );
 
   return (
-    <div
-      data-theme={theme}
+    <ThemeProvider
+      theme={theme}
+      fontFamily="'Poppins', sans-serif"
+      colors={{
+        primary: primaryColor,
+        success: successColor,
+        warning: warningColor,
+        danger: dangerColor,
+        info: infoColor,
+      }}
+      components={{
+        Button: {
+          radius: btnRadiusOverride || undefined,
+          fontWeight: btnWeightOverride || undefined,
+        },
+      }}
+      radius={{
+        sm: `${Math.round(globalRadius * 0.66)}px`,
+        md: `${globalRadius}px`,
+        lg: `${Math.round(globalRadius * 1.33)}px`,
+      }}
+      scale={scale}
       style={{
-        ["--kx-font-sans" as string]: "'Poppins', sans-serif",
         minHeight: "100vh",
         backgroundColor: "var(--kx-bg)",
         color: "var(--kx-text)",
@@ -113,10 +145,15 @@ export default function App() {
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <header
           style={{
+            position: "sticky",
+            top: 0,
+            zIndex: 20,
+            backgroundColor: "var(--kx-bg)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             marginBottom: 32,
+            paddingTop: 12,
             paddingBottom: 16,
             borderBottom: "1px solid var(--kx-border)",
           }}
@@ -154,6 +191,14 @@ export default function App() {
             )}
             <Button
               size="sm"
+              variant={showSettings ? "solid" : "outline"}
+              color={showSettings ? "primary" : "neutral"}
+              onClick={() => setShowSettings(!showSettings)}
+            >
+              Theme Settings
+            </Button>
+            <Button
+              size="sm"
               variant="outline"
               color="neutral"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
@@ -162,6 +207,360 @@ export default function App() {
             </Button>
           </div>
         </header>
+
+        {showSettings && (
+          <div
+            onClick={() => setShowSettings(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              backgroundColor: "rgba(0, 0, 0, 0.45)",
+              zIndex: "var(--kx-z-modal)" as unknown as number,
+              display: "flex",
+              justifyContent: "flex-end",
+            }}
+          >
+            <aside
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: 340,
+                maxWidth: "90vw",
+                height: "100%",
+                backgroundColor: "var(--kx-bg)",
+                borderLeft: "1px solid var(--kx-border)",
+                padding: 24,
+                display: "flex",
+                flexDirection: "column",
+                gap: 18,
+                overflowY: "auto",
+                boxShadow: "var(--kx-shadow-lg)",
+                fontSize: 13,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  paddingBottom: 12,
+                  borderBottom: "1px solid var(--kx-border)",
+                  gap: 8,
+                }}
+              >
+                <h2 style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>Theme Editor</h2>
+                <div style={{ display: "flex", gap: 4 }}>
+                  <Button
+                    size="sm"
+                    variant={editorScope === "global" ? "solid" : "ghost"}
+                    color={editorScope === "global" ? "primary" : "neutral"}
+                    onClick={() => setEditorScope("global")}
+                  >
+                    Global
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant={editorScope === "component" ? "solid" : "ghost"}
+                    color={editorScope === "component" ? "primary" : "neutral"}
+                    onClick={() => setEditorScope("component")}
+                  >
+                    Component
+                  </Button>
+                </div>
+              </div>
+
+              {editorScope === "global" ? (
+                <>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 8,
+                      borderBottom: "1px solid var(--kx-border)",
+                      paddingBottom: 8,
+                    }}
+                  >
+                    {(["color", "size", "style"] as const).map((tab) => (
+                      <Button
+                        key={tab}
+                        size="sm"
+                        variant={globalTab === tab ? "solid" : "ghost"}
+                        color={globalTab === tab ? "primary" : "neutral"}
+                        onClick={() => setGlobalTab(tab)}
+                      >
+                        {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                      </Button>
+                    ))}
+                  </div>
+
+                  {globalTab === "color" && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                      {[
+                        {
+                          label: "colorPrimary",
+                          value: primaryColor,
+                          def: "#4f46e5",
+                          set: setPrimaryColor,
+                        },
+                        {
+                          label: "colorSuccess",
+                          value: successColor,
+                          def: "#16a34a",
+                          set: setSuccessColor,
+                        },
+                        {
+                          label: "colorWarning",
+                          value: warningColor,
+                          def: "#d97706",
+                          set: setWarningColor,
+                        },
+                        {
+                          label: "colorDanger",
+                          value: dangerColor,
+                          def: "#dc2626",
+                          set: setDangerColor,
+                        },
+                        { label: "colorInfo", value: infoColor, def: "#0284c7", set: setInfoColor },
+                      ].map((item) => (
+                        <div
+                          key={item.label}
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                          }}
+                        >
+                          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                            <span style={{ fontWeight: 500 }}>{item.label}</span>
+                            {item.value !== item.def && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                color="neutral"
+                                title={`Reset ${item.label}`}
+                                onClick={() => item.set(item.def)}
+                                icon={<LuRotateCcw size={12} />}
+                              />
+                            )}
+                          </div>
+                          <label
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 8,
+                              padding: "4px 8px",
+                              borderRadius: 6,
+                              border: "1px solid var(--kx-border)",
+                              background: "var(--kx-surface)",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <input
+                              type="color"
+                              value={item.value}
+                              onChange={(e) => item.set(e.target.value)}
+                              style={{
+                                width: 24,
+                                height: 20,
+                                border: "none",
+                                padding: 0,
+                                background: "transparent",
+                                cursor: "pointer",
+                              }}
+                            />
+                            <span style={{ fontFamily: "var(--kx-font-mono)", fontSize: 12 }}>
+                              {item.value}
+                            </span>
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {globalTab === "size" && (
+                    <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                        <span>Global Scale</span>
+                        {scale !== 1 && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            color="neutral"
+                            title="Reset Global Scale"
+                            onClick={() => setScale(1)}
+                            icon={<LuRotateCcw size={12} />}
+                          />
+                        )}
+                      </div>
+                      <select
+                        value={scale}
+                        onChange={(e) => setScale(Number(e.target.value))}
+                        style={{
+                          padding: "6px 8px",
+                          borderRadius: 6,
+                          border: "1px solid var(--kx-border)",
+                          background: "var(--kx-surface)",
+                        }}
+                      >
+                        <option value={0.85}>Compact (0.85x)</option>
+                        <option value={1}>Default (1x)</option>
+                        <option value={1.15}>Large (1.15x)</option>
+                      </select>
+                    </label>
+                  )}
+
+                  {globalTab === "style" && (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                        }}
+                      >
+                        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                          <span style={{ fontWeight: 500 }}>borderRadius</span>
+                          {globalRadius !== 6 && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              color="neutral"
+                              title="Reset borderRadius"
+                              onClick={() => setGlobalRadius(6)}
+                              icon={<LuRotateCcw size={12} />}
+                            />
+                          )}
+                        </div>
+                        <span style={{ fontSize: 12, color: "var(--kx-text-muted)" }}>
+                          {globalRadius}px
+                        </span>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                        <input
+                          type="range"
+                          min={0}
+                          max={16}
+                          value={globalRadius}
+                          onChange={(e) => setGlobalRadius(Number(e.target.value))}
+                          style={{ flex: 1, cursor: "pointer" }}
+                        />
+                        <input
+                          type="number"
+                          min={0}
+                          max={16}
+                          value={globalRadius}
+                          onChange={(e) =>
+                            setGlobalRadius(Math.min(16, Math.max(0, Number(e.target.value) || 0)))
+                          }
+                          style={{
+                            width: 56,
+                            padding: "4px 6px",
+                            borderRadius: 6,
+                            border: "1px solid var(--kx-border)",
+                            background: "var(--kx-surface)",
+                            textAlign: "center",
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                  <div style={{ fontWeight: 600 }}>Button Overrides</div>
+                  <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                      <span>Button Radius</span>
+                      {btnRadiusOverride !== "" && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          color="neutral"
+                          title="Reset Button Radius"
+                          onClick={() => setBtnRadiusOverride("")}
+                          icon={<LuRotateCcw size={12} />}
+                        />
+                      )}
+                    </div>
+                    <select
+                      value={btnRadiusOverride}
+                      onChange={(e) => setBtnRadiusOverride(e.target.value)}
+                      style={{
+                        padding: "6px 8px",
+                        borderRadius: 6,
+                        border: "1px solid var(--kx-border)",
+                        background: "var(--kx-surface)",
+                      }}
+                    >
+                      <option value="">Inherit Global</option>
+                      <option value="0px">None (0px)</option>
+                      <option value="0.25rem">Small (4px)</option>
+                      <option value="0.5rem">Large (8px)</option>
+                      <option value="9999px">Pill (9999px)</option>
+                    </select>
+                  </label>
+                  <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                      <span>Button Font Weight</span>
+                      {btnWeightOverride !== "" && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          color="neutral"
+                          title="Reset Button Font Weight"
+                          onClick={() => setBtnWeightOverride("")}
+                          icon={<LuRotateCcw size={12} />}
+                        />
+                      )}
+                    </div>
+                    <select
+                      value={btnWeightOverride}
+                      onChange={(e) => setBtnWeightOverride(e.target.value)}
+                      style={{
+                        padding: "6px 8px",
+                        borderRadius: 6,
+                        border: "1px solid var(--kx-border)",
+                        background: "var(--kx-surface)",
+                      }}
+                    >
+                      <option value="">Inherit (500)</option>
+                      <option value="400">Regular (400)</option>
+                      <option value="600">Semibold (600)</option>
+                      <option value="700">Bold (700)</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+
+              <div style={{ marginTop: "auto", paddingTop: 12, display: "flex", gap: 8 }}>
+                <Button
+                  fullWidth
+                  variant="outline"
+                  color="neutral"
+                  onClick={() => {
+                    setPrimaryColor("#4f46e5");
+                    setSuccessColor("#16a34a");
+                    setWarningColor("#d97706");
+                    setDangerColor("#dc2626");
+                    setInfoColor("#0284c7");
+                    setGlobalRadius(6);
+                    setScale(1);
+                    setBtnRadiusOverride("");
+                    setBtnWeightOverride("");
+                  }}
+                >
+                  Reset
+                </Button>
+                <Button
+                  fullWidth
+                  variant="solid"
+                  color="primary"
+                  onClick={() => setShowSettings(false)}
+                >
+                  Done
+                </Button>
+              </div>
+            </aside>
+          </div>
+        )}
 
         {page === "button" ? (
           <ButtonPage />
@@ -181,6 +580,6 @@ export default function App() {
           </>
         )}
       </div>
-    </div>
+    </ThemeProvider>
   );
 }

@@ -57,12 +57,12 @@ type LoadingIconName = keyof typeof LOADING_ICONS;
 
 export function ButtonPage() {
   const [label, setLabel] = useState("Save Changes");
-  const [variant, setVariant] = useState<ButtonVariant>("solid");
-  const [color, setColor] = useState<ButtonColor>("primary");
-  const [size, setSize] = useState<ButtonSize>("md");
-  const [radius, setRadius] = useState<ButtonRadius>("md");
+  const [variant, setVariant] = useState<ButtonVariant | "">("");
+  const [color, setColor] = useState<ButtonColor | "">("");
+  const [size, setSize] = useState<ButtonSize | "">("");
+  const [radius, setRadius] = useState<ButtonRadius | "">("");
   const [selectedIcon, setSelectedIcon] = useState<IconName>("LuStar");
-  const [iconPosition, setIconPosition] = useState<ButtonIconPosition>("start");
+  const [iconPosition, setIconPosition] = useState<ButtonIconPosition | "">("");
   const [loading, setLoading] = useState(false);
   const [selectedLoadingIcon, setSelectedLoadingIcon] = useState<LoadingIconName>("None");
   const [loadingText, setLoadingText] = useState("Saving");
@@ -72,12 +72,12 @@ export function ButtonPage() {
   const [showCode, setShowCode] = useState(false);
 
   const propsList = [
-    variant !== "solid" ? `variant="${variant}"` : "",
-    color !== "primary" ? `color="${color}"` : "",
-    size !== "md" ? `size="${size}"` : "",
-    radius !== "md" ? `radius="${radius}"` : "",
+    variant ? `variant="${variant}"` : "",
+    color ? `color="${color}"` : "",
+    size ? `size="${size}"` : "",
+    radius ? `radius="${radius}"` : "",
     selectedIcon !== "None" ? `icon={<${selectedIcon} />}` : "",
-    selectedIcon !== "None" && iconPosition !== "start" ? `iconPosition="end"` : "",
+    selectedIcon !== "None" && iconPosition ? `iconPosition="${iconPosition}"` : "",
     loading ? `loading` : "",
     loading && selectedLoadingIcon !== "None" ? `loadingIcon={<${selectedLoadingIcon} />}` : "",
     loading && loadingText ? `loadingText="${loadingText}"` : "",
@@ -140,15 +140,15 @@ export function ButtonPage() {
             }}
           >
             <Button
-              variant={variant}
-              color={color}
-              size={size}
-              radius={radius}
+              variant={variant || undefined}
+              color={color || undefined}
+              size={size || undefined}
+              radius={radius || undefined}
               icon={(() => {
                 const IconComp = ICONS[selectedIcon];
                 return IconComp ? <IconComp /> : undefined;
               })()}
-              iconPosition={iconPosition}
+              iconPosition={iconPosition || undefined}
               loading={loading}
               loadingIcon={(() => {
                 const LoaderComp = LOADING_ICONS[selectedLoadingIcon];
@@ -190,7 +190,7 @@ export function ButtonPage() {
               <span>Variant</span>
               <select
                 value={variant}
-                onChange={(e) => setVariant(e.target.value as ButtonVariant)}
+                onChange={(e) => setVariant(e.target.value as ButtonVariant | "")}
                 style={{
                   padding: "6px 8px",
                   borderRadius: 6,
@@ -198,6 +198,7 @@ export function ButtonPage() {
                   background: "var(--kx-bg)",
                 }}
               >
+                <option value="">None (default)</option>
                 {VARIANTS.map((v) => (
                   <option key={v} value={v}>
                     {v}
@@ -210,7 +211,7 @@ export function ButtonPage() {
               <span>Color</span>
               <select
                 value={color}
-                onChange={(e) => setColor(e.target.value as ButtonColor)}
+                onChange={(e) => setColor(e.target.value as ButtonColor | "")}
                 style={{
                   padding: "6px 8px",
                   borderRadius: 6,
@@ -218,6 +219,7 @@ export function ButtonPage() {
                   background: "var(--kx-bg)",
                 }}
               >
+                <option value="">None (default)</option>
                 {COLORS.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -230,7 +232,7 @@ export function ButtonPage() {
               <span>Size</span>
               <select
                 value={size}
-                onChange={(e) => setSize(e.target.value as ButtonSize)}
+                onChange={(e) => setSize(e.target.value as ButtonSize | "")}
                 style={{
                   padding: "6px 8px",
                   borderRadius: 6,
@@ -238,6 +240,7 @@ export function ButtonPage() {
                   background: "var(--kx-bg)",
                 }}
               >
+                <option value="">None (default)</option>
                 {SIZES.map((s) => (
                   <option key={s} value={s}>
                     {s}
@@ -250,7 +253,7 @@ export function ButtonPage() {
               <span>Radius</span>
               <select
                 value={radius}
-                onChange={(e) => setRadius(e.target.value as ButtonRadius)}
+                onChange={(e) => setRadius(e.target.value as ButtonRadius | "")}
                 style={{
                   padding: "6px 8px",
                   borderRadius: 6,
@@ -258,6 +261,7 @@ export function ButtonPage() {
                   background: "var(--kx-bg)",
                 }}
               >
+                <option value="">None (default)</option>
                 {RADII.map((r) => (
                   <option key={r} value={r}>
                     {r}
@@ -270,7 +274,7 @@ export function ButtonPage() {
               <span>Icon Position</span>
               <select
                 value={iconPosition}
-                onChange={(e) => setIconPosition(e.target.value as ButtonIconPosition)}
+                onChange={(e) => setIconPosition(e.target.value as ButtonIconPosition | "")}
                 style={{
                   padding: "6px 8px",
                   borderRadius: 6,
@@ -278,6 +282,7 @@ export function ButtonPage() {
                   background: "var(--kx-bg)",
                 }}
               >
+                <option value="">None (default)</option>
                 <option value="start">start</option>
                 <option value="end">end</option>
               </select>
