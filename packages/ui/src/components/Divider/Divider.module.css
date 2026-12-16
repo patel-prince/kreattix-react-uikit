@@ -1,0 +1,83 @@
+.divider {
+  border: 0;
+  margin: 0;
+  flex-shrink: 0;
+  --kx-divider-color: var(--kx-border);
+  --kx-divider-style: solid;
+}
+
+.horizontal {
+  width: 100%;
+  height: 0;
+  border-top-width: 1px;
+  border-top-style: var(--kx-divider-style);
+  border-top-color: var(--kx-divider-color);
+}
+
+.vertical {
+  width: 0;
+  height: 100%;
+  align-self: stretch;
+  border-left-width: 1px;
+  border-left-style: var(--kx-divider-style);
+  border-left-color: var(--kx-divider-color);
+}
+
+.withLabel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--kx-space-3);
+  font-size: 12px;
+  color: var(--kx-divider-label-color, var(--kx-divider-color));
+}
+
+.withLabel::before,
+.withLabel::after {
+  content: "";
+  flex: 1;
+  border-top-width: 1px;
+  border-top-style: var(--kx-divider-style);
+  border-top-color: var(--kx-divider-color);
+}
+
+.label-start::before {
+  flex: 0 0 16px;
+}
+
+.label-end::after {
+  flex: 0 0 16px;
+}
+
+.variant-solid {
+  --kx-divider-style: solid;
+}
+.variant-dashed {
+  --kx-divider-style: dashed;
+}
+.variant-dotted {
+  --kx-divider-style: dotted;
+}
+
+.color-default {
+  --kx-divider-color: var(--kx-border);
+  --kx-divider-label-color: var(--kx-text-muted);
+}
+.color-muted {
+  --kx-divider-color: var(--kx-text-muted);
+}
+.color-primary {
+  --kx-divider-color: var(--kx-primary);
+}
+.color-success {
+  --kx-divider-color: var(--kx-success);
+}
+.color-warning {
+  --kx-divider-color: var(--kx-warning);
+}
+.color-danger {
+  --kx-divider-color: var(--kx-danger);
+}
+.color-info {
+  --kx-divider-color: var(--kx-info);
+}

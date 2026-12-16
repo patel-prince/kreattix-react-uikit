@@ -13,6 +13,7 @@ import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
 import { ContainerPage } from "./ContainerPage";
+import { DividerPage } from "./DividerPage";
 import { FlexPage } from "./FlexPage";
 import { GridPage } from "./GridPage";
 import { IconButtonPage } from "./IconButtonPage";
@@ -52,6 +53,7 @@ export default function App() {
     | "stack"
     | "grid"
     | "container"
+    | "divider"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -253,6 +255,14 @@ export default function App() {
               onClick={() => setPage("container")}
             >
               Container
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "divider" ? "solid" : "outline"}
+              color={page === "divider" ? "primary" : "neutral"}
+              onClick={() => setPage("divider")}
+            >
+              Divider
             </Button>
             <Button
               size="sm"
@@ -653,6 +663,8 @@ export default function App() {
           <GridPage />
         ) : page === "container" ? (
           <ContainerPage />
+        ) : page === "divider" ? (
+          <DividerPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>

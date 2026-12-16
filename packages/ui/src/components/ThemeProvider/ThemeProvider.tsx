@@ -68,6 +68,9 @@ export interface ThemeComponents {
   Container?: {
     defaultProps?: Record<string, unknown>;
   };
+  Divider?: {
+    defaultProps?: Record<string, unknown>;
+  };
   Flex?: {
     defaultProps?: Record<string, unknown>;
   };
