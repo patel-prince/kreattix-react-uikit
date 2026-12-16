@@ -1,0 +1,329 @@
+.grid {
+  display: grid;
+}
+
+.inline-grid {
+  display: inline-grid;
+}
+
+/* Columns */
+.cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.cols-none {
+  grid-template-columns: none;
+}
+
+.cols-responsive {
+  grid-template-columns: var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr)));
+}
+@media (min-width: 640px) {
+  .cols-responsive {
+    grid-template-columns: var(
+      --kx-grid-cols-sm,
+      var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr)))
+    );
+  }
+}
+@media (min-width: 768px) {
+  .cols-responsive {
+    grid-template-columns: var(
+      --kx-grid-cols-md,
+      var(--kx-grid-cols-sm, var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr))))
+    );
+  }
+}
+@media (min-width: 1024px) {
+  .cols-responsive {
+    grid-template-columns: var(
+      --kx-grid-cols-lg,
+      var(
+        --kx-grid-cols-md,
+        var(--kx-grid-cols-sm, var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr))))
+      )
+    );
+  }
+}
+@media (min-width: 1280px) {
+  .cols-responsive {
+    grid-template-columns: var(
+      --kx-grid-cols-xl,
+      var(
+        --kx-grid-cols-lg,
+        var(
+          --kx-grid-cols-md,
+          var(--kx-grid-cols-sm, var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr))))
+        )
+      )
+    );
+  }
+}
+
+/* Rows */
+.rows-1 {
+  grid-template-rows: repeat(1, minmax(0, 1fr));
+}
+.rows-2 {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.rows-3 {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.rows-4 {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.rows-5 {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+.rows-6 {
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+.rows-none {
+  grid-template-rows: none;
+}
+
+/* Flow */
+.flow-row {
+  grid-auto-flow: row;
+}
+.flow-col {
+  grid-auto-flow: column;
+}
+.flow-dense {
+  grid-auto-flow: dense;
+}
+.flow-row-dense {
+  grid-auto-flow: row dense;
+}
+.flow-col-dense {
+  grid-auto-flow: column dense;
+}
+
+/* Align & Justify items */
+.align-start {
+  align-items: start;
+}
+.align-center {
+  align-items: center;
+}
+.align-end {
+  align-items: end;
+}
+.align-stretch {
+  align-items: stretch;
+}
+
+.justify-start {
+  justify-items: start;
+}
+.justify-center {
+  justify-items: center;
+}
+.justify-end {
+  justify-items: end;
+}
+.justify-stretch {
+  justify-items: stretch;
+}
+
+/* Gaps */
+.gap-0 {
+  gap: 0px;
+}
+.gap-1 {
+  gap: var(--kx-space-1);
+}
+.gap-2 {
+  gap: var(--kx-space-2);
+}
+.gap-3 {
+  gap: var(--kx-space-3);
+}
+.gap-4 {
+  gap: var(--kx-space-4);
+}
+.gap-5 {
+  gap: var(--kx-space-5);
+}
+.gap-6 {
+  gap: var(--kx-space-6);
+}
+.gap-8 {
+  gap: var(--kx-space-8);
+}
+.gap-10 {
+  gap: var(--kx-space-10);
+}
+.gap-12 {
+  gap: var(--kx-space-12);
+}
+
+.gap-responsive {
+  gap: var(--kx-gap-xs, 0px);
+}
+@media (min-width: 640px) {
+  .gap-responsive {
+    gap: var(--kx-gap-sm, var(--kx-gap-xs, 0px));
+  }
+}
+@media (min-width: 768px) {
+  .gap-responsive {
+    gap: var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px)));
+  }
+}
+@media (min-width: 1024px) {
+  .gap-responsive {
+    gap: var(--kx-gap-lg, var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px))));
+  }
+}
+@media (min-width: 1280px) {
+  .gap-responsive {
+    gap: var(
+      --kx-gap-xl,
+      var(--kx-gap-lg, var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px))))
+    );
+  }
+}
+
+.rowGap-0 {
+  row-gap: 0px;
+}
+.rowGap-1 {
+  row-gap: var(--kx-space-1);
+}
+.rowGap-2 {
+  row-gap: var(--kx-space-2);
+}
+.rowGap-3 {
+  row-gap: var(--kx-space-3);
+}
+.rowGap-4 {
+  row-gap: var(--kx-space-4);
+}
+.rowGap-5 {
+  row-gap: var(--kx-space-5);
+}
+.rowGap-6 {
+  row-gap: var(--kx-space-6);
+}
+.rowGap-8 {
+  row-gap: var(--kx-space-8);
+}
+.rowGap-10 {
+  row-gap: var(--kx-space-10);
+}
+.rowGap-12 {
+  row-gap: var(--kx-space-12);
+}
+
+.colGap-0 {
+  column-gap: 0px;
+}
+.colGap-1 {
+  column-gap: var(--kx-space-1);
+}
+.colGap-2 {
+  column-gap: var(--kx-space-2);
+}
+.colGap-3 {
+  column-gap: var(--kx-space-3);
+}
+.colGap-4 {
+  column-gap: var(--kx-space-4);
+}
+.colGap-5 {
+  column-gap: var(--kx-space-5);
+}
+.colGap-6 {
+  column-gap: var(--kx-space-6);
+}
+.colGap-8 {
+  column-gap: var(--kx-space-8);
+}
+.colGap-10 {
+  column-gap: var(--kx-space-10);
+}
+.colGap-12 {
+  column-gap: var(--kx-space-12);
+}
+
+/* Grid.Item */
+.colSpan-1 {
+  grid-column: span 1 / span 1;
+}
+.colSpan-2 {
+  grid-column: span 2 / span 2;
+}
+.colSpan-3 {
+  grid-column: span 3 / span 3;
+}
+.colSpan-4 {
+  grid-column: span 4 / span 4;
+}
+.colSpan-5 {
+  grid-column: span 5 / span 5;
+}
+.colSpan-6 {
+  grid-column: span 6 / span 6;
+}
+.colSpan-7 {
+  grid-column: span 7 / span 7;
+}
+.colSpan-8 {
+  grid-column: span 8 / span 8;
+}
+.colSpan-9 {
+  grid-column: span 9 / span 9;
+}
+.colSpan-10 {
+  grid-column: span 10 / span 10;
+}
+.colSpan-11 {
+  grid-column: span 11 / span 11;
+}
+.colSpan-12 {
+  grid-column: span 12 / span 12;
+}
+.colSpan-full {
+  grid-column: 1 / -1;
+}
+
+.rowSpan-1 {
+  grid-row: span 1 / span 1;
+}
+.rowSpan-2 {
+  grid-row: span 2 / span 2;
+}
+.rowSpan-3 {
+  grid-row: span 3 / span 3;
+}
+.rowSpan-4 {
+  grid-row: span 4 / span 4;
+}
+.rowSpan-5 {
+  grid-row: span 5 / span 5;
+}
+.rowSpan-6 {
+  grid-row: span 6 / span 6;
+}
+.rowSpan-full {
+  grid-row: 1 / -1;
+}

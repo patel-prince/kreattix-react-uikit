@@ -13,6 +13,7 @@ import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
 import { FlexPage } from "./FlexPage";
+import { GridPage } from "./GridPage";
 import { IconButtonPage } from "./IconButtonPage";
 import { StackPage } from "./StackPage";
 
@@ -42,7 +43,7 @@ const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
   const [page, setPage] = useState<
-    "button" | "icon-button" | "button-group" | "box" | "flex" | "stack" | "colors"
+    "button" | "icon-button" | "button-group" | "box" | "flex" | "stack" | "grid" | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
@@ -227,6 +228,14 @@ export default function App() {
               onClick={() => setPage("stack")}
             >
               Stack
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "grid" ? "solid" : "outline"}
+              color={page === "grid" ? "primary" : "neutral"}
+              onClick={() => setPage("grid")}
+            >
+              Grid
             </Button>
             <Button
               size="sm"
@@ -623,6 +632,8 @@ export default function App() {
           <FlexPage />
         ) : page === "stack" ? (
           <StackPage />
+        ) : page === "grid" ? (
+          <GridPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>
