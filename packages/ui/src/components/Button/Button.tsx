@@ -5,12 +5,14 @@ import styles from "./Button.module.css";
 export type ButtonVariant = "solid" | "outline" | "ghost";
 export type ButtonColor = "primary" | "success" | "warning" | "danger" | "info" | "neutral";
 export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonIconPosition = "start" | "end";
 
 export interface ButtonProps extends Omit<ComponentPropsWithoutRef<typeof BaseButton>, "color"> {
   variant?: ButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
+  radius?: ButtonRadius;
   loading?: boolean;
   loadingIcon?: ReactNode;
   loadingText?: ReactNode;
@@ -23,6 +25,7 @@ export function Button({
   variant = "solid",
   color = "primary",
   size = "md",
+  radius = "md",
   loading = false,
   loadingIcon,
   loadingText,
@@ -37,6 +40,7 @@ export function Button({
   const classes = [
     styles.button,
     styles[size],
+    styles[`radius-${radius}`],
     styles[`${variant}-${color}`],
     fullWidth ? styles.fullWidth : "",
     className ?? "",

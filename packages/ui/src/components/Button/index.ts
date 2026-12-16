@@ -4,5 +4,6 @@ export type {
   ButtonVariant,
   ButtonColor,
   ButtonSize,
+  ButtonRadius,
   ButtonIconPosition,
 } from "./Button";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { VERSION } from "@kreattix/react-ui";
+import { Button, VERSION } from "@kreattix/react-ui";
 import { ButtonPage } from "./ButtonPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
@@ -131,56 +131,35 @@ export default function App() {
             </p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <button
+            <Button
+              size="sm"
+              variant={page === "button" ? "solid" : "outline"}
+              color={page === "button" ? "primary" : "neutral"}
               onClick={() => setPage("button")}
-              style={{
-                padding: "8px 14px",
-                borderRadius: "var(--kx-radius-md)",
-                border: "1px solid var(--kx-border)",
-                backgroundColor: page === "button" ? "var(--kx-primary)" : "var(--kx-surface)",
-                color: page === "button" ? "var(--kx-primary-fg)" : "var(--kx-text)",
-                cursor: "pointer",
-                fontWeight: 500,
-                fontSize: 13,
-              }}
             >
               Button
-            </button>
-            <button
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "colors" ? "solid" : "outline"}
+              color={page === "colors" ? "primary" : "neutral"}
               onClick={() => setPage("colors")}
-              style={{
-                padding: "8px 14px",
-                borderRadius: "var(--kx-radius-md)",
-                border: "1px solid var(--kx-border)",
-                backgroundColor: page === "colors" ? "var(--kx-primary)" : "var(--kx-surface)",
-                color: page === "colors" ? "var(--kx-primary-fg)" : "var(--kx-text)",
-                cursor: "pointer",
-                fontWeight: 500,
-                fontSize: 13,
-              }}
             >
               Colors
-            </button>
+            </Button>
             {copied && (
               <span style={{ fontSize: 12, color: "var(--kx-success)", fontWeight: 600 }}>
                 Copied var({copied})
               </span>
             )}
-            <button
+            <Button
+              size="sm"
+              variant="outline"
+              color="neutral"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              style={{
-                padding: "8px 14px",
-                borderRadius: "var(--kx-radius-md)",
-                border: "1px solid var(--kx-border)",
-                backgroundColor: "var(--kx-surface)",
-                color: "var(--kx-text)",
-                cursor: "pointer",
-                fontWeight: 500,
-                fontSize: 13,
-              }}
             >
               {theme === "light" ? "Dark Mode" : "Light Mode"}
-            </button>
+            </Button>
           </div>
         </header>
 
