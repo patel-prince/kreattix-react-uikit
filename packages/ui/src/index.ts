@@ -8,6 +8,8 @@ export * from "./components/Container";
 export * from "./components/Divider";
 export * from "./components/Flex";
 export * from "./components/Grid";
+export * from "./components/Heading";
 export * from "./components/IconButton";
 export * from "./components/Stack";
+export * from "./components/Text";
 export * from "./components/ThemeProvider";

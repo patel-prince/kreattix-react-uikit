@@ -1,0 +1,44 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Heading } from "./Heading";
+import { ThemeProvider } from "../ThemeProvider";
+
+describe("Heading", () => {
+  it("renders h2 with 2xl size by default", () => {
+    render(<Heading>Title</Heading>);
+    const el = screen.getByRole("heading", { level: 2 });
+    expect(el.tagName).toBe("H2");
+    expect(el.className).toContain("size-2xl");
+    expect(el.className).toContain("weight-bold");
+  });
+
+  it("maps level to semantic tag and default size", () => {
+    render(<Heading level={1}>Main Title</Heading>);
+    const el = screen.getByRole("heading", { level: 1 });
+    expect(el.tagName).toBe("H1");
+    expect(el.className).toContain("size-3xl");
+  });
+
+  it("supports custom size, weight, align, and truncate", () => {
+    render(
+      <Heading level={3} size="4xl" weight="extrabold" align="center" truncate>
+        Custom
+      </Heading>,
+    );
+    const el = screen.getByRole("heading", { level: 3 });
+    expect(el.className).toContain("size-4xl");
+    expect(el.className).toContain("weight-extrabold");
+    expect(el.className).toContain("align-center");
+    expect(el.className).toContain("truncate");
+  });
+
+  it("respects ThemeProvider Heading defaultProps", () => {
+    render(
+      <ThemeProvider components={{ Heading: { defaultProps: { level: 4, weight: "medium" } } }}>
+        <Heading>Themed</Heading>
+      </ThemeProvider>,
+    );
+    const el = screen.getByRole("heading", { level: 4 });
+    expect(el.className).toContain("weight-medium");
+  });
+});

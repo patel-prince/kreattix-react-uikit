@@ -12,7 +12,9 @@ import type { ContainerOwnProps } from "../Container";
 import type { DividerOwnProps } from "../Divider";
 import type { FlexOwnProps } from "../Flex";
 import type { GridOwnProps } from "../Grid";
+import type { HeadingOwnProps } from "../Heading";
 import type { StackOwnProps } from "../Stack";
+import type { TextOwnProps } from "../Text";
 
 export type ThemeMode = "light" | "dark";
 
@@ -83,8 +85,14 @@ export interface ThemeComponents {
   Grid?: {
     defaultProps?: Partial<GridOwnProps>;
   };
+  Heading?: {
+    defaultProps?: Partial<HeadingOwnProps>;
+  };
   Stack?: {
     defaultProps?: Partial<StackOwnProps>;
+  };
+  Text?: {
+    defaultProps?: Partial<TextOwnProps>;
   };
 }
 

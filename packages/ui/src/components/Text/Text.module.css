@@ -1,0 +1,107 @@
+.text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.size-xs {
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+}
+.size-sm {
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+.size-md {
+  font-size: calc(1rem * var(--kx-scale, 1));
+}
+.size-lg {
+  font-size: calc(1.125rem * var(--kx-scale, 1));
+}
+.size-xl {
+  font-size: calc(1.25rem * var(--kx-scale, 1));
+}
+
+.weight-normal {
+  font-weight: 400;
+}
+.weight-medium {
+  font-weight: 500;
+}
+.weight-semibold {
+  font-weight: 600;
+}
+.weight-bold {
+  font-weight: 700;
+}
+
+.align-left {
+  text-align: left;
+}
+.align-center {
+  text-align: center;
+}
+.align-right {
+  text-align: right;
+}
+.align-justify {
+  text-align: justify;
+}
+
+.family-sans {
+  font-family: var(--kx-font-sans);
+}
+.family-mono {
+  font-family: var(--kx-font-mono);
+}
+
+.transform-uppercase {
+  text-transform: uppercase;
+}
+.transform-lowercase {
+  text-transform: lowercase;
+}
+.transform-capitalize {
+  text-transform: capitalize;
+}
+.transform-none {
+  text-transform: none;
+}
+
+.italic {
+  font-style: italic;
+}
+.underline {
+  text-decoration: underline;
+}
+.strikethrough {
+  text-decoration: line-through;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineClamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clamp-1 {
+  -webkit-line-clamp: 1;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+.clamp-4 {
+  -webkit-line-clamp: 4;
+}
+.clamp-5 {
+  -webkit-line-clamp: 5;
+}
+.clamp-6 {
+  -webkit-line-clamp: 6;
+}

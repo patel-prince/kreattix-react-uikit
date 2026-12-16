@@ -1,0 +1,75 @@
+.heading {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.size-xs {
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+}
+.size-sm {
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+.size-md {
+  font-size: calc(1rem * var(--kx-scale, 1));
+}
+.size-lg {
+  font-size: calc(1.125rem * var(--kx-scale, 1));
+}
+.size-xl {
+  font-size: calc(1.25rem * var(--kx-scale, 1));
+}
+.size-2xl {
+  font-size: calc(1.5rem * var(--kx-scale, 1));
+}
+.size-3xl {
+  font-size: calc(1.875rem * var(--kx-scale, 1));
+}
+.size-4xl {
+  font-size: calc(2.25rem * var(--kx-scale, 1));
+}
+
+.weight-medium {
+  font-weight: 500;
+}
+.weight-semibold {
+  font-weight: 600;
+}
+.weight-bold {
+  font-weight: 700;
+}
+.weight-extrabold {
+  font-weight: 800;
+}
+
+.align-left {
+  text-align: left;
+}
+.align-center {
+  text-align: center;
+}
+.align-right {
+  text-align: right;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineClamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clamp-1 {
+  -webkit-line-clamp: 1;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}

@@ -16,8 +16,10 @@ import { ContainerPage } from "./ContainerPage";
 import { DividerPage } from "./DividerPage";
 import { FlexPage } from "./FlexPage";
 import { GridPage } from "./GridPage";
+import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
 import { StackPage } from "./StackPage";
+import { TextPage } from "./TextPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -54,6 +56,8 @@ export default function App() {
     | "grid"
     | "container"
     | "divider"
+    | "text"
+    | "heading"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -263,6 +267,22 @@ export default function App() {
               onClick={() => setPage("divider")}
             >
               Divider
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "text" ? "solid" : "outline"}
+              color={page === "text" ? "primary" : "neutral"}
+              onClick={() => setPage("text")}
+            >
+              Text
+            </Button>
+            <Button
+              size="sm"
+              variant={page === "heading" ? "solid" : "outline"}
+              color={page === "heading" ? "primary" : "neutral"}
+              onClick={() => setPage("heading")}
+            >
+              Heading
             </Button>
             <Button
               size="sm"
@@ -665,6 +685,10 @@ export default function App() {
           <ContainerPage />
         ) : page === "divider" ? (
           <DividerPage />
+        ) : page === "text" ? (
+          <TextPage />
+        ) : page === "heading" ? (
+          <HeadingPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>
