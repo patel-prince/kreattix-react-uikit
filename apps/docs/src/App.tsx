@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LuRotateCcw } from "react-icons/lu";
-import { Button, IconButton, ThemeProvider, VERSION } from "@kreattix/react-ui";
+import { Button, ButtonGroup, IconButton, ThemeProvider, VERSION } from "@kreattix/react-ui";
+import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
 import { IconButtonPage } from "./IconButtonPage";
 
@@ -29,7 +30,7 @@ const RAINBOW_SCALES = [
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
-  const [page, setPage] = useState<"button" | "icon-button" | "colors">("button");
+  const [page, setPage] = useState<"button" | "icon-button" | "button-group" | "colors">("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
@@ -186,6 +187,14 @@ export default function App() {
             </Button>
             <Button
               size="sm"
+              variant={page === "button-group" ? "solid" : "outline"}
+              color={page === "button-group" ? "primary" : "neutral"}
+              onClick={() => setPage("button-group")}
+            >
+              ButtonGroup
+            </Button>
+            <Button
+              size="sm"
               variant={page === "colors" ? "solid" : "outline"}
               color={page === "colors" ? "primary" : "neutral"}
               onClick={() => setPage("colors")}
@@ -256,24 +265,22 @@ export default function App() {
                 }}
               >
                 <h2 style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>Theme Editor</h2>
-                <div style={{ display: "flex", gap: 4 }}>
+                <ButtonGroup size="sm" attached>
                   <Button
-                    size="sm"
-                    variant={editorScope === "global" ? "solid" : "ghost"}
+                    variant={editorScope === "global" ? "solid" : "outline"}
                     color={editorScope === "global" ? "primary" : "neutral"}
                     onClick={() => setEditorScope("global")}
                   >
                     Global
                   </Button>
                   <Button
-                    size="sm"
-                    variant={editorScope === "component" ? "solid" : "ghost"}
+                    variant={editorScope === "component" ? "solid" : "outline"}
                     color={editorScope === "component" ? "primary" : "neutral"}
                     onClick={() => setEditorScope("component")}
                   >
                     Component
                   </Button>
-                </div>
+                </ButtonGroup>
               </div>
 
               {editorScope === "global" ? (
@@ -574,6 +581,8 @@ export default function App() {
           <ButtonPage />
         ) : page === "icon-button" ? (
           <IconButtonPage />
+        ) : page === "button-group" ? (
+          <ButtonGroupPage />
         ) : (
           <>
             <section style={{ marginBottom: 40 }}>

@@ -51,6 +51,17 @@ export interface ThemeComponents {
       radius?: ButtonRadius;
     };
   };
+  ButtonGroup?: {
+    defaultProps?: {
+      orientation?: "horizontal" | "vertical";
+      attached?: boolean;
+      fullWidth?: boolean;
+      variant?: ButtonVariant;
+      color?: ButtonColor;
+      size?: ButtonSize;
+      radius?: ButtonRadius;
+    };
+  };
 }
 
 export interface ThemeProviderProps {
