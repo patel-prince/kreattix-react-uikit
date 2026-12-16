@@ -1,0 +1,256 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kx-space-2);
+  font-family: var(--kx-font-sans);
+  font-weight: var(--kx-font-medium);
+  border-radius: var(--kx-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--kx-duration-fast) var(--kx-ease-default),
+    border-color var(--kx-duration-fast) var(--kx-ease-default),
+    color var(--kx-duration-fast) var(--kx-ease-default),
+    opacity var(--kx-duration-fast) var(--kx-ease-default);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--kx-primary);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[data-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Sizes */
+.sm {
+  height: 32px;
+  padding: 0 var(--kx-space-3);
+  font-size: var(--kx-text-xs);
+}
+
+.md {
+  height: 38px;
+  padding: 0 var(--kx-space-4);
+  font-size: var(--kx-text-sm);
+}
+
+.lg {
+  height: 44px;
+  padding: 0 var(--kx-space-5);
+  font-size: var(--kx-text-md);
+}
+
+/* Variants x Colors */
+.solid-primary {
+  background-color: var(--kx-primary);
+  color: var(--kx-primary-fg);
+}
+.solid-primary:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-primary) var(--kx-hover-pct), var(--kx-hover-mix));
+}
+
+.solid-danger {
+  background-color: var(--kx-danger);
+  color: #ffffff;
+}
+.solid-danger:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-danger) var(--kx-hover-pct), var(--kx-hover-mix));
+}
+
+.solid-success {
+  background-color: var(--kx-success);
+  color: #ffffff;
+}
+.solid-success:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-success) var(--kx-hover-pct), var(--kx-hover-mix));
+}
+
+.solid-warning {
+  background-color: var(--kx-warning);
+  color: #ffffff;
+}
+.solid-warning:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-warning) var(--kx-hover-pct), var(--kx-hover-mix));
+}
+
+.solid-info {
+  background-color: var(--kx-info);
+  color: #ffffff;
+}
+.solid-info:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-info) var(--kx-hover-pct), var(--kx-hover-mix));
+}
+
+.solid-neutral {
+  background-color: var(--kx-slate-800);
+  color: #ffffff;
+}
+.solid-neutral:hover:not(:disabled) {
+  background-color: var(--kx-slate-700);
+}
+
+.outline-primary {
+  background-color: transparent;
+  border-color: var(--kx-primary);
+  color: var(--kx-primary);
+}
+.outline-primary:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-primary) 12%, transparent);
+}
+
+.outline-danger {
+  background-color: transparent;
+  border-color: var(--kx-danger);
+  color: var(--kx-danger);
+}
+.outline-danger:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-danger) 12%, transparent);
+}
+
+.outline-success {
+  background-color: transparent;
+  border-color: var(--kx-success);
+  color: var(--kx-success);
+}
+.outline-success:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-success) 12%, transparent);
+}
+
+.outline-warning {
+  background-color: transparent;
+  border-color: var(--kx-warning);
+  color: var(--kx-warning);
+}
+.outline-warning:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-warning) 12%, transparent);
+}
+
+.outline-info {
+  background-color: transparent;
+  border-color: var(--kx-info);
+  color: var(--kx-info);
+}
+.outline-info:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-info) 12%, transparent);
+}
+
+.outline-neutral {
+  background-color: transparent;
+  border-color: var(--kx-border);
+  color: var(--kx-text);
+}
+.outline-neutral:hover:not(:disabled) {
+  background-color: var(--kx-surface-hover);
+}
+
+.ghost-primary {
+  background-color: transparent;
+  color: var(--kx-primary);
+}
+.ghost-primary:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-primary) 12%, transparent);
+}
+
+.ghost-danger {
+  background-color: transparent;
+  color: var(--kx-danger);
+}
+.ghost-danger:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-danger) 12%, transparent);
+}
+
+.ghost-success {
+  background-color: transparent;
+  color: var(--kx-success);
+}
+.ghost-success:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-success) 12%, transparent);
+}
+
+.ghost-warning {
+  background-color: transparent;
+  color: var(--kx-warning);
+}
+.ghost-warning:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-warning) 12%, transparent);
+}
+
+.ghost-info {
+  background-color: transparent;
+  color: var(--kx-info);
+}
+.ghost-info:hover:not(:disabled) {
+  background-color: color-mix(in oklch, var(--kx-info) 12%, transparent);
+}
+
+.ghost-neutral {
+  background-color: transparent;
+  color: var(--kx-text);
+}
+.ghost-neutral:hover:not(:disabled) {
+  background-color: var(--kx-surface-hover);
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--kx-radius-full);
+  animation: spin 0.6s linear infinite;
+}
+
+.loadingIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .loadingIcon,
+  .loadingDots::after {
+    animation: none;
+  }
+}
+
+.loadingDots::after {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0% {
+    content: "";
+  }
+  25% {
+    content: ".";
+  }
+  50% {
+    content: "..";
+  }
+  75% {
+    content: "...";
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

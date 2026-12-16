@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { VERSION } from "@kreattix/react-ui";
+import { ButtonPage } from "./ButtonPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -26,6 +27,7 @@ const RAINBOW_SCALES = [
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
 export default function App() {
+  const [page, setPage] = useState<"button" | "colors">("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -99,6 +101,7 @@ export default function App() {
     <div
       data-theme={theme}
       style={{
+        ["--kx-font-sans" as string]: "'Poppins', sans-serif",
         minHeight: "100vh",
         backgroundColor: "var(--kx-bg)",
         color: "var(--kx-text)",
@@ -128,6 +131,36 @@ export default function App() {
             </p>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <button
+              onClick={() => setPage("button")}
+              style={{
+                padding: "8px 14px",
+                borderRadius: "var(--kx-radius-md)",
+                border: "1px solid var(--kx-border)",
+                backgroundColor: page === "button" ? "var(--kx-primary)" : "var(--kx-surface)",
+                color: page === "button" ? "var(--kx-primary-fg)" : "var(--kx-text)",
+                cursor: "pointer",
+                fontWeight: 500,
+                fontSize: 13,
+              }}
+            >
+              Button
+            </button>
+            <button
+              onClick={() => setPage("colors")}
+              style={{
+                padding: "8px 14px",
+                borderRadius: "var(--kx-radius-md)",
+                border: "1px solid var(--kx-border)",
+                backgroundColor: page === "colors" ? "var(--kx-primary)" : "var(--kx-surface)",
+                color: page === "colors" ? "var(--kx-primary-fg)" : "var(--kx-text)",
+                cursor: "pointer",
+                fontWeight: 500,
+                fontSize: 13,
+              }}
+            >
+              Colors
+            </button>
             {copied && (
               <span style={{ fontSize: 12, color: "var(--kx-success)", fontWeight: 600 }}>
                 Copied var({copied})
@@ -151,15 +184,23 @@ export default function App() {
           </div>
         </header>
 
-        <section style={{ marginBottom: 40 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>Gray Scales (5)</h2>
-          {GRAY_SCALES.map(renderScale)}
-        </section>
+        {page === "button" ? (
+          <ButtonPage />
+        ) : (
+          <>
+            <section style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>Gray Scales (5)</h2>
+              {GRAY_SCALES.map(renderScale)}
+            </section>
 
-        <section>
-          <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>Rainbow Scales (17)</h2>
-          {RAINBOW_SCALES.map(renderScale)}
-        </section>
+            <section>
+              <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
+                Rainbow Scales (17)
+              </h2>
+              {RAINBOW_SCALES.map(renderScale)}
+            </section>
+          </>
+        )}
       </div>
     </div>
   );
