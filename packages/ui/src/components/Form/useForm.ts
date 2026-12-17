@@ -103,8 +103,11 @@ async function runRules(value: unknown, rules: FormRule[], name: string): Promis
     if (rule.max !== undefined && typeof value === "string" && value.length > rule.max) {
       errors.push(rule.message ?? `${name} must be at most ${rule.max} characters`);
     }
-    if (rule.pattern && typeof value === "string" && !rule.pattern.test(value)) {
-      errors.push(rule.message ?? `${name} is invalid`);
+    if (rule.pattern && typeof value === "string") {
+      const pattern = new RegExp(rule.pattern.source, rule.pattern.flags);
+      if (!pattern.test(value)) {
+        errors.push(rule.message ?? `${name} is invalid`);
+      }
     }
     if (rule.validator) {
       try {
@@ -200,10 +203,10 @@ export function createFormStore<T = Record<string, unknown>>(): FormInstance<T> 
     getFieldError: (name) => errors[name] ?? [],
     isFieldsTouched: () => touched,
     submit: () => {
-      store
-        .validateFields()
-        .then((vals) => callbacks.onFinish?.(vals))
-        .catch((info: FormFinishFailedInfo<T>) => callbacks.onFinishFailed?.(info));
+      void store.validateFields().then(
+        (vals) => callbacks.onFinish?.(vals),
+        (info: FormFinishFailedInfo<T>) => callbacks.onFinishFailed?.(info),
+      );
     },
     _subscribe: (listener) => {
       listeners.add(listener);

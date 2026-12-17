@@ -39,6 +39,18 @@ describe("Input", () => {
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 
+  it("clears uncontrolled values", () => {
+    const onClear = vi.fn();
+    render(<Input placeholder="Uncontrolled" clearable onClear={onClear} />);
+
+    const input = screen.getByPlaceholderText("Uncontrolled");
+    fireEvent.change(input, { target: { value: "hello" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear input" }));
+
+    expect(input).toHaveValue("");
+    expect(onClear).toHaveBeenCalledTimes(1);
+  });
+
   it("respects ThemeProvider Input defaultProps", () => {
     render(
       <ThemeProvider components={{ Input: { defaultProps: { variant: "ghost", size: "sm" } } }}>

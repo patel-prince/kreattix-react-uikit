@@ -1,7 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Button } from "../Button";
+import { Checkbox } from "../Checkbox";
 import { Input } from "../Input";
+import { Select } from "../Select";
+import { createFormStore } from "./useForm";
 import { Form } from "./Form";
 
 describe("Form", () => {
@@ -66,5 +69,41 @@ describe("Form", () => {
     expect(screen.getByPlaceholderText("Tag 1")).toHaveValue("new");
     fireEvent.click(screen.getByRole("button", { name: "Remove 0" }));
     expect(screen.getByPlaceholderText("Tag 0")).toHaveValue("new");
+  });
+
+  it("injects only supported control callbacks", async () => {
+    const onFinish = vi.fn();
+    render(
+      <Form onFinish={onFinish}>
+        <Form.Item name="accepted" valuePropName="checked">
+          <Checkbox label="Accepted" />
+        </Form.Item>
+        <Form.Item name="role">
+          <Select
+            aria-label="Role"
+            options={[
+              { value: "admin", label: "Admin" },
+              { value: "member", label: "Member" },
+            ]}
+          />
+        </Form.Item>
+        <Button type="submit">Submit</Button>
+      </Form>,
+    );
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Accepted" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    await waitFor(() => {
+      expect(onFinish).toHaveBeenCalledWith({ accepted: true });
+    });
+  });
+
+  it("validates global regex patterns repeatedly", async () => {
+    const form = createFormStore();
+    form._registerField("code", [{ pattern: /^[A-Z]+$/g }]);
+    form.setFieldValue("code", "ABC");
+
+    await expect(form.validateFields(["code"])).resolves.toEqual({ code: "ABC" });
+    await expect(form.validateFields(["code"])).resolves.toEqual({ code: "ABC" });
   });
 });

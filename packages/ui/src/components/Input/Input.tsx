@@ -113,7 +113,7 @@ export function Input(rawProps: InputProps) {
         <button
           type="button"
           className={clsx(styles.clearBtn, classNames?.clearBtn)}
-          onClick={onClear}
+          onClick={handleClear}
           aria-label="Clear input"
         >
           <svg

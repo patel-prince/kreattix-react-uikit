@@ -147,7 +147,18 @@ function FormItem({
       disabled: child.props.disabled ?? ctx.disabled,
       size: child.props.size ?? ctx.size,
       error: child.props.error ?? hasError,
-      onChange: (e: unknown) => {
+    };
+    if (
+      valuePropName !== "checked" &&
+      !("onCheckedChange" in child.props) &&
+      !("onValueChange" in child.props) &&
+      !(typeof child.type === "function" && child.type.name === "Select") &&
+      ("onChange" in child.props ||
+        typeof child.type !== "string" ||
+        (typeof child.type === "string" &&
+          (child.type === "input" || child.type === "textarea" || child.type === "select")))
+    ) {
+      injected.onChange = (e: unknown) => {
         const nextVal =
           e && typeof e === "object" && "target" in e
             ? (e as { target: { value?: unknown; checked?: boolean } }).target[
@@ -158,20 +169,28 @@ function FormItem({
         if (typeof child.props.onChange === "function") {
           (child.props.onChange as (ev: unknown) => void)(e);
         }
-      },
-      onCheckedChange: (val: boolean) => {
+      };
+    }
+    if (valuePropName === "checked") {
+      injected.onCheckedChange = (val: boolean) => {
         ctx.form.setFieldValue(name, val);
         if (typeof child.props.onCheckedChange === "function") {
           (child.props.onCheckedChange as (v: boolean) => void)(val);
         }
-      },
-      onValueChange: (val: string) => {
+      };
+    }
+    if (
+      valuePropName !== "checked" &&
+      ("onValueChange" in child.props ||
+        (typeof child.type === "function" && child.type.name === "Select"))
+    ) {
+      injected.onValueChange = (val: string) => {
         ctx.form.setFieldValue(name, val);
         if (typeof child.props.onValueChange === "function") {
           (child.props.onValueChange as (v: string) => void)(val);
         }
-      },
-    };
+      };
+    }
     control = cloneElement(child, injected);
   }
 
