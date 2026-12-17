@@ -19,6 +19,7 @@ import { GridPage } from "./GridPage";
 import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
+import { LabelPage } from "./LabelPage";
 import { StackPage } from "./StackPage";
 import { TextPage } from "./TextPage";
 
@@ -60,6 +61,7 @@ export default function App() {
     | "text"
     | "heading"
     | "input"
+    | "label"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -247,6 +249,7 @@ export default function App() {
                 ["text", "Text"],
                 ["heading", "Heading"],
                 ["input", "Input"],
+                ["label", "Label"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -647,6 +650,8 @@ export default function App() {
               <HeadingPage />
             ) : page === "input" ? (
               <InputPage />
+            ) : page === "label" ? (
+              <LabelPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>

@@ -14,6 +14,7 @@ import type { FlexOwnProps } from "../Flex";
 import type { GridOwnProps } from "../Grid";
 import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
+import type { LabelOwnProps } from "../Label";
 import type { StackOwnProps } from "../Stack";
 import type { TextOwnProps } from "../Text";
 
@@ -91,6 +92,9 @@ export interface ThemeComponents {
   };
   Input?: {
     defaultProps?: Partial<InputOwnProps>;
+  };
+  Label?: {
+    defaultProps?: Partial<LabelOwnProps>;
   };
   Stack?: {
     defaultProps?: Partial<StackOwnProps>;
