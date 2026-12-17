@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface FormRule {
   required?: boolean;
@@ -241,4 +241,13 @@ export function useForm<T = Record<string, unknown>>(form?: FormInstance<T>): [F
 export function useForceUpdate() {
   const [, setTick] = useState(0);
   return () => setTick((t) => t + 1);
+}
+
+export function useWatch<T = unknown>(
+  name: string,
+  form: FormInstance<Record<string, unknown>>,
+): T | undefined {
+  const forceUpdate = useForceUpdate();
+  useEffect(() => form._subscribe(forceUpdate), [form]);
+  return form.getFieldValue(name) as T | undefined;
 }

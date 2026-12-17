@@ -8,6 +8,13 @@ export type InputVariant = "outline" | "filled" | "ghost";
 export type InputSize = "sm" | "md" | "lg";
 export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
 
+export interface InputClassNames {
+  root?: string;
+  input?: string;
+  icon?: string;
+  clearBtn?: string;
+}
+
 export interface InputOwnProps {
   variant?: InputVariant;
   size?: InputSize;
@@ -19,6 +26,7 @@ export interface InputOwnProps {
   endIcon?: ReactNode;
   clearable?: boolean;
   onClear?: () => void;
+  classNames?: InputClassNames;
 }
 
 export type InputProps = InputOwnProps &
@@ -41,6 +49,7 @@ export function Input(rawProps: InputProps) {
     defaultValue,
     onChange,
     className,
+    classNames,
     style,
     ...props
   } = useComponentProps("Input", rawProps, {
@@ -63,6 +72,7 @@ export function Input(rawProps: InputProps) {
     fullWidth && styles.fullWidth,
     disabled && styles.disabled,
     className,
+    classNames?.root,
   );
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -88,10 +98,10 @@ export function Input(rawProps: InputProps) {
 
   return (
     <div className={wrapperClasses} style={style}>
-      {startIcon ? <span className={styles.icon}>{startIcon}</span> : null}
+      {startIcon ? <span className={clsx(styles.icon, classNames?.icon)}>{startIcon}</span> : null}
       <BaseInput
         ref={inputRef}
-        className={styles.input}
+        className={clsx(styles.input, classNames?.input)}
         disabled={disabled}
         value={value}
         defaultValue={defaultValue}
@@ -102,7 +112,7 @@ export function Input(rawProps: InputProps) {
       {showClear ? (
         <button
           type="button"
-          className={styles.clearBtn}
+          className={clsx(styles.clearBtn, classNames?.clearBtn)}
           onClick={onClear}
           aria-label="Clear input"
         >
@@ -122,7 +132,7 @@ export function Input(rawProps: InputProps) {
           </svg>
         </button>
       ) : null}
-      {endIcon ? <span className={styles.icon}>{endIcon}</span> : null}
+      {endIcon ? <span className={clsx(styles.icon, classNames?.icon)}>{endIcon}</span> : null}
     </div>
   );
 }

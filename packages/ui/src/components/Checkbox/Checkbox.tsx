@@ -8,6 +8,13 @@ export type CheckboxSize = "sm" | "md" | "lg";
 export type CheckboxColor = "primary" | "success" | "warning" | "danger" | "info" | "neutral";
 export type CheckboxRadius = "none" | "sm" | "md" | "full";
 
+export interface CheckboxClassNames {
+  root?: string;
+  control?: string;
+  indicator?: string;
+  label?: string;
+}
+
 export interface CheckboxOwnProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -20,6 +27,7 @@ export interface CheckboxOwnProps {
   label?: ReactNode;
   error?: boolean;
   className?: string;
+  classNames?: CheckboxClassNames;
   "aria-label"?: string;
 }
 
@@ -38,6 +46,7 @@ export function Checkbox(rawProps: CheckboxProps) {
     label,
     error,
     className,
+    classNames,
     "aria-label": ariaLabel,
   } = useComponentProps("Checkbox", rawProps, {
     size: "md",
@@ -55,6 +64,7 @@ export function Checkbox(rawProps: CheckboxProps) {
     radius && styles[`radius-${radius}`],
     disabled && styles.disabled,
     className,
+    classNames?.root,
   );
 
   return (
@@ -67,9 +77,9 @@ export function Checkbox(rawProps: CheckboxProps) {
         disabled={disabled}
         aria-label={ariaLabel}
         aria-invalid={error || undefined}
-        className={clsx(styles.root, error && styles.error)}
+        className={clsx(styles.root, error && styles.error, classNames?.control)}
       >
-        <BaseCheckbox.Indicator className={styles.indicator}>
+        <BaseCheckbox.Indicator className={clsx(styles.indicator, classNames?.indicator)}>
           {indeterminate ? (
             <svg
               width="12"
@@ -100,7 +110,7 @@ export function Checkbox(rawProps: CheckboxProps) {
           )}
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
-      {label ? <span className={styles.label}>{label}</span> : null}
+      {label ? <span className={clsx(styles.label, classNames?.label)}>{label}</span> : null}
     </label>
   );
 }

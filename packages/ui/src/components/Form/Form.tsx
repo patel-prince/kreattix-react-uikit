@@ -16,6 +16,7 @@ import styles from "./Form.module.css";
 import {
   useForceUpdate,
   useForm,
+  useWatch,
   type FormFinishFailedInfo,
   type FormInstance,
   type FormRule,
@@ -272,8 +273,10 @@ export const Form = Object.assign(FormRoot, {
   Item: FormItem,
   List: FormList,
   useForm,
+  useWatch,
 }) as (<T = Record<string, unknown>>(props: FormProps<T>) => React.ReactElement | null) & {
   Item: typeof FormItem;
   List: typeof FormList;
   useForm: typeof useForm;
+  useWatch: typeof useWatch;
 };

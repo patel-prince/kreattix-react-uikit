@@ -9,5 +9,5 @@ export type {
   FormProps,
   FormSize,
 } from "./Form";
-export { useForm } from "./useForm";
+export { useForm, useWatch } from "./useForm";
 export type { FormErrorField, FormFinishFailedInfo, FormInstance, FormRule } from "./useForm";

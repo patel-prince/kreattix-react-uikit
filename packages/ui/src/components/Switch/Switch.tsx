@@ -8,6 +8,13 @@ export type SwitchSize = "sm" | "md" | "lg";
 export type SwitchColor = "primary" | "success" | "warning" | "danger" | "info" | "neutral";
 export type SwitchLabelPosition = "start" | "end";
 
+export interface SwitchClassNames {
+  root?: string;
+  control?: string;
+  thumb?: string;
+  label?: string;
+}
+
 export interface SwitchOwnProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -18,6 +25,7 @@ export interface SwitchOwnProps {
   label?: ReactNode;
   labelPosition?: SwitchLabelPosition;
   className?: string;
+  classNames?: SwitchClassNames;
   "aria-label"?: string;
 }
 
@@ -34,6 +42,7 @@ export function Switch(rawProps: SwitchProps) {
     label,
     labelPosition,
     className,
+    classNames,
     "aria-label": ariaLabel,
   } = useComponentProps("Switch", rawProps, {
     size: "md",
@@ -48,9 +57,12 @@ export function Switch(rawProps: SwitchProps) {
     color && styles[`color-${color}`],
     disabled && styles.disabled,
     className,
+    classNames?.root,
   );
 
-  const labelEl = label ? <span className={styles.label}>{label}</span> : null;
+  const labelEl = label ? (
+    <span className={clsx(styles.label, classNames?.label)}>{label}</span>
+  ) : null;
 
   return (
     <label className={wrapperClasses}>
@@ -61,9 +73,9 @@ export function Switch(rawProps: SwitchProps) {
         onCheckedChange={(val) => onCheckedChange?.(val)}
         disabled={disabled}
         aria-label={ariaLabel}
-        className={styles.root}
+        className={clsx(styles.root, classNames?.control)}
       >
-        <BaseSwitch.Thumb className={styles.thumb} />
+        <BaseSwitch.Thumb className={clsx(styles.thumb, classNames?.thumb)} />
       </BaseSwitch.Root>
       {labelPosition !== "start" ? labelEl : null}
     </label>

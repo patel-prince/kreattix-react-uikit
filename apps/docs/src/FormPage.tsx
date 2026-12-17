@@ -57,6 +57,7 @@ function ExampleCode({ code }: { code: string }) {
 
 export function FormPage() {
   const [form] = Form.useForm();
+  const watchedEmail = Form.useWatch<string>("email", form);
   const [layout, setLayout] = useState<FormLayout>("vertical");
   const [size, setSize] = useState<FormSize>("md");
   const [disabled, setDisabled] = useState(false);
@@ -144,6 +145,12 @@ const [form] = Form.useForm();
                   Reset
                 </Button>
               </Flex>
+
+              {watchedEmail ? (
+                <div style={{ fontSize: 12, color: "var(--kx-text-muted)" }}>
+                  Watched email: <code>{watchedEmail}</code>
+                </div>
+              ) : null}
 
               {submitted ? (
                 <Box

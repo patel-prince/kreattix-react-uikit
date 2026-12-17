@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { BoxOwnProps } from "../Box";
 import type {
@@ -225,8 +225,10 @@ export function ThemeProvider({
     Object.entries(cssVars).filter(([, value]) => value !== undefined),
   );
 
+  const contextValue = useMemo(() => ({ theme, components }), [theme, components]);
+
   return (
-    <ThemeContext.Provider value={{ theme, components }}>
+    <ThemeContext.Provider value={contextValue}>
       <div
         data-theme={theme}
         className={className}

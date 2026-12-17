@@ -13,6 +13,13 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
+export interface SelectClassNames {
+  trigger?: string;
+  value?: string;
+  popup?: string;
+  item?: string;
+}
+
 export interface SelectOwnProps {
   options: SelectOption[];
   value?: string;
@@ -27,6 +34,7 @@ export interface SelectOwnProps {
   disabled?: boolean;
   fullWidth?: boolean;
   className?: string;
+  classNames?: SelectClassNames;
   "aria-label"?: string;
 }
 
@@ -47,6 +55,7 @@ export function Select(rawProps: SelectProps) {
     disabled,
     fullWidth,
     className,
+    classNames,
     "aria-label": ariaLabel,
   } = useComponentProps("Select", rawProps, {
     placeholder: "Select...",
@@ -68,6 +77,7 @@ export function Select(rawProps: SelectProps) {
     !error && success && styles.success,
     fullWidth && styles.fullWidth,
     className,
+    classNames?.trigger,
   );
 
   return (
@@ -85,7 +95,10 @@ export function Select(rawProps: SelectProps) {
         aria-label={ariaLabel}
         aria-invalid={error || undefined}
       >
-        <BaseSelect.Value className={styles.value} placeholder={placeholder} />
+        <BaseSelect.Value
+          className={clsx(styles.value, classNames?.value)}
+          placeholder={placeholder}
+        />
         <BaseSelect.Icon className={styles.icon}>
           <svg
             width="14"
@@ -105,13 +118,13 @@ export function Select(rawProps: SelectProps) {
 
       <BaseSelect.Portal>
         <BaseSelect.Positioner className={styles.positioner} sideOffset={4}>
-          <BaseSelect.Popup className={styles.popup}>
+          <BaseSelect.Popup className={clsx(styles.popup, classNames?.popup)}>
             {options.map((opt) => (
               <BaseSelect.Item
                 key={opt.value}
                 value={opt.value}
                 disabled={opt.disabled}
-                className={styles.item}
+                className={clsx(styles.item, classNames?.item)}
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>✓</BaseSelect.ItemIndicator>
