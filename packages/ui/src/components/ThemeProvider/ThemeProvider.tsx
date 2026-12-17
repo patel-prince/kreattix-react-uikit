@@ -15,6 +15,7 @@ import type { GridOwnProps } from "../Grid";
 import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
+import type { SelectOwnProps } from "../Select";
 import type { StackOwnProps } from "../Stack";
 import type { TextOwnProps } from "../Text";
 import type { TextareaOwnProps } from "../Textarea";
@@ -96,6 +97,9 @@ export interface ThemeComponents {
   };
   Label?: {
     defaultProps?: Partial<LabelOwnProps>;
+  };
+  Select?: {
+    defaultProps?: Partial<SelectOwnProps>;
   };
   Stack?: {
     defaultProps?: Partial<StackOwnProps>;
