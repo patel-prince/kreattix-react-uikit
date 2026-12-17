@@ -73,3 +73,10 @@
 .clamp-3 {
   -webkit-line-clamp: 3;
 }
+
+.weight-thin {
+  font-weight: 300;
+}
+.weight-regular {
+  font-weight: 400;
+}

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ElementType, ReactNode } from "react";
 import { Box, type BoxProps } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
@@ -38,16 +39,14 @@ function DividerRoot<T extends ElementType = "div">(rawProps: DividerProps<T>) {
   const hasLabel =
     label !== undefined && label !== null && label !== "" && orientation === "horizontal";
 
-  const classes = [
+  const classes = clsx(
     styles.divider,
     hasLabel ? styles.withLabel : orientation === "vertical" ? styles.vertical : styles.horizontal,
-    hasLabel && labelPosition ? styles[`label-${labelPosition}`] : "",
-    variant ? styles[`variant-${variant}`] : "",
-    color ? styles[`color-${color}`] : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    hasLabel && labelPosition && styles[`label-${labelPosition}`],
+    variant && styles[`variant-${variant}`],
+    color && styles[`color-${color}`],
+    className,
+  );
 
   return (
     <Box

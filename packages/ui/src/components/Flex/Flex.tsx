@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { CSSProperties, ElementType } from "react";
 import { Box, type BoxProps, type BoxSpace } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
@@ -72,18 +73,16 @@ function FlexRoot<T extends ElementType = "div">(rawProps: FlexProps<T>) {
   const dirResp = isResponsive<FlexResponsiveDirection>(direction);
   const gapResp = isResponsive<FlexResponsiveGap>(gap);
 
-  const classes = [
+  const classes = clsx(
     dirResp ? styles["direction-responsive"] : styles[`direction-${direction}`],
-    align ? styles[`align-${align}`] : "",
-    justify ? styles[`justify-${justify}`] : "",
-    wrap ? styles[`wrap-${wrap}`] : "",
-    gapResp ? styles["gap-responsive"] : gap !== undefined ? styles[`gap-${gap}`] : "",
-    rowGap !== undefined ? styles[`rowGap-${rowGap}`] : "",
-    columnGap !== undefined ? styles[`colGap-${columnGap}`] : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    align && styles[`align-${align}`],
+    justify && styles[`justify-${justify}`],
+    wrap && styles[`wrap-${wrap}`],
+    gapResp ? styles["gap-responsive"] : gap !== undefined && styles[`gap-${gap}`],
+    rowGap !== undefined && styles[`rowGap-${rowGap}`],
+    columnGap !== undefined && styles[`colGap-${columnGap}`],
+    className,
+  );
 
   const respVars: Record<string, string | undefined> = {
     ...(dirResp

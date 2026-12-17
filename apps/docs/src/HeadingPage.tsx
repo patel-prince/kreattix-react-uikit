@@ -16,10 +16,46 @@ import {
 
 const LEVELS: HeadingLevel[] = [1, 2, 3, 4, 5, 6];
 const SIZES: HeadingSize[] = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
-const WEIGHTS: HeadingWeight[] = ["medium", "semibold", "bold", "extrabold"];
+const WEIGHTS: HeadingWeight[] = ["thin", "regular", "medium", "semibold", "bold", "extrabold"];
 const ALIGNS: HeadingAlign[] = ["left", "center", "right"];
 const COLORS: BoxColor[] = ["text", "muted", "primary", "success", "warning", "danger", "info"];
 const CLAMPS: HeadingLineClamp[] = [1, 2, 3];
+
+function ExampleCode({ code }: { code: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Box mt={3} radius="md" border overflow="hidden">
+      <Flex justify="between" align="center" p={3} bg="surface">
+        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
+          {open ? "Hide Code" : "Show Code"}
+        </Button>
+        <Button
+          variant="outline"
+          color="neutral"
+          size="sm"
+          onClick={() => navigator.clipboard.writeText(code)}
+        >
+          Copy
+        </Button>
+      </Flex>
+      {open && (
+        <Highlight theme={themes.vsDark} code={code} language="tsx">
+          {({ style, tokens, getLineProps, getTokenProps }) => (
+            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
+              {tokens.map((line, i) => (
+                <div key={i} {...getLineProps({ line })}>
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </div>
+              ))}
+            </pre>
+          )}
+        </Highlight>
+      )}
+    </Box>
+  );
+}
 
 export function HeadingPage() {
   const [content, setContent] = useState("Enterprise React UI Kit");
@@ -225,6 +261,75 @@ export function HeadingPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Levels</h2>
+        <Stack gap={2}>
+          {LEVELS.map((l) => (
+            <Heading key={l} level={l}>
+              Heading h{l}
+            </Heading>
+          ))}
+        </Stack>
+        <ExampleCode
+          code={LEVELS.map((l) => `<Heading level={${l}}>Heading h${l}</Heading>`).join("\n")}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes</h2>
+        <Stack gap={2}>
+          {SIZES.map((s) => (
+            <Heading key={s} size={s}>
+              size=&quot;{s}&quot;
+            </Heading>
+          ))}
+        </Stack>
+        <ExampleCode
+          code={SIZES.map((s) => `<Heading size="${s}">size="${s}"</Heading>`).join("\n")}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Weights &amp; Colors</h2>
+        <Stack gap={3}>
+          <Flex gap={4} wrap="wrap" align="baseline">
+            {WEIGHTS.map((w) => (
+              <Heading key={w} level={4} weight={w}>
+                {w}
+              </Heading>
+            ))}
+          </Flex>
+          <Flex gap={4} wrap="wrap" align="baseline">
+            {COLORS.map((c) => (
+              <Heading key={c} level={4} color={c}>
+                {c}
+              </Heading>
+            ))}
+          </Flex>
+        </Stack>
+        <ExampleCode
+          code={`${WEIGHTS.map((w) => `<Heading level={4} weight="${w}">${w}</Heading>`).join("\n")}\n\n${COLORS.map((c) => `<Heading level={4} color="${c}">${c}</Heading>`).join("\n")}`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Truncate &amp; Line Clamp
+        </h2>
+        <Stack gap={3} maxW={300}>
+          <Heading level={4} truncate>
+            This is a very long heading that truncates with an ellipsis
+          </Heading>
+          <Heading level={4} lineClamp={2}>
+            This heading wraps across two lines and clamps cleanly with an ellipsis at the end of
+            line two
+          </Heading>
+        </Stack>
+        <ExampleCode
+          code={`<Heading truncate>Long heading...</Heading>\n<Heading lineClamp={2}>Two-line clamped heading...</Heading>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
         <Box mt={3} radius="md" border overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -249,7 +354,11 @@ export function HeadingPage() {
                   "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'",
                   "Mapped from level",
                 ],
-                ["weight", "'medium' | 'semibold' | 'bold' | 'extrabold'", "'bold'"],
+                [
+                  "weight",
+                  "'thin' | 'regular' | 'medium' | 'semibold' | 'bold' | 'extrabold'",
+                  "'bold'",
+                ],
                 ["align", "'left' | 'center' | 'right'", "—"],
                 [
                   "color",

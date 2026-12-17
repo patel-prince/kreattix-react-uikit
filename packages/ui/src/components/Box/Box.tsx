@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { cloneElement, isValidElement } from "react";
 import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from "react";
 import { useComponentProps } from "../ThemeProvider";
@@ -177,52 +178,50 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
 
   const Component = (as ?? "div") as ElementType;
 
-  const classes = [
-    bg ? styles[`bg-${bg}`] : "",
-    color ? styles[`color-${color}`] : "",
-    radius ? styles[`radius-${radius}`] : "",
-    shadow ? styles[`shadow-${shadow}`] : "",
-    display ? styles[`display-${display}`] : "",
-    overflow ? styles[`overflow-${overflow}`] : "",
-    overflowX ? styles[`overflowX-${overflowX}`] : "",
-    overflowY ? styles[`overflowY-${overflowY}`] : "",
-    border ? styles.border : "",
-    borderTop ? styles.borderTop : "",
-    borderRight ? styles.borderRight : "",
-    borderBottom ? styles.borderBottom : "",
-    borderLeft ? styles.borderLeft : "",
-    position ? styles[`position-${position}`] : "",
-    top !== undefined ? styles[`top-${top}`] : "",
-    right !== undefined ? styles[`right-${right}`] : "",
-    bottom !== undefined ? styles[`bottom-${bottom}`] : "",
-    left !== undefined ? styles[`left-${left}`] : "",
-    zIndex !== undefined ? styles[`z-${zIndex}`] : "",
-    w !== undefined ? styles[`w-${w}`] : "",
-    h !== undefined ? styles[`h-${h}`] : "",
-    minW !== undefined ? styles[`minW-${minW}`] : "",
-    maxW !== undefined ? styles[`maxW-${maxW}`] : "",
-    minH !== undefined ? styles[`minH-${minH}`] : "",
-    maxH !== undefined ? styles[`maxH-${maxH}`] : "",
-    !isResponsiveSpace(p) && p !== undefined ? styles[`p-${p}`] : "",
-    px !== undefined ? styles[`px-${px}`] : "",
-    py !== undefined ? styles[`py-${py}`] : "",
-    pt !== undefined ? styles[`pt-${pt}`] : "",
-    pr !== undefined ? styles[`pr-${pr}`] : "",
-    pb !== undefined ? styles[`pb-${pb}`] : "",
-    pl !== undefined ? styles[`pl-${pl}`] : "",
-    !isResponsiveSpace(m) && m !== undefined ? styles[`m-${m}`] : "",
-    mx !== undefined ? styles[`mx-${mx}`] : "",
-    my !== undefined ? styles[`my-${my}`] : "",
-    mt !== undefined ? styles[`mt-${mt}`] : "",
-    mr !== undefined ? styles[`mr-${mr}`] : "",
-    mb !== undefined ? styles[`mb-${mb}`] : "",
-    ml !== undefined ? styles[`ml-${ml}`] : "",
-    isResponsiveSpace(p) ? styles["p-responsive"] : "",
-    isResponsiveSpace(m) ? styles["m-responsive"] : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const classes = clsx(
+    bg && styles[`bg-${bg}`],
+    color && styles[`color-${color}`],
+    radius && styles[`radius-${radius}`],
+    shadow && styles[`shadow-${shadow}`],
+    display && styles[`display-${display}`],
+    overflow && styles[`overflow-${overflow}`],
+    overflowX && styles[`overflowX-${overflowX}`],
+    overflowY && styles[`overflowY-${overflowY}`],
+    border && styles.border,
+    borderTop && styles.borderTop,
+    borderRight && styles.borderRight,
+    borderBottom && styles.borderBottom,
+    borderLeft && styles.borderLeft,
+    position && styles[`position-${position}`],
+    top !== undefined && styles[`top-${top}`],
+    right !== undefined && styles[`right-${right}`],
+    bottom !== undefined && styles[`bottom-${bottom}`],
+    left !== undefined && styles[`left-${left}`],
+    zIndex !== undefined && styles[`z-${zIndex}`],
+    w !== undefined && styles[`w-${w}`],
+    h !== undefined && styles[`h-${h}`],
+    minW !== undefined && styles[`minW-${minW}`],
+    maxW !== undefined && styles[`maxW-${maxW}`],
+    minH !== undefined && styles[`minH-${minH}`],
+    maxH !== undefined && styles[`maxH-${maxH}`],
+    !isResponsiveSpace(p) && p !== undefined && styles[`p-${p}`],
+    px !== undefined && styles[`px-${px}`],
+    py !== undefined && styles[`py-${py}`],
+    pt !== undefined && styles[`pt-${pt}`],
+    pr !== undefined && styles[`pr-${pr}`],
+    pb !== undefined && styles[`pb-${pb}`],
+    pl !== undefined && styles[`pl-${pl}`],
+    !isResponsiveSpace(m) && m !== undefined && styles[`m-${m}`],
+    mx !== undefined && styles[`mx-${mx}`],
+    my !== undefined && styles[`my-${my}`],
+    mt !== undefined && styles[`mt-${mt}`],
+    mr !== undefined && styles[`mr-${mr}`],
+    mb !== undefined && styles[`mb-${mb}`],
+    ml !== undefined && styles[`ml-${ml}`],
+    isResponsiveSpace(p) && styles["p-responsive"],
+    isResponsiveSpace(m) && styles["m-responsive"],
+    className,
+  );
 
   const rawStyle: Record<string, string | number | undefined> = {
     ...getResponsiveVars("p", p),
@@ -238,7 +237,7 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
       : undefined;
 
   if (asChild && isValidElement<{ className?: string; style?: CSSProperties }>(children)) {
-    const mergedClass = [classes, children.props.className].filter(Boolean).join(" ");
+    const mergedClass = clsx(classes, children.props.className);
     return cloneElement(children, {
       ...props,
       className: mergedClass || undefined,

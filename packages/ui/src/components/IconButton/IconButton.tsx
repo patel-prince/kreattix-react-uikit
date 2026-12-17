@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import { Button, type ButtonProps } from "../Button";
 import { useComponentProps } from "../ThemeProvider";
@@ -16,7 +17,7 @@ export function IconButton(rawProps: IconButtonProps) {
     size: "md",
   });
 
-  const classes = [styles.iconButton, styles[size], className ?? ""].filter(Boolean).join(" ");
+  const classes = clsx(styles.iconButton, styles[size], className);
 
   return <Button {...props} size={size} icon={icon} className={classes} />;
 }

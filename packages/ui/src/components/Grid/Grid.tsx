@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { CSSProperties, ElementType } from "react";
 import { Box, type BoxProps, type BoxSpace } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
@@ -80,20 +81,18 @@ function GridRoot<T extends ElementType = "div">(rawProps: GridProps<T>) {
   const colsResp = isResponsive<GridResponsiveColumns>(columns);
   const gapResp = isResponsive<GridResponsiveGap>(gap);
 
-  const classes = [
+  const classes = clsx(
     inline ? styles["inline-grid"] : styles.grid,
-    colsResp ? styles["cols-responsive"] : columns !== undefined ? styles[`cols-${columns}`] : "",
-    rows !== undefined ? styles[`rows-${rows}`] : "",
-    flow ? styles[`flow-${flow}`] : "",
-    align ? styles[`align-${align}`] : "",
-    justify ? styles[`justify-${justify}`] : "",
-    gapResp ? styles["gap-responsive"] : gap !== undefined ? styles[`gap-${gap}`] : "",
-    rowGap !== undefined ? styles[`rowGap-${rowGap}`] : "",
-    columnGap !== undefined ? styles[`colGap-${columnGap}`] : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    colsResp ? styles["cols-responsive"] : columns !== undefined && styles[`cols-${columns}`],
+    rows !== undefined && styles[`rows-${rows}`],
+    flow && styles[`flow-${flow}`],
+    align && styles[`align-${align}`],
+    justify && styles[`justify-${justify}`],
+    gapResp ? styles["gap-responsive"] : gap !== undefined && styles[`gap-${gap}`],
+    rowGap !== undefined && styles[`rowGap-${rowGap}`],
+    columnGap !== undefined && styles[`colGap-${columnGap}`],
+    className,
+  );
 
   const respVars: Record<string, string | undefined> = {
     ...(colsResp
@@ -142,13 +141,11 @@ function GridItem<T extends ElementType = "div">({
   className,
   ...props
 }: GridItemProps<T>) {
-  const classes = [
-    colSpan !== undefined ? styles[`colSpan-${colSpan}`] : "",
-    rowSpan !== undefined ? styles[`rowSpan-${rowSpan}`] : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const classes = clsx(
+    colSpan !== undefined && styles[`colSpan-${colSpan}`],
+    rowSpan !== undefined && styles[`rowSpan-${rowSpan}`],
+    className,
+  );
 
   return <Box className={classes || undefined} {...(props as BoxProps<"div">)} />;
 }

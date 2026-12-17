@@ -16,6 +16,42 @@ const VARIANTS: InputVariant[] = ["outline", "filled", "ghost"];
 const SIZES: InputSize[] = ["sm", "md", "lg"];
 const RADII: InputRadius[] = ["none", "sm", "md", "lg", "full"];
 
+function ExampleCode({ code }: { code: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Box mt={3} radius="md" border overflow="hidden">
+      <Flex justify="between" align="center" p={3} bg="surface">
+        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
+          {open ? "Hide Code" : "Show Code"}
+        </Button>
+        <Button
+          variant="outline"
+          color="neutral"
+          size="sm"
+          onClick={() => navigator.clipboard.writeText(code)}
+        >
+          Copy
+        </Button>
+      </Flex>
+      {open && (
+        <Highlight theme={themes.vsDark} code={code} language="tsx">
+          {({ style, tokens, getLineProps, getTokenProps }) => (
+            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
+              {tokens.map((line, i) => (
+                <div key={i} {...getLineProps({ line })}>
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token })} />
+                  ))}
+                </div>
+              ))}
+            </pre>
+          )}
+        </Highlight>
+      )}
+    </Box>
+  );
+}
+
 export function InputPage() {
   const [value, setValue] = useState("");
   const [placeholder, setPlaceholder] = useState("Enter text...");
@@ -23,6 +59,7 @@ export function InputPage() {
   const [size, setSize] = useState<InputSize | "">("");
   const [radius, setRadius] = useState<InputRadius | "">("");
   const [error, setError] = useState(false);
+  const [success, setSuccess] = useState(false);
   const [disabled, setDisabled] = useState(false);
   const [fullWidth, setFullWidth] = useState(false);
   const [clearable, setClearable] = useState(true);
@@ -36,6 +73,7 @@ export function InputPage() {
   if (size) propsList.push(`size="${size}"`);
   if (radius) propsList.push(`radius="${radius}"`);
   if (error) propsList.push("error");
+  if (success) propsList.push("success");
   if (disabled) propsList.push("disabled");
   if (fullWidth) propsList.push("fullWidth");
   if (clearable) propsList.push("clearable");
@@ -69,6 +107,7 @@ export function InputPage() {
               size={size || undefined}
               radius={radius || undefined}
               error={error}
+              success={success}
               disabled={disabled}
               fullWidth={fullWidth}
               clearable={clearable}
@@ -135,6 +174,7 @@ export function InputPage() {
               {(
                 [
                   ["error", error, setError],
+                  ["success", success, setSuccess],
                   ["disabled", disabled, setDisabled],
                   ["fullWidth", fullWidth, setFullWidth],
                   ["clearable", clearable, setClearable],
@@ -193,6 +233,65 @@ export function InputPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants</h2>
+        <Flex gap={3} wrap="wrap" align="center">
+          {VARIANTS.map((v) => (
+            <Input key={v} variant={v} placeholder={`variant="${v}"`} />
+          ))}
+        </Flex>
+        <ExampleCode
+          code={`<Input variant="outline" placeholder="outline" />\n<Input variant="filled" placeholder="filled" />\n<Input variant="ghost" placeholder="ghost" />`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes</h2>
+        <Flex gap={3} wrap="wrap" align="center">
+          {SIZES.map((s) => (
+            <Input key={s} size={s} placeholder={`size="${s}"`} />
+          ))}
+        </Flex>
+        <ExampleCode
+          code={`<Input size="sm" placeholder="sm" />\n<Input size="md" placeholder="md" />\n<Input size="lg" placeholder="lg" />`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Radius</h2>
+        <Flex gap={3} wrap="wrap" align="center">
+          {RADII.map((r) => (
+            <Input key={r} radius={r} placeholder={`radius="${r}"`} />
+          ))}
+        </Flex>
+        <ExampleCode
+          code={`<Input radius="none" />\n<Input radius="sm" />\n<Input radius="md" />\n<Input radius="lg" />\n<Input radius="full" />`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>States &amp; Icons</h2>
+        <Stack gap={3}>
+          <Flex gap={3} wrap="wrap" align="center">
+            <Input error placeholder="error" />
+            <Input success placeholder="success" />
+            <Input disabled placeholder="disabled" />
+            <Input startIcon={<LuSearch />} placeholder="startIcon" />
+            <Input endIcon={<LuMail />} placeholder="endIcon" />
+            <Input
+              clearable
+              value={value || "Clear me"}
+              onChange={(e) => setValue(e.target.value)}
+              onClear={() => setValue("")}
+            />
+          </Flex>
+          <Input fullWidth placeholder="fullWidth" />
+        </Stack>
+        <ExampleCode
+          code={`<Input error placeholder="error" />\n<Input success placeholder="success" />\n<Input disabled placeholder="disabled" />\n<Input startIcon={<LuSearch />} placeholder="startIcon" />\n<Input endIcon={<LuMail />} placeholder="endIcon" />\n<Input clearable value={value} onChange={(e) => setValue(e.target.value)} onClear={() => setValue("")} />\n<Input fullWidth placeholder="fullWidth" />`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
         <Box mt={3} radius="md" border overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -214,7 +313,7 @@ export function InputPage() {
                 ["variant", "'outline' | 'filled' | 'ghost'", "'outline'"],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
-                ["error", "boolean", "false"],
+                ["error / success", "boolean", "false"],
                 ["fullWidth", "boolean", "false"],
                 ["startIcon / endIcon", "ReactNode", "—"],
                 ["clearable", "boolean", "false"],

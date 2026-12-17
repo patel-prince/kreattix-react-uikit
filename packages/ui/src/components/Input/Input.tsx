@@ -1,4 +1,5 @@
 import { Input as BaseInput } from "@base-ui/react/input";
+import clsx from "clsx";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Input.module.css";
@@ -12,6 +13,7 @@ export interface InputOwnProps {
   size?: InputSize;
   radius?: InputRadius;
   error?: boolean;
+  success?: boolean;
   fullWidth?: boolean;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
@@ -28,6 +30,7 @@ export function Input(rawProps: InputProps) {
     size,
     radius,
     error,
+    success,
     fullWidth,
     startIcon,
     endIcon,
@@ -43,22 +46,22 @@ export function Input(rawProps: InputProps) {
     size: "md",
     radius: "md",
     error: false,
+    success: false,
     fullWidth: false,
     clearable: false,
   });
 
-  const wrapperClasses = [
+  const wrapperClasses = clsx(
     styles.wrapper,
-    variant ? styles[`variant-${variant}`] : "",
-    size ? styles[`size-${size}`] : "",
-    radius ? styles[`radius-${radius}`] : "",
-    error ? styles.error : "",
-    fullWidth ? styles.fullWidth : "",
-    disabled ? styles.disabled : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    variant && styles[`variant-${variant}`],
+    size && styles[`size-${size}`],
+    radius && styles[`radius-${radius}`],
+    error && styles.error,
+    !error && success && styles.success,
+    fullWidth && styles.fullWidth,
+    disabled && styles.disabled,
+    className,
+  );
 
   const showClear = clearable && !disabled && value !== undefined && value !== "";
 

@@ -347,12 +347,13 @@
   --kx-font-semibold: 600;
   --kx-font-bold: 700;
 
-  --kx-radius-sm: 0.25rem;
-  --kx-radius-md: 0.375rem;
-  --kx-radius-lg: 0.5rem;
-  --kx-radius-xl: 0.75rem;
-  --kx-radius-2xl: 1rem;
-  --kx-radius-3xl: 1.5rem;
+  --kx-radius-xs: 0.25rem;
+  --kx-radius-sm: 0.375rem;
+  --kx-radius-md: 0.5rem;
+  --kx-radius-lg: 0.75rem;
+  --kx-radius-xl: 1rem;
+  --kx-radius-2xl: 1.5rem;
+  --kx-radius-3xl: 2rem;
   --kx-radius-full: 9999px;
 
   --kx-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);

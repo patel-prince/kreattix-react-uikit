@@ -1,4 +1,5 @@
 import { Button as BaseButton } from "@base-ui/react/button";
+import clsx from "clsx";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { useComponentProps, useTheme } from "../ThemeProvider";
 import styles from "./Button.module.css";
@@ -52,16 +53,14 @@ export function Button(rawProps: ButtonProps) {
   const hasExplicitRadius =
     rawProps.radius !== undefined || components?.Button?.defaultProps?.radius !== undefined;
 
-  const classes = [
+  const classes = clsx(
     styles.button,
     styles[size],
-    hasExplicitRadius ? styles[`radius-${radius}`] : "",
+    hasExplicitRadius && styles[`radius-${radius}`],
     styles[`${variant}-${color}`],
-    fullWidth ? styles.fullWidth : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    fullWidth && styles.fullWidth,
+    className,
+  );
 
   return (
     <BaseButton

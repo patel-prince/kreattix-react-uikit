@@ -50,7 +50,7 @@
 }
 
 .variant-filled {
-  background-color: var(--kx-surface-alt);
+  background-color: var(--kx-surface-hover);
   border-color: transparent;
 }
 
@@ -105,6 +105,15 @@
   box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-danger) 20%, transparent);
 }
 
+.success {
+  border-color: var(--kx-success);
+}
+
+.success:focus-within:not(.disabled) {
+  border-color: var(--kx-success);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-success) 20%, transparent);
+}
+
 .disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -133,6 +142,7 @@
   color: var(--kx-text-muted);
   cursor: pointer;
   border-radius: var(--kx-radius-sm);
+  font-size: 1.25em;
   line-height: 1;
 }
 

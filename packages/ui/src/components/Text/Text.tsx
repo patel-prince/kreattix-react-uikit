@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ElementType } from "react";
 import { Box, type BoxProps } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
@@ -45,22 +46,20 @@ function TextRoot<T extends ElementType = "p">(rawProps: TextProps<T>) {
     size: "md",
   });
 
-  const classes = [
+  const classes = clsx(
     styles.text,
-    size ? styles[`size-${size}`] : "",
-    weight ? styles[`weight-${weight}`] : "",
-    align ? styles[`align-${align}`] : "",
-    family ? styles[`family-${family}`] : "",
-    transform ? styles[`transform-${transform}`] : "",
-    italic ? styles.italic : "",
-    underline ? styles.underline : "",
-    strikethrough ? styles.strikethrough : "",
-    truncate ? styles.truncate : "",
-    lineClamp !== undefined ? `${styles.lineClamp} ${styles[`clamp-${lineClamp}`]}` : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+    size && styles[`size-${size}`],
+    weight && styles[`weight-${weight}`],
+    align && styles[`align-${align}`],
+    family && styles[`family-${family}`],
+    transform && styles[`transform-${transform}`],
+    italic && styles.italic,
+    underline && styles.underline,
+    strikethrough && styles.strikethrough,
+    truncate && styles.truncate,
+    lineClamp !== undefined && `${styles.lineClamp} ${styles[`clamp-${lineClamp}`]}`,
+    className,
+  );
 
   return (
     <Box as={(as ?? "p") as ElementType} className={classes} {...(props as BoxProps<"div">)} />
