@@ -1,0 +1,111 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px * var(--kx-scale, 1));
+  cursor: pointer;
+  user-select: none;
+  color: var(--kx-text);
+}
+
+.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--kx-border);
+  cursor: inherit;
+  outline: none;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms,
+    box-shadow 150ms;
+}
+
+.root:focus-visible:not([data-disabled]) {
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-primary) 25%, transparent);
+}
+
+.root[data-checked] {
+  background-color: var(--kx-sw-color, var(--kx-primary));
+}
+
+.thumb {
+  display: block;
+  border-radius: 9999px;
+  background-color: #fff;
+  box-shadow: var(--kx-shadow-sm);
+  transition: transform 150ms ease;
+}
+
+/* Sizes */
+.size-sm .root {
+  width: calc(32px * var(--kx-scale, 1));
+  height: calc(18px * var(--kx-scale, 1));
+}
+.size-sm .thumb {
+  width: calc(14px * var(--kx-scale, 1));
+  height: calc(14px * var(--kx-scale, 1));
+}
+.size-sm .root[data-checked] .thumb {
+  transform: translateX(calc(14px * var(--kx-scale, 1)));
+}
+.size-sm .label {
+  font-size: calc(0.8125rem * var(--kx-scale, 1));
+}
+
+.size-md .root {
+  width: calc(40px * var(--kx-scale, 1));
+  height: calc(22px * var(--kx-scale, 1));
+}
+.size-md .thumb {
+  width: calc(18px * var(--kx-scale, 1));
+  height: calc(18px * var(--kx-scale, 1));
+}
+.size-md .root[data-checked] .thumb {
+  transform: translateX(calc(18px * var(--kx-scale, 1)));
+}
+.size-md .label {
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+
+.size-lg .root {
+  width: calc(48px * var(--kx-scale, 1));
+  height: calc(26px * var(--kx-scale, 1));
+}
+.size-lg .thumb {
+  width: calc(22px * var(--kx-scale, 1));
+  height: calc(22px * var(--kx-scale, 1));
+}
+.size-lg .root[data-checked] .thumb {
+  transform: translateX(calc(22px * var(--kx-scale, 1)));
+}
+.size-lg .label {
+  font-size: calc(1rem * var(--kx-scale, 1));
+}
+
+/* Colors */
+.color-primary {
+  --kx-sw-color: var(--kx-primary);
+}
+.color-success {
+  --kx-sw-color: var(--kx-success);
+}
+.color-warning {
+  --kx-sw-color: var(--kx-warning);
+}
+.color-danger {
+  --kx-sw-color: var(--kx-danger);
+}
+.color-info {
+  --kx-sw-color: var(--kx-info);
+}
+.color-neutral {
+  --kx-sw-color: var(--kx-text);
+}

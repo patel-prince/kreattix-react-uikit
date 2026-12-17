@@ -18,6 +18,7 @@ import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
 import type { SelectOwnProps } from "../Select";
 import type { StackOwnProps } from "../Stack";
+import type { SwitchOwnProps } from "../Switch";
 import type { TextOwnProps } from "../Text";
 import type { TextareaOwnProps } from "../Textarea";
 
@@ -107,6 +108,9 @@ export interface ThemeComponents {
   };
   Stack?: {
     defaultProps?: Partial<StackOwnProps>;
+  };
+  Switch?: {
+    defaultProps?: Partial<SwitchOwnProps>;
   };
   Text?: {
     defaultProps?: Partial<TextOwnProps>;

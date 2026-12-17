@@ -15,6 +15,7 @@ export * from "./components/Input";
 export * from "./components/Label";
 export * from "./components/Select";
 export * from "./components/Stack";
+export * from "./components/Switch";
 export * from "./components/Text";
 export * from "./components/Textarea";
 export * from "./components/ThemeProvider";

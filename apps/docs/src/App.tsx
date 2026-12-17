@@ -23,6 +23,7 @@ import { InputPage } from "./InputPage";
 import { LabelPage } from "./LabelPage";
 import { SelectPage } from "./SelectPage";
 import { StackPage } from "./StackPage";
+import { SwitchPage } from "./SwitchPage";
 import { TextareaPage } from "./TextareaPage";
 import { TextPage } from "./TextPage";
 
@@ -68,6 +69,7 @@ export default function App() {
     | "textarea"
     | "select"
     | "checkbox"
+    | "switch"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -259,6 +261,7 @@ export default function App() {
                 ["textarea", "Textarea"],
                 ["select", "Select"],
                 ["checkbox", "Checkbox"],
+                ["switch", "Switch"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -667,6 +670,8 @@ export default function App() {
               <SelectPage />
             ) : page === "checkbox" ? (
               <CheckboxPage />
+            ) : page === "switch" ? (
+              <SwitchPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>
