@@ -61,6 +61,9 @@ export function CardPage() {
   const [padding, setPadding] = useState<CardPadding | "">("");
   const [radius, setRadius] = useState<BoxRadius | "">("");
   const [hoverable, setHoverable] = useState(false);
+  const [divided, setDivided] = useState(true);
+  const [fullWidth, setFullWidth] = useState(false);
+  const [bordered, setBordered] = useState<boolean | undefined>(undefined);
   const [showCode, setShowCode] = useState(false);
 
   const propsList: string[] = [];
@@ -69,6 +72,10 @@ export function CardPage() {
   if (padding) propsList.push(`padding="${padding}"`);
   if (radius) propsList.push(`radius="${radius}"`);
   if (hoverable) propsList.push("hoverable");
+  if (!divided) propsList.push("divided={false}");
+  if (fullWidth) propsList.push("fullWidth");
+  if (bordered === true) propsList.push("bordered");
+  if (bordered === false) propsList.push("bordered={false}");
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
   const code = `import { Button, Card, Heading, Text } from "@kreattix/react-ui";
@@ -106,7 +113,10 @@ export function CardPage() {
               padding={padding || undefined}
               radius={radius || undefined}
               hoverable={hoverable}
-              w={300}
+              divided={divided}
+              fullWidth={fullWidth}
+              bordered={bordered}
+              w={fullWidth ? undefined : 300}
             >
               <Card.Header>
                 <Heading level={4}>Card Title</Heading>
@@ -166,14 +176,40 @@ export function CardPage() {
               </label>
             ))}
 
-            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <input
-                type="checkbox"
-                checked={hoverable}
-                onChange={(e) => setHoverable(e.target.checked)}
-              />
-              hoverable
-            </label>
+            <Flex gap={3} wrap="wrap">
+              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={hoverable}
+                  onChange={(e) => setHoverable(e.target.checked)}
+                />
+                hoverable
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={divided}
+                  onChange={(e) => setDivided(e.target.checked)}
+                />
+                divided
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={fullWidth}
+                  onChange={(e) => setFullWidth(e.target.checked)}
+                />
+                fullWidth
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={bordered ?? (variant !== "filled" && variant !== "ghost")}
+                  onChange={(e) => setBordered(e.target.checked)}
+                />
+                bordered
+              </label>
+            </Flex>
           </Flex>
         </Box>
 
@@ -259,6 +295,9 @@ export function CardPage() {
                 ["padding", "'none' | 'sm' | 'md' | 'lg'", "'md'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'", "'lg'"],
                 ["hoverable", "boolean", "false"],
+                ["divided", "boolean", "true"],
+                ["fullWidth", "boolean", "false"],
+                ["bordered", "boolean", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop}>
                   <td

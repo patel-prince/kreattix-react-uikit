@@ -1,11 +1,25 @@
 .card {
   display: flex;
   flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
   overflow: hidden;
   transition:
     box-shadow 150ms,
     border-color 150ms,
     transform 150ms;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.bordered {
+  border: 1px solid var(--kx-border);
+}
+
+.unbordered {
+  border: none;
 }
 
 .variant-outlined {
@@ -41,6 +55,9 @@
 
 .header {
   padding: var(--kx-card-pad, var(--kx-space-4));
+}
+
+.divided .header {
   border-bottom: 1px solid var(--kx-border);
 }
 
@@ -51,5 +68,20 @@
 
 .footer {
   padding: var(--kx-card-pad, var(--kx-space-4));
+}
+
+.divided .footer {
   border-top: 1px solid var(--kx-border);
+}
+
+.card:not(.divided) .header {
+  padding-bottom: 0;
+}
+
+.card:not(.divided) .footer {
+  padding-top: 0;
+}
+
+.card:not(.divided) .header + .footer {
+  padding-top: var(--kx-card-pad, var(--kx-space-4));
 }

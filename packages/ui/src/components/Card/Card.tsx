@@ -14,29 +14,45 @@ export interface CardOwnProps {
   padding?: CardPadding;
   radius?: BoxRadius;
   hoverable?: boolean;
+  divided?: boolean;
+  fullWidth?: boolean;
+  bordered?: boolean;
 }
 
 export type CardProps<T extends ElementType = "div"> = CardOwnProps &
   Omit<BoxProps<T>, keyof CardOwnProps>;
 
 function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
-  const { variant, elevation, padding, radius, hoverable, className, ...props } = useComponentProps(
-    "Card",
-    rawProps as CardProps<"div">,
-    {
-      variant: "outlined",
-      elevation: "none",
-      padding: "md",
-      radius: "lg",
-      hoverable: false,
-    },
-  );
+  const {
+    variant,
+    elevation,
+    padding,
+    radius,
+    hoverable,
+    divided,
+    fullWidth,
+    bordered,
+    className,
+    ...props
+  } = useComponentProps("Card", rawProps as CardProps<"div">, {
+    variant: "outlined",
+    elevation: "none",
+    padding: "md",
+    radius: "lg",
+    hoverable: false,
+    divided: true,
+    fullWidth: false,
+  });
 
   const classes = clsx(
     styles.card,
     variant && styles[`variant-${variant}`],
     padding && styles[`padding-${padding}`],
     hoverable && styles.hoverable,
+    divided && styles.divided,
+    fullWidth && styles.fullWidth,
+    bordered === true && styles.bordered,
+    bordered === false && styles.unbordered,
     className,
   );
 
