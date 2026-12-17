@@ -18,6 +18,7 @@ import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
 import type { SelectOwnProps } from "../Select";
+import type { SpinnerOwnProps } from "../Spinner";
 import type { StackOwnProps } from "../Stack";
 import type { SwitchOwnProps } from "../Switch";
 import type { TextOwnProps } from "../Text";
@@ -109,6 +110,9 @@ export interface ThemeComponents {
   };
   Select?: {
     defaultProps?: Partial<SelectOwnProps>;
+  };
+  Spinner?: {
+    defaultProps?: Partial<SpinnerOwnProps>;
   };
   Stack?: {
     defaultProps?: Partial<StackOwnProps>;

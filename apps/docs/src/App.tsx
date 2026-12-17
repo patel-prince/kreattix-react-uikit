@@ -23,6 +23,7 @@ import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
 import { LabelPage } from "./LabelPage";
 import { SelectPage } from "./SelectPage";
+import { SpinnerPage } from "./SpinnerPage";
 import { StackPage } from "./StackPage";
 import { SwitchPage } from "./SwitchPage";
 import { TextareaPage } from "./TextareaPage";
@@ -72,6 +73,7 @@ export default function App() {
     | "checkbox"
     | "switch"
     | "form"
+    | "spinner"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -265,6 +267,7 @@ export default function App() {
                 ["checkbox", "Checkbox"],
                 ["switch", "Switch"],
                 ["form", "Form"],
+                ["spinner", "Spinner"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -677,6 +680,8 @@ export default function App() {
               <SwitchPage />
             ) : page === "form" ? (
               <FormPage />
+            ) : page === "spinner" ? (
+              <SpinnerPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>
