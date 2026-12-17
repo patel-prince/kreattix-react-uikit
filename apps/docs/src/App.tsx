@@ -16,6 +16,7 @@ import { CheckboxPage } from "./CheckboxPage";
 import { ContainerPage } from "./ContainerPage";
 import { DividerPage } from "./DividerPage";
 import { FlexPage } from "./FlexPage";
+import { FormPage } from "./FormPage";
 import { GridPage } from "./GridPage";
 import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
@@ -70,6 +71,7 @@ export default function App() {
     | "select"
     | "checkbox"
     | "switch"
+    | "form"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -262,6 +264,7 @@ export default function App() {
                 ["select", "Select"],
                 ["checkbox", "Checkbox"],
                 ["switch", "Switch"],
+                ["form", "Form"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -672,6 +675,8 @@ export default function App() {
               <CheckboxPage />
             ) : page === "switch" ? (
               <SwitchPage />
+            ) : page === "form" ? (
+              <FormPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>

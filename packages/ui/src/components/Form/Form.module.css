@@ -1,0 +1,58 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--kx-scale, 1));
+  width: 100%;
+}
+
+.layout-horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--kx-scale, 1));
+}
+
+.layout-inline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(16px * var(--kx-scale, 1));
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6px * var(--kx-scale, 1));
+}
+
+.layout-horizontal .item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: start;
+  gap: calc(12px * var(--kx-scale, 1));
+}
+
+.itemControl {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4px * var(--kx-scale, 1));
+  min-width: 0;
+}
+
+.help {
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+  color: var(--kx-text-muted);
+  line-height: 1.4;
+}
+
+.errorText {
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+  color: var(--kx-danger);
+  line-height: 1.4;
+}
+
+.extra {
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+  color: var(--kx-text-muted);
+  line-height: 1.4;
+}
