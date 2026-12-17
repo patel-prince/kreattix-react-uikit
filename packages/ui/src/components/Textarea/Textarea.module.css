@@ -1,0 +1,109 @@
+.textarea {
+  font-family: inherit;
+  color: var(--kx-text);
+  background-color: var(--kx-bg);
+  border: 1px solid var(--kx-border);
+  outline: none;
+  line-height: 1.5;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms,
+    background-color 150ms;
+}
+
+.textarea::placeholder {
+  color: var(--kx-text-muted);
+}
+
+.textarea:focus:not(:disabled) {
+  border-color: var(--kx-primary);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-primary) 20%, transparent);
+}
+
+.textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Variants */
+.variant-outline {
+  background-color: var(--kx-bg);
+  border-color: var(--kx-border);
+}
+
+.variant-filled {
+  background-color: var(--kx-surface-hover);
+  border-color: transparent;
+}
+
+.variant-ghost {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Sizes */
+.size-sm {
+  padding: calc(6px * var(--kx-scale, 1)) calc(10px * var(--kx-scale, 1));
+  font-size: calc(0.8125rem * var(--kx-scale, 1));
+}
+
+.size-md {
+  padding: calc(8px * var(--kx-scale, 1)) calc(12px * var(--kx-scale, 1));
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+
+.size-lg {
+  padding: calc(10px * var(--kx-scale, 1)) calc(14px * var(--kx-scale, 1));
+  font-size: calc(1rem * var(--kx-scale, 1));
+}
+
+/* Radius */
+.radius-none {
+  border-radius: 0;
+}
+.radius-sm {
+  border-radius: var(--kx-radius-sm);
+}
+.radius-md {
+  border-radius: var(--kx-radius-md);
+}
+.radius-lg {
+  border-radius: var(--kx-radius-lg);
+}
+
+/* Resize */
+.resize-none {
+  resize: none;
+}
+.resize-vertical {
+  resize: vertical;
+}
+.resize-horizontal {
+  resize: horizontal;
+}
+.resize-both {
+  resize: both;
+}
+
+/* States */
+.error {
+  border-color: var(--kx-danger);
+}
+
+.error:focus:not(:disabled) {
+  border-color: var(--kx-danger);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-danger) 20%, transparent);
+}
+
+.success {
+  border-color: var(--kx-success);
+}
+
+.success:focus:not(:disabled) {
+  border-color: var(--kx-success);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-success) 20%, transparent);
+}

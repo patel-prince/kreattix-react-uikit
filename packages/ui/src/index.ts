@@ -14,4 +14,5 @@ export * from "./components/Input";
 export * from "./components/Label";
 export * from "./components/Stack";
 export * from "./components/Text";
+export * from "./components/Textarea";
 export * from "./components/ThemeProvider";

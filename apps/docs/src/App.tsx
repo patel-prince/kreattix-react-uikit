@@ -21,6 +21,7 @@ import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
 import { LabelPage } from "./LabelPage";
 import { StackPage } from "./StackPage";
+import { TextareaPage } from "./TextareaPage";
 import { TextPage } from "./TextPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
@@ -62,6 +63,7 @@ export default function App() {
     | "heading"
     | "input"
     | "label"
+    | "textarea"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -250,6 +252,7 @@ export default function App() {
                 ["heading", "Heading"],
                 ["input", "Input"],
                 ["label", "Label"],
+                ["textarea", "Textarea"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -652,6 +655,8 @@ export default function App() {
               <InputPage />
             ) : page === "label" ? (
               <LabelPage />
+            ) : page === "textarea" ? (
+              <TextareaPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>

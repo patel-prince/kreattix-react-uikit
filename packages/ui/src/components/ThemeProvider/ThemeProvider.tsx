@@ -17,6 +17,7 @@ import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
 import type { StackOwnProps } from "../Stack";
 import type { TextOwnProps } from "../Text";
+import type { TextareaOwnProps } from "../Textarea";
 
 export type ThemeMode = "light" | "dark";
 
@@ -101,6 +102,9 @@ export interface ThemeComponents {
   };
   Text?: {
     defaultProps?: Partial<TextOwnProps>;
+  };
+  Textarea?: {
+    defaultProps?: Partial<TextareaOwnProps>;
   };
 }
 
