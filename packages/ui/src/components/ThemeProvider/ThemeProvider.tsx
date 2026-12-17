@@ -8,6 +8,7 @@ import type {
   ButtonSize,
   ButtonVariant,
 } from "../Button";
+import type { CheckboxOwnProps } from "../Checkbox";
 import type { ContainerOwnProps } from "../Container";
 import type { DividerOwnProps } from "../Divider";
 import type { FlexOwnProps } from "../Flex";
@@ -76,6 +77,9 @@ export interface ThemeComponents {
   };
   Box?: {
     defaultProps?: Partial<BoxOwnProps>;
+  };
+  Checkbox?: {
+    defaultProps?: Partial<CheckboxOwnProps>;
   };
   Container?: {
     defaultProps?: Partial<ContainerOwnProps>;

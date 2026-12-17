@@ -1,0 +1,109 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px * var(--kx-scale, 1));
+  cursor: pointer;
+  user-select: none;
+  color: var(--kx-text);
+}
+
+.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1.5px solid var(--kx-border);
+  background-color: var(--kx-bg);
+  color: #fff;
+  cursor: inherit;
+  outline: none;
+  flex-shrink: 0;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.root:focus-visible:not([data-disabled]) {
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-primary) 25%, transparent);
+}
+
+.root[data-checked],
+.root[data-indeterminate] {
+  border-color: var(--kx-cb-color, var(--kx-primary));
+  background-color: var(--kx-cb-color, var(--kx-primary));
+}
+
+.error {
+  border-color: var(--kx-danger);
+}
+
+/* Sizes */
+.size-sm .root {
+  width: calc(16px * var(--kx-scale, 1));
+  height: calc(16px * var(--kx-scale, 1));
+}
+.size-sm .label {
+  font-size: calc(0.8125rem * var(--kx-scale, 1));
+}
+
+.size-md .root {
+  width: calc(18px * var(--kx-scale, 1));
+  height: calc(18px * var(--kx-scale, 1));
+}
+.size-md .label {
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+
+.size-lg .root {
+  width: calc(22px * var(--kx-scale, 1));
+  height: calc(22px * var(--kx-scale, 1));
+}
+.size-lg .label {
+  font-size: calc(1rem * var(--kx-scale, 1));
+}
+
+/* Radius */
+.radius-none .root {
+  border-radius: 0;
+}
+.radius-sm .root {
+  border-radius: var(--kx-radius-xs);
+}
+.radius-md .root {
+  border-radius: var(--kx-radius-sm);
+}
+.radius-full .root {
+  border-radius: 9999px;
+}
+
+/* Colors */
+.color-primary {
+  --kx-cb-color: var(--kx-primary);
+}
+.color-success {
+  --kx-cb-color: var(--kx-success);
+}
+.color-warning {
+  --kx-cb-color: var(--kx-warning);
+}
+.color-danger {
+  --kx-cb-color: var(--kx-danger);
+}
+.color-info {
+  --kx-cb-color: var(--kx-info);
+}
+.color-neutral {
+  --kx-cb-color: var(--kx-text);
+}
+
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

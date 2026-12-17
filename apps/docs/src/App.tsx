@@ -12,6 +12,7 @@ import {
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
+import { CheckboxPage } from "./CheckboxPage";
 import { ContainerPage } from "./ContainerPage";
 import { DividerPage } from "./DividerPage";
 import { FlexPage } from "./FlexPage";
@@ -66,6 +67,7 @@ export default function App() {
     | "label"
     | "textarea"
     | "select"
+    | "checkbox"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -256,6 +258,7 @@ export default function App() {
                 ["label", "Label"],
                 ["textarea", "Textarea"],
                 ["select", "Select"],
+                ["checkbox", "Checkbox"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -662,6 +665,8 @@ export default function App() {
               <TextareaPage />
             ) : page === "select" ? (
               <SelectPage />
+            ) : page === "checkbox" ? (
+              <CheckboxPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>
