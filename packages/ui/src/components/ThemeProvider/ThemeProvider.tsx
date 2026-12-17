@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { BoxOwnProps } from "../Box";
+import type { CardOwnProps } from "../Card";
 import type {
   ButtonColor,
   ButtonIconPosition,
@@ -80,6 +81,9 @@ export interface ThemeComponents {
   };
   Box?: {
     defaultProps?: Partial<BoxOwnProps>;
+  };
+  Card?: {
+    defaultProps?: Partial<CardOwnProps>;
   };
   Checkbox?: {
     defaultProps?: Partial<CheckboxOwnProps>;

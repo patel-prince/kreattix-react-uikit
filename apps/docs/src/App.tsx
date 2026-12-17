@@ -12,6 +12,7 @@ import {
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
+import { CardPage } from "./CardPage";
 import { CheckboxPage } from "./CheckboxPage";
 import { ContainerPage } from "./ContainerPage";
 import { DividerPage } from "./DividerPage";
@@ -74,6 +75,7 @@ export default function App() {
     | "switch"
     | "form"
     | "spinner"
+    | "card"
     | "colors"
   >("button");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -268,6 +270,7 @@ export default function App() {
                 ["switch", "Switch"],
                 ["form", "Form"],
                 ["spinner", "Spinner"],
+                ["card", "Card"],
                 ["colors", "Colors"],
               ] as const
             ).map(([key, label]) => (
@@ -682,6 +685,8 @@ export default function App() {
               <FormPage />
             ) : page === "spinner" ? (
               <SpinnerPage />
+            ) : page === "card" ? (
+              <CardPage />
             ) : (
               <>
                 <section style={{ marginBottom: 40 }}>
