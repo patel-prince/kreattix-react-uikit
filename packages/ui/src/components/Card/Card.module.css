@@ -5,9 +5,9 @@
   max-width: 100%;
   overflow: hidden;
   transition:
-    box-shadow 150ms,
-    border-color 150ms,
-    transform 150ms;
+    box-shadow var(--kx-duration-fast, 150ms),
+    border-color var(--kx-duration-fast, 150ms),
+    transform var(--kx-duration-fast, 150ms);
 }
 
 .fullWidth {

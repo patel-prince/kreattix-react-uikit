@@ -21,11 +21,11 @@
   border-radius: 9999px;
   background-color: var(--kx-border);
   cursor: inherit;
-  outline: none;
+  outline: 2px solid transparent;
   flex-shrink: 0;
   transition:
-    background-color 150ms,
-    box-shadow 150ms;
+    background-color var(--kx-duration-fast, 150ms),
+    box-shadow var(--kx-duration-fast, 150ms);
 }
 
 .root:focus-visible:not([data-disabled]) {
@@ -41,7 +41,7 @@
   border-radius: 9999px;
   background-color: #fff;
   box-shadow: var(--kx-shadow-sm);
-  transition: transform 150ms ease;
+  transition: transform var(--kx-duration-fast, 150ms) ease;
 }
 
 /* Sizes */

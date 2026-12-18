@@ -21,12 +21,12 @@
   background-color: var(--kx-bg);
   color: #fff;
   cursor: inherit;
-  outline: none;
+  outline: 2px solid transparent;
   flex-shrink: 0;
   transition:
-    background-color 150ms,
-    border-color 150ms,
-    box-shadow 150ms;
+    background-color var(--kx-duration-fast, 150ms),
+    border-color var(--kx-duration-fast, 150ms),
+    box-shadow var(--kx-duration-fast, 150ms);
 }
 
 .root:focus-visible:not([data-disabled]) {

@@ -3,12 +3,12 @@
   color: var(--kx-text);
   background-color: var(--kx-bg);
   border: 1px solid var(--kx-border);
-  outline: none;
+  outline: 2px solid transparent;
   line-height: 1.5;
   transition:
-    border-color 150ms,
-    box-shadow 150ms,
-    background-color 150ms;
+    border-color var(--kx-duration-fast, 150ms),
+    box-shadow var(--kx-duration-fast, 150ms),
+    background-color var(--kx-duration-fast, 150ms);
 }
 
 .textarea::placeholder {

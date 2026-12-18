@@ -7,9 +7,9 @@
   color: var(--kx-text);
   border: 1px solid var(--kx-border);
   transition:
-    border-color 150ms,
-    box-shadow 150ms,
-    background-color 150ms;
+    border-color var(--kx-duration-fast, 150ms),
+    box-shadow var(--kx-duration-fast, 150ms),
+    background-color var(--kx-duration-fast, 150ms);
 }
 
 .wrapper:focus-within:not(.disabled) {
@@ -27,7 +27,7 @@
   min-width: 0;
   width: 100%;
   border: none;
-  outline: none;
+  outline: 2px solid transparent;
   background: transparent;
   color: inherit;
   font-family: inherit;

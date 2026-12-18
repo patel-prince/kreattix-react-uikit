@@ -7,13 +7,13 @@
   color: var(--kx-text);
   background-color: var(--kx-bg);
   border: 1px solid var(--kx-border);
-  outline: none;
+  outline: 2px solid transparent;
   cursor: pointer;
   min-width: 160px;
   transition:
-    border-color 150ms,
-    box-shadow 150ms,
-    background-color 150ms;
+    border-color var(--kx-duration-fast, 150ms),
+    box-shadow var(--kx-duration-fast, 150ms),
+    background-color var(--kx-duration-fast, 150ms);
 }
 
 .trigger:focus-visible:not([data-disabled]) {
@@ -121,7 +121,7 @@
   border: 1px solid var(--kx-border);
   border-radius: var(--kx-radius-md);
   box-shadow: var(--kx-shadow-lg);
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .item {
@@ -133,7 +133,7 @@
   font-size: 0.875rem;
   border-radius: var(--kx-radius-sm);
   cursor: pointer;
-  outline: none;
+  outline: 2px solid transparent;
   user-select: none;
 }
 
