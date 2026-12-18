@@ -13,6 +13,7 @@ import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
 import { AlertPage } from "./AlertPage";
+import { AvatarPage } from "./AvatarPage";
 import { BadgePage } from "./BadgePage";
 import { CardPage } from "./CardPage";
 import { CheckboxPage } from "./CheckboxPage";
@@ -78,6 +79,7 @@ export default function App() {
     | "form"
     | "spinner"
     | "alert"
+    | "avatar"
     | "badge"
     | "card"
     | "colors"
@@ -275,6 +277,7 @@ export default function App() {
                 ["form", "Form"],
                 ["spinner", "Spinner"],
                 ["alert", "Alert"],
+                ["avatar", "Avatar"],
                 ["badge", "Badge"],
                 ["card", "Card"],
                 ["colors", "Colors"],
@@ -693,6 +696,8 @@ export default function App() {
               <SpinnerPage />
             ) : page === "alert" ? (
               <AlertPage />
+            ) : page === "avatar" ? (
+              <AvatarPage />
             ) : page === "badge" ? (
               <BadgePage />
             ) : page === "card" ? (

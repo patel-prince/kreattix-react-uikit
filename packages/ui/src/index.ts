@@ -24,3 +24,4 @@ export * from "./components/Textarea";
 export * from "./components/ThemeProvider";
 export * from "./components/Badge";
 export * from "./components/Alert";
+export * from "./components/Avatar";

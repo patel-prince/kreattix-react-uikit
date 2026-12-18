@@ -1,0 +1,77 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+  overflow: visible;
+  --kx-avatar-color: var(--kx-primary);
+  background-color: color-mix(in srgb, var(--kx-avatar-color) 14%, transparent);
+  color: var(--kx-avatar-color);
+}
+
+.color-primary { --kx-avatar-color: var(--kx-primary); }
+.color-success { --kx-avatar-color: var(--kx-success); }
+.color-warning { --kx-avatar-color: var(--kx-warning); }
+.color-danger { --kx-avatar-color: var(--kx-danger); }
+.color-info { --kx-avatar-color: var(--kx-info); }
+.color-neutral { --kx-avatar-color: var(--kx-text-muted); }
+
+.size-xs { width: 24px; height: 24px; font-size: 10px; }
+.size-sm { width: 32px; height: 32px; font-size: 12px; }
+.size-md { width: 40px; height: 40px; font-size: 14px; }
+.size-lg { width: 48px; height: 48px; font-size: 16px; }
+.size-xl { width: 64px; height: 64px; font-size: 20px; }
+
+.radius-none { border-radius: var(--kx-radius-none); }
+.radius-sm { border-radius: var(--kx-radius-sm); }
+.radius-md { border-radius: var(--kx-radius-md); }
+.radius-lg { border-radius: var(--kx-radius-lg); }
+.radius-full { border-radius: var(--kx-radius-full); }
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 26%;
+  height: 26%;
+  min-width: 7px;
+  min-height: 7px;
+  border-radius: 50%;
+  border: 2px solid var(--kx-bg);
+}
+
+.status-online { background-color: var(--kx-success); }
+.status-offline { background-color: var(--kx-text-muted); }
+.status-busy { background-color: var(--kx-danger); }
+.status-away { background-color: var(--kx-warning); }
+
+.group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.group > * {
+  box-shadow: 0 0 0 2px var(--kx-bg);
+}
+
+.group > *:not(:first-child) {
+  margin-left: -8px;
+}
+
+.excess {
+  background-color: var(--kx-surface-alt, var(--kx-surface));
+  color: var(--kx-text);
+  border: 1px solid var(--kx-border);
+}
