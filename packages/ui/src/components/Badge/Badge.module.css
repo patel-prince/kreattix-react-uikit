@@ -23,6 +23,10 @@
   color: #ffffff;
 }
 
+.variant-solid.color-neutral {
+  color: var(--kx-bg);
+}
+
 .variant-soft {
   background-color: color-mix(in srgb, var(--kx-badge-color) 14%, transparent);
   color: var(--kx-badge-color);

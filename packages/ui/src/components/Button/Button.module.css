@@ -114,12 +114,12 @@
 }
 
 .solid-neutral {
-  --kx-btn-focus: var(--kx-slate-600);
-  background-color: var(--kx-slate-800);
-  color: #ffffff;
+  --kx-btn-focus: var(--kx-text-muted);
+  background-color: var(--kx-text);
+  color: var(--kx-bg);
 }
 .solid-neutral:hover:not(:disabled) {
-  background-color: var(--kx-slate-700);
+  background-color: var(--kx-text-muted);
 }
 
 .outline-danger,

@@ -20,6 +20,10 @@
   color: #ffffff;
 }
 
+.variant-solid.color-neutral {
+  color: var(--kx-bg);
+}
+
 .variant-soft {
   background-color: color-mix(in srgb, var(--kx-alert-color) 12%, transparent);
   color: var(--kx-text);
