@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { omitUndefined } from "../../utils/style";
+import type { AlertOwnProps } from "../Alert";
 import type { BadgeOwnProps } from "../Badge";
 import type { BoxOwnProps } from "../Box";
 import type { CardOwnProps } from "../Card";
@@ -80,6 +81,9 @@ export interface ThemeComponents {
       size?: ButtonSize;
       radius?: ButtonRadius;
     };
+  };
+  Alert?: {
+    defaultProps?: Partial<AlertOwnProps>;
   };
   Badge?: {
     defaultProps?: Partial<BadgeOwnProps>;

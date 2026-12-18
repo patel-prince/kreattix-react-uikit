@@ -1,0 +1,101 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kx-space-3);
+  padding: var(--kx-space-3) var(--kx-space-4);
+  border: 1px solid transparent;
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+  line-height: 1.5;
+  --kx-alert-color: var(--kx-info);
+}
+
+.color-info { --kx-alert-color: var(--kx-info); }
+.color-success { --kx-alert-color: var(--kx-success); }
+.color-warning { --kx-alert-color: var(--kx-warning); }
+.color-danger { --kx-alert-color: var(--kx-danger); }
+.color-neutral { --kx-alert-color: var(--kx-text-muted); }
+
+.variant-solid {
+  background-color: var(--kx-alert-color);
+  color: #ffffff;
+}
+
+.variant-soft {
+  background-color: color-mix(in srgb, var(--kx-alert-color) 12%, transparent);
+  color: var(--kx-text);
+}
+
+.variant-outline {
+  background-color: transparent;
+  border-color: color-mix(in srgb, var(--kx-alert-color) 45%, transparent);
+  color: var(--kx-text);
+}
+
+.variant-subtle {
+  background-color: color-mix(in srgb, var(--kx-alert-color) 10%, transparent);
+  border-color: color-mix(in srgb, var(--kx-alert-color) 35%, transparent);
+  color: var(--kx-text);
+}
+
+.radius-none { border-radius: var(--kx-radius-none); }
+.radius-sm { border-radius: var(--kx-radius-sm); }
+.radius-md { border-radius: var(--kx-radius-md); }
+.radius-lg { border-radius: var(--kx-radius-lg); }
+.radius-full { border-radius: var(--kx-radius-full); }
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--kx-alert-color);
+}
+
+.variant-solid .icon {
+  color: #ffffff;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.description {
+  color: inherit;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: currentColor;
+  opacity: 0.7;
+  cursor: pointer;
+  border-radius: var(--kx-radius-sm);
+  flex-shrink: 0;
+  transition: opacity var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+}
+
+.closeBtn:hover {
+  opacity: 1;
+}
+
+.closeBtn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
