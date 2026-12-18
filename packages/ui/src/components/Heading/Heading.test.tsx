@@ -9,7 +9,7 @@ describe("Heading", () => {
     const el = screen.getByRole("heading", { level: 2 });
     expect(el.tagName).toBe("H2");
     expect(el.className).toContain("size-2xl");
-    expect(el.className).toContain("weight-bold");
+    expect(el.className).toContain("weight-semibold");
   });
 
   it("maps level to semantic tag and default size", () => {

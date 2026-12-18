@@ -35,7 +35,7 @@ function HeadingRoot<T extends ElementType = "h2">(rawProps: HeadingProps<T>) {
   const { as, level, size, weight, align, truncate, lineClamp, className, ...props } =
     useComponentProps("Heading", rawProps as HeadingProps<"h2">, {
       level: 2,
-      weight: "bold",
+      weight: "semibold",
     });
 
   const resolvedLevel = level ?? 2;

@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
+export type FormRuleType = "email" | "url" | "phone" | "number" | "integer";
+
 export interface FormRule {
   required?: boolean;
+  type?: FormRuleType;
   message?: string;
   min?: number;
   max?: number;
@@ -82,6 +85,21 @@ function setByPath(
   return clone;
 }
 
+const TYPE_VALIDATORS: Record<FormRuleType, (val: string) => boolean> = {
+  email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  url: (v) => {
+    try {
+      new URL(v);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  phone: (v) => /^\+?[\d\s\-()]{7,20}$/.test(v),
+  number: (v) => !Number.isNaN(Number(v)) && v.trim() !== "",
+  integer: (v) => /^-?\d+$/.test(v.trim()),
+};
+
 async function runRules(value: unknown, rules: FormRule[], name: string): Promise<string[]> {
   const errors: string[] = [];
   for (const rule of rules) {
@@ -95,6 +113,11 @@ async function runRules(value: unknown, rules: FormRule[], name: string): Promis
       if (empty) {
         errors.push(rule.message ?? `${name} is required`);
         continue;
+      }
+    }
+    if (rule.type && typeof value === "string" && value !== "") {
+      if (!TYPE_VALIDATORS[rule.type](value)) {
+        errors.push(rule.message ?? `${name} is not a valid ${rule.type}`);
       }
     }
     if (rule.min !== undefined && typeof value === "string" && value.length < rule.min) {

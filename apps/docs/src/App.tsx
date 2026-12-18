@@ -12,6 +12,7 @@ import {
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
+import { BadgePage } from "./BadgePage";
 import { CardPage } from "./CardPage";
 import { CheckboxPage } from "./CheckboxPage";
 import { ContainerPage } from "./ContainerPage";
@@ -75,6 +76,7 @@ export default function App() {
     | "switch"
     | "form"
     | "spinner"
+    | "badge"
     | "card"
     | "colors"
   >("button");
@@ -270,6 +272,7 @@ export default function App() {
                 ["switch", "Switch"],
                 ["form", "Form"],
                 ["spinner", "Spinner"],
+                ["badge", "Badge"],
                 ["card", "Card"],
                 ["colors", "Colors"],
               ] as const
@@ -685,6 +688,8 @@ export default function App() {
               <FormPage />
             ) : page === "spinner" ? (
               <SpinnerPage />
+            ) : page === "badge" ? (
+              <BadgePage />
             ) : page === "card" ? (
               <CardPage />
             ) : (
