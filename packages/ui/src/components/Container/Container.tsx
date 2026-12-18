@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import clsx from "clsx";
 import { Box, type BoxProps } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Container.module.css";
@@ -19,9 +20,7 @@ function ContainerRoot<T extends ElementType = "div">(rawProps: ContainerProps<T
     {},
   );
 
-  const classes = [styles.container, size ? styles[`size-${size}`] : "", className ?? ""]
-    .filter(Boolean)
-    .join(" ");
+  const classes = clsx(styles.container, size && styles[`size-${size}`], className);
 
   return <Box className={classes} {...(props as BoxProps<"div">)} />;
 }

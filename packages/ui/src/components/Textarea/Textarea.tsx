@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Textarea.module.css";
 
@@ -19,7 +19,7 @@ export interface TextareaOwnProps {
 }
 
 export type TextareaProps = TextareaOwnProps &
-  Omit<ComponentPropsWithoutRef<"textarea">, keyof TextareaOwnProps>;
+  Omit<ComponentProps<"textarea">, keyof TextareaOwnProps>;
 
 export function Textarea(rawProps: TextareaProps) {
   const { variant, size, radius, resize, error, success, fullWidth, rows, className, ...props } =

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Spinner.module.css";
 
@@ -30,7 +30,7 @@ export interface SpinnerOwnProps {
 }
 
 export type SpinnerProps = SpinnerOwnProps &
-  Omit<ComponentPropsWithoutRef<"span">, keyof SpinnerOwnProps>;
+  Omit<ComponentProps<"span">, keyof SpinnerOwnProps>;
 
 export function Spinner(rawProps: SpinnerProps) {
   const { variant, size, color, label, className, ...props } = useComponentProps(

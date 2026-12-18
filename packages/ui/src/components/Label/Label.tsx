@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Label.module.css";
 
@@ -12,7 +12,7 @@ export interface LabelOwnProps {
 }
 
 export type LabelProps = LabelOwnProps &
-  Omit<ComponentPropsWithoutRef<"label">, keyof LabelOwnProps>;
+  Omit<ComponentProps<"label">, keyof LabelOwnProps>;
 
 export function Label(rawProps: LabelProps) {
   const { size, required, disabled, children, className, ...props } = useComponentProps(

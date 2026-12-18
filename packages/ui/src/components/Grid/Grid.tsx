@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { buildGapVars, isResponsive, omitUndefined } from "../../utils/style";
 import type { CSSProperties, ElementType } from "react";
 import { Box, type BoxProps, type BoxSpace } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
@@ -45,18 +46,9 @@ export interface GridOwnProps {
 export type GridProps<T extends ElementType = "div"> = GridOwnProps &
   Omit<BoxProps<T>, keyof GridOwnProps | "display">;
 
-function isResponsive<T extends object>(val: unknown): val is T {
-  return typeof val === "object" && val !== null;
-}
-
 function resolveColsCss(val?: GridColumns): string | undefined {
   if (val === undefined) return undefined;
   return val === "none" ? "none" : `repeat(${val}, minmax(0, 1fr))`;
-}
-
-function resolveGapCss(val?: GridGapValue): string | undefined {
-  if (val === undefined) return undefined;
-  return val === 0 ? "0px" : `var(--kx-space-${val})`;
 }
 
 function GridRoot<T extends ElementType = "div">(rawProps: GridProps<T>) {
@@ -78,8 +70,8 @@ function GridRoot<T extends ElementType = "div">(rawProps: GridProps<T>) {
     inline: false,
   });
 
-  const colsResp = isResponsive<GridResponsiveColumns>(columns);
-  const gapResp = isResponsive<GridResponsiveGap>(gap);
+  const colsResp = isResponsive(columns);
+  const gapResp = isResponsive(gap);
 
   const classes = clsx(
     inline ? styles["inline-grid"] : styles.grid,
@@ -104,21 +96,17 @@ function GridRoot<T extends ElementType = "div">(rawProps: GridProps<T>) {
           "--kx-grid-cols-xl": resolveColsCss(columns.xl),
         }
       : {}),
-    ...(gapResp
-      ? {
-          "--kx-gap-xs": resolveGapCss(gap.xs),
-          "--kx-gap-sm": resolveGapCss(gap.sm),
-          "--kx-gap-md": resolveGapCss(gap.md),
-          "--kx-gap-lg": resolveGapCss(gap.lg),
-          "--kx-gap-xl": resolveGapCss(gap.xl),
-        }
-      : {}),
+    ...buildGapVars(gap),
   };
+
+  const definedVars = omitUndefined(respVars);
+  const mergedStyle: CSSProperties | undefined =
+    Object.keys(definedVars).length > 0 || style ? { ...definedVars, ...style } : undefined;
 
   return (
     <Box
       className={classes}
-      style={{ ...respVars, ...style } as CSSProperties}
+      style={mergedStyle}
       {...(props as BoxProps<"div">)}
     />
   );

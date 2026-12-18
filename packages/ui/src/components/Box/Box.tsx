@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { cloneElement, isValidElement } from "react";
-import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Box.module.css";
 
@@ -100,7 +100,7 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
 }
 
 export type BoxProps<T extends ElementType = "div"> = BoxOwnProps<T> &
-  Omit<ComponentPropsWithoutRef<T>, keyof BoxOwnProps<T>>;
+  Omit<ComponentProps<T>, keyof BoxOwnProps<T>>;
 
 function resolveSpace(value?: BoxSpace): string | undefined {
   if (value === undefined) return undefined;

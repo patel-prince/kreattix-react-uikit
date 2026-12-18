@@ -314,3 +314,13 @@
   width: calc(10px * var(--kx-scale, 1));
   height: calc(10px * var(--kx-scale, 1));
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner svg,
+  .dot,
+  .bar,
+  .pulseRing,
+  .gridDot {
+    animation: none;
+  }
+}

@@ -5,8 +5,9 @@ import {
   isValidElement,
   useContext,
   useEffect,
+  useMemo,
   useRef,
-  type ComponentPropsWithoutRef,
+  type ComponentProps,
   type ReactElement,
   type ReactNode,
 } from "react";
@@ -37,7 +38,7 @@ export interface FormOwnProps<T = Record<string, unknown>> {
 }
 
 export type FormProps<T = Record<string, unknown>> = FormOwnProps<T> &
-  Omit<ComponentPropsWithoutRef<"form">, keyof FormOwnProps<T>>;
+  Omit<ComponentProps<"form">, keyof FormOwnProps<T>>;
 
 interface FormContextValue {
   form: FormInstance<Record<string, unknown>>;
@@ -68,21 +69,35 @@ function FormRoot<T = Record<string, unknown>>(rawProps: FormProps<T>) {
   });
 
   const [form] = useForm(externalForm as FormInstance<Record<string, unknown>> | undefined);
-  form._setInitialValues(initialValues as Record<string, unknown> | undefined);
-  form._setCallbacks({
-    onFinish: onFinish as ((values: Record<string, unknown>) => void) | undefined,
-    onFinishFailed: onFinishFailed as
-      | ((info: FormFinishFailedInfo<Record<string, unknown>>) => void)
-      | undefined,
-    onValuesChange: onValuesChange as
-      | ((changed: Record<string, unknown>, all: Record<string, unknown>) => void)
-      | undefined,
-  });
+  const initializedRef = useRef(false);
+  if (!initializedRef.current) {
+    initializedRef.current = true;
+    form._setInitialValues(initialValues as Record<string, unknown> | undefined);
+  }
+  useEffect(() => {
+    form._setInitialValues(initialValues as Record<string, unknown> | undefined);
+  }, [form, initialValues]);
+
+  useEffect(() => {
+    form._setCallbacks({
+      onFinish: onFinish as ((values: Record<string, unknown>) => void) | undefined,
+      onFinishFailed: onFinishFailed as
+        | ((info: FormFinishFailedInfo<Record<string, unknown>>) => void)
+        | undefined,
+      onValuesChange: onValuesChange as
+        | ((changed: Record<string, unknown>, all: Record<string, unknown>) => void)
+        | undefined,
+    });
+  }, [form, onFinish, onFinishFailed, onValuesChange]);
 
   const classes = clsx(styles.form, layout && styles[`layout-${layout}`], className);
+  const ctxValue = useMemo(
+    () => ({ form, size: size ?? "md", disabled: disabled ?? false }),
+    [form, size, disabled],
+  );
 
   return (
-    <FormContext.Provider value={{ form, size: size ?? "md", disabled: disabled ?? false }}>
+    <FormContext.Provider value={ctxValue}>
       <form
         className={classes}
         onSubmit={(e) => {

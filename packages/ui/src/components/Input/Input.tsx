@@ -1,6 +1,6 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import clsx from "clsx";
-import { useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Input.module.css";
 
@@ -30,7 +30,7 @@ export interface InputOwnProps {
 }
 
 export type InputProps = InputOwnProps &
-  Omit<ComponentPropsWithoutRef<"input">, keyof InputOwnProps>;
+  Omit<ComponentProps<"input">, keyof InputOwnProps>;
 
 export function Input(rawProps: InputProps) {
   const {
@@ -83,7 +83,7 @@ export function Input(rawProps: InputProps) {
   const currentValue = isControlled ? String(value) : uncontrolledValue;
   const showClear = clearable && !disabled && currentValue !== "";
 
-  const handleChange: ComponentPropsWithoutRef<"input">["onChange"] = (e) => {
+  const handleChange: ComponentProps<"input">["onChange"] = (e) => {
     if (!isControlled) setUncontrolledValue(e.target.value);
     onChange?.(e);
   };
@@ -94,20 +94,28 @@ export function Input(rawProps: InputProps) {
       if (inputRef.current) inputRef.current.value = "";
     }
     onClear?.();
+    inputRef.current?.focus();
+  };
+
+  const { ref: externalRef, ...restProps } = props;
+  const setRefs = (el: HTMLInputElement | null) => {
+    inputRef.current = el;
+    if (typeof externalRef === "function") externalRef(el);
+    else if (externalRef) externalRef.current = el;
   };
 
   return (
     <div className={wrapperClasses} style={style}>
       {startIcon ? <span className={clsx(styles.icon, classNames?.icon)}>{startIcon}</span> : null}
       <BaseInput
-        ref={inputRef}
+        {...restProps}
+        ref={setRefs}
         className={clsx(styles.input, classNames?.input)}
         disabled={disabled}
         value={value}
         defaultValue={defaultValue}
         onChange={handleChange}
-        {...props}
-        aria-invalid={error || props["aria-invalid"] || undefined}
+        aria-invalid={error || restProps["aria-invalid"] || undefined}
       />
       {showClear ? (
         <button

@@ -596,9 +596,6 @@
 .pb-12 {
   padding-bottom: var(--kx-space-12);
 }
-.pb-auto {
-  padding-bottom: auto;
-}
 .mb-0 {
   margin-bottom: 0px;
 }
@@ -728,9 +725,6 @@
 .pl-12 {
   padding-left: var(--kx-space-12);
 }
-.pl-auto {
-  padding-left: auto;
-}
 .px-0 {
   padding-inline: 0px;
 }
@@ -760,9 +754,6 @@
 }
 .px-12 {
   padding-inline: var(--kx-space-12);
-}
-.px-auto {
-  padding-inline: auto;
 }
 .mt-0 {
   margin-top: 0px;
@@ -893,9 +884,6 @@
 .p-12 {
   padding: var(--kx-space-12);
 }
-.p-auto {
-  padding: auto;
-}
 .pt-0 {
   padding-top: 0px;
 }
@@ -925,9 +913,6 @@
 }
 .pt-12 {
   padding-top: var(--kx-space-12);
-}
-.pt-auto {
-  padding-top: auto;
 }
 .m-0 {
   margin: 0px;
@@ -992,9 +977,6 @@
 .pr-12 {
   padding-right: var(--kx-space-12);
 }
-.pr-auto {
-  padding-right: auto;
-}
 .py-0 {
   padding-block: 0px;
 }
@@ -1024,9 +1006,6 @@
 }
 .py-12 {
   padding-block: var(--kx-space-12);
-}
-.py-auto {
-  padding-block: auto;
 }
 
 /* Overflow */

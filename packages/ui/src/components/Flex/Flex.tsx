@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { buildGapVars, isResponsive, omitUndefined } from "../../utils/style";
 import type { CSSProperties, ElementType } from "react";
 import { Box, type BoxProps, type BoxSpace } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
@@ -43,15 +44,6 @@ export interface FlexOwnProps {
 export type FlexProps<T extends ElementType = "div"> = FlexOwnProps &
   Omit<BoxProps<T>, keyof FlexOwnProps | "display">;
 
-function isResponsive<T extends object>(val: unknown): val is T {
-  return typeof val === "object" && val !== null;
-}
-
-function resolveGapCss(val?: FlexGapValue): string | undefined {
-  if (val === undefined) return undefined;
-  return val === 0 ? "0px" : `var(--kx-space-${val})`;
-}
-
 function FlexRoot<T extends ElementType = "div">(rawProps: FlexProps<T>) {
   const {
     direction,
@@ -70,8 +62,8 @@ function FlexRoot<T extends ElementType = "div">(rawProps: FlexProps<T>) {
     inline: false,
   });
 
-  const dirResp = isResponsive<FlexResponsiveDirection>(direction);
-  const gapResp = isResponsive<FlexResponsiveGap>(gap);
+  const dirResp = isResponsive(direction);
+  const gapResp = isResponsive(gap);
 
   const classes = clsx(
     dirResp ? styles["direction-responsive"] : styles[`direction-${direction}`],
@@ -94,20 +86,10 @@ function FlexRoot<T extends ElementType = "div">(rawProps: FlexProps<T>) {
           "--kx-fd-xl": direction.xl,
         }
       : {}),
-    ...(gapResp
-      ? {
-          "--kx-gap-xs": resolveGapCss(gap.xs),
-          "--kx-gap-sm": resolveGapCss(gap.sm),
-          "--kx-gap-md": resolveGapCss(gap.md),
-          "--kx-gap-lg": resolveGapCss(gap.lg),
-          "--kx-gap-xl": resolveGapCss(gap.xl),
-        }
-      : {}),
+    ...buildGapVars(gap),
   };
 
-  const definedVars = Object.fromEntries(
-    Object.entries(respVars).filter(([, v]) => v !== undefined),
-  );
+  const definedVars = omitUndefined(respVars);
   const mergedStyle: CSSProperties | undefined =
     Object.keys(definedVars).length > 0 || style ? { ...definedVars, ...style } : undefined;
 
@@ -145,15 +127,13 @@ function FlexItem<T extends ElementType = "div">({
   const growVal = grow === true ? 1 : grow === false ? 0 : grow;
   const shrinkVal = shrink === true ? 1 : shrink === false ? 0 : shrink;
 
-  const classes = [
-    growVal !== undefined ? styles[`grow-${growVal}`] : "",
-    shrinkVal !== undefined ? styles[`shrink-${shrinkVal}`] : "",
-    basis !== undefined ? styles[`basis-${basis}`] : "",
-    alignSelf ? styles[`alignSelf-${alignSelf}`] : "",
-    className ?? "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const classes = clsx(
+    growVal !== undefined && styles[`grow-${growVal}`],
+    shrinkVal !== undefined && styles[`shrink-${shrinkVal}`],
+    basis !== undefined && styles[`basis-${basis}`],
+    alignSelf && styles[`alignSelf-${alignSelf}`],
+    className,
+  );
 
   const mergedStyle: CSSProperties | undefined =
     order !== undefined || style
@@ -165,4 +145,8 @@ function FlexItem<T extends ElementType = "div">({
   );
 }
 
-export const Flex = Object.assign(FlexRoot, { Item: FlexItem });
+export const Flex = Object.assign(FlexRoot, { Item: FlexItem }) as (<T extends ElementType = "div">(
+  props: FlexProps<T>,
+) => React.ReactElement | null) & {
+  Item: typeof FlexItem;
+};
