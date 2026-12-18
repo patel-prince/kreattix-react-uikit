@@ -16,7 +16,18 @@ import { ExampleCode } from "./components/ExampleCode";
 const SIZES: AvatarSize[] = ["xs", "sm", "md", "lg", "xl"];
 const RADII: AvatarRadius[] = ["none", "sm", "md", "lg", "full"];
 const COLORS: AvatarColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
-const STATUSES: AvatarStatus[] = ["online", "offline", "busy", "away"];
+const STATUSES: AvatarStatus[] = [
+  "online",
+  "offline",
+  "busy",
+  "away",
+  "primary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+  "neutral",
+];
 
 export function AvatarPage() {
   const [name, setName] = useState("John Doe");
@@ -191,7 +202,7 @@ export function AvatarPage() {
                 ["size", "'xs' | 'sm' | 'md' | 'lg' | 'xl'", "'md'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'full'"],
                 ["color", "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'", "'primary'"],
-                ["status", "'online' | 'offline' | 'busy' | 'away'", "—"],
+                ["status", "'online' | 'offline' | 'busy' | 'away' | AvatarColor", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>

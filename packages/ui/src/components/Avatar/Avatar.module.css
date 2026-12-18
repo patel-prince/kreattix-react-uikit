@@ -9,7 +9,7 @@
   user-select: none;
   overflow: visible;
   --kx-avatar-color: var(--kx-primary);
-  background-color: color-mix(in srgb, var(--kx-avatar-color) 14%, transparent);
+  background-color: color-mix(in srgb, var(--kx-avatar-color) 14%, var(--kx-bg));
   color: var(--kx-avatar-color);
 }
 
@@ -52,10 +52,16 @@
   border: 2px solid var(--kx-bg);
 }
 
-.status-online { background-color: var(--kx-success); }
-.status-offline { background-color: var(--kx-text-muted); }
-.status-busy { background-color: var(--kx-danger); }
-.status-away { background-color: var(--kx-warning); }
+.status-online,
+.status-success { background-color: var(--kx-success); }
+.status-offline,
+.status-neutral { background-color: var(--kx-text-muted); }
+.status-busy,
+.status-danger { background-color: var(--kx-danger); }
+.status-away,
+.status-warning { background-color: var(--kx-warning); }
+.status-primary { background-color: var(--kx-primary); }
+.status-info { background-color: var(--kx-info); }
 
 .group {
   display: inline-flex;

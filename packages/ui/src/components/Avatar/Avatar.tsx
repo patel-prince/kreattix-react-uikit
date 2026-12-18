@@ -7,7 +7,7 @@ import styles from "./Avatar.module.css";
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 export type AvatarRadius = Radius;
 export type AvatarColor = SemanticColor;
-export type AvatarStatus = "online" | "offline" | "busy" | "away";
+export type AvatarStatus = "online" | "offline" | "busy" | "away" | AvatarColor;
 
 export interface AvatarOwnProps {
   src?: string;
