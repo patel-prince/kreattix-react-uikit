@@ -1,0 +1,144 @@
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--kx-border);
+  background-color: var(--kx-bg);
+}
+
+.radius-none { border-radius: 0px; }
+.radius-sm { border-radius: var(--kx-radius-sm); }
+.radius-md { border-radius: var(--kx-radius-md); }
+.radius-lg { border-radius: var(--kx-radius-lg); }
+.radius-full { border-radius: var(--kx-radius-full); }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--kx-text);
+}
+
+.headCell {
+  font-weight: 600;
+  color: var(--kx-text-muted);
+  background-color: var(--kx-surface);
+  border-bottom: 1px solid var(--kx-border);
+  white-space: nowrap;
+}
+
+.stickyHeader .headCell {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.cell {
+  border-bottom: 1px solid var(--kx-border);
+}
+
+.body .row:last-child .cell {
+  border-bottom: none;
+}
+
+.footer .cell {
+  border-top: 1px solid var(--kx-border);
+  border-bottom: none;
+  font-weight: 500;
+  background-color: var(--kx-surface);
+}
+
+/* Sizes */
+.size-sm .headCell,
+.size-sm .cell {
+  padding: 6px 10px;
+  font-size: calc(0.8125rem * var(--kx-scale, 1));
+}
+
+.size-md .headCell,
+.size-md .cell {
+  padding: 10px 14px;
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+
+.size-lg .headCell,
+.size-lg .cell {
+  padding: 14px 18px;
+  font-size: calc(0.9375rem * var(--kx-scale, 1));
+}
+
+/* Variants */
+.variant-striped .body .row:nth-child(even) {
+  background-color: var(--kx-surface);
+}
+
+.variant-bordered .headCell:not(:last-child),
+.variant-bordered .cell:not(:last-child) {
+  border-right: 1px solid var(--kx-border);
+}
+
+.variant-borderless {
+  border: none;
+  background-color: transparent;
+}
+
+.variant-borderless .headCell {
+  background-color: transparent;
+}
+
+.variant-elevated {
+  border: 1px solid var(--kx-border);
+  box-shadow: var(--kx-shadow-md);
+}
+
+/* Alignment */
+.align-left { text-align: left; }
+.align-center { text-align: center; }
+.align-right { text-align: right; }
+
+/* Sortable */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  color: var(--kx-text);
+}
+
+.sortInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sortIcon {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.45;
+}
+
+.sortActive .sortIcon {
+  opacity: 1;
+  color: var(--kx-primary);
+}
+
+/* Selected Row */
+.selected {
+  background-color: color-mix(in srgb, var(--kx-primary) 8%, transparent) !important;
+}
+
+/* Empty State */
+.emptyCell {
+  text-align: center;
+  color: var(--kx-text-muted);
+  padding: var(--kx-space-8) var(--kx-space-4) !important;
+}
+
+/* Hoverable */
+.hoverable .body .row {
+  transition: background-color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+}
+
+.hoverable .body .row:hover {
+  background-color: color-mix(in srgb, var(--kx-primary) 5%, var(--kx-surface));
+}

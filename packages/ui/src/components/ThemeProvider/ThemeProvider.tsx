@@ -31,6 +31,7 @@ import type { SelectOwnProps } from "../Select";
 import type { SpinnerOwnProps } from "../Spinner";
 import type { StackOwnProps } from "../Stack";
 import type { SwitchOwnProps } from "../Switch";
+import type { TableOwnProps } from "../Table";
 import type { TabsOwnProps } from "../Tabs";
 import type { TextOwnProps } from "../Text";
 import type { TextareaOwnProps } from "../Textarea";
@@ -158,6 +159,9 @@ export interface ThemeComponents {
   };
   Switch?: {
     defaultProps?: Partial<SwitchOwnProps>;
+  };
+  Table?: {
+    defaultProps?: Partial<TableOwnProps>;
   };
   Tabs?: {
     defaultProps?: Partial<TabsOwnProps>;

@@ -35,6 +35,7 @@ import { SelectPage } from "./SelectPage";
 import { SpinnerPage } from "./SpinnerPage";
 import { StackPage } from "./StackPage";
 import { SwitchPage } from "./SwitchPage";
+import { TablePage } from "./TablePage";
 import { TabsPage } from "./TabsPage";
 import { TextareaPage } from "./TextareaPage";
 import { ToastPage } from "./ToastPage";
@@ -90,6 +91,7 @@ export default function App() {
     | "select"
     | "checkbox"
     | "switch"
+    | "table"
     | "tabs"
     | "form"
     | "spinner"
@@ -296,6 +298,7 @@ export default function App() {
                 ["select", "Select"],
                 ["checkbox", "Checkbox"],
                 ["switch", "Switch"],
+                ["table", "Table"],
                 ["tabs", "Tabs"],
                 ["form", "Form"],
                 ["spinner", "Spinner"],
@@ -726,6 +729,8 @@ export default function App() {
               <CheckboxPage />
             ) : page === "switch" ? (
               <SwitchPage />
+            ) : page === "table" ? (
+              <TablePage />
             ) : page === "tabs" ? (
               <TabsPage />
             ) : page === "form" ? (
