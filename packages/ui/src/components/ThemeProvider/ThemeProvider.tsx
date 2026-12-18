@@ -16,6 +16,7 @@ import type {
 import type { CheckboxOwnProps } from "../Checkbox";
 import type { ContainerOwnProps } from "../Container";
 import type { DividerOwnProps } from "../Divider";
+import type { DrawerOwnProps } from "../Drawer";
 import type { FlexOwnProps } from "../Flex";
 import type { FormOwnProps } from "../Form";
 import type { GridOwnProps } from "../Grid";
@@ -108,6 +109,9 @@ export interface ThemeComponents {
   };
   Divider?: {
     defaultProps?: Partial<DividerOwnProps>;
+  };
+  Drawer?: {
+    defaultProps?: Partial<DrawerOwnProps>;
   };
   Flex?: {
     defaultProps?: Partial<FlexOwnProps>;

@@ -19,6 +19,7 @@ import { CardPage } from "./CardPage";
 import { CheckboxPage } from "./CheckboxPage";
 import { ContainerPage } from "./ContainerPage";
 import { DividerPage } from "./DividerPage";
+import { DrawerPage } from "./DrawerPage";
 import { FlexPage } from "./FlexPage";
 import { FormPage } from "./FormPage";
 import { GridPage } from "./GridPage";
@@ -70,6 +71,7 @@ export default function App() {
     | "grid"
     | "container"
     | "divider"
+    | "drawer"
     | "text"
     | "heading"
     | "input"
@@ -270,6 +272,7 @@ export default function App() {
                 ["grid", "Grid"],
                 ["container", "Container"],
                 ["divider", "Divider"],
+                ["drawer", "Drawer"],
                 ["text", "Text"],
                 ["heading", "Heading"],
                 ["input", "Input"],
@@ -680,6 +683,8 @@ export default function App() {
               <ContainerPage />
             ) : page === "divider" ? (
               <DividerPage />
+            ) : page === "drawer" ? (
+              <DrawerPage />
             ) : page === "text" ? (
               <TextPage />
             ) : page === "heading" ? (
