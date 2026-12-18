@@ -25,3 +25,4 @@ export * from "./components/ThemeProvider";
 export * from "./components/Badge";
 export * from "./components/Alert";
 export * from "./components/Avatar";
+export * from "./components/Tooltip";

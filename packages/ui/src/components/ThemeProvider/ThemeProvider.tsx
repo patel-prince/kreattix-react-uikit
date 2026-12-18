@@ -28,6 +28,7 @@ import type { StackOwnProps } from "../Stack";
 import type { SwitchOwnProps } from "../Switch";
 import type { TextOwnProps } from "../Text";
 import type { TextareaOwnProps } from "../Textarea";
+import type { TooltipOwnProps } from "../Tooltip";
 
 export type ThemeMode = "light" | "dark";
 
@@ -142,6 +143,9 @@ export interface ThemeComponents {
   };
   Textarea?: {
     defaultProps?: Partial<TextareaOwnProps>;
+  };
+  Tooltip?: {
+    defaultProps?: Partial<TooltipOwnProps>;
   };
 }
 

@@ -31,6 +31,7 @@ import { SpinnerPage } from "./SpinnerPage";
 import { StackPage } from "./StackPage";
 import { SwitchPage } from "./SwitchPage";
 import { TextareaPage } from "./TextareaPage";
+import { TooltipPage } from "./TooltipPage";
 import { TextPage } from "./TextPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
@@ -73,6 +74,7 @@ export default function App() {
     | "input"
     | "label"
     | "textarea"
+    | "tooltip"
     | "select"
     | "checkbox"
     | "switch"
@@ -271,6 +273,7 @@ export default function App() {
                 ["input", "Input"],
                 ["label", "Label"],
                 ["textarea", "Textarea"],
+                ["tooltip", "Tooltip"],
                 ["select", "Select"],
                 ["checkbox", "Checkbox"],
                 ["switch", "Switch"],
@@ -684,6 +687,8 @@ export default function App() {
               <LabelPage />
             ) : page === "textarea" ? (
               <TextareaPage />
+            ) : page === "tooltip" ? (
+              <TooltipPage />
             ) : page === "select" ? (
               <SelectPage />
             ) : page === "checkbox" ? (
