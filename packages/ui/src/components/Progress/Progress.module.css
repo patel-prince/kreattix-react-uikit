@@ -65,11 +65,11 @@
 .striped .indicator {
   background-image: linear-gradient(
     45deg,
-    rgba(255, 255, 255, 0.2) 25%,
+    color-mix(in srgb, var(--kx-bg) 25%, transparent) 25%,
     transparent 25%,
     transparent 50%,
-    rgba(255, 255, 255, 0.2) 50%,
-    rgba(255, 255, 255, 0.2) 75%,
+    color-mix(in srgb, var(--kx-bg) 25%, transparent) 50%,
+    color-mix(in srgb, var(--kx-bg) 25%, transparent) 75%,
     transparent 75%,
     transparent
   );
