@@ -28,6 +28,7 @@ import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
 import { LabelPage } from "./LabelPage";
+import { MenuPage } from "./MenuPage";
 import { ModalPage } from "./ModalPage";
 import { ProgressPage } from "./ProgressPage";
 import { SelectPage } from "./SelectPage";
@@ -80,6 +81,7 @@ export default function App() {
     | "heading"
     | "input"
     | "label"
+    | "menu"
     | "modal"
     | "progress"
     | "textarea"
@@ -285,6 +287,7 @@ export default function App() {
                 ["heading", "Heading"],
                 ["input", "Input"],
                 ["label", "Label"],
+                ["menu", "Menu"],
                 ["modal", "Modal"],
                 ["progress", "Progress"],
                 ["textarea", "Textarea"],
@@ -705,6 +708,8 @@ export default function App() {
               <InputPage />
             ) : page === "label" ? (
               <LabelPage />
+            ) : page === "menu" ? (
+              <MenuPage />
             ) : page === "modal" ? (
               <ModalPage />
             ) : page === "progress" ? (

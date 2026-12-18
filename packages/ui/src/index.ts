@@ -32,3 +32,4 @@ export * from "./components/Tabs";
 export * from "./components/Accordion";
 export * from "./components/Progress";
 export * from "./components/Toast";
+export * from "./components/Menu";

@@ -1,0 +1,95 @@
+.popup {
+  min-width: 180px;
+  padding: 4px;
+  background-color: var(--kx-bg);
+  color: var(--kx-text);
+  border: 1px solid var(--kx-border);
+  box-shadow: var(--kx-shadow-lg);
+  z-index: var(--kx-z-dropdown, 50);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
+    transform var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.radius-none { border-radius: 0px; }
+.radius-sm { border-radius: var(--kx-radius-sm); }
+.radius-md { border-radius: var(--kx-radius-md); }
+.radius-lg { border-radius: var(--kx-radius-lg); }
+.radius-full { border-radius: var(--kx-radius-full); }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-2);
+  padding: 7px 10px;
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+  line-height: 1.4;
+  border-radius: var(--kx-radius-sm);
+  color: var(--kx-text);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.item[data-highlighted] {
+  background-color: var(--kx-surface);
+}
+
+.item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.danger {
+  color: var(--kx-danger);
+}
+
+.danger[data-highlighted] {
+  background-color: color-mix(in srgb, var(--kx-danger) 10%, transparent);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.labelText {
+  flex: 1;
+}
+
+.shortcut {
+  margin-left: auto;
+  padding-left: var(--kx-space-4);
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+  color: var(--kx-text-muted);
+}
+
+.separator {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--kx-border);
+}
+
+.groupLabel {
+  padding: 6px 10px 4px;
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+  font-weight: 600;
+  color: var(--kx-text-muted);
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding-left: var(--kx-space-4);
+  color: var(--kx-text-muted);
+}

@@ -24,6 +24,7 @@ import type { GridOwnProps } from "../Grid";
 import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
+import type { MenuContentProps } from "../Menu";
 import type { ModalOwnProps } from "../Modal";
 import type { ProgressOwnProps } from "../Progress";
 import type { SelectOwnProps } from "../Select";
@@ -136,6 +137,9 @@ export interface ThemeComponents {
   };
   Label?: {
     defaultProps?: Partial<LabelOwnProps>;
+  };
+  Menu?: {
+    defaultProps?: Partial<MenuContentProps>;
   };
   Modal?: {
     defaultProps?: Partial<ModalOwnProps>;
