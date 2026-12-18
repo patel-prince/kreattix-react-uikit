@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { omitUndefined } from "../../utils/style";
+import type { AccordionOwnProps } from "../Accordion";
 import type { AlertOwnProps } from "../Alert";
 import type { AvatarOwnProps } from "../Avatar";
 import type { BadgeOwnProps } from "../Badge";
@@ -86,6 +87,9 @@ export interface ThemeComponents {
       size?: ButtonSize;
       radius?: ButtonRadius;
     };
+  };
+  Accordion?: {
+    defaultProps?: Partial<AccordionOwnProps>;
   };
   Alert?: {
     defaultProps?: Partial<AlertOwnProps>;

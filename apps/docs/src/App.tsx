@@ -12,6 +12,7 @@ import {
 import { BoxPage } from "./BoxPage";
 import { ButtonGroupPage } from "./ButtonGroupPage";
 import { ButtonPage } from "./ButtonPage";
+import { AccordionPage } from "./AccordionPage";
 import { AlertPage } from "./AlertPage";
 import { AvatarPage } from "./AvatarPage";
 import { BadgePage } from "./BadgePage";
@@ -86,6 +87,7 @@ export default function App() {
     | "tabs"
     | "form"
     | "spinner"
+    | "accordion"
     | "alert"
     | "avatar"
     | "badge"
@@ -288,6 +290,7 @@ export default function App() {
                 ["tabs", "Tabs"],
                 ["form", "Form"],
                 ["spinner", "Spinner"],
+                ["accordion", "Accordion"],
                 ["alert", "Alert"],
                 ["avatar", "Avatar"],
                 ["badge", "Badge"],
@@ -714,6 +717,8 @@ export default function App() {
               <FormPage />
             ) : page === "spinner" ? (
               <SpinnerPage />
+            ) : page === "accordion" ? (
+              <AccordionPage />
             ) : page === "alert" ? (
               <AlertPage />
             ) : page === "avatar" ? (
