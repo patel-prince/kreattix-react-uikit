@@ -29,6 +29,7 @@ import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
 import { LabelPage } from "./LabelPage";
 import { ModalPage } from "./ModalPage";
+import { ProgressPage } from "./ProgressPage";
 import { SelectPage } from "./SelectPage";
 import { SpinnerPage } from "./SpinnerPage";
 import { StackPage } from "./StackPage";
@@ -79,6 +80,7 @@ export default function App() {
     | "input"
     | "label"
     | "modal"
+    | "progress"
     | "textarea"
     | "tooltip"
     | "select"
@@ -282,6 +284,7 @@ export default function App() {
                 ["input", "Input"],
                 ["label", "Label"],
                 ["modal", "Modal"],
+                ["progress", "Progress"],
                 ["textarea", "Textarea"],
                 ["tooltip", "Tooltip"],
                 ["select", "Select"],
@@ -701,6 +704,8 @@ export default function App() {
               <LabelPage />
             ) : page === "modal" ? (
               <ModalPage />
+            ) : page === "progress" ? (
+              <ProgressPage />
             ) : page === "textarea" ? (
               <TextareaPage />
             ) : page === "tooltip" ? (

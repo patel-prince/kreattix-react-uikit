@@ -1,0 +1,103 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kx-space-2);
+  width: 100%;
+  --kx-progress-color: var(--kx-text);
+  --kx-progress-radius: var(--kx-radius-full);
+}
+
+.color-primary { --kx-progress-color: var(--kx-primary); }
+.color-success { --kx-progress-color: var(--kx-success); }
+.color-warning { --kx-progress-color: var(--kx-warning); }
+.color-danger { --kx-progress-color: var(--kx-danger); }
+.color-info { --kx-progress-color: var(--kx-info); }
+.color-neutral { --kx-progress-color: var(--kx-text-muted); }
+
+.radius-none { --kx-progress-radius: var(--kx-radius-none); }
+.radius-sm { --kx-progress-radius: var(--kx-radius-sm); }
+.radius-md { --kx-progress-radius: var(--kx-radius-md); }
+.radius-lg { --kx-progress-radius: var(--kx-radius-lg); }
+.radius-full { --kx-progress-radius: var(--kx-radius-full); }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kx-space-2);
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+
+.label {
+  font-weight: 500;
+  color: var(--kx-text);
+}
+
+.value {
+  font-size: calc(0.8125rem * var(--kx-scale, 1));
+  color: var(--kx-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--kx-surface);
+  border-radius: var(--kx-progress-radius);
+}
+
+.softTrack .track {
+  background-color: color-mix(in srgb, var(--kx-progress-color) 16%, transparent);
+}
+
+.size-sm .track { height: 6px; }
+.size-md .track { height: 10px; }
+.size-lg .track { height: 14px; }
+
+.indicator {
+  height: 100%;
+  background-color: var(--kx-progress-color);
+  border-radius: var(--kx-progress-radius);
+  transition: width var(--kx-duration-normal, 250ms) var(--kx-ease-default, ease);
+}
+
+.striped .indicator {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+.animated .indicator {
+  animation: kx-progress-stripes 1s linear infinite;
+}
+
+.indicator[data-indeterminate] {
+  width: 40% !important;
+  animation: kx-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes kx-progress-stripes {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes kx-progress-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .indicator,
+  .indicator[data-indeterminate] {
+    animation: none;
+  }
+}

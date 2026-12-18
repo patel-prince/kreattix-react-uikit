@@ -25,6 +25,7 @@ import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
 import type { ModalOwnProps } from "../Modal";
+import type { ProgressOwnProps } from "../Progress";
 import type { SelectOwnProps } from "../Select";
 import type { SpinnerOwnProps } from "../Spinner";
 import type { StackOwnProps } from "../Stack";
@@ -138,6 +139,9 @@ export interface ThemeComponents {
   };
   Modal?: {
     defaultProps?: Partial<ModalOwnProps>;
+  };
+  Progress?: {
+    defaultProps?: Partial<ProgressOwnProps>;
   };
   Select?: {
     defaultProps?: Partial<SelectOwnProps>;
