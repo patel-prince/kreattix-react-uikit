@@ -22,6 +22,7 @@ import type { GridOwnProps } from "../Grid";
 import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
+import type { ModalOwnProps } from "../Modal";
 import type { SelectOwnProps } from "../Select";
 import type { SpinnerOwnProps } from "../Spinner";
 import type { StackOwnProps } from "../Stack";
@@ -125,6 +126,9 @@ export interface ThemeComponents {
   };
   Label?: {
     defaultProps?: Partial<LabelOwnProps>;
+  };
+  Modal?: {
+    defaultProps?: Partial<ModalOwnProps>;
   };
   Select?: {
     defaultProps?: Partial<SelectOwnProps>;
