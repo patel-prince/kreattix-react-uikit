@@ -31,3 +31,4 @@ export * from "./components/Drawer";
 export * from "./components/Tabs";
 export * from "./components/Accordion";
 export * from "./components/Progress";
+export * from "./components/Toast";

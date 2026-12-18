@@ -36,6 +36,7 @@ import { StackPage } from "./StackPage";
 import { SwitchPage } from "./SwitchPage";
 import { TabsPage } from "./TabsPage";
 import { TextareaPage } from "./TextareaPage";
+import { ToastPage } from "./ToastPage";
 import { TooltipPage } from "./TooltipPage";
 import { TextPage } from "./TextPage";
 
@@ -82,6 +83,7 @@ export default function App() {
     | "modal"
     | "progress"
     | "textarea"
+    | "toast"
     | "tooltip"
     | "select"
     | "checkbox"
@@ -286,6 +288,7 @@ export default function App() {
                 ["modal", "Modal"],
                 ["progress", "Progress"],
                 ["textarea", "Textarea"],
+                ["toast", "Toast"],
                 ["tooltip", "Tooltip"],
                 ["select", "Select"],
                 ["checkbox", "Checkbox"],
@@ -708,6 +711,8 @@ export default function App() {
               <ProgressPage />
             ) : page === "textarea" ? (
               <TextareaPage />
+            ) : page === "toast" ? (
+              <ToastPage />
             ) : page === "tooltip" ? (
               <TooltipPage />
             ) : page === "select" ? (
