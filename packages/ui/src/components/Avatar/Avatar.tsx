@@ -1,5 +1,6 @@
+import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import clsx from "clsx";
-import { Children, useState, type ComponentProps, type ReactNode } from "react";
+import { Children, type ComponentProps, type ReactNode } from "react";
 import type { Radius, SemanticColor } from "../../types/common";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Avatar.module.css";
@@ -36,9 +37,6 @@ function AvatarRoot(rawProps: AvatarProps) {
       color: "primary",
     });
 
-  const [imgError, setImgError] = useState(false);
-  const showImg = Boolean(src) && !imgError;
-
   const classes = clsx(
     styles.avatar,
     styles[`size-${size}`],
@@ -59,24 +57,16 @@ function AvatarRoot(rawProps: AvatarProps) {
   );
 
   return (
-    <span
+    <BaseAvatar.Root
       className={classes}
       {...props}
-      role={props.role ?? (showImg ? undefined : "img")}
-      aria-label={props["aria-label"] ?? (showImg ? undefined : alt ?? name ?? "Avatar")}
+      role={props.role ?? (src ? undefined : "img")}
+      aria-label={props["aria-label"] ?? (src ? undefined : alt ?? name ?? "Avatar")}
     >
-      {showImg ? (
-        <img
-          src={src}
-          alt={alt ?? name ?? ""}
-          className={styles.img}
-          onError={() => setImgError(true)}
-        />
-      ) : (
-        renderedFallback
-      )}
+      {src ? <BaseAvatar.Image src={src} alt={alt ?? name ?? ""} className={styles.img} /> : null}
+      <BaseAvatar.Fallback>{renderedFallback}</BaseAvatar.Fallback>
       {status ? <span className={clsx(styles.status, styles[`status-${status}`])} aria-hidden="true" /> : null}
-    </span>
+    </BaseAvatar.Root>
   );
 }
 
