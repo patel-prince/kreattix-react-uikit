@@ -1,12 +1,14 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import type { Size } from "../../types/common";
+import type { Radius, SemanticColor, Size } from "../../types/common";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Tabs.module.css";
 
-export type TabsVariant = "underline" | "pill" | "enclosed";
+export type TabsVariant = "underline" | "soft" | "pill" | "enclosed" | "enclosed-soft" | "segmented";
+export type TabsColor = SemanticColor;
 export type TabsSize = Size;
+export type TabsRadius = Radius;
 export type TabsOrientation = "horizontal" | "vertical";
 export type TabsValue = string | number;
 
@@ -15,7 +17,9 @@ export interface TabsOwnProps {
   defaultValue?: TabsValue;
   onValueChange?: (value: TabsValue) => void;
   variant?: TabsVariant;
+  color?: TabsColor;
   size?: TabsSize;
+  radius?: TabsRadius;
   orientation?: TabsOrientation;
   fullWidth?: boolean;
   className?: string;
@@ -25,7 +29,12 @@ export interface TabsOwnProps {
 export type TabsProps = TabsOwnProps;
 
 function TabsList({ className, children }: { className?: string; children?: ReactNode }) {
-  return <BaseTabs.List className={clsx(styles.list, className)}>{children}</BaseTabs.List>;
+  return (
+    <BaseTabs.List className={clsx(styles.list, className)}>
+      <BaseTabs.Indicator className={styles.indicator} />
+      {children}
+    </BaseTabs.List>
+  );
 }
 
 export interface TabsTabProps {
@@ -70,7 +79,9 @@ function TabsRoot(rawProps: TabsProps) {
     defaultValue,
     onValueChange,
     variant,
+    color,
     size,
+    radius,
     orientation,
     fullWidth,
     className,
@@ -78,6 +89,7 @@ function TabsRoot(rawProps: TabsProps) {
   } = useComponentProps("Tabs", rawProps, {
     variant: "underline",
     size: "md",
+    radius: "md",
     orientation: "horizontal",
     fullWidth: false,
   });
@@ -91,7 +103,9 @@ function TabsRoot(rawProps: TabsProps) {
       className={clsx(
         styles.root,
         styles[`variant-${variant}`],
+        color && styles[`color-${color}`],
         styles[`size-${size}`],
+        styles[`radius-${radius}`],
         styles[`orientation-${orientation}`],
         fullWidth && styles.fullWidth,
         className,

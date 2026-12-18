@@ -7,26 +7,34 @@ import {
   Stack,
   Tabs,
   Text,
+  type TabsColor,
   type TabsOrientation,
+  type TabsRadius,
   type TabsSize,
   type TabsVariant,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
 
-const VARIANTS: TabsVariant[] = ["underline", "pill", "enclosed"];
+const VARIANTS: TabsVariant[] = ["underline", "soft", "pill", "enclosed", "enclosed-soft", "segmented"];
+const COLORS: TabsColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
 const SIZES: TabsSize[] = ["sm", "md", "lg"];
+const RADII: TabsRadius[] = ["none", "sm", "md", "lg", "full"];
 const ORIENTATIONS: TabsOrientation[] = ["horizontal", "vertical"];
 
 export function TabsPage() {
   const [variant, setVariant] = useState<TabsVariant | "">("");
+  const [color, setColor] = useState<TabsColor | "">("");
   const [size, setSize] = useState<TabsSize | "">("");
+  const [radius, setRadius] = useState<TabsRadius | "">("");
   const [orientation, setOrientation] = useState<TabsOrientation | "">("");
   const [fullWidth, setFullWidth] = useState(false);
   const [showCode, setShowCode] = useState(false);
 
   const propsList: string[] = ['defaultValue="account"'];
   if (variant) propsList.push(`variant="${variant}"`);
+  if (color) propsList.push(`color="${color}"`);
   if (size) propsList.push(`size="${size}"`);
+  if (radius) propsList.push(`radius="${radius}"`);
   if (orientation) propsList.push(`orientation="${orientation}"`);
   if (fullWidth) propsList.push("fullWidth");
 
@@ -46,7 +54,9 @@ export function TabsPage() {
             <Tabs
               defaultValue="account"
               variant={variant || undefined}
+              color={color || undefined}
               size={size || undefined}
+              radius={radius || undefined}
               orientation={orientation || undefined}
               fullWidth={fullWidth}
             >
@@ -81,6 +91,19 @@ export function TabsPage() {
               </select>
             </label>
             <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Color</span>
+              <select
+                value={color}
+                onChange={(e) => setColor(e.target.value as TabsColor | "")}
+                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+              >
+                <option value="">Default</option>
+                {COLORS.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: 4 }}>
               <span style={{ fontWeight: 500 }}>Size</span>
               <select
                 value={size}
@@ -90,6 +113,19 @@ export function TabsPage() {
                 <option value="">Default (md)</option>
                 {SIZES.map((s) => (
                   <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Radius</span>
+              <select
+                value={radius}
+                onChange={(e) => setRadius(e.target.value as TabsRadius | "")}
+                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+              >
+                <option value="">Default (md)</option>
+                {RADII.map((r) => (
+                  <option key={r} value={r}>{r}</option>
                 ))}
               </select>
             </label>
@@ -179,8 +215,10 @@ export function TabsPage() {
                 ["value", "string | number", "—"],
                 ["defaultValue", "string | number", "—"],
                 ["onValueChange", "(value: string | number) => void", "—"],
-                ["variant", "'underline' | 'pill' | 'enclosed'", "'underline'"],
+                ["variant", "'underline' | 'soft' | 'pill' | 'enclosed' | 'enclosed-soft' | 'segmented'", "'underline'"],
+                ["color", "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'", "—"],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
+                ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
                 ["orientation", "'horizontal' | 'vertical'", "'horizontal'"],
                 ["fullWidth", "boolean", "false"],
               ].map(([prop, type, def]) => (
