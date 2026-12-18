@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { omitUndefined } from "../../utils/style";
 import type { BoxOwnProps } from "../Box";
 import type { CardOwnProps } from "../Card";
 import type {
@@ -172,9 +173,12 @@ export function useComponentProps<
   const themeDefaults = (components?.[componentName] as { defaultProps?: Partial<P> } | undefined)
     ?.defaultProps;
 
-  const definedProps = Object.fromEntries(
-    Object.entries(props as Record<string, unknown>).filter(([, value]) => value !== undefined),
-  ) as Partial<P>;
+  const definedProps: Partial<P> = {};
+  for (const key in props) {
+    if (props[key] !== undefined) {
+      definedProps[key] = props[key];
+    }
+  }
 
   return {
     ...fallbackDefaults,
@@ -196,52 +200,49 @@ export function ThemeProvider({
   className,
   style,
 }: ThemeProviderProps) {
-  const effectiveSpace = scale ?? spacing;
-  const cssVars: Record<string, string | undefined> = {
-    "--kx-primary": colors?.primary,
-    "--kx-success": colors?.success,
-    "--kx-warning": colors?.warning,
-    "--kx-danger": colors?.danger,
-    "--kx-info": colors?.info,
-    "--kx-radius-sm": radius?.sm,
-    "--kx-radius-md": radius?.md,
-    "--kx-radius-lg": radius?.lg,
-    "--kx-font-sans": fontFamily,
-    "--kx-scale": scale !== undefined ? String(scale) : undefined,
-    "--kx-text-xs": fontSize?.xs ?? (scale !== undefined ? `${0.75 * scale}rem` : undefined),
-    "--kx-text-sm": fontSize?.sm ?? (scale !== undefined ? `${0.875 * scale}rem` : undefined),
-    "--kx-text-md": fontSize?.md ?? (scale !== undefined ? `${1 * scale}rem` : undefined),
-    "--kx-text-lg": fontSize?.lg ?? (scale !== undefined ? `${1.125 * scale}rem` : undefined),
-    ...(effectiveSpace !== undefined
-      ? {
-          "--kx-space-1": `${0.25 * effectiveSpace}rem`,
-          "--kx-space-2": `${0.5 * effectiveSpace}rem`,
-          "--kx-space-3": `${0.75 * effectiveSpace}rem`,
-          "--kx-space-4": `${1 * effectiveSpace}rem`,
-          "--kx-space-5": `${1.25 * effectiveSpace}rem`,
-          "--kx-space-6": `${1.5 * effectiveSpace}rem`,
-          "--kx-space-8": `${2 * effectiveSpace}rem`,
-          "--kx-space-10": `${2.5 * effectiveSpace}rem`,
-          "--kx-space-12": `${3 * effectiveSpace}rem`,
-        }
-      : {}),
-    "--kx-btn-radius": components?.Button?.radius,
-    "--kx-btn-font-weight": components?.Button?.fontWeight,
-  };
+  const mergedStyle = useMemo(() => {
+    const effectiveSpace = scale ?? spacing;
+    const cssVars: Record<string, string | undefined> = {
+      "--kx-primary": colors?.primary,
+      "--kx-success": colors?.success,
+      "--kx-warning": colors?.warning,
+      "--kx-danger": colors?.danger,
+      "--kx-info": colors?.info,
+      "--kx-radius-sm": radius?.sm,
+      "--kx-radius-md": radius?.md,
+      "--kx-radius-lg": radius?.lg,
+      "--kx-font-sans": fontFamily,
+      "--kx-scale": scale !== undefined ? String(scale) : undefined,
+      "--kx-text-xs": fontSize?.xs ?? (scale !== undefined ? `${0.75 * scale}rem` : undefined),
+      "--kx-text-sm": fontSize?.sm ?? (scale !== undefined ? `${0.875 * scale}rem` : undefined),
+      "--kx-text-md": fontSize?.md ?? (scale !== undefined ? `${1 * scale}rem` : undefined),
+      "--kx-text-lg": fontSize?.lg ?? (scale !== undefined ? `${1.125 * scale}rem` : undefined),
+      ...(effectiveSpace !== undefined
+        ? {
+            "--kx-space-1": `${0.25 * effectiveSpace}rem`,
+            "--kx-space-2": `${0.5 * effectiveSpace}rem`,
+            "--kx-space-3": `${0.75 * effectiveSpace}rem`,
+            "--kx-space-4": `${1 * effectiveSpace}rem`,
+            "--kx-space-5": `${1.25 * effectiveSpace}rem`,
+            "--kx-space-6": `${1.5 * effectiveSpace}rem`,
+            "--kx-space-8": `${2 * effectiveSpace}rem`,
+            "--kx-space-10": `${2.5 * effectiveSpace}rem`,
+            "--kx-space-12": `${3 * effectiveSpace}rem`,
+          }
+        : {}),
+      "--kx-btn-radius": components?.Button?.radius,
+      "--kx-btn-font-weight": components?.Button?.fontWeight,
+    };
 
-  const definedVars = Object.fromEntries(
-    Object.entries(cssVars).filter(([, value]) => value !== undefined),
-  );
+    const definedVars = omitUndefined(cssVars);
+    return { ...definedVars, ...style } as CSSProperties;
+  }, [colors, radius, fontFamily, fontSize, spacing, scale, components, style]);
 
   const contextValue = useMemo(() => ({ theme, components }), [theme, components]);
 
   return (
     <ThemeContext.Provider value={contextValue}>
-      <div
-        data-theme={theme}
-        className={className}
-        style={{ ...definedVars, ...style } as CSSProperties}
-      >
+      <div data-theme={theme} className={className} style={mergedStyle}>
         {children}
       </div>
     </ThemeContext.Provider>

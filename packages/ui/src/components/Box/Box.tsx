@@ -2,17 +2,13 @@ import clsx from "clsx";
 import { cloneElement, isValidElement } from "react";
 import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "react";
 import { useComponentProps } from "../ThemeProvider";
+import type { ResponsiveValue } from "../../types/common";
+import { isResponsive, omitUndefined } from "../../utils/style";
 import styles from "./Box.module.css";
 
 export type BoxSpace = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | "auto";
-export interface BoxResponsiveSpace {
-  xs?: BoxSpace;
-  sm?: BoxSpace;
-  md?: BoxSpace;
-  lg?: BoxSpace;
-  xl?: BoxSpace;
-}
-export type BoxSpaceProp = BoxSpace | BoxResponsiveSpace;
+export type BoxResponsiveSpace = Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", BoxSpace>>;
+export type BoxSpaceProp = ResponsiveValue<BoxSpace>;
 export type BoxBg = "body" | "surface" | "surface-alt" | "primary" | "primary-alt" | "transparent";
 export type BoxColor = "text" | "muted" | "primary" | "success" | "warning" | "danger" | "info";
 export type BoxRadius = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
@@ -58,19 +54,19 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   as?: T;
   asChild?: boolean;
   p?: BoxSpaceProp;
-  px?: BoxSpace;
-  py?: BoxSpace;
-  pt?: BoxSpace;
-  pr?: BoxSpace;
-  pb?: BoxSpace;
-  pl?: BoxSpace;
+  px?: BoxSpaceProp;
+  py?: BoxSpaceProp;
+  pt?: BoxSpaceProp;
+  pr?: BoxSpaceProp;
+  pb?: BoxSpaceProp;
+  pl?: BoxSpaceProp;
   m?: BoxSpaceProp;
-  mx?: BoxSpace;
-  my?: BoxSpace;
-  mt?: BoxSpace;
-  mr?: BoxSpace;
-  mb?: BoxSpace;
-  ml?: BoxSpace;
+  mx?: BoxSpaceProp;
+  my?: BoxSpaceProp;
+  mt?: BoxSpaceProp;
+  mr?: BoxSpaceProp;
+  mb?: BoxSpaceProp;
+  ml?: BoxSpaceProp;
   bg?: BoxBg;
   color?: BoxColor;
   radius?: BoxRadius;
@@ -109,15 +105,30 @@ function resolveSpace(value?: BoxSpace): string | undefined {
   return `var(--kx-space-${value})`;
 }
 
-function isResponsiveSpace(value?: BoxSpaceProp): value is BoxResponsiveSpace {
-  return typeof value === "object" && value !== null;
-}
+const SPACE_KEYS = [
+  "p",
+  "px",
+  "py",
+  "pt",
+  "pr",
+  "pb",
+  "pl",
+  "m",
+  "mx",
+  "my",
+  "mt",
+  "mr",
+  "mb",
+  "ml",
+] as const;
+
+type BoxSpaceKey = (typeof SPACE_KEYS)[number];
 
 function getResponsiveVars(
-  prefix: "p" | "m",
+  prefix: BoxSpaceKey,
   value?: BoxSpaceProp,
 ): Record<string, string | undefined> {
-  if (!isResponsiveSpace(value)) return {};
+  if (!isResponsive(value)) return {};
   return {
     [`--kx-${prefix}-xs`]: resolveSpace(value.xs),
     [`--kx-${prefix}-sm`]: resolveSpace(value.sm),
@@ -178,6 +189,22 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
 
   const Component = (as ?? "div") as ElementType;
 
+  const spaceEntries = { p, px, py, pt, pr, pb, pl, m, mx, my, mt, mr, mb, ml };
+  const spaceClasses: string[] = [];
+  let respVars: Record<string, string | undefined> | undefined;
+
+  for (const key of SPACE_KEYS) {
+    const val = spaceEntries[key];
+    if (val === undefined) continue;
+    if (isResponsive(val)) {
+      spaceClasses.push(styles[`${key}-responsive`]);
+      respVars ??= {};
+      Object.assign(respVars, getResponsiveVars(key, val));
+    } else {
+      spaceClasses.push(styles[`${key}-${val}`]);
+    }
+  }
+
   const classes = clsx(
     bg && styles[`bg-${bg}`],
     color && styles[`color-${color}`],
@@ -204,37 +231,13 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     maxW !== undefined && styles[`maxW-${maxW}`],
     minH !== undefined && styles[`minH-${minH}`],
     maxH !== undefined && styles[`maxH-${maxH}`],
-    !isResponsiveSpace(p) && p !== undefined && styles[`p-${p}`],
-    px !== undefined && styles[`px-${px}`],
-    py !== undefined && styles[`py-${py}`],
-    pt !== undefined && styles[`pt-${pt}`],
-    pr !== undefined && styles[`pr-${pr}`],
-    pb !== undefined && styles[`pb-${pb}`],
-    pl !== undefined && styles[`pl-${pl}`],
-    !isResponsiveSpace(m) && m !== undefined && styles[`m-${m}`],
-    mx !== undefined && styles[`mx-${mx}`],
-    my !== undefined && styles[`my-${my}`],
-    mt !== undefined && styles[`mt-${mt}`],
-    mr !== undefined && styles[`mr-${mr}`],
-    mb !== undefined && styles[`mb-${mb}`],
-    ml !== undefined && styles[`ml-${ml}`],
-    isResponsiveSpace(p) && styles["p-responsive"],
-    isResponsiveSpace(m) && styles["m-responsive"],
+    spaceClasses,
     className,
   );
 
-  const rawStyle: Record<string, string | number | undefined> = {
-    ...getResponsiveVars("p", p),
-    ...getResponsiveVars("m", m),
-  };
-
-  const computedStyle: CSSProperties | undefined =
-    Object.keys(rawStyle).length > 0 || style
-      ? {
-          ...Object.fromEntries(Object.entries(rawStyle).filter(([, v]) => v !== undefined)),
-          ...style,
-        }
-      : undefined;
+  const computedStyle: CSSProperties | undefined = respVars
+    ? { ...omitUndefined(respVars), ...style }
+    : style;
 
   if (asChild && isValidElement<{ className?: string; style?: CSSProperties }>(children)) {
     const mergedClass = clsx(classes, children.props.className);

@@ -1243,3 +1243,76 @@
 .maxH-2xl {
   max-height: 1440px;
 }
+
+.px-responsive { padding-inline: var(--kx-px-xs, 0px); }
+.py-responsive { padding-block: var(--kx-py-xs, 0px); }
+.pt-responsive { padding-top: var(--kx-pt-xs, 0px); }
+.pr-responsive { padding-right: var(--kx-pr-xs, 0px); }
+.pb-responsive { padding-bottom: var(--kx-pb-xs, 0px); }
+.pl-responsive { padding-left: var(--kx-pl-xs, 0px); }
+.mx-responsive { margin-inline: var(--kx-mx-xs, 0px); }
+.my-responsive { margin-block: var(--kx-my-xs, 0px); }
+.mt-responsive { margin-top: var(--kx-mt-xs, 0px); }
+.mr-responsive { margin-right: var(--kx-mr-xs, 0px); }
+.mb-responsive { margin-bottom: var(--kx-mb-xs, 0px); }
+.ml-responsive { margin-left: var(--kx-ml-xs, 0px); }
+
+@media (min-width: 576px) {
+  .px-responsive { padding-inline: var(--kx-px-sm, var(--kx-px-xs, 0px)); }
+  .py-responsive { padding-block: var(--kx-py-sm, var(--kx-py-xs, 0px)); }
+  .pt-responsive { padding-top: var(--kx-pt-sm, var(--kx-pt-xs, 0px)); }
+  .pr-responsive { padding-right: var(--kx-pr-sm, var(--kx-pr-xs, 0px)); }
+  .pb-responsive { padding-bottom: var(--kx-pb-sm, var(--kx-pb-xs, 0px)); }
+  .pl-responsive { padding-left: var(--kx-pl-sm, var(--kx-pl-xs, 0px)); }
+  .mx-responsive { margin-inline: var(--kx-mx-sm, var(--kx-mx-xs, 0px)); }
+  .my-responsive { margin-block: var(--kx-my-sm, var(--kx-my-xs, 0px)); }
+  .mt-responsive { margin-top: var(--kx-mt-sm, var(--kx-mt-xs, 0px)); }
+  .mr-responsive { margin-right: var(--kx-mr-sm, var(--kx-mr-xs, 0px)); }
+  .mb-responsive { margin-bottom: var(--kx-mb-sm, var(--kx-mb-xs, 0px)); }
+  .ml-responsive { margin-left: var(--kx-ml-sm, var(--kx-ml-xs, 0px)); }
+}
+
+@media (min-width: 768px) {
+  .px-responsive { padding-inline: var(--kx-px-md, var(--kx-px-sm, var(--kx-px-xs, 0px))); }
+  .py-responsive { padding-block: var(--kx-py-md, var(--kx-py-sm, var(--kx-py-xs, 0px))); }
+  .pt-responsive { padding-top: var(--kx-pt-md, var(--kx-pt-sm, var(--kx-pt-xs, 0px))); }
+  .pr-responsive { padding-right: var(--kx-pr-md, var(--kx-pr-sm, var(--kx-pr-xs, 0px))); }
+  .pb-responsive { padding-bottom: var(--kx-pb-md, var(--kx-pb-sm, var(--kx-pb-xs, 0px))); }
+  .pl-responsive { padding-left: var(--kx-pl-md, var(--kx-pl-sm, var(--kx-pl-xs, 0px))); }
+  .mx-responsive { margin-inline: var(--kx-mx-md, var(--kx-mx-sm, var(--kx-mx-xs, 0px))); }
+  .my-responsive { margin-block: var(--kx-my-md, var(--kx-my-sm, var(--kx-my-xs, 0px))); }
+  .mt-responsive { margin-top: var(--kx-mt-md, var(--kx-mt-sm, var(--kx-mt-xs, 0px))); }
+  .mr-responsive { margin-right: var(--kx-mr-md, var(--kx-mr-sm, var(--kx-mr-xs, 0px))); }
+  .mb-responsive { margin-bottom: var(--kx-mb-md, var(--kx-mb-sm, var(--kx-mb-xs, 0px))); }
+  .ml-responsive { margin-left: var(--kx-ml-md, var(--kx-ml-sm, var(--kx-ml-xs, 0px))); }
+}
+
+@media (min-width: 1024px) {
+  .px-responsive { padding-inline: var(--kx-px-lg, var(--kx-px-md, var(--kx-px-sm, var(--kx-px-xs, 0px)))); }
+  .py-responsive { padding-block: var(--kx-py-lg, var(--kx-py-md, var(--kx-py-sm, var(--kx-py-xs, 0px)))); }
+  .pt-responsive { padding-top: var(--kx-pt-lg, var(--kx-pt-md, var(--kx-pt-sm, var(--kx-pt-xs, 0px)))); }
+  .pr-responsive { padding-right: var(--kx-pr-lg, var(--kx-pr-md, var(--kx-pr-sm, var(--kx-pr-xs, 0px)))); }
+  .pb-responsive { padding-bottom: var(--kx-pb-lg, var(--kx-pb-md, var(--kx-pb-sm, var(--kx-pb-xs, 0px)))); }
+  .pl-responsive { padding-left: var(--kx-pl-lg, var(--kx-pl-md, var(--kx-pl-sm, var(--kx-pl-xs, 0px)))); }
+  .mx-responsive { margin-inline: var(--kx-mx-lg, var(--kx-mx-md, var(--kx-mx-sm, var(--kx-mx-xs, 0px)))); }
+  .my-responsive { margin-block: var(--kx-my-lg, var(--kx-my-md, var(--kx-my-sm, var(--kx-my-xs, 0px)))); }
+  .mt-responsive { margin-top: var(--kx-mt-lg, var(--kx-mt-md, var(--kx-mt-sm, var(--kx-mt-xs, 0px)))); }
+  .mr-responsive { margin-right: var(--kx-mr-lg, var(--kx-mr-md, var(--kx-mr-sm, var(--kx-mr-xs, 0px)))); }
+  .mb-responsive { margin-bottom: var(--kx-mb-lg, var(--kx-mb-md, var(--kx-mb-sm, var(--kx-mb-xs, 0px)))); }
+  .ml-responsive { margin-left: var(--kx-ml-lg, var(--kx-ml-md, var(--kx-ml-sm, var(--kx-ml-xs, 0px)))); }
+}
+
+@media (min-width: 1280px) {
+  .px-responsive { padding-inline: var(--kx-px-xl, var(--kx-px-lg, var(--kx-px-md, var(--kx-px-sm, var(--kx-px-xs, 0px))))); }
+  .py-responsive { padding-block: var(--kx-py-xl, var(--kx-py-lg, var(--kx-py-md, var(--kx-py-sm, var(--kx-py-xs, 0px))))); }
+  .pt-responsive { padding-top: var(--kx-pt-xl, var(--kx-pt-lg, var(--kx-pt-md, var(--kx-pt-sm, var(--kx-pt-xs, 0px))))); }
+  .pr-responsive { padding-right: var(--kx-pr-xl, var(--kx-pr-lg, var(--kx-pr-md, var(--kx-pr-sm, var(--kx-pr-xs, 0px))))); }
+  .pb-responsive { padding-bottom: var(--kx-pb-xl, var(--kx-pb-lg, var(--kx-pb-md, var(--kx-pb-sm, var(--kx-pb-xs, 0px))))); }
+  .pl-responsive { padding-left: var(--kx-pl-xl, var(--kx-pl-lg, var(--kx-pl-md, var(--kx-pl-sm, var(--kx-pl-xs, 0px))))); }
+  .mx-responsive { margin-inline: var(--kx-mx-xl, var(--kx-mx-lg, var(--kx-mx-md, var(--kx-mx-sm, var(--kx-mx-xs, 0px))))); }
+  .my-responsive { margin-block: var(--kx-my-xl, var(--kx-my-lg, var(--kx-my-md, var(--kx-my-sm, var(--kx-my-xs, 0px))))); }
+  .mt-responsive { margin-top: var(--kx-mt-xl, var(--kx-mt-lg, var(--kx-mt-md, var(--kx-mt-sm, var(--kx-mt-xs, 0px))))); }
+  .mr-responsive { margin-right: var(--kx-mr-xl, var(--kx-mr-lg, var(--kx-mr-md, var(--kx-mr-sm, var(--kx-mr-xs, 0px))))); }
+  .mb-responsive { margin-bottom: var(--kx-mb-xl, var(--kx-mb-lg, var(--kx-mb-md, var(--kx-mb-sm, var(--kx-mb-xs, 0px))))); }
+  .ml-responsive { margin-left: var(--kx-ml-xl, var(--kx-ml-lg, var(--kx-ml-md, var(--kx-ml-sm, var(--kx-ml-xs, 0px))))); }
+}
