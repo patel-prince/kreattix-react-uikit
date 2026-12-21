@@ -1,7 +1,12 @@
 export { Table } from "./Table";
 export type {
   TableAlign,
+  TableBg,
+  TableCaptionProps,
   TableCellProps,
+  TableElevation,
+  TableEmptyProps,
+  TableHeaderProps,
   TableHeadProps,
   TableOwnProps,
   TableProps,
@@ -9,5 +14,7 @@ export type {
   TableRowProps,
   TableSize,
   TableSortDirection,
+  TableStickySide,
   TableVariant,
+  TableVerticalAlign,
 } from "./Table";

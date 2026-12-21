@@ -303,6 +303,7 @@
      ========================================================= */
   --kx-bg: #ffffff;
   --kx-surface: var(--kx-slate-50);
+  --kx-surface-alt: var(--kx-slate-100);
   --kx-surface-hover: var(--kx-slate-100);
   --kx-text: var(--kx-slate-900);
   --kx-text-muted: var(--kx-slate-500);
@@ -372,6 +373,7 @@
 [data-theme="dark"] {
   --kx-bg: var(--kx-slate-950);
   --kx-surface: var(--kx-slate-900);
+  --kx-surface-alt: var(--kx-slate-800);
   --kx-surface-hover: var(--kx-slate-800);
   --kx-text: var(--kx-slate-50);
   --kx-text-muted: var(--kx-slate-400);
