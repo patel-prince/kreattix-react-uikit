@@ -1,0 +1,25 @@
+/* Native form controls in the docs follow the active theme tokens. */
+select,
+input {
+  color-scheme: light;
+}
+
+[data-theme="dark"] select,
+[data-theme="dark"] input {
+  color-scheme: dark;
+}
+
+select {
+  background-color: var(--kx-surface);
+  color: var(--kx-text);
+  border-color: var(--kx-border);
+}
+
+select option {
+  background-color: var(--kx-surface);
+  color: var(--kx-text);
+}
+
+input {
+  accent-color: var(--kx-primary);
+}

@@ -1,6 +1,6 @@
 import { Select as BaseSelect } from "@base-ui/react/select";
 import clsx from "clsx";
-import { useComponentProps } from "../ThemeProvider";
+import { useComponentProps, usePortalContainer } from "../ThemeProvider";
 import styles from "./Select.module.css";
 
 export type SelectVariant = "outline" | "filled" | "ghost";
@@ -67,6 +67,7 @@ export function Select(rawProps: SelectProps) {
     disabled: false,
     fullWidth: false,
   });
+  const portalContainer = usePortalContainer();
 
   const triggerClasses = clsx(
     styles.trigger,
@@ -116,7 +117,7 @@ export function Select(rawProps: SelectProps) {
         </BaseSelect.Icon>
       </BaseSelect.Trigger>
 
-      <BaseSelect.Portal>
+      <BaseSelect.Portal container={portalContainer ?? undefined}>
         <BaseSelect.Positioner className={styles.positioner} sideOffset={4}>
           <BaseSelect.Popup className={clsx(styles.popup, classNames?.popup)}>
             {options.map((opt) => (

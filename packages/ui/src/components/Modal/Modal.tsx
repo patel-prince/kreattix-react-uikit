@@ -1,9 +1,16 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import type { DialogRootChangeEventDetails } from "@base-ui/react/dialog";
 import clsx from "clsx";
-import { isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
+import {
+  isValidElement,
+  type ComponentProps,
+  type ComponentPropsWithRef,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import type { Radius } from "../../types/common";
 import { IconButton } from "../IconButton";
-import { useComponentProps } from "../ThemeProvider";
+import { useComponentProps, usePortalContainer } from "../ThemeProvider";
 import styles from "./Modal.module.css";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "full";
@@ -12,7 +19,7 @@ export type ModalRadius = Radius;
 export interface ModalOwnProps {
   open?: boolean;
   defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean, eventDetails: DialogRootChangeEventDetails) => void;
   onOpen?: () => void;
   onClose?: () => void;
   title?: ReactNode;
@@ -29,7 +36,8 @@ export interface ModalOwnProps {
   children?: ReactNode;
 }
 
-export type ModalProps = ModalOwnProps;
+export type ModalProps = ModalOwnProps &
+  Omit<ComponentPropsWithRef<typeof BaseDialog.Root>, keyof ModalOwnProps | "disablePointerDismissal">;
 
 function ModalHeader({ className, children, ...props }: ComponentProps<"div">) {
   return (
@@ -74,6 +82,7 @@ function ModalRoot(rawProps: ModalProps) {
     divided,
     className,
     children,
+    ...props
   } = useComponentProps("Modal", rawProps, {
     size: "md",
     radius: "lg",
@@ -82,9 +91,11 @@ function ModalRoot(rawProps: ModalProps) {
     closeOnBackdropClick: true,
     divided: true,
   });
+  const portalContainer = usePortalContainer();
 
-  const handleOpenChange = (nextOpen: boolean) => {
-    onOpenChange?.(nextOpen);
+  const handleOpenChange = (nextOpen: boolean, eventDetails: DialogRootChangeEventDetails) => {
+    onOpenChange?.(nextOpen, eventDetails);
+    if (eventDetails.isCanceled) return;
     if (nextOpen) onOpen?.();
     else onClose?.();
   };
@@ -95,8 +106,9 @@ function ModalRoot(rawProps: ModalProps) {
       defaultOpen={defaultOpen}
       onOpenChange={handleOpenChange}
       disablePointerDismissal={!closeOnBackdropClick}
+      {...props}
     >
-      <BaseDialog.Portal>
+      <BaseDialog.Portal container={portalContainer ?? undefined}>
         <BaseDialog.Backdrop className={styles.backdrop} />
         <BaseDialog.Popup
           className={clsx(

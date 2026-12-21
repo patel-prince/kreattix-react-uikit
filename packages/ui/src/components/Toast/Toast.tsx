@@ -2,6 +2,7 @@ import { Toast as BaseToast } from "@base-ui/react/toast";
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import type { Radius } from "../../types/common";
+import { usePortalContainer } from "../ThemeProvider";
 import styles from "./Toast.module.css";
 
 export type ToastPosition =
@@ -47,9 +48,10 @@ function ToastList({
   closable: boolean;
 }) {
   const { toasts } = BaseToast.useToastManager();
+  const portalContainer = usePortalContainer();
 
   return (
-    <BaseToast.Portal>
+    <BaseToast.Portal container={portalContainer ?? undefined}>
       <BaseToast.Viewport
         className={clsx(styles.viewport, styles[`position-${position}`], styles[`radius-${radius}`])}
       >

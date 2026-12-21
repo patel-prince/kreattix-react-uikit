@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { omitUndefined } from "../../utils/style";
 import type { AccordionOwnProps } from "../Accordion";
@@ -200,8 +200,27 @@ const ThemeContext = createContext<ThemeContextValue>({
   theme: "light",
 });
 
+// Portals render in a body-level host that copies the provider theme.
+// A body child keeps portals out of app stacking and clipping contexts,
+// and each provider still gets its own theme.
+const PortalContainerContext = createContext<HTMLElement | null>(null);
+
 export function useTheme(): ThemeContextValue {
   return useContext(ThemeContext);
+}
+
+export function usePortalContainer(): HTMLElement | null {
+  return useContext(PortalContainerContext);
+}
+
+function syncPortalHost(host: HTMLElement, theme: ThemeMode, style: CSSProperties) {
+  host.setAttribute("data-theme", theme);
+  host.removeAttribute("style");
+  for (const [key, value] of Object.entries(style)) {
+    if (key.startsWith("--") && value !== undefined) {
+      host.style.setProperty(key, String(value));
+    }
+  }
 }
 
 export function useComponentProps<
@@ -244,7 +263,7 @@ export function ThemeProvider({
   className,
   style,
 }: ThemeProviderProps) {
-  const mergedStyle = useMemo(() => {
+  const themeVars = useMemo(() => {
     const effectiveSpace = scale ?? spacing;
     const cssVars: Record<string, string | undefined> = {
       "--kx-primary": colors?.primary,
@@ -278,17 +297,41 @@ export function ThemeProvider({
       "--kx-btn-font-weight": components?.Button?.fontWeight,
     };
 
-    const definedVars = omitUndefined(cssVars);
-    return { ...definedVars, ...style } as CSSProperties;
-  }, [colors, radius, fontFamily, fontSize, spacing, scale, components, style]);
+    return omitUndefined(cssVars) as CSSProperties;
+  }, [colors, radius, fontFamily, fontSize, spacing, scale, components]);
 
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+  const portalHostRef = useRef<HTMLDivElement | null>(null);
+  const mergedStyle = useMemo(() => ({ ...themeVars, ...style }), [themeVars, style]);
   const contextValue = useMemo(() => ({ theme, components }), [theme, components]);
+
+  useEffect(() => {
+    let host = portalHostRef.current;
+    if (!host) {
+      host = document.createElement("div");
+      host.setAttribute("data-kx-portal-host", "");
+      portalHostRef.current = host;
+      document.body.appendChild(host);
+      setPortalContainer(host);
+    }
+    syncPortalHost(host, theme, mergedStyle);
+  }, [theme, mergedStyle]);
+
+  useEffect(
+    () => () => {
+      portalHostRef.current?.remove();
+      portalHostRef.current = null;
+    },
+    [],
+  );
 
   return (
     <ThemeContext.Provider value={contextValue}>
-      <div data-theme={theme} className={className} style={mergedStyle}>
-        {children}
-      </div>
+      <PortalContainerContext.Provider value={portalContainer}>
+        <div data-theme={theme} className={className} style={mergedStyle}>
+          {children}
+        </div>
+      </PortalContainerContext.Provider>
     </ThemeContext.Provider>
   );
 }

@@ -2,7 +2,7 @@ import { Menu as BaseMenu } from "@base-ui/react/menu";
 import clsx from "clsx";
 import type { ReactElement, ReactNode } from "react";
 import type { Radius } from "../../types/common";
-import { useComponentProps } from "../ThemeProvider";
+import { useComponentProps, usePortalContainer } from "../ThemeProvider";
 import styles from "./Menu.module.css";
 
 export type MenuSide = "top" | "bottom" | "left" | "right";
@@ -52,9 +52,10 @@ function MenuContent(rawProps: MenuContentProps) {
       radius: "md",
     },
   );
+  const portalContainer = usePortalContainer();
 
   return (
-    <BaseMenu.Portal>
+    <BaseMenu.Portal container={portalContainer ?? undefined}>
       <BaseMenu.Positioner side={side} align={align} sideOffset={sideOffset}>
         <BaseMenu.Popup className={clsx(styles.popup, styles[`radius-${radius}`], className)}>
           {children}

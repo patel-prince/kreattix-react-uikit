@@ -100,6 +100,10 @@
 }
 
 .closeBtn:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--kx-alert-color);
   outline-offset: 2px;
+}
+
+.variant-solid .closeBtn:focus-visible {
+  outline-color: currentColor;
 }

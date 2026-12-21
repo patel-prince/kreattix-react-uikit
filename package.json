@@ -6,9 +6,16 @@
     "dev": "turbo run dev",
     "test": "turbo run test",
     "lint": "oxlint . && turbo run lint",
-    "format": "oxfmt --write ."
+    "format": "oxfmt --write .",
+    "test:e2e": "playwright test e2e/accordion.spec.ts",
+    "test:visual": "playwright test e2e/accordion.visual.spec.ts",
+    "changeset": "changeset",
+    "version-packages": "changeset version"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@playwright/test": "^1.66.1",
+    "axe-core": "^4.14.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "turbo": "^2.3.3",

@@ -2,7 +2,7 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import clsx from "clsx";
 import { isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { IconButton } from "../IconButton";
-import { useComponentProps } from "../ThemeProvider";
+import { useComponentProps, usePortalContainer } from "../ThemeProvider";
 import styles from "./Drawer.module.css";
 
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
@@ -78,6 +78,7 @@ function DrawerRoot(rawProps: DrawerProps) {
     closeOnBackdropClick: true,
     divided: true,
   });
+  const portalContainer = usePortalContainer();
 
   const handleOpenChange = (nextOpen: boolean) => {
     onOpenChange?.(nextOpen);
@@ -92,7 +93,7 @@ function DrawerRoot(rawProps: DrawerProps) {
       onOpenChange={handleOpenChange}
       disablePointerDismissal={!closeOnBackdropClick}
     >
-      <BaseDialog.Portal>
+      <BaseDialog.Portal container={portalContainer ?? undefined}>
         <BaseDialog.Backdrop className={styles.backdrop} />
         <BaseDialog.Popup
           className={clsx(

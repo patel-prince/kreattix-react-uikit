@@ -2,7 +2,7 @@ import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import clsx from "clsx";
 import type { ReactElement, ReactNode } from "react";
 import type { Radius } from "../../types/common";
-import { useComponentProps } from "../ThemeProvider";
+import { useComponentProps, usePortalContainer } from "../ThemeProvider";
 import styles from "./Tooltip.module.css";
 
 export type TooltipSide = "top" | "bottom" | "left" | "right";
@@ -55,6 +55,7 @@ export function Tooltip(rawProps: TooltipProps) {
     radius: "md",
     color: "dark",
   });
+  const portalContainer = usePortalContainer();
 
   if (disabled || content === undefined || content === null || content === "") {
     return children;
@@ -68,7 +69,7 @@ export function Tooltip(rawProps: TooltipProps) {
         onOpenChange={(nextOpen) => onOpenChange?.(nextOpen)}
       >
         <BaseTooltip.Trigger render={children} />
-        <BaseTooltip.Portal>
+        <BaseTooltip.Portal container={portalContainer ?? undefined}>
           <BaseTooltip.Positioner side={side} align={align} sideOffset={sideOffset}>
             <BaseTooltip.Popup
               className={clsx(

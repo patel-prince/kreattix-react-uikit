@@ -93,32 +93,6 @@
   color: var(--kx-text-muted);
 }
 
-.closeBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px;
-  border: none;
-  background: transparent;
-  color: var(--kx-text-muted);
-  cursor: pointer;
-  border-radius: var(--kx-radius-sm);
-  flex-shrink: 0;
-  transition:
-    color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
-    background-color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
-}
-
-.closeBtn:hover {
-  color: var(--kx-text);
-  background-color: var(--kx-surface);
-}
-
-.closeBtn:focus-visible {
-  outline: 2px solid var(--kx-primary);
-  outline-offset: 2px;
-}
-
 .body {
   padding: var(--kx-space-4) var(--kx-space-5);
   overflow-y: auto;

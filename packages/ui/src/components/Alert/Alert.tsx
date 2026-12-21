@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentPropsWithRef, MouseEvent, ReactNode } from "react";
 import type { Radius } from "../../types/common";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Alert.module.css";
@@ -15,11 +15,12 @@ export interface AlertOwnProps {
   title?: ReactNode;
   icon?: ReactNode | false;
   closable?: boolean;
-  onClose?: () => void;
+  onClose?: (event: MouseEvent<HTMLButtonElement>) => void;
   action?: ReactNode;
 }
 
-export type AlertProps = AlertOwnProps & Omit<ComponentProps<"div">, keyof AlertOwnProps | "title">;
+export type AlertProps = AlertOwnProps &
+  Omit<ComponentPropsWithRef<"div">, keyof AlertOwnProps | "title">;
 
 function DefaultIcon({ color }: { color: AlertColor }) {
   if (color === "success") {

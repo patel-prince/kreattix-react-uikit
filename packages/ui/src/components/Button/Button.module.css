@@ -140,7 +140,7 @@
 }
 .outline-neutral,
 .ghost-neutral {
-  --kx-btn-focus: var(--kx-slate-600);
+  --kx-btn-focus: var(--kx-text-muted);
 }
 
 .outline-primary {

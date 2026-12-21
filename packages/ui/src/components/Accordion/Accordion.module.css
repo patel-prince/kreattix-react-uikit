@@ -13,6 +13,13 @@
 .color-info { --kx-accordion-color: var(--kx-info); }
 .color-neutral { --kx-accordion-color: var(--kx-text); }
 
+/* Use lighter tones on dark surfaces so colored text keeps enough contrast. */
+:global([data-theme="dark"]) .color-primary { --kx-accordion-color: var(--kx-indigo-400); }
+:global([data-theme="dark"]) .color-success { --kx-accordion-color: var(--kx-green-400); }
+:global([data-theme="dark"]) .color-warning { --kx-accordion-color: var(--kx-amber-400); }
+:global([data-theme="dark"]) .color-danger { --kx-accordion-color: var(--kx-red-400); }
+:global([data-theme="dark"]) .color-info { --kx-accordion-color: var(--kx-sky-400); }
+
 .radius-none { --kx-accordion-radius: var(--kx-radius-none); }
 .radius-sm { --kx-accordion-radius: var(--kx-radius-sm); }
 .radius-md { --kx-accordion-radius: var(--kx-radius-md); }
@@ -46,13 +53,35 @@
   border: 1px solid var(--kx-border);
 }
 
-.variant-default.separated .item {
+.variant-default.separated .item:not(:last-child) {
   border-bottom: 1px solid var(--kx-border);
 }
 
 .variant-ghost .item {
   border-radius: var(--kx-accordion-radius);
   overflow: hidden;
+}
+
+/* Horizontal orientation */
+.root[data-orientation="horizontal"] {
+  flex-direction: row;
+}
+
+.root[data-orientation="horizontal"] .item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.root[data-orientation="horizontal"]:not(.separated) .item:not(:last-child) {
+  border-bottom: none;
+  border-right: 1px solid var(--kx-border);
+}
+
+.variant-default[data-orientation="horizontal"].separated .item:not(:last-child) {
+  border-bottom: none;
+  border-right: 1px solid var(--kx-border);
 }
 
 .header {
@@ -92,7 +121,7 @@
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--kx-primary);
+  outline: 2px solid var(--kx-accordion-color);
   outline-offset: -2px;
 }
 
@@ -126,10 +155,6 @@
 .panel[data-ending-style] {
   height: 0;
   opacity: 0;
-}
-
-.panelInner {
-  padding-top: 0;
 }
 
 .filled .item {
@@ -166,4 +191,12 @@
 .size-lg .panelInner {
   padding: 0 20px 16px;
   font-size: calc(0.9375rem * var(--kx-scale, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .chevron,
+  .panel {
+    transition: none;
+  }
 }

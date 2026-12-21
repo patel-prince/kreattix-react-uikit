@@ -1,6 +1,7 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
+import type { TabsRootChangeEventDetails } from "@base-ui/react/tabs";
 import clsx from "clsx";
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import type { Radius, SemanticColor, Size } from "../../types/common";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Tabs.module.css";
@@ -15,39 +16,44 @@ export type TabsValue = string | number;
 export interface TabsOwnProps {
   value?: TabsValue;
   defaultValue?: TabsValue;
-  onValueChange?: (value: TabsValue) => void;
+  onValueChange?: (value: TabsValue, eventDetails: TabsRootChangeEventDetails) => void;
   variant?: TabsVariant;
   color?: TabsColor;
   size?: TabsSize;
   radius?: TabsRadius;
   orientation?: TabsOrientation;
   fullWidth?: boolean;
-  className?: string;
-  children?: ReactNode;
 }
 
-export type TabsProps = TabsOwnProps;
+export type TabsProps = TabsOwnProps &
+  Omit<ComponentPropsWithRef<typeof BaseTabs.Root>, keyof TabsOwnProps>;
 
-function TabsList({ className, children }: { className?: string; children?: ReactNode }) {
+export type TabsListProps = ComponentPropsWithRef<typeof BaseTabs.List>;
+
+function TabsList({ className, children, ...props }: TabsListProps) {
   return (
-    <BaseTabs.List className={clsx(styles.list, className)}>
+    <BaseTabs.List className={clsx(styles.list, className)} {...props}>
       <BaseTabs.Indicator className={styles.indicator} />
       {children}
     </BaseTabs.List>
   );
 }
 
-export interface TabsTabProps {
+export interface TabsTabProps
+  extends Omit<ComponentPropsWithRef<typeof BaseTabs.Tab>, "value" | "disabled"> {
   value: TabsValue;
   disabled?: boolean;
   icon?: ReactNode;
-  className?: string;
-  children?: ReactNode;
 }
 
-function TabsTab({ value, disabled, icon, className, children }: TabsTabProps) {
+function TabsTab({ value, disabled, icon, className, children, ...props }: TabsTabProps) {
   return (
-    <BaseTabs.Tab value={value} disabled={disabled} className={clsx(styles.tab, className)}>
+    <BaseTabs.Tab
+      value={value}
+      disabled={disabled}
+      className={clsx(styles.tab, className)}
+      {...props}
+    >
       {icon ? (
         <span className={styles.icon} aria-hidden="true">
           {icon}
@@ -58,16 +64,13 @@ function TabsTab({ value, disabled, icon, className, children }: TabsTabProps) {
   );
 }
 
-export interface TabsPanelProps {
+export type TabsPanelProps = Omit<ComponentPropsWithRef<typeof BaseTabs.Panel>, "value"> & {
   value: TabsValue;
-  keepMounted?: boolean;
-  className?: string;
-  children?: ReactNode;
-}
+};
 
-function TabsPanel({ value, keepMounted, className, children }: TabsPanelProps) {
+function TabsPanel({ value, className, children, ...props }: TabsPanelProps) {
   return (
-    <BaseTabs.Panel value={value} keepMounted={keepMounted} className={clsx(styles.panel, className)}>
+    <BaseTabs.Panel value={value} className={clsx(styles.panel, className)} {...props}>
       {children}
     </BaseTabs.Panel>
   );
@@ -86,6 +89,7 @@ function TabsRoot(rawProps: TabsProps) {
     fullWidth,
     className,
     children,
+    ...props
   } = useComponentProps("Tabs", rawProps, {
     variant: "underline",
     size: "md",
@@ -98,7 +102,7 @@ function TabsRoot(rawProps: TabsProps) {
     <BaseTabs.Root
       value={value}
       defaultValue={defaultValue}
-      onValueChange={(next) => onValueChange?.(next as TabsValue)}
+      onValueChange={(next, eventDetails) => onValueChange?.(next as TabsValue, eventDetails)}
       orientation={orientation}
       className={clsx(
         styles.root,
@@ -110,6 +114,7 @@ function TabsRoot(rawProps: TabsProps) {
         fullWidth && styles.fullWidth,
         className,
       )}
+      {...props}
     >
       {children}
     </BaseTabs.Root>

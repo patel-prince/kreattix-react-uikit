@@ -1,6 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import clsx from "clsx";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { useComponentProps, useTheme } from "../ThemeProvider";
 import styles from "./Button.module.css";
 
@@ -10,7 +10,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonIconPosition = "start" | "end";
 
-export interface ButtonProps extends Omit<ComponentProps<typeof BaseButton>, "color"> {
+export interface ButtonProps extends Omit<ComponentPropsWithRef<typeof BaseButton>, "color"> {
   variant?: ButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;

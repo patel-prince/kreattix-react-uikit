@@ -1,6 +1,7 @@
 export { Tabs } from "./Tabs";
 export type {
   TabsColor,
+  TabsListProps,
   TabsOrientation,
   TabsOwnProps,
   TabsPanelProps,
