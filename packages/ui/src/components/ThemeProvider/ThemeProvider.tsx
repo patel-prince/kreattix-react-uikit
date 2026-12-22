@@ -100,6 +100,8 @@ export interface ThemeComponents {
   };
   Avatar?: {
     defaultProps?: Partial<AvatarOwnProps>;
+    /** Fallback icon used when there is no image, name or fallback content. */
+    fallbackIcon?: ReactNode;
   };
   Badge?: {
     defaultProps?: Partial<BadgeOwnProps>;

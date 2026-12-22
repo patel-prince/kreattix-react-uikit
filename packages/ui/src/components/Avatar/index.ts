@@ -1,10 +1,22 @@
 export { Avatar } from "./Avatar";
 export type {
+  AvatarClassNames,
   AvatarColor,
+  AvatarGroupClassNames,
+  AvatarGroupMax,
+  AvatarGroupOwnProps,
+  AvatarGroupPart,
   AvatarGroupProps,
+  AvatarGroupStyles,
   AvatarOwnProps,
+  AvatarPart,
   AvatarProps,
   AvatarRadius,
+  AvatarShape,
   AvatarSize,
+  AvatarSizeInput,
+  AvatarSizeMap,
+  AvatarSizeValue,
   AvatarStatus,
+  AvatarStyles,
 } from "./Avatar";

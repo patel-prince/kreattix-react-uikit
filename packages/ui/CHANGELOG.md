@@ -34,6 +34,22 @@
 - Add docs examples for variants, closable use, action, custom icon and live regions.
 - Add server render, axe, browser and visual tests.
 
+### Avatar
+
+- Add `srcSet`, `sizes`, `crossOrigin`, `referrerPolicy`, `draggable` and `loading` for the image.
+- Add `onError`. It runs on an image load error. Return `false` to keep the image and skip the fallback.
+- Add `icon` and `children` as fallback content. The order is `fallback`, `icon`, `children`, initials, then the default user icon.
+- Add `shape` (`circle` or `square`). An explicit `radius` wins over `shape`.
+- Let `size` take a number of pixels or a responsive object with `xs`, `sm`, `md`, `lg` and `xl` values.
+- Add `classNames` and `styles` for the parts `root`, `image`, `fallback` and `status`.
+- Show the root with `role="img"` and an accessible name while the fallback shows, including after an image error.
+- Let `Avatar.Group` `max` take an object with `count`, `style`, `className` and `render`.
+- Let `Avatar.Group` pass `size`, `radius` and `shape` to child avatars, and add `spacing`, `dir`, `classNames` and `styles`.
+- Give the `Avatar.Group` overflow avatar the group radius, shape, or the `ThemeProvider` default radius.
+- Use logical `inset-inline-end` for the status dot and logical margin for group overlap, so RTL works.
+- Add `components.Avatar.fallbackIcon` in `ThemeProvider`.
+- Add unit, server render and browser tests, plus docs examples.
+
 ### ThemeProvider
 
 - Render portals inside the provider wrapper, so each provider keeps its own theme.

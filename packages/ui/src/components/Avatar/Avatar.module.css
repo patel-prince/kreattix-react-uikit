@@ -1,30 +1,96 @@
 .avatar {
+  --kx-avatar-size: 40px;
+  --kx-avatar-fs: 14px;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  width: var(--kx-avatar-size);
+  height: var(--kx-avatar-size);
+  font-size: var(--kx-avatar-fs);
   font-weight: 600;
   line-height: 1;
   user-select: none;
   overflow: visible;
-  --kx-avatar-color: var(--kx-primary);
-  background-color: color-mix(in srgb, var(--kx-avatar-color) 14%, var(--kx-bg));
-  color: var(--kx-avatar-color);
+  --kx-avatar-base: var(--kx-primary);
+  background-color: color-mix(in srgb, var(--kx-avatar-base) 14%, var(--kx-bg));
+  /* Mix with the theme text color so the label keeps contrast in light and dark mode. */
+  color: color-mix(in oklch, var(--kx-avatar-base) 65%, var(--kx-text));
 }
 
-.color-primary { --kx-avatar-color: var(--kx-primary); }
-.color-success { --kx-avatar-color: var(--kx-success); }
-.color-warning { --kx-avatar-color: var(--kx-warning); }
-.color-danger { --kx-avatar-color: var(--kx-danger); }
-.color-info { --kx-avatar-color: var(--kx-info); }
-.color-neutral { --kx-avatar-color: var(--kx-text-muted); }
+.color-primary { --kx-avatar-base: var(--kx-primary); }
+.color-success { --kx-avatar-base: var(--kx-success); }
+.color-warning { --kx-avatar-base: var(--kx-warning); }
+.color-danger { --kx-avatar-base: var(--kx-danger); }
+.color-info { --kx-avatar-base: var(--kx-info); }
+.color-neutral { --kx-avatar-base: var(--kx-text-muted); }
 
-.size-xs { width: 24px; height: 24px; font-size: 10px; }
-.size-sm { width: 32px; height: 32px; font-size: 12px; }
-.size-md { width: 40px; height: 40px; font-size: 14px; }
-.size-lg { width: 48px; height: 48px; font-size: 16px; }
-.size-xl { width: 64px; height: 64px; font-size: 20px; }
+.size-xs { --kx-avatar-size: 24px; --kx-avatar-fs: 10px; }
+.size-sm { --kx-avatar-size: 32px; --kx-avatar-fs: 12px; }
+.size-md { --kx-avatar-size: 40px; --kx-avatar-fs: 14px; }
+.size-lg { --kx-avatar-size: 48px; --kx-avatar-fs: 16px; }
+.size-xl { --kx-avatar-size: 64px; --kx-avatar-fs: 20px; }
+
+.responsive {
+  --kx-avatar-current-size: var(--kx-avatar-size-xs, var(--kx-avatar-size));
+  --kx-avatar-current-fs: var(--kx-avatar-fs-xs, var(--kx-avatar-fs));
+  width: var(--kx-avatar-current-size);
+  height: var(--kx-avatar-current-size);
+  font-size: var(--kx-avatar-current-fs);
+}
+
+@media (min-width: 576px) {
+  .responsive {
+    --kx-avatar-current-size: var(
+      --kx-avatar-size-sm,
+      var(--kx-avatar-size-xs, var(--kx-avatar-size))
+    );
+    --kx-avatar-current-fs: var(--kx-avatar-fs-sm, var(--kx-avatar-fs-xs, var(--kx-avatar-fs)));
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive {
+    --kx-avatar-current-size: var(
+      --kx-avatar-size-md,
+      var(--kx-avatar-size-sm, var(--kx-avatar-size-xs, var(--kx-avatar-size)))
+    );
+    --kx-avatar-current-fs: var(
+      --kx-avatar-fs-md,
+      var(--kx-avatar-fs-sm, var(--kx-avatar-fs-xs, var(--kx-avatar-fs)))
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive {
+    --kx-avatar-current-size: var(
+      --kx-avatar-size-lg,
+      var(--kx-avatar-size-md, var(--kx-avatar-size-sm, var(--kx-avatar-size-xs, var(--kx-avatar-size))))
+    );
+    --kx-avatar-current-fs: var(
+      --kx-avatar-fs-lg,
+      var(--kx-avatar-fs-md, var(--kx-avatar-fs-sm, var(--kx-avatar-fs-xs, var(--kx-avatar-fs))))
+    );
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive {
+    --kx-avatar-current-size: var(
+      --kx-avatar-size-xl,
+      var(
+        --kx-avatar-size-lg,
+        var(--kx-avatar-size-md, var(--kx-avatar-size-sm, var(--kx-avatar-size-xs, var(--kx-avatar-size))))
+      )
+    );
+    --kx-avatar-current-fs: var(
+      --kx-avatar-fs-xl,
+      var(--kx-avatar-fs-lg, var(--kx-avatar-fs-md, var(--kx-avatar-fs-sm, var(--kx-avatar-fs-xs, var(--kx-avatar-fs)))))
+    );
+  }
+}
 
 .radius-none { border-radius: var(--kx-radius-none); }
 .radius-sm { border-radius: var(--kx-radius-sm); }
@@ -40,10 +106,19 @@
   display: block;
 }
 
+.fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
 .status {
   position: absolute;
   bottom: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 26%;
   height: 26%;
   min-width: 7px;
@@ -64,6 +139,7 @@
 .status-info { background-color: var(--kx-info); }
 
 .group {
+  --kx-avatar-group-spacing: -8px;
   display: inline-flex;
   align-items: center;
 }
@@ -73,7 +149,7 @@
 }
 
 .group > *:not(:first-child) {
-  margin-left: -8px;
+  margin-inline-start: var(--kx-avatar-group-spacing);
 }
 
 .excess {
