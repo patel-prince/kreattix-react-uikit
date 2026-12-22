@@ -357,6 +357,27 @@ export function AlertPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Custom theme colors</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Solid alerts pick black or white text and icon from the final background color. A light
+          custom theme color keeps its contrast.
+        </p>
+        <ThemeProvider colors={{ warning: "#facc15", primary: "#a3e635" }}>
+          <Stack gap={3}>
+            <Alert variant="solid" color="warning" title="Custom warning">
+              This solid alert uses a light custom color.
+            </Alert>
+            <Alert variant="solid" color="primary" title="Custom primary">
+              This solid alert uses a light custom primary color.
+            </Alert>
+          </Stack>
+        </ThemeProvider>
+        <ExampleCode
+          code={`<ThemeProvider colors={{ warning: "#facc15" }}>\n  <Alert variant="solid" color="warning" title="Custom warning">\n    Text stays readable on a light custom color.\n  </Alert>\n</ThemeProvider>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Banner</h2>
         <Stack gap={3}>
           <Alert banner title="Planned maintenance">

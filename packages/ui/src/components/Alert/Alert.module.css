@@ -19,7 +19,7 @@
 
 .variant-solid {
   background-color: color-mix(in oklch, var(--kx-alert-color) 82%, black);
-  color: #ffffff;
+  color: var(--kx-alert-fg, #ffffff);
 }
 
 .variant-solid.color-neutral {
@@ -85,7 +85,7 @@
 }
 
 .variant-solid .icon {
-  color: #ffffff;
+  color: var(--kx-alert-fg, #ffffff);
 }
 
 .variant-solid.color-neutral .icon,

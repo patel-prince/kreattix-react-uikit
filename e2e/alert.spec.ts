@@ -106,6 +106,46 @@ test.describe("Alert in a real browser", () => {
     await expect(page.getByText("The chart loaded fine.")).toBeVisible();
   });
 
+  test("solid alerts pick a readable foreground for light custom theme colors", async ({ page }) => {
+    await openAlertPage(page);
+    const alerts = page
+      .locator("[data-kx-alert]")
+      .filter({ hasText: /light custom (primary )?color/ });
+    await expect(alerts).toHaveCount(2);
+    for (const alert of await alerts.all()) {
+      await expect(alert).toBeVisible();
+      const colors = await alert.evaluate((el) => ({
+        color: getComputedStyle(el).color,
+        iconColor: getComputedStyle(el.querySelector("[aria-hidden='true']") as Element).color,
+      }));
+      expect(colors.color).toBe("rgb(0, 0, 0)");
+      expect(colors.iconColor).toBe("rgb(0, 0, 0)");
+    }
+
+    await loadAxe(page);
+    const violations = await page.evaluate(async () => {
+      const axeGlobal = (window as unknown as { axe: typeof axe }).axe;
+      const elements = Array.from(document.querySelectorAll("[data-kx-alert]")).filter((el) =>
+        el.textContent?.includes("light custom"),
+      );
+      const all: { id: string; impact: string | null; nodes: string[] }[] = [];
+      for (const element of elements) {
+        const results = await axeGlobal.run(element, {
+          runOnly: { type: "rule", values: ["color-contrast"] },
+        });
+        all.push(
+          ...results.violations.map((item) => ({
+            id: item.id,
+            impact: item.impact,
+            nodes: item.nodes.map((node) => node.target.join(" ")),
+          })),
+        );
+      }
+      return all;
+    });
+    expect(violations).toEqual([]);
+  });
+
   test("has no axe accessibility violations", async ({ page }) => {
     await openAlertPage(page);
     await page.getByLabel("closable").check();

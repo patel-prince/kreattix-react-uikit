@@ -194,6 +194,7 @@ export interface ThemeProviderProps {
 
 export interface ThemeContextValue {
   theme: ThemeMode;
+  colors?: ThemeColors;
   components?: ThemeComponents;
 }
 
@@ -304,7 +305,10 @@ export function ThemeProvider({
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
   const portalHostRef = useRef<HTMLDivElement | null>(null);
   const mergedStyle = useMemo(() => ({ ...themeVars, ...style }), [themeVars, style]);
-  const contextValue = useMemo(() => ({ theme, components }), [theme, components]);
+  const contextValue = useMemo(
+    () => ({ theme, colors, components }),
+    [theme, colors, components],
+  );
 
   useEffect(() => {
     let host = portalHostRef.current;

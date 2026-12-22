@@ -21,6 +21,7 @@
 ### Alert
 
 - Add `default` and `primary` colors. `default` uses only a light gray shade in light mode and a dark gray shade in dark mode. `primary` uses the theme primary color.
+- Solid alerts pick black or white text and icon from the final background color, so light custom theme colors keep contrast. `ThemeProvider` now puts `colors` in its context.
 - Add `closeLabel` to set the close button `aria-label`, with `Close alert` as default.
 - Let `closable` take an object with `closeIcon`, `closeLabel`, `disabled`, `onClose` and `afterClose`.
 - Add `afterClose`, which runs when the Alert is removed after a close click or an auto-dismiss.
