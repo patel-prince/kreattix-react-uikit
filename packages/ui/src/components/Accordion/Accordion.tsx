@@ -103,6 +103,7 @@ function AccordionTrigger({
   const handleHeaderClickCapture = (event: MouseEvent<HTMLHeadingElement>) => {
     if (event.detail === 0) return;
     const target = event.target as Element;
+    if (!target.closest("[data-kx-accordion-trigger]")) return;
     if (area === "icon" && target.closest("[data-kx-accordion-icon]")) return;
     event.stopPropagation();
   };

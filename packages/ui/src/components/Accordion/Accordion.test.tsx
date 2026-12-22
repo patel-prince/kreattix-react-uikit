@@ -238,6 +238,52 @@ describe("Accordion", () => {
     expect(screen.getByText("Content A")).toBeVisible();
   });
 
+  it("keeps extra buttons clickable when clickArea is icon or none", () => {
+    const onValueChange = vi.fn();
+    const onAction = vi.fn();
+    const { rerender } = render(
+      <Accordion clickArea="icon" onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger
+            extra={
+              <button type="button" onClick={onAction}>
+                Action
+              </button>
+            }
+          >
+            Section A
+          </Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Action" }), { detail: 1 });
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(onValueChange).not.toHaveBeenCalled();
+
+    rerender(
+      <Accordion clickArea="none" onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger
+            extra={
+              <button type="button" onClick={onAction}>
+                Action
+              </button>
+            }
+          >
+            Section A
+          </Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Action" }), { detail: 1 });
+    expect(onAction).toHaveBeenCalledTimes(2);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
   it("lets a trigger override the root click area and icon position", () => {
     const onValueChange = vi.fn();
     render(
