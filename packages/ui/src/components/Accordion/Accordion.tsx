@@ -434,6 +434,7 @@ function AccordionRoot(rawProps: AccordionProps) {
         separated && styles.separated,
         filled && styles.filled,
         hoverable && styles.hoverable,
+        color && styles.hasColor,
         color && styles[`color-${color}`],
         styles[`size-${size}`],
         styles[`radius-${radius}`],

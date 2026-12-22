@@ -246,7 +246,7 @@ export function useComponentProps<
 
   return {
     ...fallbackDefaults,
-    ...themeDefaults,
+    ...(themeDefaults ? omitUndefined(themeDefaults) : undefined),
     ...definedProps,
   } as unknown as Omit<P, keyof D> & { [Key in keyof D]-?: NonNullable<D[Key]> };
 }

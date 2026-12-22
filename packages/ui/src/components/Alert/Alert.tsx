@@ -205,12 +205,6 @@ function AlertRoot(rawProps: AlertProps) {
 
   useEffect(() => {
     if (!autoDismissMs || closedRef.current || paused) return;
-    if (
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
     const startedAt = Date.now();
     const id = window.setTimeout(() => {
       timerRef.current = null;

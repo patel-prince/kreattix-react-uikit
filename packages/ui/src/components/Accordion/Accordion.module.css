@@ -123,7 +123,7 @@
   background-color: var(--kx-accordion-hover-bg, var(--kx-surface));
 }
 
-.hoverable[class*="color-"] .trigger:hover:not([data-disabled]) {
+.hoverable.hasColor .trigger:hover:not([data-disabled]) {
   background-color: var(
     --kx-accordion-hover-bg,
     color-mix(in srgb, var(--kx-accordion-color) 6%, transparent)
@@ -136,11 +136,11 @@
   --kx-accordion-hover-bg: transparent;
 }
 
-.root[class*="color-"] .trigger[data-panel-open] {
+.root.hasColor .trigger[data-panel-open] {
   color: var(--kx-accordion-color);
 }
 
-.root[class*="color-"] .trigger[data-panel-open] .chevron {
+.root.hasColor .trigger[data-panel-open] .chevron {
   color: var(--kx-accordion-color);
 }
 
@@ -187,7 +187,7 @@
   background-color: var(--kx-surface);
 }
 
-.hoverable[class*="color-"] .header[data-kx-click-area="icon"] .trigger:not([data-disabled]) .chevron:hover {
+.hoverable.hasColor .header[data-kx-click-area="icon"] .trigger:not([data-disabled]) .chevron:hover {
   background-color: color-mix(in srgb, var(--kx-accordion-color) 6%, transparent);
 }
 
@@ -214,7 +214,7 @@
   background-color: var(--kx-surface);
 }
 
-.filled[class*="color-"] .item {
+.filled.hasColor .item {
   background-color: color-mix(in srgb, var(--kx-accordion-color) 6%, transparent);
 }
 
