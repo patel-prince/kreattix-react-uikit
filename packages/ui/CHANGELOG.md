@@ -10,6 +10,10 @@
 - Add arrow key, Home and End focus movement between enabled triggers.
 - Add horizontal orientation styles and reduced-motion support.
 - Use lighter color tones in dark mode so colored items keep contrast.
+- Add `clickArea` (`trigger`, `header`, `icon`, `none`) on the root and on each trigger.
+- Add `iconPosition` (`start` or `end`) and per-trigger `hideIcon`.
+- Add `extra` content for the header, outside the trigger button.
+- Add `dir` and RTL support for layout, borders, icon side and horizontal arrow keys.
 
 ### Alert
 

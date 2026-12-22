@@ -18,6 +18,82 @@ const COLORS: AccordionColor[] = ["primary", "success", "warning", "danger", "in
 const SIZES: AccordionSize[] = ["sm", "md", "lg"];
 const RADII: AccordionRadius[] = ["none", "sm", "md", "lg", "full"];
 
+function ControlledExample() {
+  const [value, setValue] = useState(["profile"]);
+
+  return (
+    <Stack gap={3}>
+      <Accordion value={value} onValueChange={(next) => setValue(next)}>
+        <Accordion.Item value="profile">
+          <Accordion.Trigger>Profile settings</Accordion.Trigger>
+          <Accordion.Panel>Name, photo, and time zone.</Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="notifications">
+          <Accordion.Trigger>Notification settings</Accordion.Trigger>
+          <Accordion.Panel>Email and push preferences.</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>
+      <Flex gap={2} wrap="wrap" align="center">
+        <Button
+          size="sm"
+          variant="outline"
+          color="neutral"
+          onClick={() => setValue(["notifications"])}
+        >
+          Open notifications
+        </Button>
+        <Button size="sm" variant="outline" color="neutral" onClick={() => setValue([])}>
+          Close all
+        </Button>
+        <span style={{ fontSize: 13, color: "var(--kx-text-muted)" }}>
+          value: {value.length ? value.join(", ") : "[]"}
+        </span>
+      </Flex>
+    </Stack>
+  );
+}
+
+function CancelChangeExample() {
+  const [value, setValue] = useState(["draft"]);
+  const [preventClose, setPreventClose] = useState(true);
+  const [message, setMessage] = useState("Try to close the open item.");
+
+  return (
+    <Stack gap={3}>
+      <Accordion
+        value={value}
+        onValueChange={(next, details) => {
+          if (preventClose && next.length === 0) {
+            details.cancel();
+            setMessage("Close cancelled. The item stays open.");
+            return;
+          }
+          setValue(next);
+          setMessage(`Open items: ${next.length ? next.join(", ") : "none"}`);
+        }}
+      >
+        <Accordion.Item value="draft">
+          <Accordion.Trigger>Draft policy</Accordion.Trigger>
+          <Accordion.Panel>Unsaved changes stay open when a close is cancelled.</Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="published">
+          <Accordion.Trigger>Published policy</Accordion.Trigger>
+          <Accordion.Panel>The policy that customers can see.</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>
+      <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13 }}>
+        <input
+          type="checkbox"
+          checked={preventClose}
+          onChange={(e) => setPreventClose(e.target.checked)}
+        />
+        Prevent closing the open item
+      </label>
+      <p style={{ margin: 0, fontSize: 13, color: "var(--kx-text-muted)" }}>{message}</p>
+    </Stack>
+  );
+}
+
 export function AccordionPage() {
   const [variant, setVariant] = useState<AccordionVariant | "">("");
   const [color, setColor] = useState<AccordionColor | "">("");
@@ -189,6 +265,31 @@ export function AccordionPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Basic</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          By default, one item can be open at a time. Use <code>defaultValue</code> to set the open
+          items when the Accordion manages its own value.
+        </p>
+        <Accordion defaultValue={["shipping"]}>
+          <Accordion.Item value="shipping">
+            <Accordion.Trigger>Shipping</Accordion.Trigger>
+            <Accordion.Panel>Orders ship in 2 to 3 business days.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="returns">
+            <Accordion.Trigger>Returns</Accordion.Trigger>
+            <Accordion.Panel>Send items back within 30 days.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="support">
+            <Accordion.Trigger>Support</Accordion.Trigger>
+            <Accordion.Panel>Our team replies Monday to Friday.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion defaultValue={["shipping"]}>\n  <Accordion.Item value="shipping">\n    <Accordion.Trigger>Shipping</Accordion.Trigger>\n    <Accordion.Panel>Orders ship in 2 to 3 business days.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="returns">\n    <Accordion.Trigger>Returns</Accordion.Trigger>\n    <Accordion.Panel>Send items back within 30 days.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants</h2>
         <Stack gap={6}>
           {VARIANTS.map((v) => (
@@ -205,7 +306,388 @@ export function AccordionPage() {
           ))}
         </Stack>
         <ExampleCode
-          code={`<Accordion defaultValue={["a"]} variant="bordered" separated>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Item 1</Accordion.Trigger>\n    <Accordion.Panel>Content 1</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+          code={`<Accordion variant="bordered" defaultValue={["a"]}>...</Accordion>\n<Accordion variant="default" defaultValue={["a"]}>...</Accordion>\n<Accordion variant="ghost" defaultValue={["a"]}>...</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Colors</h2>
+        <Stack gap={4}>
+          {COLORS.map((c) => (
+            <Accordion key={c} color={c} defaultValue={["a"]}>
+              <Accordion.Item value="a">
+                <Accordion.Trigger>{c} — open item</Accordion.Trigger>
+                <Accordion.Panel>Color affects the open trigger and the panel fill.</Accordion.Panel>
+              </Accordion.Item>
+              <Accordion.Item value="b">
+                <Accordion.Trigger>{c} — closed item</Accordion.Trigger>
+                <Accordion.Panel>Second item for {c}.</Accordion.Panel>
+              </Accordion.Item>
+            </Accordion>
+          ))}
+        </Stack>
+        <ExampleCode
+          code={`<Accordion color="primary">...</Accordion>\n<Accordion color="success">...</Accordion>\n<Accordion color="warning">...</Accordion>\n<Accordion color="danger">...</Accordion>\n<Accordion color="info">...</Accordion>\n<Accordion color="neutral">...</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes</h2>
+        <Stack gap={4}>
+          {SIZES.map((s) => (
+            <Accordion key={s} size={s} defaultValue={["a"]}>
+              <Accordion.Item value="a">
+                <Accordion.Trigger>Size {s} — Details</Accordion.Trigger>
+                <Accordion.Panel>Padding and text size follow the {s} size.</Accordion.Panel>
+              </Accordion.Item>
+            </Accordion>
+          ))}
+        </Stack>
+        <ExampleCode
+          code={`<Accordion size="sm">...</Accordion>\n<Accordion size="md">...</Accordion>\n<Accordion size="lg">...</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Radius</h2>
+        <Stack gap={4}>
+          {RADII.map((r) => (
+            <Accordion key={r} radius={r} defaultValue={["a"]}>
+              <Accordion.Item value="a">
+                <Accordion.Trigger>Radius {r} — Details</Accordion.Trigger>
+                <Accordion.Panel>The outer corners use the {r} radius.</Accordion.Panel>
+              </Accordion.Item>
+            </Accordion>
+          ))}
+        </Stack>
+        <ExampleCode
+          code={`<Accordion radius="none">...</Accordion>\n<Accordion radius="sm">...</Accordion>\n<Accordion radius="md">...</Accordion>\n<Accordion radius="lg">...</Accordion>\n<Accordion radius="full">...</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Separated</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Add a gap between items and give each item its own border and radius.
+        </p>
+        <Accordion separated defaultValue={["a"]}>
+          <Accordion.Item value="a">
+            <Accordion.Trigger>Account</Accordion.Trigger>
+            <Accordion.Panel>Manage your email and password.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="b">
+            <Accordion.Trigger>Billing</Accordion.Trigger>
+            <Accordion.Panel>View invoices and update your card.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="c">
+            <Accordion.Trigger>Team</Accordion.Trigger>
+            <Accordion.Panel>Invite people and set their roles.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion separated defaultValue={["a"]}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Account</Accordion.Trigger>\n    <Accordion.Panel>Manage your email and password.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Filled and hoverable</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>filled</code> is on by default and adds a surface behind each item.{" "}
+          <code>hoverable</code> is on by default and changes the trigger background on hover.
+        </p>
+        <Stack gap={4}>
+          <Accordion filled={false} defaultValue={["a"]}>
+            <Accordion.Item value="a">
+              <Accordion.Trigger>filled={"{false}"} — No item fill</Accordion.Trigger>
+              <Accordion.Panel>The item sits on the page background.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+          <Accordion hoverable={false} defaultValue={["a"]}>
+            <Accordion.Item value="a">
+              <Accordion.Trigger>hoverable={"{false}"} — No hover fill</Accordion.Trigger>
+              <Accordion.Panel>The trigger background does not change on hover.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+        </Stack>
+        <ExampleCode
+          code={`<Accordion filled={false}>...</Accordion>\n<Accordion hoverable={false}>...</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Horizontal</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>orientation="horizontal"</code> to place items in one row. Left and right arrow
+          keys move focus between triggers.
+        </p>
+        <Accordion orientation="horizontal" defaultValue={["one"]}>
+          <Accordion.Item value="one">
+            <Accordion.Trigger>Row — One</Accordion.Trigger>
+            <Accordion.Panel>The first item opens under its trigger.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="two">
+            <Accordion.Trigger>Row — Two</Accordion.Trigger>
+            <Accordion.Panel>The second item sits in the same row.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="three">
+            <Accordion.Trigger>Row — Three</Accordion.Trigger>
+            <Accordion.Panel>Each item takes an equal share of the width.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion orientation="horizontal" defaultValue={["one"]}>\n  <Accordion.Item value="one">\n    <Accordion.Trigger>One</Accordion.Trigger>\n    <Accordion.Panel>The first panel.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="two">\n    <Accordion.Trigger>Two</Accordion.Trigger>\n    <Accordion.Panel>The second panel.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Multiple</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>multiple</code> so more than one item can stay open.
+        </p>
+        <Accordion multiple defaultValue={["plan", "billing"]}>
+          <Accordion.Item value="plan">
+            <Accordion.Trigger>Multiple — Plan</Accordion.Trigger>
+            <Accordion.Panel>Start on the free plan and upgrade at any time.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="billing">
+            <Accordion.Trigger>Multiple — Billing</Accordion.Trigger>
+            <Accordion.Panel>We charge your card on the first day of each month.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="limits">
+            <Accordion.Trigger>Multiple — Limits</Accordion.Trigger>
+            <Accordion.Panel>Each plan has a monthly usage limit.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion multiple defaultValue={["plan", "billing"]}>\n  <Accordion.Item value="plan">\n    <Accordion.Trigger>Plan</Accordion.Trigger>\n    <Accordion.Panel>Start on the free plan and upgrade at any time.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="billing">\n    <Accordion.Trigger>Billing</Accordion.Trigger>\n    <Accordion.Panel>We charge your card on the first day of each month.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Controlled</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Pass <code>value</code> and <code>onValueChange</code> to control which items are open from
+          outside the Accordion.
+        </p>
+        <ControlledExample />
+        <ExampleCode
+          code={`const [value, setValue] = useState(["profile"]);\n\n<Accordion value={value} onValueChange={(next) => setValue(next)}>\n  <Accordion.Item value="profile">\n    <Accordion.Trigger>Profile settings</Accordion.Trigger>\n    <Accordion.Panel>Name, photo, and time zone.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="notifications">\n    <Accordion.Trigger>Notification settings</Accordion.Trigger>\n    <Accordion.Panel>Email and push preferences.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>\n\n<Button onClick={() => setValue(["notifications"])}>Open notifications</Button>\n<Button onClick={() => setValue([])}>Close all</Button>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Cancel a change</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>onValueChange</code> gets <code>(value, eventDetails)</code>. Call{" "}
+          <code>eventDetails.cancel()</code> to stop the change.
+        </p>
+        <CancelChangeExample />
+        <ExampleCode
+          code={`<Accordion\n  value={value}\n  onValueChange={(next, details) => {\n    if (preventClose && next.length === 0) {\n      details.cancel();\n      return;\n    }\n    setValue(next);\n  }}\n>\n  ...\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Disabled</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>disabled</code> on the root to disable all items, or on one item to disable only
+          that item. Disabled triggers are skipped by arrow keys.
+        </p>
+        <Stack gap={4}>
+          <Accordion disabled>
+            <Accordion.Item value="a">
+              <Accordion.Trigger>Root disabled — Settings</Accordion.Trigger>
+              <Accordion.Panel>This panel cannot open.</Accordion.Panel>
+            </Accordion.Item>
+            <Accordion.Item value="b">
+              <Accordion.Trigger>Root disabled — Billing</Accordion.Trigger>
+              <Accordion.Panel>This panel cannot open.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+          <Accordion defaultValue={["a"]}>
+            <Accordion.Item value="a">
+              <Accordion.Trigger>Item enabled</Accordion.Trigger>
+              <Accordion.Panel>This item works as usual.</Accordion.Panel>
+            </Accordion.Item>
+            <Accordion.Item value="b" disabled>
+              <Accordion.Trigger>Item disabled</Accordion.Trigger>
+              <Accordion.Panel>This panel cannot open.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+        </Stack>
+        <ExampleCode
+          code={`<Accordion disabled>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Settings</Accordion.Trigger>\n    <Accordion.Panel>This panel cannot open.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>\n\n<Accordion defaultValue={["a"]}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Item enabled</Accordion.Trigger>\n    <Accordion.Panel>This item works as usual.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="b" disabled>\n    <Accordion.Trigger>Item disabled</Accordion.Trigger>\n    <Accordion.Panel>This panel cannot open.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Custom icon</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Pass <code>icon</code> to <code>Accordion.Trigger</code> to replace the default chevron.
+        </p>
+        <Accordion defaultValue={["a"]}>
+          <Accordion.Item value="a">
+            <Accordion.Trigger
+              icon={
+                <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>
+                  +
+                </span>
+              }
+            >
+              Custom icon trigger
+            </Accordion.Trigger>
+            <Accordion.Panel>The plus sign replaces the default chevron.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="b">
+            <Accordion.Trigger>Default icon trigger</Accordion.Trigger>
+            <Accordion.Panel>The default chevron is used here.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion defaultValue={["a"]}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger icon={<span aria-hidden="true">+</span>}>\n      Custom icon trigger\n    </Accordion.Trigger>\n    <Accordion.Panel>The plus sign replaces the default chevron.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Trigger click area</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>clickArea</code> on the root or on one trigger. Use <code>trigger</code> for the
+          button only (default), <code>header</code> for the whole header row, <code>icon</code> for
+          the icon only, or <code>none</code> to block pointer clicks. Keyboard activation still
+          works with <code>none</code>.
+        </p>
+        <Stack gap={4}>
+          <Accordion clickArea="header">
+            <Accordion.Item value="a">
+              <Accordion.Trigger extra={<span style={{ fontSize: 12 }}>Header area</span>}>
+                Click area — Header
+              </Accordion.Trigger>
+              <Accordion.Panel>A click anywhere in the header toggles this panel.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+          <Accordion clickArea="icon">
+            <Accordion.Item value="a">
+              <Accordion.Trigger>Click area — Icon only</Accordion.Trigger>
+              <Accordion.Panel>Only a click on the chevron toggles this panel.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+          <Accordion clickArea="none">
+            <Accordion.Item value="a">
+              <Accordion.Trigger>Click area — None</Accordion.Trigger>
+              <Accordion.Panel>Pointer clicks are blocked. Use Enter or Space.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+        </Stack>
+        <ExampleCode
+          code={`<Accordion clickArea="header">...</Accordion>\n<Accordion clickArea="icon">...</Accordion>\n<Accordion clickArea="none">...</Accordion>\n\n<Accordion.Trigger clickArea="header">...</Accordion.Trigger>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Icon options</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>iconPosition</code> to <code>"start"</code> or <code>"end"</code> on the root
+          or on one trigger. Set <code>hideIcon</code> to remove the icon from an item.
+        </p>
+        <Accordion defaultValue={["a"]} iconPosition="start">
+          <Accordion.Item value="a">
+            <Accordion.Trigger>Icon side — Start</Accordion.Trigger>
+            <Accordion.Panel>The icon sits before the label.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="b">
+            <Accordion.Trigger iconPosition="end">Icon side — End</Accordion.Trigger>
+            <Accordion.Panel>This trigger moves its icon to the end.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="c">
+            <Accordion.Trigger hideIcon>Icon side — Hidden</Accordion.Trigger>
+            <Accordion.Panel>This trigger has no icon.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion iconPosition="start">\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Start icon</Accordion.Trigger>\n    <Accordion.Panel>...</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="b">\n    <Accordion.Trigger iconPosition="end">End icon</Accordion.Trigger>\n    <Accordion.Panel>...</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="c">\n    <Accordion.Trigger hideIcon>No icon</Accordion.Trigger>\n    <Accordion.Panel>...</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Extra content</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Pass <code>extra</code> to <code>Accordion.Trigger</code> to show content at the end of the
+          header. It sits outside the trigger button, so a button inside it keeps its own click.
+        </p>
+        <Accordion defaultValue={["a"]}>
+          <Accordion.Item value="a">
+            <Accordion.Trigger
+              extra={
+                <Button size="sm" variant="outline" color="neutral" onClick={() => {}}>
+                  Upgrade
+                </Button>
+              }
+            >
+              Extra content — Plan
+            </Accordion.Trigger>
+            <Accordion.Panel>Free plan. Upgrade to add more seats.</Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="b">
+            <Accordion.Trigger extra={<span style={{ fontSize: 12 }}>New</span>}>
+              Extra content — Updates
+            </Accordion.Trigger>
+            <Accordion.Panel>Recent changes to the product.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion defaultValue={["a"]}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger\n      extra={<Button size="sm" onClick={onUpgrade}>Upgrade</Button>}\n    >\n      Plan\n    </Accordion.Trigger>\n    <Accordion.Panel>Free plan. Upgrade to add more seats.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>RTL</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>dir="rtl"</code> on the Accordion, or on a parent element. Layout, borders,
+          icon side and horizontal arrow keys follow the right-to-left direction.
+        </p>
+        <Accordion dir="rtl" orientation="horizontal" defaultValue={["account"]}>
+          <Accordion.Item value="account">
+            <Accordion.Trigger>
+              <span lang="ar" dir="rtl">إعدادات الحساب</span>
+            </Accordion.Trigger>
+            <Accordion.Panel>
+              <span lang="ar" dir="rtl">الاسم والصورة والمنطقة الزمنية.</span>
+            </Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="billing">
+            <Accordion.Trigger>
+              <span lang="ar" dir="rtl">الفواتير</span>
+            </Accordion.Trigger>
+            <Accordion.Panel>
+              <span lang="ar" dir="rtl">عرض الفواتير وتحديث البطاقة.</span>
+            </Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion dir="rtl" orientation="horizontal" defaultValue={["account"]}>\n  <Accordion.Item value="account">\n    <Accordion.Trigger>إعدادات الحساب</Accordion.Trigger>\n    <Accordion.Panel>الاسم والصورة والمنطقة الزمنية.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="billing">\n    <Accordion.Trigger>الفواتير</Accordion.Trigger>\n    <Accordion.Panel>عرض الفواتير وتحديث البطاقة.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Keep mounted</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>keepMounted</code> on <code>Accordion.Panel</code> to keep closed content in the
+          DOM. This helps when a form or a widget must keep its state while the panel is closed.
+        </p>
+        <Accordion>
+          <Accordion.Item value="a">
+            <Accordion.Trigger>Keep mounted panel</Accordion.Trigger>
+            <Accordion.Panel keepMounted>
+              This text stays in the DOM even while the panel is closed.
+            </Accordion.Panel>
+          </Accordion.Item>
+          <Accordion.Item value="b">
+            <Accordion.Trigger>Other item</Accordion.Trigger>
+            <Accordion.Panel>Open this item to compare.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Keep mounted panel</Accordion.Trigger>\n    <Accordion.Panel keepMounted>\n      This text stays in the DOM even while the panel is closed.\n    </Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
         />
       </section>
 
@@ -234,6 +716,9 @@ export function AccordionPage() {
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
                 ["disabled", "boolean", "false"],
+                ["clickArea", "'trigger' | 'header' | 'icon' | 'none'", "'trigger'"],
+                ["iconPosition", "'start' | 'end'", "'end'"],
+                ["dir", "'ltr' | 'rtl'", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
@@ -248,6 +733,32 @@ export function AccordionPage() {
           Root, Item, Trigger and Panel also accept all Base UI props and HTML props for that element,
           plus a ref. Our own props above win when a name is the same.
         </p>
+        <Box mt={4} border radius="lg" overflow="hidden">
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+            <thead>
+              <tr style={{ background: "var(--kx-surface)", borderBottom: "1px solid var(--kx-border)", textAlign: "left" }}>
+                <th style={{ padding: "10px 14px" }}>Trigger prop</th>
+                <th style={{ padding: "10px 14px" }}>Type</th>
+                <th style={{ padding: "10px 14px" }}>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["icon", "ReactNode", "Chevron"],
+                ["iconPosition", "'start' | 'end'", "Root value"],
+                ["hideIcon", "boolean", "false"],
+                ["extra", "ReactNode", "—"],
+                ["clickArea", "'trigger' | 'header' | 'icon' | 'none'", "Root value"],
+              ].map(([prop, type, def]) => (
+                <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
+                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
+                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{type}</td>
+                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{def}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Box>
       </section>
 
       <section>
@@ -264,7 +775,7 @@ export function AccordionPage() {
               {[
                 ["Accordion", "Root. Holds value, variant and layout props. Forwards div props and ref."],
                 ["Accordion.Item", "One section. Needs a unique value. Sets the item border and fill. Forwards Base UI Item props and ref."],
-                ["Accordion.Trigger", "Toggle button inside a heading. Wraps children in Accordion.Header. Takes icon to replace the chevron. Forwards button props and ref."],
+                ["Accordion.Trigger", "Toggle button inside a heading. Takes icon, iconPosition, hideIcon, extra and clickArea. Forwards button props and ref."],
                 ["Accordion.Panel", "Content area under a trigger. Closed content is removed unless keepMounted is set. Forwards div props and ref."],
               ].map(([part, role]) => (
                 <tr key={part} style={{ borderBottom: "1px solid var(--kx-border)" }}>
@@ -290,8 +801,8 @@ export function AccordionPage() {
             <tbody>
               {[
                 ["Tab / Shift+Tab", "Move to the next or previous trigger, then into the open panel."],
-                ["ArrowDown / ArrowRight", "Move focus to the next enabled trigger. Wraps to the first."],
-                ["ArrowUp / ArrowLeft", "Move focus to the previous enabled trigger. Wraps to the last."],
+                ["ArrowDown / ArrowRight", "Move focus to the next enabled trigger. Wraps to the first. In RTL horizontal mode, ArrowLeft is next."],
+                ["ArrowUp / ArrowLeft", "Move focus to the previous enabled trigger. Wraps to the last. In RTL horizontal mode, ArrowRight is previous."],
                 ["Home", "Move focus to the first enabled trigger."],
                 ["End", "Move focus to the last enabled trigger."],
                 ["Enter / Space", "Open or close the item that has focus."],

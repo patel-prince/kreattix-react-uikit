@@ -140,4 +140,132 @@ describe("Accordion", () => {
     );
     expect(screen.getByText("Content A")).toBeInTheDocument();
   });
+
+  it("puts the icon at the start and can hide it", () => {
+    const { rerender } = render(
+      <Accordion>
+        <Accordion.Item value="a">
+          <Accordion.Trigger iconPosition="start">Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const trigger = screen.getByRole("button", { name: "Section A" });
+    expect(trigger.firstElementChild).toHaveAttribute("data-kx-accordion-icon");
+
+    rerender(
+      <Accordion iconPosition="start">
+        <Accordion.Item value="a">
+          <Accordion.Trigger hideIcon>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    expect(document.querySelector("[data-kx-accordion-icon]")).toBeNull();
+  });
+
+  it("renders extra content outside the trigger button", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Accordion onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger extra={<span data-testid="extra">New</span>}>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const extra = screen.getByTestId("extra");
+    expect(extra.closest("button")).toBeNull();
+    fireEvent.click(extra, { detail: 1 });
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.queryByText("Content A")).toBeNull();
+  });
+
+  it("uses the header as the click area when clickArea is header", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Accordion clickArea="header" onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger extra={<span data-testid="extra">New</span>}>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    fireEvent.click(screen.getByTestId("extra"), { detail: 1 });
+    expect(onValueChange).toHaveBeenLastCalledWith(["a"], expect.anything());
+    expect(screen.getByText("Content A")).toBeVisible();
+  });
+
+  it("toggles only from the icon when clickArea is icon", () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <Accordion clickArea="icon" onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const trigger = screen.getByRole("button", { name: "Section A" });
+    fireEvent.click(trigger, { detail: 1 });
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.queryByText("Content A")).toBeNull();
+
+    const icon = container.querySelector("[data-kx-accordion-icon]") as HTMLElement;
+    fireEvent.click(icon, { detail: 1 });
+    expect(onValueChange).toHaveBeenLastCalledWith(["a"], expect.anything());
+    expect(screen.getByText("Content A")).toBeVisible();
+  });
+
+  it("blocks pointer clicks but keeps keyboard activation when clickArea is none", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Accordion clickArea="none" onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const trigger = screen.getByRole("button", { name: "Section A" });
+    fireEvent.click(trigger, { detail: 1 });
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.queryByText("Content A")).toBeNull();
+
+    // Keyboards send a click with detail 0.
+    fireEvent.click(trigger);
+    expect(onValueChange).toHaveBeenLastCalledWith(["a"], expect.anything());
+    expect(screen.getByText("Content A")).toBeVisible();
+  });
+
+  it("lets a trigger override the root click area and icon position", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Accordion clickArea="icon" iconPosition="start" onValueChange={onValueChange}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger clickArea="trigger" iconPosition="end">
+            Section A
+          </Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const trigger = screen.getByRole("button", { name: "Section A" });
+    expect(trigger.firstElementChild).not.toHaveAttribute("data-kx-accordion-icon");
+    fireEvent.click(trigger, { detail: 1 });
+    expect(onValueChange).toHaveBeenLastCalledWith(["a"], expect.anything());
+  });
+
+  it("sets dir on the root and flips horizontal arrow keys in RTL", () => {
+    const { container } = render(<Demo orientation="horizontal" dir="rtl" defaultValue={[]} />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root).toHaveAttribute("dir", "rtl");
+    const a = screen.getByRole("button", { name: "Section A" });
+    const b = screen.getByRole("button", { name: "Section B" });
+    a.focus();
+    fireEvent.keyDown(a, { key: "ArrowLeft" });
+    expect(b).toHaveFocus();
+    fireEvent.keyDown(b, { key: "ArrowRight" });
+    expect(a).toHaveFocus();
+  });
 });

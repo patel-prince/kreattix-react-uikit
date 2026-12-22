@@ -1,6 +1,8 @@
 export { Accordion } from "./Accordion";
 export type {
+  AccordionClickArea,
   AccordionColor,
+  AccordionIconPosition,
   AccordionItemProps,
   AccordionOwnProps,
   AccordionPanelProps,
