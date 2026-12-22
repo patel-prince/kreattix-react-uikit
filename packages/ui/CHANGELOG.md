@@ -34,6 +34,18 @@
 - Add docs examples for variants, closable use, action, custom icon and live regions.
 - Add server render, axe, browser and visual tests.
 
+### Badge
+
+- Add `count` to show a number or content, with `max` (default `99`) to cap numbers as `max+` and `showZero` to show `0`. Whole-number counts scroll each digit when the value changes; the motion stops for reduced motion.
+- Wrap children and place the indicator at a corner with `anchorOrigin` (`top` or `bottom`, `left` or `right`) and `offset`.
+- Show a small corner dot on an element child with `dot`, and let `count` without children render a standalone count badge.
+- Add `invisible` to hide the indicator and keep the content.
+- Add standalone `status` (`success`, `processing`, `default`, `error`, `warning`) with a dot, optional text, and a pulse for `processing` that stops for reduced motion.
+- Add `Badge.Ribbon` with `text`, `color`, `placement` (`start` or `end`), `size`, `classNames` and `styles`. The ribbon sits 8px from the top and reaches 8px past the side by default, like Ant Design.
+- Add `classNames` and `styles` for the parts `root`, `anchor`, `indicator`, `dot` and `status`.
+- Keep text contrast in light and dark mode for every variant and color, and support forced colors.
+- Add unit, server render and browser tests, plus docs examples.
+
 ### Avatar
 
 - Add `srcSet`, `sizes`, `crossOrigin`, `referrerPolicy`, `draggable` and `loading` for the image.
