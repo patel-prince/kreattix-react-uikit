@@ -355,4 +355,133 @@ describe("Accordion", () => {
     fireEvent.keyDown(outer1, { key: "ArrowDown" });
     expect(outer2).toHaveFocus();
   });
+
+  it("passes open and disabled state to an icon function and updates it", () => {
+    render(
+      <Accordion defaultValue={["a"]}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger
+            icon={({ open, disabled }) => (
+              <span data-testid="icon-state">{`${open}-${disabled}`}</span>
+            )}
+          >
+            Section A
+          </Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="b" disabled>
+          <Accordion.Trigger
+            icon={({ open, disabled }) => (
+              <span data-testid="disabled-icon">{`${open}-${disabled}`}</span>
+            )}
+          >
+            Section B
+          </Accordion.Trigger>
+          <Accordion.Panel>Content B</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    expect(screen.getByTestId("icon-state")).toHaveTextContent("true-false");
+    expect(screen.getByTestId("disabled-icon")).toHaveTextContent("false-true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Section A" }));
+    expect(screen.getByTestId("icon-state")).toHaveTextContent("false-false");
+  });
+
+  it("keeps closed content mounted after the first open when destroyOnHidden is false", () => {
+    render(
+      <Accordion defaultValue={[]} destroyOnHidden={false}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    expect(screen.queryByText("Content A")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Section A" }));
+    expect(screen.getByText("Content A")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Section A" }));
+    expect(screen.getByText("Content A")).toBeInTheDocument();
+  });
+
+  it("renders closed content early with forceRender and lets a panel override the root", () => {
+    render(
+      <Accordion defaultValue={[]} forceRender>
+        <Accordion.Item value="a">
+          <Accordion.Trigger>Section A</Accordion.Trigger>
+          <Accordion.Panel>Content A</Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="b">
+          <Accordion.Trigger>Section B</Accordion.Trigger>
+          <Accordion.Panel forceRender={false}>Content B</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    expect(screen.getByText("Content A")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Section A" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(screen.queryByText("Content B")).toBeNull();
+  });
+
+  it("applies part classNames and styles from the root and each part", () => {
+    render(
+      <Accordion
+        defaultValue={["a"]}
+        classNames={{
+          root: "a-root",
+          item: "a-item",
+          header: "a-header",
+          trigger: "a-trigger",
+          content: "a-content",
+          icon: "a-icon",
+          extra: "a-extra",
+          panel: "a-panel",
+          panelContent: "a-panel-content",
+        }}
+        styles={{
+          root: { marginTop: 2 },
+          trigger: { paddingLeft: 3 },
+          icon: { color: "rgb(1, 2, 3)" },
+        }}
+      >
+        <Accordion.Item
+          value="a"
+          classNames={{ item: "b-item" }}
+          styles={{ item: { marginBottom: 4 } }}
+        >
+          <Accordion.Trigger
+            extra="New"
+            classNames={{ trigger: "b-trigger" }}
+            styles={{ trigger: { paddingRight: 5 } }}
+          >
+            Section A
+          </Accordion.Trigger>
+          <Accordion.Panel
+            classNames={{ panelContent: "b-panel-content" }}
+            styles={{ panelContent: { paddingTop: 6 } }}
+          >
+            Content A
+          </Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+    const root = document.querySelector(".a-root") as HTMLElement;
+    expect(root).toHaveStyle({ marginTop: "2px" });
+    const item = document.querySelector(".a-item") as HTMLElement;
+    expect(item).toHaveClass("b-item");
+    expect(item).toHaveStyle({ marginBottom: "4px" });
+    expect(document.querySelector(".a-header")).toBeInTheDocument();
+    const trigger = document.querySelector(".a-trigger") as HTMLElement;
+    expect(trigger).toHaveClass("b-trigger");
+    expect(trigger).toHaveStyle({ paddingLeft: "3px", paddingRight: "5px" });
+    expect(document.querySelector(".a-content")).toHaveTextContent("Section A");
+    expect(document.querySelector(".a-icon")).toHaveStyle({ color: "rgb(1, 2, 3)" });
+    expect(document.querySelector(".a-extra")).toHaveTextContent("New");
+    expect(document.querySelector(".a-panel")).toBeInTheDocument();
+    const panelContent = document.querySelector(".a-panel-content") as HTMLElement;
+    expect(panelContent).toHaveClass("b-panel-content");
+    expect(panelContent).toHaveStyle({ paddingTop: "6px" });
+  });
 });

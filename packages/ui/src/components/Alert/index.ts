@@ -1,2 +1,12 @@
-export { Alert } from "./Alert";
-export type { AlertColor, AlertOwnProps, AlertProps, AlertRadius, AlertVariant } from "./Alert";
+export { Alert, AlertErrorBoundary } from "./Alert";
+export type {
+  AlertClosableConfig,
+  AlertColor,
+  AlertErrorBoundaryFallbackInfo,
+  AlertErrorBoundaryProps,
+  AlertOwnProps,
+  AlertPart,
+  AlertProps,
+  AlertRadius,
+  AlertVariant,
+} from "./Alert";

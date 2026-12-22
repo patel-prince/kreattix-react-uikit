@@ -14,10 +14,21 @@
 - Add `iconPosition` (`start` or `end`) and per-trigger `hideIcon`.
 - Add `extra` content for the header, outside the trigger button.
 - Add `dir` and RTL support for layout, borders, icon side and horizontal arrow keys.
+- Let trigger `icon` take a function that gets `{ open, disabled }`.
+- Add `destroyOnHidden` (default `true`) and `forceRender` on the root and on each panel.
+- Add `classNames` and `styles` for the parts `root`, `item`, `header`, `trigger`, `content`, `icon`, `extra`, `panel` and `panelContent`.
 
 ### Alert
 
+- Add `default` and `primary` colors. `default` uses only a light gray shade in light mode and a dark gray shade in dark mode. `primary` uses the theme primary color.
 - Add `closeLabel` to set the close button `aria-label`, with `Close alert` as default.
+- Let `closable` take an object with `closeIcon`, `closeLabel`, `disabled`, `onClose` and `afterClose`.
+- Add `afterClose`, which runs when the Alert is removed after a close click or an auto-dismiss.
+- Add `autoDismiss` (milliseconds) and `onDismiss`. The timer pauses on hover, on focus inside the alert, and while the tab is hidden. It does not start for reduced motion.
+- Add `banner` mode: full width, no side borders, no radius and warning color by default.
+- Add `classNames` and `styles` for the parts `root`, `icon`, `content`, `title`, `description`, `action` and `close`.
+- Add `Alert.ErrorBoundary` with a custom `fallback`, `onError` and `resetKeys` reset.
+- Add per-color Alert icons in `ThemeProvider` with `components.Alert.icons`.
 - Wrap long words in the message and stop close button motion for reduced-motion users.
 - Add docs examples for variants, closable use, action, custom icon and live regions.
 - Add server render, axe, browser and visual tests.

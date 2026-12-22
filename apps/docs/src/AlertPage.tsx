@@ -6,6 +6,7 @@ import {
   Button,
   Flex,
   Stack,
+  ThemeProvider,
   type AlertColor,
   type AlertRadius,
   type AlertVariant,
@@ -13,8 +14,82 @@ import {
 import { ExampleCode } from "./components/ExampleCode";
 
 const VARIANTS: AlertVariant[] = ["subtle", "soft", "solid", "outline"];
-const COLORS: AlertColor[] = ["info", "success", "warning", "danger", "neutral"];
+const COLORS: AlertColor[] = [
+  "default",
+  "primary",
+  "info",
+  "success",
+  "warning",
+  "danger",
+  "neutral",
+];
 const RADII: AlertRadius[] = ["none", "sm", "md", "lg", "full"];
+
+function ErrorBoundaryExample() {
+  const [explode, setExplode] = useState(false);
+  const [key, setKey] = useState(0);
+
+  function MaybeBoom() {
+    if (explode) throw new Error("The chart could not load.");
+    return <p style={{ margin: 0 }}>The chart loaded fine. No error was thrown.</p>;
+  }
+
+  return (
+    <Stack gap={3}>
+      <Flex gap={2}>
+        <Button size="sm" variant="outline" color="warning" onClick={() => setExplode(true)}>
+          Throw an error
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          color="neutral"
+          onClick={() => {
+            setExplode(false);
+            setKey((k) => k + 1);
+          }}
+        >
+          Reset boundary
+        </Button>
+      </Flex>
+      <Alert.ErrorBoundary resetKeys={[key]}>
+        <MaybeBoom />
+      </Alert.ErrorBoundary>
+    </Stack>
+  );
+}
+
+function AutoDismissExample() {
+  const [visible, setVisible] = useState(true);
+
+  if (!visible) {
+    return (
+      <Button
+        variant="outline"
+        color="neutral"
+        size="sm"
+        onClick={() => setVisible(true)}
+      >
+        Show auto-dismiss alert
+      </Button>
+    );
+  }
+
+  return (
+    <Alert
+      color="info"
+      role="status"
+      autoDismiss={6000}
+      onDismiss={() => setVisible(false)}
+      closable
+      closeLabel="Dismiss"
+      onClose={() => setVisible(false)}
+      title="Saved"
+    >
+      This alert closes by itself after 6 seconds. Hover or focus it to keep it open.
+    </Alert>
+  );
+}
 
 function DismissibleExample() {
   const [visible, setVisible] = useState(true);
@@ -59,8 +134,11 @@ export function AlertPage() {
   const [radius, setRadius] = useState<AlertRadius | "">("");
   const [title, setTitle] = useState("Heads up!");
   const [showIcon, setShowIcon] = useState(true);
+  const [banner, setBanner] = useState(false);
   const [closable, setClosable] = useState(false);
   const [closeLabel, setCloseLabel] = useState("Close alert");
+  const [autoDismiss, setAutoDismiss] = useState("");
+  const autoDismissMs = Number(autoDismiss) > 0 ? Number(autoDismiss) : 0;
   const [playgroundVisible, setPlaygroundVisible] = useState(true);
   const [showCode, setShowCode] = useState(false);
   const showAlertRef = useRef<HTMLButtonElement>(null);
@@ -75,13 +153,16 @@ export function AlertPage() {
   if (radius) propsList.push(`radius="${radius}"`);
   if (title) propsList.push(`title="${title}"`);
   if (!showIcon) propsList.push("icon={false}");
+  if (banner) propsList.push("banner");
   if (closable) {
     propsList.push("closable");
     if (closeLabel !== "Close alert") propsList.push(`closeLabel="${closeLabel}"`);
   }
+  if (autoDismissMs > 0) propsList.push(`autoDismiss={${autoDismissMs}}`);
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Alert } from "@kreattix/react-ui";\n\n<Alert${propsStr}>\n  Your changes have been saved.\n</Alert>`;
+  const dismissHandler = autoDismissMs > 0 ? " onDismiss={() => setShow(false)}" : "";
+  const code = `import { Alert } from "@kreattix/react-ui";\n\n<Alert${propsStr}${dismissHandler}>\n  Your changes have been saved.\n</Alert>`;
 
   return (
     <Stack gap={8}>
@@ -102,9 +183,12 @@ export function AlertPage() {
                   radius={radius || undefined}
                   title={title || undefined}
                   icon={showIcon ? undefined : false}
+                  banner={banner}
                   closable={closable}
                   closeLabel={closeLabel || undefined}
                   onClose={() => setPlaygroundVisible(false)}
+                  autoDismiss={autoDismissMs > 0 ? autoDismissMs : undefined}
+                  onDismiss={autoDismissMs > 0 ? () => setPlaygroundVisible(false) : undefined}
                 >
                   Your changes have been saved.
                 </Alert>
@@ -176,6 +260,10 @@ export function AlertPage() {
               icon
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <input type="checkbox" checked={banner} onChange={(e) => setBanner(e.target.checked)} />
+              banner
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <input
                 type="checkbox"
                 checked={closable}
@@ -191,6 +279,19 @@ export function AlertPage() {
               <input
                 value={closeLabel}
                 onChange={(e) => setCloseLabel(e.target.value)}
+                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+              />
+            </label>
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Auto dismiss (ms)</span>
+              <input
+                type="number"
+                min={0}
+                value={autoDismiss}
+                onChange={(e) => {
+                  setAutoDismiss(e.target.value);
+                  setPlaygroundVisible(true);
+                }}
                 style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
               />
             </label>
@@ -247,8 +348,127 @@ export function AlertPage() {
           ))}
         </Stack>
         <ExampleCode
-          code={`<Alert color="info" title="Info">Informational message.</Alert>\n<Alert color="success" title="Success">Operation completed.</Alert>\n<Alert color="warning" title="Warning">Please check your input.</Alert>\n<Alert color="danger" title="Error">Something went wrong.</Alert>`}
+          code={`<Alert color="default" title="Default">A plain neutral message.</Alert>\n<Alert color="primary" title="Primary">A brand color message.</Alert>\n<Alert color="info" title="Info">Informational message.</Alert>\n<Alert color="success" title="Success">Operation completed.</Alert>\n<Alert color="warning" title="Warning">Please check your input.</Alert>\n<Alert color="danger" title="Error">Something went wrong.</Alert>`}
         />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>default</code> uses a light gray shade in light mode and a dark gray shade in dark
+          mode. It takes no accent color. <code>primary</code> uses the theme primary color.
+        </p>
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Banner</h2>
+        <Stack gap={3}>
+          <Alert banner title="Planned maintenance">
+            The service is read-only until 02:00 UTC.
+          </Alert>
+          <Alert banner color="danger" title="Service outage">
+            New sign-ups are paused while we recover.
+          </Alert>
+        </Stack>
+        <ExampleCode
+          code={`<Alert banner title="Planned maintenance">\n  The service is read-only until 02:00 UTC.\n</Alert>\n\n<Alert banner color="danger" title="Service outage">\n  New sign-ups are paused while we recover.\n</Alert>`}
+        />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Banner alerts span the full width, remove side borders and use no radius. They use the
+          warning color by default. Pass <code>color</code> to pick another color.
+        </p>
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Closable options</h2>
+        <Stack gap={3}>
+          <Alert
+            closable={{
+              closeIcon: <span aria-hidden="true">✕</span>,
+              closeLabel: "Dismiss notice",
+            }}
+            title="Custom close icon"
+          >
+            Click the close button to dismiss.
+          </Alert>
+          <Alert
+            closable={{ disabled: true, closeLabel: "Close alert" }}
+            title="Close is disabled"
+          >
+            Use this while a change is still saving.
+          </Alert>
+        </Stack>
+        <ExampleCode
+          code={`<Alert\n  closable={{\n    closeIcon: <span aria-hidden="true">✕</span>,\n    closeLabel: "Dismiss notice",\n    onClose: (event) => console.log(event),\n    afterClose: () => console.log("alert was removed"),\n  }}\n  title="Custom close icon"\n>\n  Click the close button to dismiss.\n</Alert>\n\n<Alert closable={{ disabled: true }} title="Close is disabled">\n  Use this while a change is still saving.\n</Alert>`}
+        />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>closable</code> takes a boolean or an object with <code>closeIcon</code>,{" "}
+          <code>closeLabel</code>, <code>disabled</code>, <code>onClose</code> and{" "}
+          <code>afterClose</code>. Values in the object win over the top-level props.{" "}
+          <code>afterClose</code> runs when the Alert is removed from the page after a close click.
+        </p>
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Parts and styles</h2>
+        <Alert
+          variant="outline"
+          color="info"
+          title="Styled with parts"
+          closable
+          classNames={{ title: "custom-title", close: "custom-close" }}
+          styles={{ title: { letterSpacing: "0.05em" }, close: { opacity: 1 } }}
+        >
+          Each part takes a class and a style.
+        </Alert>
+        <ExampleCode
+          code={`<Alert\n  title="Styled with parts"\n  closable\n  classNames={{ title: "custom-title", close: "custom-close" }}\n  styles={{ title: { letterSpacing: "0.05em" } }}\n>\n  Each part takes a class and a style.\n</Alert>`}
+        />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>classNames</code> and <code>styles</code> accept these parts: <code>root</code>,{" "}
+          <code>icon</code>, <code>content</code>, <code>title</code>, <code>description</code>,{" "}
+          <code>action</code>, <code>close</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Global icons</h2>
+        <ThemeProvider components={{ Alert: { icons: { success: <span aria-hidden="true">✓</span> } } }}>
+          <Alert color="success" title="Saved">
+            The icon comes from ThemeProvider.
+          </Alert>
+        </ThemeProvider>
+        <ExampleCode
+          code={`<ThemeProvider\n  components={{\n    Alert: { icons: { success: <span aria-hidden="true">✓</span> } },\n  }}\n>\n  <Alert color="success" title="Saved">\n    The icon comes from ThemeProvider.\n  </Alert>\n</ThemeProvider>`}
+        />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set one icon for each color in <code>ThemeProvider</code>. An <code>icon</code> prop on one
+          Alert still wins.
+        </p>
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Error boundary</h2>
+        <ErrorBoundaryExample />
+        <ExampleCode
+          code={`<Alert.ErrorBoundary resetKeys={[key]}>\n  <MaybeBoom />\n</Alert.ErrorBoundary>`}
+        />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>Alert.ErrorBoundary</code> catches render errors in its children and shows a danger
+          Alert. Pass <code>fallback</code> for a custom view. <code>fallback</code> can be a node or
+          a function with <code>error</code> and <code>reset</code>. The boundary resets when a value
+          in <code>resetKeys</code> changes.
+        </p>
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Auto dismiss</h2>
+        <AutoDismissExample />
+        <ExampleCode
+          code={`const [show, setShow] = useState(true);\n\n{show ? (\n  <Alert\n    color="info"\n    role="status"\n    autoDismiss={6000}\n    onDismiss={() => setShow(false)}\n    closable\n    closeLabel="Dismiss"\n    onClose={() => setShow(false)}\n    title="Saved"\n  >\n    This alert closes by itself after 6 seconds.\n  </Alert>\n) : (\n  <Button onClick={() => setShow(true)}>Show auto-dismiss alert</Button>\n)}`}
+        />
+        <p style={{ marginTop: 8, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>autoDismiss</code> takes a time in milliseconds. When the time runs out,{" "}
+          <code>onDismiss()</code> runs. Remove the Alert in that handler. The timer pauses while the
+          mouse is over the alert, while focus is inside the alert, and while the browser tab is
+          hidden. It does not start when the user asks for reduced motion.
+        </p>
       </section>
 
       <section>
@@ -302,7 +522,21 @@ export function AlertPage() {
           <p style={{ margin: 0 }}>
             The icon is hidden from screen readers because it repeats the color meaning. The close and
             action buttons are native buttons, so Tab moves to them and Enter or Space activates them.
-            Close button motion stops when the user asks for reduced motion.
+            Close button motion stops when the user asks for reduced motion. A disabled close button
+            uses the native <code>disabled</code> attribute, so it is skipped by Tab and read as
+            disabled.
+          </p>
+          <p style={{ margin: 0 }}>
+            <code>Alert.ErrorBoundary</code> does not hide the page. Give it a <code>fallback</code>{" "}
+            with a button that calls <code>reset</code>, or change <code>resetKeys</code>, so the user
+            can try the content again.
+          </p>
+          <p style={{ margin: 0 }}>
+            With <code>autoDismiss</code>, use <code>role="status"</code> for a polite message. The
+            timer pauses on hover and focus, so a user can always stop it and read. Focus can never be
+            lost when the alert closes, because focus inside the alert pauses the timer. The timer
+            does not start for users who ask for reduced motion. Pick a time long enough to read the
+            message, and always keep the close button when the alert holds important text.
           </p>
         </Stack>
       </section>
@@ -321,14 +555,24 @@ export function AlertPage() {
             <tbody>
               {[
                 ["variant", "'subtle' | 'soft' | 'solid' | 'outline'", "'subtle'"],
-                ["color", "'info' | 'success' | 'warning' | 'danger' | 'neutral'", "'info'"],
+                [
+                  "color",
+                  "'default' | 'primary' | 'info' | 'success' | 'warning' | 'danger' | 'neutral'",
+                  "'info'",
+                ],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
                 ["title", "ReactNode", "—"],
                 ["icon", "ReactNode | false", "Default status icon"],
-                ["closable", "boolean", "false"],
+                ["closable", "boolean | AlertClosableConfig", "false"],
                 ["closeLabel", "string", "'Close alert'"],
                 ["onClose", "(event: MouseEvent<HTMLButtonElement>) => void", "—"],
+                ["afterClose", "() => void", "—"],
+                ["autoDismiss", "number (milliseconds, 0 = off)", "0"],
+                ["onDismiss", "() => void", "—"],
                 ["action", "ReactNode", "—"],
+                ["banner", "boolean", "false"],
+                ["classNames", "Partial<Record<AlertPart, string>>", "—"],
+                ["styles", "Partial<Record<AlertPart, CSSProperties>>", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
@@ -341,7 +585,15 @@ export function AlertPage() {
         </Box>
         <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Alert also accepts all div props, role and ref. The default role is alert. Our own props
-          above win when a name is the same.
+          above win when a name is the same. <code>AlertClosableConfig</code> has <code>closeIcon</code>,{" "}
+          <code>closeLabel</code>, <code>disabled</code>, <code>onClose</code> and{" "}
+          <code>afterClose</code>.
+        </p>
+        <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>Alert.ErrorBoundary</code> props: <code>children</code>, <code>title</code>,{" "}
+          <code>description</code>, <code>variant</code>, <code>color</code>, <code>radius</code>,{" "}
+          <code>icon</code>, <code>action</code>, <code>fallback</code>, <code>onError</code>,{" "}
+          <code>resetKeys</code>.
         </p>
       </section>
     </Stack>

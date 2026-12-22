@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState } from 
 import type { CSSProperties, ReactNode } from "react";
 import { omitUndefined } from "../../utils/style";
 import type { AccordionOwnProps } from "../Accordion";
-import type { AlertOwnProps } from "../Alert";
+import type { AlertColor, AlertOwnProps } from "../Alert";
 import type { AvatarOwnProps } from "../Avatar";
 import type { BadgeOwnProps } from "../Badge";
 import type { BoxOwnProps } from "../Box";
@@ -96,6 +96,7 @@ export interface ThemeComponents {
   };
   Alert?: {
     defaultProps?: Partial<AlertOwnProps>;
+    icons?: Partial<Record<AlertColor, ReactNode>>;
   };
   Avatar?: {
     defaultProps?: Partial<AvatarOwnProps>;

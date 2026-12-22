@@ -523,7 +523,8 @@ export function AccordionPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Custom icon</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Pass <code>icon</code> to <code>Accordion.Trigger</code> to replace the default chevron.
+          Pass <code>icon</code> to <code>Accordion.Trigger</code> to replace the default chevron. It
+          takes a node, or a function that gets <code>{"{ open, disabled }"}</code>.
         </p>
         <Accordion defaultValue={["a"]}>
           <Accordion.Item value="a">
@@ -542,9 +543,21 @@ export function AccordionPage() {
             <Accordion.Trigger>Default icon trigger</Accordion.Trigger>
             <Accordion.Panel>The default chevron is used here.</Accordion.Panel>
           </Accordion.Item>
+          <Accordion.Item value="c">
+            <Accordion.Trigger
+              icon={({ open }) => (
+                <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>
+                  {open ? "−" : "+"}
+                </span>
+              )}
+            >
+              Icon function trigger
+            </Accordion.Trigger>
+            <Accordion.Panel>The icon function gets the open state.</Accordion.Panel>
+          </Accordion.Item>
         </Accordion>
         <ExampleCode
-          code={`<Accordion defaultValue={["a"]}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger icon={<span aria-hidden="true">+</span>}>\n      Custom icon trigger\n    </Accordion.Trigger>\n    <Accordion.Panel>The plus sign replaces the default chevron.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+          code={`<Accordion defaultValue={["a"]}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger icon={<span aria-hidden="true">+</span>}>\n      Custom icon trigger\n    </Accordion.Trigger>\n    <Accordion.Panel>The plus sign replaces the default chevron.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="c">\n    <Accordion.Trigger icon={({ open, disabled }) => (\n      <span aria-hidden="true">{open ? "−" : "+"}</span>\n    )}>\n      Icon function trigger\n    </Accordion.Trigger>\n    <Accordion.Panel>The icon function gets the open state.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
         />
       </section>
 
@@ -692,6 +705,56 @@ export function AccordionPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Destroy on hidden and force render</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Closed panel content is removed from the DOM by default. Set{" "}
+          <code>destroyOnHidden=&#123;false&#125;</code> to keep it mounted after the first open, so a
+          form or a widget keeps its state. Set <code>forceRender</code> to render closed content
+          from the first render. Both props work on the root or on one panel.
+        </p>
+        <Stack gap={4}>
+          <Accordion destroyOnHidden={false}>
+            <Accordion.Item value="a">
+              <Accordion.Trigger>Keep after first open</Accordion.Trigger>
+              <Accordion.Panel>This content stays in the DOM after you close the panel.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+          <Accordion forceRender>
+            <Accordion.Item value="a">
+              <Accordion.Trigger>Render closed content early</Accordion.Trigger>
+              <Accordion.Panel>This content is in the DOM before the panel opens.</Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+        </Stack>
+        <ExampleCode
+          code={`<Accordion destroyOnHidden={false}>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Keep after first open</Accordion.Trigger>\n    <Accordion.Panel>Content stays in the DOM after close.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>\n\n<Accordion forceRender>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Render closed content early</Accordion.Trigger>\n    <Accordion.Panel>Content is in the DOM before open.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Part classes and styles</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Use <code>classNames</code> and <code>styles</code> on the root to style each part. Item,
+          Trigger and Panel can add their own for the parts they own. Parts: <code>root</code>,{" "}
+          <code>item</code>, <code>header</code>, <code>trigger</code>, <code>content</code>,{" "}
+          <code>icon</code>, <code>extra</code>, <code>panel</code>, <code>panelContent</code>.
+        </p>
+        <Accordion
+          defaultValue={["a"]}
+          classNames={{ trigger: "part-trigger", icon: "part-icon" }}
+          styles={{ trigger: { letterSpacing: "0.02em" }, icon: { color: "var(--kx-primary)" } }}
+        >
+          <Accordion.Item value="a">
+            <Accordion.Trigger>Styled with parts</Accordion.Trigger>
+            <Accordion.Panel>The trigger has a custom class and style. The icon has a custom color.</Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+        <ExampleCode
+          code={`<Accordion\n  classNames={{ trigger: "part-trigger", icon: "part-icon" }}\n  styles={{ trigger: { letterSpacing: "0.02em" }, icon: { color: "var(--kx-primary)" } }}\n>\n  <Accordion.Item value="a">\n    <Accordion.Trigger>Styled with parts</Accordion.Trigger>\n    <Accordion.Panel>...</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
         <Box border radius="lg" overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -719,6 +782,10 @@ export function AccordionPage() {
                 ["clickArea", "'trigger' | 'header' | 'icon' | 'none'", "'trigger'"],
                 ["iconPosition", "'start' | 'end'", "'end'"],
                 ["dir", "'ltr' | 'rtl'", "—"],
+                ["destroyOnHidden", "boolean", "true"],
+                ["forceRender", "boolean", "false"],
+                ["classNames", "Partial<Record<AccordionPart, string>>", "—"],
+                ["styles", "Partial<Record<AccordionPart, CSSProperties>>", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
@@ -731,7 +798,9 @@ export function AccordionPage() {
         </Box>
         <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Root, Item, Trigger and Panel also accept all Base UI props and HTML props for that element,
-          plus a ref. Our own props above win when a name is the same.
+          plus a ref. Our own props above win when a name is the same. On Panel, {" "}
+          <code>destroyOnHidden</code> and <code>forceRender</code> override the root value, and{" "}
+          <code>keepMounted</code> keeps closed content in the DOM directly.
         </p>
         <Box mt={4} border radius="lg" overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -744,11 +813,13 @@ export function AccordionPage() {
             </thead>
             <tbody>
               {[
-                ["icon", "ReactNode", "Chevron"],
+                ["icon", "ReactNode | (state: { open, disabled }) => ReactNode", "Chevron"],
                 ["iconPosition", "'start' | 'end'", "Root value"],
                 ["hideIcon", "boolean", "false"],
                 ["extra", "ReactNode", "—"],
                 ["clickArea", "'trigger' | 'header' | 'icon' | 'none'", "Root value"],
+                ["classNames", "Partial<Record<AccordionPart, string>>", "—"],
+                ["styles", "Partial<Record<AccordionPart, CSSProperties>>", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>

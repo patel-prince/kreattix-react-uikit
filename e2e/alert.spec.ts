@@ -64,6 +64,48 @@ test.describe("Alert in a real browser", () => {
     expect(duration).toBe("0s");
   });
 
+  test("autoDismiss pauses on hover and closes after the pointer leaves", async ({ page }) => {
+    await openAlertPage(page);
+    const root = alertRoot(page);
+    await page.getByLabel("Auto dismiss (ms)").fill("2000");
+    await root.hover();
+    await page.waitForTimeout(2500);
+    await expect(root).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(root).toHaveCount(0, { timeout: 5000 });
+    await expect(page.getByRole("button", { name: "Show alert" })).toBeVisible();
+  });
+
+  test("autoDismiss does not start for reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openAlertPage(page);
+    await page.getByLabel("Auto dismiss (ms)").fill("300");
+    await page.waitForTimeout(1000);
+    await expect(alertRoot(page)).toBeVisible();
+  });
+
+  test("ErrorBoundary example catches, resets and triggers again", async ({ page }) => {
+    await openAlertPage(page);
+    const throwButton = page.getByRole("button", { name: "Throw an error" });
+    const resetButton = page.getByRole("button", { name: "Reset boundary" });
+    const boundaryAlert = page.locator("[data-kx-alert]").filter({ hasText: "The chart could not load." });
+
+    await throwButton.click();
+    await expect(boundaryAlert).toBeVisible();
+    await expect(boundaryAlert).toContainText("Something went wrong");
+
+    await resetButton.click();
+    await expect(boundaryAlert).toHaveCount(0);
+    await expect(page.getByText("The chart loaded fine.")).toBeVisible();
+
+    await throwButton.click();
+    await expect(boundaryAlert).toBeVisible();
+
+    await resetButton.click();
+    await expect(boundaryAlert).toHaveCount(0);
+    await expect(page.getByText("The chart loaded fine.")).toBeVisible();
+  });
+
   test("has no axe accessibility violations", async ({ page }) => {
     await openAlertPage(page);
     await page.getByLabel("closable").check();
@@ -83,7 +125,15 @@ test.describe("Alert in a real browser", () => {
         await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
       }
       for (const variant of ["subtle", "soft", "solid", "outline"]) {
-        for (const color of ["info", "success", "warning", "danger", "neutral"]) {
+        for (const color of [
+          "default",
+          "primary",
+          "info",
+          "success",
+          "warning",
+          "danger",
+          "neutral",
+        ]) {
           await variantSelect.selectOption(variant);
           await colorSelect.selectOption(color);
           const violations = await runAxe(page, ["color-contrast"]);

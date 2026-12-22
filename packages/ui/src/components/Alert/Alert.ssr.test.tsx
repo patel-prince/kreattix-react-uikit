@@ -17,4 +17,18 @@ describe("Alert on the server", () => {
     expect(html).toContain("Saved");
     expect(html).toContain("All changes are stored.");
   });
+
+  it("renders ErrorBoundary children without a browser DOM", () => {
+    const html = renderToString(
+      <Alert.ErrorBoundary
+        onError={() => {}}
+        fallback={({ error }) => <p>{error.message}</p>}
+      >
+        <p>Safe content</p>
+      </Alert.ErrorBoundary>,
+    );
+
+    expect(html).toContain("Safe content");
+    expect(html).not.toContain("role=\"alert\"");
+  });
 });

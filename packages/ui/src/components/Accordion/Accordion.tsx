@@ -4,7 +4,10 @@ import clsx from "clsx";
 import {
   createContext,
   useContext,
+  useEffect,
+  useState,
   type ComponentPropsWithRef,
+  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -20,13 +23,58 @@ export type AccordionRadius = Radius;
 export type AccordionIconPosition = "start" | "end";
 export type AccordionClickArea = "trigger" | "header" | "icon" | "none";
 
+export type AccordionPart =
+  | "root"
+  | "item"
+  | "header"
+  | "trigger"
+  | "content"
+  | "icon"
+  | "extra"
+  | "panel"
+  | "panelContent";
+
+export type AccordionClassNames = Partial<Record<AccordionPart, string>>;
+export type AccordionStyles = Partial<Record<AccordionPart, CSSProperties>>;
+
+export interface AccordionIconState {
+  open: boolean;
+  disabled: boolean;
+}
+
+/** A node, or a function that receives the item state. */
+export type AccordionIcon = ReactNode | ((state: AccordionIconState) => ReactNode);
+
 interface AccordionConfig {
   iconPosition: AccordionIconPosition;
   clickArea: AccordionClickArea;
+  disabled: boolean;
+  classNames: AccordionClassNames;
+  styles: AccordionStyles;
+  destroyOnHidden: boolean;
+  forceRender: boolean;
+  openValues: string[];
 }
 
-const DEFAULT_CONFIG: AccordionConfig = { iconPosition: "end", clickArea: "trigger" };
+const DEFAULT_CONFIG: AccordionConfig = {
+  iconPosition: "end",
+  clickArea: "trigger",
+  disabled: false,
+  classNames: {},
+  styles: {},
+  destroyOnHidden: true,
+  forceRender: false,
+  openValues: [],
+};
+
 const AccordionConfigContext = createContext<AccordionConfig>(DEFAULT_CONFIG);
+
+interface AccordionItemConfig {
+  value: string;
+  disabled: boolean;
+}
+
+const AccordionItemConfigContext = createContext<AccordionItemConfig | null>(null);
 
 export interface AccordionOwnProps {
   multiple?: boolean;
@@ -47,6 +95,14 @@ export interface AccordionOwnProps {
   iconPosition?: AccordionIconPosition;
   /** Text direction. Sets `dir` on the root for RTL layout. */
   dir?: "ltr" | "rtl";
+  /** Remove closed panel content from the DOM. Set false to keep it mounted after the first open. */
+  destroyOnHidden?: boolean;
+  /** Render closed panel content from the first render. */
+  forceRender?: boolean;
+  /** Classes for the accordion parts. Each part component can add its own. */
+  classNames?: AccordionClassNames;
+  /** Inline styles for the accordion parts. Each part component can add its own. */
+  styles?: AccordionStyles;
 }
 
 export type AccordionProps = AccordionOwnProps &
@@ -58,16 +114,40 @@ export type AccordionItemProps = Omit<
 > & {
   value: string;
   disabled?: boolean;
+  classNames?: AccordionClassNames;
+  styles?: AccordionStyles;
 };
 
-function AccordionItem({ className, ...props }: AccordionItemProps) {
-  return <BaseAccordion.Item className={clsx(styles.item, className)} {...props} />;
+function AccordionItem({
+  value,
+  disabled,
+  className,
+  classNames,
+  styles: partStyles,
+  style,
+  children,
+  ...props
+}: AccordionItemProps) {
+  const config = useContext(AccordionConfigContext);
+  return (
+    <AccordionItemConfigContext.Provider value={{ value, disabled: Boolean(disabled) }}>
+      <BaseAccordion.Item
+        className={clsx(styles.item, config.classNames.item, classNames?.item, className)}
+        style={{ ...config.styles.item, ...partStyles?.item, ...style }}
+        value={value}
+        disabled={disabled}
+        {...props}
+      >
+        {children}
+      </BaseAccordion.Item>
+    </AccordionItemConfigContext.Provider>
+  );
 }
 
 export interface AccordionTriggerProps
   extends ComponentPropsWithRef<typeof BaseAccordion.Trigger> {
-  /** Node that replaces the default chevron. */
-  icon?: ReactNode;
+  /** Node or function that replaces the default chevron. The function gets `open` and `disabled`. */
+  icon?: AccordionIcon;
   /** Icon side. Overrides the root `iconPosition`. */
   iconPosition?: AccordionIconPosition;
   /** Hide the icon and keep the trigger label only. */
@@ -76,6 +156,8 @@ export interface AccordionTriggerProps
   extra?: ReactNode;
   /** Click area for this trigger. Overrides the root `clickArea`. */
   clickArea?: AccordionClickArea;
+  classNames?: AccordionClassNames;
+  styles?: AccordionStyles;
 }
 
 const INTERACTIVE_SELECTOR =
@@ -87,13 +169,19 @@ function AccordionTrigger({
   hideIcon = false,
   extra,
   clickArea,
+  classNames,
+  styles: partStyles,
   className,
+  style,
   children,
   ...props
 }: AccordionTriggerProps) {
   const config = useContext(AccordionConfigContext);
+  const item = useContext(AccordionItemConfigContext);
   const area = clickArea ?? config.clickArea;
   const position = iconPosition ?? config.iconPosition;
+  const disabled = Boolean(props.disabled ?? item?.disabled ?? config.disabled);
+  const open = item ? config.openValues.includes(item.value) : false;
 
   const iconOnlyClick = area === "icon" || area === "none";
 
@@ -122,9 +210,16 @@ function AccordionTrigger({
     trigger.click();
   };
 
+  const resolvedIcon = typeof icon === "function" ? icon({ open, disabled }) : icon;
+
   const iconNode = hideIcon ? null : (
-    <span className={styles.chevron} data-kx-accordion-icon="" aria-hidden="true">
-      {icon ?? (
+    <span
+      className={clsx(styles.chevron, config.classNames.icon, classNames?.icon)}
+      style={{ ...config.styles.icon, ...partStyles?.icon }}
+      data-kx-accordion-icon=""
+      aria-hidden="true"
+    >
+      {resolvedIcon ?? (
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -134,31 +229,91 @@ function AccordionTrigger({
 
   return (
     <BaseAccordion.Header
-      className={styles.header}
+      className={clsx(styles.header, config.classNames.header, classNames?.header)}
+      style={{ ...config.styles.header, ...partStyles?.header }}
       data-kx-click-area={area}
       onClickCapture={iconOnlyClick ? handleHeaderClickCapture : undefined}
       onClick={area === "header" ? handleHeaderClick : undefined}
     >
       <BaseAccordion.Trigger
         data-kx-accordion-trigger=""
-        className={clsx(styles.trigger, className)}
+        className={clsx(styles.trigger, config.classNames.trigger, classNames?.trigger, className)}
+        style={{ ...config.styles.trigger, ...partStyles?.trigger, ...style }}
         {...props}
       >
         {position === "start" && iconNode}
-        <span className={styles.triggerContent}>{children}</span>
+        <span
+          className={clsx(styles.triggerContent, config.classNames.content, classNames?.content)}
+          style={{ ...config.styles.content, ...partStyles?.content }}
+        >
+          {children}
+        </span>
         {position === "end" && iconNode}
       </BaseAccordion.Trigger>
-      {extra != null && <span className={styles.extra}>{extra}</span>}
+      {extra != null && (
+        <span
+          className={clsx(styles.extra, config.classNames.extra, classNames?.extra)}
+          style={{ ...config.styles.extra, ...partStyles?.extra }}
+        >
+          {extra}
+        </span>
+      )}
     </BaseAccordion.Header>
   );
 }
 
-export type AccordionPanelProps = ComponentPropsWithRef<typeof BaseAccordion.Panel>;
+export interface AccordionPanelProps
+  extends ComponentPropsWithRef<typeof BaseAccordion.Panel> {
+  /** Overrides the root `destroyOnHidden` for this panel. */
+  destroyOnHidden?: boolean;
+  /** Overrides the root `forceRender` for this panel. */
+  forceRender?: boolean;
+  classNames?: AccordionClassNames;
+  styles?: AccordionStyles;
+}
 
-function AccordionPanel({ className, children, ...props }: AccordionPanelProps) {
+function AccordionPanel({
+  className,
+  classNames,
+  styles: partStyles,
+  destroyOnHidden,
+  forceRender,
+  keepMounted,
+  style,
+  children,
+  ...props
+}: AccordionPanelProps) {
+  const config = useContext(AccordionConfigContext);
+  const item = useContext(AccordionItemConfigContext);
+  const open = item ? config.openValues.includes(item.value) : false;
+  const [hasOpened, setHasOpened] = useState(open);
+
+  useEffect(() => {
+    if (open) setHasOpened(true);
+  }, [open]);
+
+  const resolvedDestroy = destroyOnHidden ?? config.destroyOnHidden;
+  const resolvedForce = forceRender ?? config.forceRender;
+  const resolvedKeepMounted =
+    keepMounted ?? (resolvedForce || (!resolvedDestroy && hasOpened) ? true : undefined);
+
   return (
-    <BaseAccordion.Panel className={clsx(styles.panel, className)} {...props}>
-      <div className={styles.panelInner}>{children}</div>
+    <BaseAccordion.Panel
+      className={clsx(styles.panel, config.classNames.panel, classNames?.panel, className)}
+      style={{ ...config.styles.panel, ...partStyles?.panel, ...style }}
+      keepMounted={resolvedKeepMounted}
+      {...props}
+    >
+      <div
+        className={clsx(
+          styles.panelInner,
+          config.classNames.panelContent,
+          classNames?.panelContent,
+        )}
+        style={{ ...config.styles.panelContent, ...partStyles?.panelContent }}
+      >
+        {children}
+      </div>
     </BaseAccordion.Panel>
   );
 }
@@ -221,7 +376,12 @@ function AccordionRoot(rawProps: AccordionProps) {
     clickArea,
     iconPosition,
     dir,
+    destroyOnHidden,
+    forceRender,
+    classNames,
+    styles: partStyles,
     className,
+    style,
     children,
     ...props
   } = useComponentProps("Accordion", rawProps, {
@@ -235,7 +395,29 @@ function AccordionRoot(rawProps: AccordionProps) {
     disabled: false,
     clickArea: "trigger",
     iconPosition: "end",
+    destroyOnHidden: true,
+    forceRender: false,
   });
+
+  const isControlled = value !== undefined;
+  const [uncontrolledValue, setUncontrolledValue] = useState<string[]>(defaultValue ?? []);
+  const openValues = isControlled ? value : uncontrolledValue;
+
+  const handleValueChange = (next: string[], details: AccordionRootChangeEventDetails) => {
+    onValueChange?.(next, details);
+    if (!isControlled && !details.isCanceled) setUncontrolledValue(next);
+  };
+
+  const config: AccordionConfig = {
+    iconPosition,
+    clickArea,
+    disabled,
+    classNames: classNames ?? {},
+    styles: partStyles ?? {},
+    destroyOnHidden,
+    forceRender,
+    openValues,
+  };
 
   return (
     <BaseAccordion.Root
@@ -243,7 +425,7 @@ function AccordionRoot(rawProps: AccordionProps) {
       multiple={multiple}
       value={value}
       defaultValue={defaultValue}
-      onValueChange={onValueChange}
+      onValueChange={handleValueChange}
       disabled={disabled}
       dir={dir}
       className={clsx(
@@ -255,17 +437,17 @@ function AccordionRoot(rawProps: AccordionProps) {
         color && styles[`color-${color}`],
         styles[`size-${size}`],
         styles[`radius-${radius}`],
+        config.classNames.root,
         className,
       )}
+      style={{ ...config.styles.root, ...style }}
       {...props}
       onKeyDown={(event) => {
         handleArrowKeys(event);
         props.onKeyDown?.(event);
       }}
     >
-      <AccordionConfigContext.Provider value={{ iconPosition, clickArea }}>
-        {children}
-      </AccordionConfigContext.Provider>
+      <AccordionConfigContext.Provider value={config}>{children}</AccordionConfigContext.Provider>
     </BaseAccordion.Root>
   );
 }
