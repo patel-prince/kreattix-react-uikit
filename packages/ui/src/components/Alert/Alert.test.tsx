@@ -54,6 +54,17 @@ describe("Alert", () => {
     expect(onClose.mock.calls[0][0].type).toBe("click");
   });
 
+  it("uses a custom closeLabel and does not hide itself without a parent update", () => {
+    render(
+      <Alert closable closeLabel="Dismiss">
+        Message
+      </Alert>,
+    );
+    const close = screen.getByRole("button", { name: "Dismiss" });
+    fireEvent.click(close);
+    expect(screen.getByText("Message")).toBeVisible();
+  });
+
   it("forwards HTML props, role override and ref to the root element", () => {
     const ref = createRef<HTMLDivElement>();
     render(

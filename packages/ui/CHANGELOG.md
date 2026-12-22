@@ -11,6 +11,13 @@
 - Add horizontal orientation styles and reduced-motion support.
 - Use lighter color tones in dark mode so colored items keep contrast.
 
+### Alert
+
+- Add `closeLabel` to set the close button `aria-label`, with `Close alert` as default.
+- Wrap long words in the message and stop close button motion for reduced-motion users.
+- Add docs examples for variants, closable use, action, custom icon and live regions.
+- Add server render, axe, browser and visual tests.
+
 ### ThemeProvider
 
 - Render portals inside the provider wrapper, so each provider keeps its own theme.

@@ -50,8 +50,8 @@ Run these in `packages/ui`:
 
 Browser tests and visual tests need Playwright and the docs app. Run them from the repo root:
 
-- `pnpm test:e2e`: Chromium keyboard and axe accessibility checks for Accordion.
-- `pnpm test:visual`: screenshot checks for Accordion in light, dark and focus states.
+- `pnpm test:e2e`: Chromium keyboard and axe accessibility checks for Accordion and Alert.
+- `pnpm test:visual`: screenshot checks for Accordion and Alert in light, dark and focus states.
 - `pnpm test:visual --update-snapshots`: record new screenshot baselines. Baselines depend on the OS and fonts; record them on the OS your team uses for visual checks.
 
 ## Versioning

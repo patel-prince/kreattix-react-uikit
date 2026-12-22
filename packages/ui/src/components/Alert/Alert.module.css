@@ -16,11 +16,12 @@
 .color-neutral { --kx-alert-color: var(--kx-text-muted); }
 
 .variant-solid {
-  background-color: var(--kx-alert-color);
+  background-color: color-mix(in oklch, var(--kx-alert-color) 82%, black);
   color: #ffffff;
 }
 
 .variant-solid.color-neutral {
+  background-color: var(--kx-alert-color);
   color: var(--kx-bg);
 }
 
@@ -60,9 +61,14 @@
   color: #ffffff;
 }
 
+.variant-solid.color-neutral .icon {
+  color: var(--kx-bg);
+}
+
 .content {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .title {
@@ -106,4 +112,10 @@
 
 .variant-solid .closeBtn:focus-visible {
   outline-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closeBtn {
+    transition: none;
+  }
 }

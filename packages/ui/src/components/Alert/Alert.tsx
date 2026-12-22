@@ -15,6 +15,7 @@ export interface AlertOwnProps {
   title?: ReactNode;
   icon?: ReactNode | false;
   closable?: boolean;
+  closeLabel?: string;
   onClose?: (event: MouseEvent<HTMLButtonElement>) => void;
   action?: ReactNode;
 }
@@ -66,6 +67,7 @@ export function Alert(rawProps: AlertProps) {
     title,
     icon,
     closable,
+    closeLabel,
     onClose,
     action,
     className,
@@ -76,6 +78,7 @@ export function Alert(rawProps: AlertProps) {
     color: "info",
     radius: "md",
     closable: false,
+    closeLabel: "Close alert",
   });
 
   const classes = clsx(
@@ -94,7 +97,7 @@ export function Alert(rawProps: AlertProps) {
     );
 
   return (
-    <div className={classes} {...props} role={props.role ?? "alert"}>
+    <div className={classes} {...props} data-kx-alert="" role={props.role ?? "alert"}>
       {renderedIcon}
       <div className={styles.content}>
         {title ? <div className={styles.title}>{title}</div> : null}
@@ -106,7 +109,7 @@ export function Alert(rawProps: AlertProps) {
           type="button"
           className={styles.closeBtn}
           onClick={onClose}
-          aria-label="Close alert"
+          aria-label={closeLabel}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M18 6 6 18" />
