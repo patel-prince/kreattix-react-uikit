@@ -268,4 +268,45 @@ describe("Accordion", () => {
     fireEvent.keyDown(b, { key: "ArrowRight" });
     expect(a).toHaveFocus();
   });
+
+  it("keeps arrow-key focus inside a nested accordion without moving the outer one", () => {
+    render(
+      <Accordion defaultValue={["outer-1"]}>
+        <Accordion.Item value="outer-1">
+          <Accordion.Trigger>Outer 1</Accordion.Trigger>
+          <Accordion.Panel>
+            <Accordion defaultValue={[]}>
+              <Accordion.Item value="inner-1">
+                <Accordion.Trigger>Inner 1</Accordion.Trigger>
+                <Accordion.Panel>Inner content 1</Accordion.Panel>
+              </Accordion.Item>
+              <Accordion.Item value="inner-2">
+                <Accordion.Trigger>Inner 2</Accordion.Trigger>
+                <Accordion.Panel>Inner content 2</Accordion.Panel>
+              </Accordion.Item>
+            </Accordion>
+          </Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="outer-2">
+          <Accordion.Trigger>Outer 2</Accordion.Trigger>
+          <Accordion.Panel>Outer content 2</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion>,
+    );
+
+    const outer1 = screen.getByRole("button", { name: "Outer 1" });
+    const outer2 = screen.getByRole("button", { name: "Outer 2" });
+    const inner1 = screen.getByRole("button", { name: "Inner 1" });
+    const inner2 = screen.getByRole("button", { name: "Inner 2" });
+
+    inner1.focus();
+    fireEvent.keyDown(inner1, { key: "ArrowDown" });
+    expect(inner2).toHaveFocus();
+    fireEvent.keyDown(inner2, { key: "ArrowDown" });
+    expect(inner1).toHaveFocus();
+
+    outer1.focus();
+    fireEvent.keyDown(outer1, { key: "ArrowDown" });
+    expect(outer2).toHaveFocus();
+  });
 });

@@ -182,11 +182,12 @@ function handleArrowKeys(event: KeyboardEvent<HTMLDivElement>) {
   const last = key === "End";
   if (!forward && !backward && !first && !last) return;
 
+  const root = event.currentTarget;
   const triggers = Array.from(
-    event.currentTarget.querySelectorAll<HTMLButtonElement>(
+    root.querySelectorAll<HTMLButtonElement>(
       "[data-kx-accordion-trigger]:not([data-disabled])",
     ),
-  );
+  ).filter((trigger) => trigger.closest("[data-kx-accordion-root]") === root);
   const index = triggers.indexOf(event.target as HTMLButtonElement);
   if (index === -1 || triggers.length === 0) return;
 
@@ -198,6 +199,7 @@ function handleArrowKeys(event: KeyboardEvent<HTMLDivElement>) {
   if (next === index) return;
 
   event.preventDefault();
+  event.stopPropagation();
   triggers[next].focus();
 }
 
@@ -236,6 +238,7 @@ function AccordionRoot(rawProps: AccordionProps) {
 
   return (
     <BaseAccordion.Root
+      data-kx-accordion-root=""
       multiple={multiple}
       value={value}
       defaultValue={defaultValue}
