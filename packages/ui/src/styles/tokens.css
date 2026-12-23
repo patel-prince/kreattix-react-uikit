@@ -367,7 +367,7 @@
 
   --kx-duration-fast: 120ms;
   --kx-duration-normal: 200ms;
-  --kx-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --kx-ease-default: ease-in-out;
 }
 
 [data-theme="dark"] {

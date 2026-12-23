@@ -1,6 +1,13 @@
 import { useMemo, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from "react";
 import clsx from "clsx";
-import type { ButtonColor, ButtonRadius, ButtonShape, ButtonSize, ButtonVariant } from "../Button";
+import type {
+  ButtonColor,
+  ButtonRadius,
+  ButtonShape,
+  ButtonSize,
+  ButtonTextColor,
+  ButtonVariant,
+} from "../Button";
 import { ComponentDefaultsProvider, useComponentProps } from "../ThemeProvider";
 import styles from "./ButtonGroup.module.css";
 
@@ -25,6 +32,8 @@ export interface ButtonGroupOwnProps {
   color?: ButtonColor;
   /** Default size for child Button and IconButton elements. */
   size?: ButtonSize;
+  /** Default text color for child solid Button elements. */
+  textColor?: ButtonTextColor;
   /** Default radius for child Button and IconButton elements. */
   radius?: ButtonRadius;
   /** Default shape for child Button and IconButton elements. */
@@ -50,6 +59,7 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
     variant,
     color,
     size,
+    textColor,
     radius,
     shape,
     disabled,
@@ -82,6 +92,7 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
     variant !== undefined ||
     color !== undefined ||
     size !== undefined ||
+    textColor !== undefined ||
     radius !== undefined ||
     shape !== undefined ||
     disabled !== undefined;
@@ -92,6 +103,7 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
       ...(variant !== undefined ? { variant } : {}),
       ...(color !== undefined ? { color } : {}),
       ...(size !== undefined ? { size } : {}),
+      ...(textColor !== undefined ? { textColor } : {}),
       ...(radius !== undefined ? { radius } : {}),
       ...(shape !== undefined ? { shape } : {}),
       ...(disabled !== undefined ? { disabled } : {}),
@@ -100,7 +112,7 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
       Button: { defaultProps: shared },
       IconButton: { defaultProps: shared },
     };
-  }, [hasGroupDefaults, variant, color, size, radius, shape, disabled]);
+  }, [hasGroupDefaults, variant, color, size, textColor, radius, shape, disabled]);
 
   const content = (
     <div

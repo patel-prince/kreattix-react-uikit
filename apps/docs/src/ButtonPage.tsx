@@ -268,7 +268,8 @@ export function ButtonPage() {
                 onChange={(e) => setTextColor(e.target.value as ButtonTextColor | "")}
                 style={fieldStyle}
               >
-                <option value="">Default (auto)</option>
+                <option value="">Default (default)</option>
+                <option value="default">default</option>
                 <option value="auto">auto</option>
                 <option value="light">light</option>
                 <option value="dark">dark</option>
@@ -458,7 +459,8 @@ export function ButtonPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          <code>textColor</code> sets the text color on solid buttons. <code>auto</code> (default)
+          <code>textColor</code> sets the text color on solid buttons. <code>default</code> (default)
+          uses white in light mode and black in dark mode. <code>auto</code>
           picks the color with the best contrast. <code>light</code> forces white text and{" "}
           <code>dark</code> forces black text. Other variants ignore this prop. A forced color can
           have lower contrast, so check it with your colors.
@@ -687,7 +689,7 @@ export function ButtonPage() {
                 ],
                 ["danger", "boolean", "false"],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                ["textColor", "'auto' | 'light' | 'dark'", "'auto'"],
+                ["textColor", "'default' | 'auto' | 'light' | 'dark'", "'default'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
                 ["shape", "'default' | 'round' | 'circle'", "'default'"],
                 ["icon", "ReactNode", "—"],

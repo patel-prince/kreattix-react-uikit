@@ -14,6 +14,7 @@ import type {
   ButtonRadius,
   ButtonShape,
   ButtonSize,
+  ButtonTextColor,
   ButtonVariant,
 } from "../Button";
 import type { CheckboxOwnProps } from "../Checkbox";
@@ -70,6 +71,7 @@ export interface ThemeComponents {
       variant?: ButtonVariant;
       color?: ButtonColor;
       size?: ButtonSize;
+      textColor?: ButtonTextColor;
       radius?: ButtonRadius;
       shape?: ButtonShape;
       iconPosition?: ButtonIconPosition;
@@ -81,6 +83,7 @@ export interface ThemeComponents {
       variant?: ButtonVariant;
       color?: ButtonColor;
       size?: ButtonSize;
+      textColor?: ButtonTextColor;
       radius?: ButtonRadius;
       shape?: ButtonShape;
       disabled?: boolean;

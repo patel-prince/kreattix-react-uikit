@@ -42,7 +42,7 @@ export type ButtonColor =
   | "neutral"
   | ButtonPresetColor;
 export type ButtonSize = "sm" | "md" | "lg";
-export type ButtonTextColor = "auto" | "light" | "dark";
+export type ButtonTextColor = "default" | "auto" | "light" | "dark";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonShape = "default" | "round" | "circle";
 export type ButtonIconPosition = "start" | "end";
@@ -173,7 +173,7 @@ export function Button(rawProps: ButtonProps) {
     variant: "solid",
     color: "primary",
     size: "md",
-    textColor: "auto",
+    textColor: "default",
     radius: "md",
     shape: "default",
     iconPosition: "start",
@@ -184,7 +184,7 @@ export function Button(rawProps: ButtonProps) {
     ripple: true,
   });
 
-  const { theme, colors, components } = useTheme();
+  const { theme, components } = useTheme();
   const effectiveColor = danger ? "danger" : color;
   const hasExplicitRadius =
     rawProps.radius !== undefined || components?.Button?.defaultProps?.radius !== undefined;
@@ -226,7 +226,6 @@ export function Button(rawProps: ButtonProps) {
     solidNeedsContrast,
     effectiveColor,
     theme,
-    colors,
     components,
     className,
     classNames?.root,
@@ -305,7 +304,7 @@ export function Button(rawProps: ButtonProps) {
   );
 
   const forcedOn =
-    variant === "solid" && textColor !== "auto"
+    variant === "solid" && (textColor === "light" || textColor === "dark")
       ? textColor === "light"
         ? "#ffffff"
         : "#000000"
@@ -367,22 +366,26 @@ export function Button(rawProps: ButtonProps) {
     </>
   );
 
+  const sharedProps = {
+    className: classes,
+    style: mergedStyle,
+    "data-kx-button": "",
+    "data-loading": isLoading || undefined,
+    "aria-busy": isLoading || undefined,
+  };
+
   if (href !== undefined) {
     const anchorProps = props as unknown as ComponentPropsWithRef<"a">;
     return (
       <a
         {...anchorProps}
+        {...sharedProps}
         href={href}
         target={target}
         rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
         download={download}
         referrerPolicy={referrerPolicy}
         ref={setsRef as Ref<HTMLAnchorElement>}
-        className={classes}
-        style={mergedStyle}
-        data-kx-button=""
-        data-loading={isLoading || undefined}
-        aria-busy={isLoading || undefined}
         aria-disabled={isDisabled || undefined}
         tabIndex={isDisabled ? -1 : anchorProps.tabIndex}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
@@ -406,14 +409,10 @@ export function Button(rawProps: ButtonProps) {
   return (
     <BaseButton
       {...props}
+      {...sharedProps}
       ref={setsRef}
       type={type ?? "button"}
       disabled={isDisabled}
-      aria-busy={isLoading || undefined}
-      className={classes}
-      style={mergedStyle}
-      data-kx-button=""
-      data-loading={isLoading || undefined}
       onClick={(event) => {
         showRipple(event);
         onClick?.(event);
