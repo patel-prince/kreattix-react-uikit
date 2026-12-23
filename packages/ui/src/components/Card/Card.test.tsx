@@ -294,6 +294,88 @@ describe("Card", () => {
     expect(screen.getByText("Loading")).toBeInTheDocument();
   });
 
+  it("applies size padding presets and lets padding override size", () => {
+    render(
+      <div>
+        <Card data-testid="small" size="small" />
+        <Card data-testid="medium" />
+        <Card data-testid="large" size="large" />
+        <Card data-testid="override" size="small" padding="lg" />
+      </div>,
+    );
+    expect(screen.getByTestId("small").className).toContain("padding-sm");
+    expect(screen.getByTestId("small")).toHaveAttribute("data-size", "small");
+    expect(screen.getByTestId("medium").className).toContain("padding-md");
+    expect(screen.getByTestId("large").className).toContain("padding-lg");
+    expect(screen.getByTestId("override").className).toContain("padding-lg");
+    expect(screen.getByTestId("override").className).not.toContain("padding-sm");
+  });
+
+  it("renders title, subtitle and extra shortcuts without a Card.Header child", () => {
+    render(
+      <Card
+        title="Top title"
+        subtitle="Top subtitle"
+        extra={<button type="button">Edit</button>}
+      >
+        <Card.Body>Body</Card.Body>
+      </Card>,
+    );
+    const header = screen.getByText("Top title").closest("[data-kx-card-header]");
+    expect(header).not.toBeNull();
+    expect(screen.getByText("Top subtitle")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
+  });
+
+  it("ignores shortcut header props when a Card.Header child is present", () => {
+    render(
+      <Card title="Ignored" extra={<span>Ignored extra</span>}>
+        <Card.Header title="Child title" />
+        <Card.Body>Body</Card.Body>
+      </Card>,
+    );
+    expect(screen.getByText("Child title")).toBeInTheDocument();
+    expect(screen.queryByText("Ignored")).toBeNull();
+    expect(screen.queryByText("Ignored extra")).toBeNull();
+  });
+
+  it("lets Card.Grid turn hover off and keeps it on by default", () => {
+    render(
+      <Card>
+        <Card.Body>
+          <Card.Grid data-testid="hover">Hover</Card.Grid>
+          <Card.Grid data-testid="static" hoverable={false}>
+            Static
+          </Card.Grid>
+        </Card.Body>
+      </Card>,
+    );
+    expect(screen.getByTestId("hover").className).toContain("gridHover");
+    expect(screen.getByTestId("static").className).not.toContain("gridHover");
+  });
+
+  it("renders two-sided tab extras and the tab bar gutter", () => {
+    render(
+      <Card
+        tabBarGutter={12}
+        tabBarExtraContent={{
+          left: <button type="button">Left</button>,
+          right: <button type="button">Right</button>,
+        }}
+        tabs={[{ key: "a", tab: "A", content: "Panel A" }]}
+      />,
+    );
+    const tablist = screen.getByRole("tablist");
+    expect(tablist.style.gap).toBe("12px");
+    const bar = tablist.parentElement as HTMLElement;
+    const extras = bar.querySelectorAll("[data-kx-card-tab-extra]");
+    expect(extras).toHaveLength(2);
+    expect(bar.firstElementChild).toBe(extras[0]);
+    expect(bar.lastElementChild).toBe(extras[1]);
+    expect(extras[0]).toHaveTextContent("Left");
+    expect(extras[1]).toHaveTextContent("Right");
+  });
+
   it("exposes Content, Media, and Actions aliases", () => {
     render(
       <Card>

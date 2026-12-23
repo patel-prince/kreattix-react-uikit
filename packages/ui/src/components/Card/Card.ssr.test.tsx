@@ -61,6 +61,24 @@ describe("Card server render", () => {
     expect(html).not.toContain("Panel B");
   });
 
+  it("renders size, shortcut header and two-sided tab extras", () => {
+    const html = renderToString(
+      <Card
+        size="small"
+        title="Shortcut title"
+        extra={<button key="edit">Edit</button>}
+        tabBarExtraContent={{ left: <span>Left</span>, right: <span>Right</span> }}
+        tabs={[{ key: "a", tab: "A", content: "Panel A" }]}
+      />,
+    );
+    expect(html).toContain('data-size="small"');
+    expect(html).toContain("padding-sm");
+    expect(html).toContain("data-kx-card-header");
+    expect(html).toContain("Shortcut title");
+    expect(html).toContain("Left");
+    expect(html).toContain("Right");
+  });
+
   it("renders the loading skeleton instead of content", () => {
     const html = renderToString(
       <Card loading loadingRows={2}>

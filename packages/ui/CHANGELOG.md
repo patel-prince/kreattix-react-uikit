@@ -108,6 +108,11 @@
 - Add `loading` and `loadingRows` to show a skeleton in place of the content. The card sets `aria-busy` and `data-loading` while it loads, and the skeleton stops for reduced motion.
 - Add `tabs` (and Ant Design alias `tabList`) with `activeTabKey`, `defaultActiveTabKey`, `onTabChange`, `tabBarExtraContent` and `tabsLabel`. Tabs render with `role="tablist"`, `role="tab"` buttons, roving focus, arrow key, Home and End movement, and a `role="tabpanel"` panel. Tab items take `key`, `tab` (or `label`), `content` and `disabled`.
 - Add `Card.Grid` with `span` (1 to 12) for grid cells inside the card body.
+- Add `size` (`small`, `medium`, `large`) with padding 12px, 16px and 24px. An explicit `padding` wins over `size`.
+- Add `title`, `subtitle` and `extra` shortcuts on Card. They build a header when the card has no `Card.Header` child.
+- Add `hoverable` to `Card.Grid`, with `true` as the default.
+- Let `tabBarExtraContent` take `{ left, right }` for content on both sides of the tabs, and add `tabBarGutter` for the space between tabs.
+- Add `data-kx-card-tab-extra` on tab extras and `data-size` on the root.
 - Add `Card.Content` as an alias for `Card.Body`.
 - Add `classNames` and `styles` for the parts `root`, `header`, `body`, `footer`, `cover`, `actions`, `meta`, `grid`, `title`, `subtitle`, `description`, `extra`, `avatar` and `skeleton`.
 - Add `data-kx-card`, `data-variant`, and part markers for header, body, footer, actions, meta, cover, grid and skeleton. Forward HTML props and the ref to the root.

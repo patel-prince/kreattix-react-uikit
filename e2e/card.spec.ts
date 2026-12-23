@@ -38,6 +38,7 @@ test.describe("Card in a real browser", () => {
     for (const selector of [
       "[data-kx-card-playground]",
       "[data-kx-card-variants]",
+      "[data-kx-card-sizes]",
       "[data-kx-card-header-demo]",
       "[data-kx-card-cover-demo]",
       "[data-kx-card-actions-demo]",
@@ -210,6 +211,11 @@ test.describe("Card in a real browser", () => {
     const card = section.locator("[data-demo='tabs-content']");
     const tablist = card.getByRole("tablist", { name: "Card tabs" });
     await expect(tablist).toBeVisible();
+    const tabOverflow = await tablist.evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+    }));
+    expect(tabOverflow.scrollHeight).toBeLessThanOrEqual(tabOverflow.clientHeight);
 
     const overview = card.getByRole("tab", { name: "Overview", exact: true });
     const activity = card.getByRole("tab", { name: "Activity", exact: true });
@@ -262,6 +268,70 @@ test.describe("Card in a real browser", () => {
     await expect(
       controlled.getByRole("tab", { name: "Settings", exact: true }),
     ).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("size presets change padding and the shortcut header renders", async ({ page }) => {
+    await openCardPage(page);
+    const section = page.locator("[data-kx-card-sizes]");
+    const small = section.locator("[data-demo='size-small']");
+    const medium = section.locator("[data-demo='size-medium']");
+    const large = section.locator("[data-demo='size-large']");
+    await expect(small).toHaveAttribute("data-size", "small");
+    await expect(small.locator("[data-kx-card-body]")).toHaveCSS("padding-top", "12px");
+    await expect(medium.locator("[data-kx-card-body]")).toHaveCSS("padding-top", "16px");
+    await expect(large.locator("[data-kx-card-body]")).toHaveCSS("padding-top", "24px");
+
+    const shortcut = section.locator("[data-demo='shortcut']");
+    const header = shortcut.locator("[data-kx-card-header]");
+    await expect(header.getByText("Shortcut header", { exact: true })).toBeVisible();
+    await expect(header.getByText("Top-level props", { exact: true })).toBeVisible();
+    await expect(header.getByRole("button", { name: "Edit", exact: true })).toBeVisible();
+  });
+
+  test("grid hover background can be turned off", async ({ page }) => {
+    await openCardPage(page);
+    const section = page.locator("[data-kx-card-grid-demo]");
+    const hoverCell = section.locator("[data-demo='grid'] [data-kx-card-grid]").nth(0);
+    const before = await hoverCell.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await hoverCell.hover();
+    await expect
+      .poll(() => hoverCell.evaluate((el) => getComputedStyle(el).backgroundColor))
+      .not.toBe(before);
+
+    const staticCell = section.locator("[data-demo='grid-static'] [data-kx-card-grid]").nth(0);
+    const staticBefore = await staticCell.evaluate((el) => getComputedStyle(el).backgroundColor);
+    await staticCell.hover();
+    await page.waitForTimeout(250);
+    expect(await staticCell.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+      staticBefore,
+    );
+  });
+
+  test("tab extras can sit on both sides of the tabs", async ({ page }) => {
+    await openCardPage(page);
+    const card = page.locator("[data-kx-card-tabs-demo] [data-demo='tabs-extras']");
+    const tablist = card.getByRole("tablist", { name: "Card tabs" });
+    await expect(tablist).toHaveCSS("column-gap", "4px");
+    await expect(tablist).toHaveCSS("overflow-y", "hidden");
+    const extrasOverflow = await tablist.evaluate((el) => ({
+      scrollHeight: el.scrollHeight,
+      clientHeight: el.clientHeight,
+    }));
+    expect(extrasOverflow.scrollHeight).toBeLessThanOrEqual(extrasOverflow.clientHeight);
+    const left = card.getByRole("button", { name: "Filter", exact: true });
+    const right = card.getByRole("button", { name: "Add", exact: true });
+    const firstTab = card.getByRole("tab", { name: "One", exact: true });
+    const secondTab = card.getByRole("tab", { name: "Two", exact: true });
+    await expect(left).toBeVisible();
+    await expect(right).toBeVisible();
+    const [leftBox, rightBox, firstBox, secondBox] = await Promise.all([
+      left.boundingBox(),
+      right.boundingBox(),
+      firstTab.boundingBox(),
+      secondTab.boundingBox(),
+    ]);
+    expect((leftBox?.x ?? 0) < (firstBox?.x ?? 0)).toBe(true);
+    expect((rightBox?.x ?? 0) > (secondBox?.x ?? 0)).toBe(true);
   });
 
   test("RTL flips the header layout", async ({ page }) => {

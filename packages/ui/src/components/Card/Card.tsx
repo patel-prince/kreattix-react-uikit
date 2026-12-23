@@ -23,6 +23,8 @@ import styles from "./Card.module.css";
 export type CardVariant = "outlined" | "filled" | "ghost";
 export type CardElevation = BoxShadow;
 export type CardPadding = "none" | "sm" | "md" | "lg";
+export type CardSize = "small" | "medium" | "large";
+export type CardTabBarExtra = ReactNode | { left?: ReactNode; right?: ReactNode };
 export type CardPart =
   | "root"
   | "header"
@@ -62,6 +64,8 @@ export interface CardTabItem {
 export interface CardOwnProps {
   variant?: CardVariant;
   elevation?: CardElevation;
+  /** Size preset. Sets the padding: small 12px, medium 16px, large 24px. An explicit `padding` wins. */
+  size?: CardSize;
   padding?: CardPadding;
   radius?: BoxRadius;
   hoverable?: boolean;
@@ -86,8 +90,16 @@ export interface CardOwnProps {
   defaultActiveTabKey?: string;
   /** Runs when the active tab changes. */
   onTabChange?: (key: string) => void;
-  /** Content shown at the end of the tab bar. */
-  tabBarExtraContent?: ReactNode;
+  /** Header title shortcut. Used when the card has no `Card.Header` child. */
+  title?: ReactNode;
+  /** Header subtitle shortcut. Used when the card has no `Card.Header` child. */
+  subtitle?: ReactNode;
+  /** Header extra shortcut. Used when the card has no `Card.Header` child. */
+  extra?: ReactNode;
+  /** Content shown at the end of the tab bar, or on both sides with `{ left, right }`. */
+  tabBarExtraContent?: CardTabBarExtra;
+  /** Space between tabs in pixels. */
+  tabBarGutter?: number;
   /** Accessible name for the tab list. The default is "Card tabs". */
   tabsLabel?: string;
   /** Classes for the card parts. */
@@ -306,18 +318,20 @@ function CardCover<T extends ElementType = "div">(rawProps: CardCoverProps<T>) {
 export interface CardGridOwnProps {
   /** Column span from 1 to 12. The default is 4 (one third). */
   span?: number;
+  /** Change the background on hover. The default is true. */
+  hoverable?: boolean;
 }
 
 export type CardGridProps<T extends ElementType = "div"> = CardGridOwnProps &
   Omit<BoxProps<T>, keyof CardGridOwnProps>;
 
 function CardGrid<T extends ElementType = "div">(rawProps: CardGridProps<T>) {
-  const { span = 4, className, style, ...props } = rawProps as CardGridProps<"div">;
+  const { span = 4, hoverable = true, className, style, ...props } = rawProps as CardGridProps<"div">;
   const { classNames, styles: partStyles } = useCardStyles();
   const clamped = Math.min(12, Math.max(1, span));
   return (
     <Box
-      className={clsx(styles.gridItem, classNames?.grid, className)}
+      className={clsx(styles.gridItem, hoverable && styles.gridHover, classNames?.grid, className)}
       style={{ width: `${(clamped / 12) * 100}%`, ...partStyles?.grid, ...style }}
       data-kx-card-grid=""
       {...(props as BoxProps<"div">)}
@@ -325,10 +339,32 @@ function CardGrid<T extends ElementType = "div">(rawProps: CardGridProps<T>) {
   );
 }
 
+function isCardHeader(child: ReactNode) {
+  return isValidElement(child) && (child.type as unknown) === (CardHeader as unknown);
+}
+
+const SIZE_PADDING: Record<CardSize, CardPadding> = {
+  small: "sm",
+  medium: "md",
+  large: "lg",
+};
+
+function isTabBarExtraObject(
+  value: CardTabBarExtra,
+): value is { left?: ReactNode; right?: ReactNode } {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !isValidElement(value) &&
+    ("left" in value || "right" in value)
+  );
+}
+
 function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
   const {
     variant,
     elevation,
+    size,
     padding,
     radius,
     hoverable,
@@ -345,7 +381,11 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
     defaultActiveTabKey,
     onTabChange,
     tabBarExtraContent,
+    tabBarGutter,
     tabsLabel,
+    title,
+    subtitle,
+    extra,
     classNames,
     styles: partStyles,
     className,
@@ -355,7 +395,7 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
   } = useComponentProps("Card", rawProps as CardProps<"div">, {
     variant: "outlined",
     elevation: "none",
-    padding: "md",
+    size: "medium",
     radius: "lg",
     hoverable: false,
     divided: true,
@@ -370,73 +410,74 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
     [classNames, partStyles],
   );
 
+  const resolvedPadding = padding ?? SIZE_PADDING[size];
   const tabItems = tabs ?? tabList ?? [];
   const hasTabs = tabItems.length > 0;
   const baseId = useId();
   const panelId = `${baseId}-panel`;
+  const tabId = (index: number) => `${baseId}-tab-${index}`;
   const [internalTabKey, setInternalTabKey] = useState<string | undefined>(defaultActiveTabKey);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const selectedTabKey = activeTabKey ?? internalTabKey;
-  const activeIndex = tabItems.findIndex(
-    (item) => item.key === selectedTabKey && !item.disabled,
-  );
   const activeItem =
-    activeIndex >= 0 ? tabItems[activeIndex] : tabItems.find((item) => !item.disabled);
-  const activeItemIndex = activeItem ? tabItems.indexOf(activeItem) : -1;
-  const activeTabId =
-    activeItemIndex >= 0 ? `${baseId}-tab-${activeItemIndex}` : undefined;
+    tabItems.find((item) => item.key === (activeTabKey ?? internalTabKey) && !item.disabled) ??
+    tabItems.find((item) => !item.disabled);
+  const activeIndex = activeItem ? tabItems.indexOf(activeItem) : -1;
 
   const selectTab = (item: CardTabItem) => {
-    if (item.disabled) return;
     if (item.key === activeItem?.key) return;
     setInternalTabKey(item.key);
     onTabChange?.(item.key);
   };
 
   const focusTab = (index: number) => {
-    const item = tabItems[index];
-    if (!item || item.disabled) return;
     tabRefs.current[index]?.focus();
-    if (item.key !== activeItem?.key) {
-      setInternalTabKey(item.key);
-      onTabChange?.(item.key);
-    }
+    selectTab(tabItems[index]);
   };
 
   const handleTabKeyDown = (
     event: ReactKeyboardEvent<HTMLButtonElement>,
     index: number,
   ) => {
-    if (
-      event.key !== "ArrowRight" &&
-      event.key !== "ArrowLeft" &&
-      event.key !== "Home" &&
-      event.key !== "End"
-    ) {
+    const { key } = event;
+    if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") {
       return;
     }
+    const enabled = tabItems.flatMap((item, itemIndex) => (item.disabled ? [] : [itemIndex]));
+    if (enabled.length === 0) return;
     event.preventDefault();
-    const enabledIndices = tabItems
-      .map((item, itemIndex) => (item.disabled ? -1 : itemIndex))
-      .filter((itemIndex) => itemIndex >= 0);
-    if (enabledIndices.length === 0) return;
-
-    if (event.key === "Home") {
-      focusTab(enabledIndices[0]);
-      return;
+    if (key === "Home") {
+      focusTab(enabled[0]);
+    } else if (key === "End") {
+      focusTab(enabled[enabled.length - 1]);
+    } else {
+      const rtl = window.getComputedStyle(event.currentTarget).direction === "rtl";
+      const step = (key === "ArrowRight") !== rtl ? 1 : -1;
+      const nextPos = (enabled.indexOf(index) + step + enabled.length) % enabled.length;
+      focusTab(enabled[nextPos]);
     }
-    if (event.key === "End") {
-      focusTab(enabledIndices[enabledIndices.length - 1]);
-      return;
-    }
-
-    const currentPos = enabledIndices.indexOf(index);
-    const rtl = window.getComputedStyle(event.currentTarget).direction === "rtl";
-    const step = (event.key === "ArrowRight" ? 1 : -1) * (rtl ? -1 : 1);
-    const nextPos = (currentPos + step + enabledIndices.length) % enabledIndices.length;
-    focusTab(enabledIndices[nextPos]);
   };
+
+  const tabExtras: { left?: ReactNode; right?: ReactNode } =
+    tabBarExtraContent == null
+      ? {}
+      : isTabBarExtraObject(tabBarExtraContent)
+        ? tabBarExtraContent
+        : { right: tabBarExtraContent };
+  const tabExtraNode = (node: ReactNode) =>
+    node === undefined ? null : (
+      <div
+        className={clsx(styles.tabExtra, classNames?.tabExtra)}
+        style={partStyles?.tabExtra}
+        data-kx-card-tab-extra=""
+      >
+        {node}
+      </div>
+    );
+  const tabListStyle =
+    tabBarGutter === undefined
+      ? partStyles?.tabList
+      : { gap: tabBarGutter, ...partStyles?.tabList };
 
   const tabBar = hasTabs ? (
     <div
@@ -444,11 +485,12 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
       style={partStyles?.tabs}
       data-kx-card-tabs=""
     >
+      {tabExtraNode(tabExtras.left)}
       <div
         role="tablist"
         aria-label={tabsLabel}
         className={clsx(styles.tabList, classNames?.tabList)}
-        style={partStyles?.tabList}
+        style={tabListStyle}
         data-kx-card-tablist=""
       >
         {tabItems.map((item, index) => {
@@ -461,7 +503,7 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
               }}
               type="button"
               role="tab"
-              id={`${baseId}-tab-${index}`}
+              id={tabId(index)}
               aria-selected={selected}
               aria-controls={panelId}
               aria-disabled={item.disabled || undefined}
@@ -484,22 +526,14 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
           );
         })}
       </div>
-      {tabBarExtraContent !== undefined && (
-        <div
-          className={clsx(styles.tabExtra, classNames?.tabExtra)}
-          style={partStyles?.tabExtra}
-          data-kx-card-tab-extra=""
-        >
-          {tabBarExtraContent}
-        </div>
-      )}
+      {tabExtraNode(tabExtras.right)}
     </div>
   ) : null;
 
   const classes = clsx(
     styles.card,
     variant && styles[`variant-${variant}`],
-    padding && styles[`padding-${padding}`],
+    styles[`padding-${resolvedPadding}`],
     hoverable && styles.hoverable,
     divided && styles.divided,
     fullWidth && styles.fullWidth,
@@ -533,6 +567,15 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
     }
   }
 
+  const childArray = Children.toArray(children);
+  const headerNodes = childArray.filter(isCardHeader);
+  const restNodes = childArray.filter((child) => !isCardHeader(child));
+  const shortcutHeader =
+    headerNodes.length === 0 &&
+    (title !== undefined || subtitle !== undefined || extra !== undefined) ? (
+      <CardHeader title={title} subtitle={subtitle} extra={extra} />
+    ) : null;
+
   const rows = Math.max(1, loadingRows);
   let content: ReactNode;
   if (loading) {
@@ -551,21 +594,17 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
       </div>
     );
   } else if (hasTabs) {
-    const childArray = Children.toArray(children);
-    const isHeaderChild = (child: ReactNode) =>
-      isValidElement(child) && (child.type as unknown) === (CardHeader as unknown);
-    const headerNodes = childArray.filter(isHeaderChild);
-    const restNodes = childArray.filter((child) => !isHeaderChild(child));
     const activeContent =
       activeItem?.content !== undefined ? <CardBody>{activeItem.content}</CardBody> : restNodes;
     content = (
       <>
+        {shortcutHeader}
         {headerNodes}
         {tabBar}
         <div
           id={panelId}
           role="tabpanel"
-          aria-labelledby={activeTabId}
+          aria-labelledby={activeIndex >= 0 ? tabId(activeIndex) : undefined}
           tabIndex={0}
           className={clsx(styles.tabPanel, classNames?.tabPanel)}
           style={partStyles?.tabPanel}
@@ -576,7 +615,12 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
       </>
     );
   } else {
-    content = children;
+    content = (
+      <>
+        {shortcutHeader}
+        {children}
+      </>
+    );
   }
 
   const actionsNode =
@@ -599,6 +643,7 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
         style={{ ...partStyles?.root, ...style }}
         data-kx-card=""
         data-variant={variant}
+        data-size={size}
         data-loading={loading ? "true" : undefined}
         aria-busy={loading || undefined}
         {...(props as BoxProps<"div">)}

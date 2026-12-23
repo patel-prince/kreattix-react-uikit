@@ -14,7 +14,9 @@ export type {
   CardPadding,
   CardPart,
   CardProps,
+  CardSize,
   CardStyles,
+  CardTabBarExtra,
   CardTabItem,
   CardVariant,
 } from "./Card";

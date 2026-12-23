@@ -10,6 +10,7 @@ import {
   type BoxRadius,
   type CardElevation,
   type CardPadding,
+  type CardSize,
   type CardVariant,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
@@ -17,6 +18,7 @@ import { ExampleCode } from "./components/ExampleCode";
 const VARIANTS: CardVariant[] = ["outlined", "filled", "ghost"];
 const ELEVATIONS: CardElevation[] = ["none", "sm", "md", "lg"];
 const PADDINGS: CardPadding[] = ["none", "sm", "md", "lg"];
+const SIZES: CardSize[] = ["small", "medium", "large"];
 const RADII: BoxRadius[] = ["none", "sm", "md", "lg", "xl", "2xl"];
 
 const COVER_IMAGE =
@@ -32,6 +34,7 @@ const fieldStyle = {
 export function CardPage() {
   const [variant, setVariant] = useState<CardVariant | "">("");
   const [elevation, setElevation] = useState<CardElevation | "">("");
+  const [size, setSize] = useState<CardSize | "">("");
   const [padding, setPadding] = useState<CardPadding | "">("");
   const [radius, setRadius] = useState<BoxRadius | "">("");
   const [hoverable, setHoverable] = useState(false);
@@ -44,6 +47,7 @@ export function CardPage() {
   const propsList: string[] = [];
   if (variant) propsList.push(`variant="${variant}"`);
   if (elevation) propsList.push(`elevation="${elevation}"`);
+  if (size) propsList.push(`size="${size}"`);
   if (padding) propsList.push(`padding="${padding}"`);
   if (radius) propsList.push(`radius="${radius}"`);
   if (hoverable) propsList.push("hoverable");
@@ -87,6 +91,7 @@ export function CardPage() {
               data-demo="playground"
               variant={variant || undefined}
               elevation={elevation || undefined}
+              size={size || undefined}
               padding={padding || undefined}
               radius={radius || undefined}
               hoverable={hoverable}
@@ -149,6 +154,22 @@ export function CardPage() {
               >
                 <option value="">None (default)</option>
                 {ELEVATIONS.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Size</span>
+              <select
+                value={size}
+                onChange={(e) => setSize(e.target.value as CardSize | "")}
+                style={fieldStyle}
+              >
+                <option value="">None (default)</option>
+                {SIZES.map((v) => (
                   <option key={v} value={v}>
                     {v}
                   </option>
@@ -271,6 +292,59 @@ export function CardPage() {
         </Flex>
         <ExampleCode
           code={`<Card variant="filled">\n  <Card.Body>Filled card</Card.Body>\n</Card>\n<Card hoverable>\n  <Card.Body>Hover me</Card.Body>\n</Card>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Sizes and header shortcuts
+        </h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Use <code>size</code> for a padding preset: <code>small</code>, <code>medium</code> or{" "}
+          <code>large</code>. An explicit <code>padding</code> wins over <code>size</code>. For
+          short cards, set <code>title</code>, <code>subtitle</code> and <code>extra</code> directly
+          on <code>Card</code> instead of adding a <code>Card.Header</code>. The shortcut header
+          is ignored when a <code>Card.Header</code> child is present.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-sizes=""
+        >
+          {SIZES.map((s) => (
+            <Card key={s} data-demo={`size-${s}`} size={s} w={200}>
+              <Card.Body>
+                <div style={{ fontWeight: 600 }}>size=&quot;{s}&quot;</div>
+                <Text size="sm" color="muted" mt={1}>
+                  Padding preset
+                </Text>
+              </Card.Body>
+            </Card>
+          ))}
+          <Card
+            data-demo="shortcut"
+            style={{ width: 320 }}
+            title="Shortcut header"
+            subtitle="Top-level props"
+            extra={
+              <Button size="sm" variant="ghost" color="neutral">
+                Edit
+              </Button>
+            }
+          >
+            <Card.Body>
+              <Text size="sm" color="muted">
+                No Card.Header child is needed.
+              </Text>
+            </Card.Body>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card\n  size="small"\n  title="Shortcut header"\n  subtitle="Top-level props"\n  extra={<Button size="sm">Edit</Button>}\n>\n  <Card.Body>Content</Card.Body>\n</Card>`}
         />
       </section>
 
@@ -447,7 +521,8 @@ export function CardPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Grid</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           <code>Card.Grid</code> divides the body into cells. Set <code>span</code> from 1 to 12
-          to choose the cell width. The default is 4.
+          to choose the cell width. The default is 4. Cells change their background on hover by
+          default. Set <code>hoverable=&#123;false&#125;</code> to turn that off.
         </p>
         <Box p={3} border radius="md" data-kx-card-grid-demo="">
           <Card data-demo="grid" style={{ width: 420 }}>
@@ -465,6 +540,17 @@ export function CardPage() {
               </Card.Grid>
             </Card.Body>
           </Card>
+          <Card data-demo="grid-static" style={{ width: 420, marginTop: 16 }}>
+            <Card.Header title="Grid without hover" />
+            <Card.Body>
+              <Card.Grid span={6} hoverable={false}>
+                <div style={{ fontWeight: 600 }}>Still</div>
+              </Card.Grid>
+              <Card.Grid span={6} hoverable={false}>
+                <div style={{ fontWeight: 600 }}>Calm</div>
+              </Card.Grid>
+            </Card.Body>
+          </Card>
         </Box>
         <ExampleCode
           code={`<Card>\n  <Card.Body>\n    <Card.Grid span={6}>Half</Card.Grid>\n    <Card.Grid span={6}>Half</Card.Grid>\n    <Card.Grid span={12}>Full width</Card.Grid>\n  </Card.Body>\n</Card>`}
@@ -478,6 +564,9 @@ export function CardPage() {
           card. Each item takes <code>key</code>, <code>tab</code> (or <code>label</code>),{" "}
           <code>content</code> and <code>disabled</code>. The tab list supports arrow keys, Home
           and End. Use <code>activeTabKey</code> and <code>onTabChange</code> for controlled tabs.
+          Set <code>tabBarExtraContent</code> to a node for content after the tabs, or to{" "}
+          <code>&#123; left, right &#125;</code> for content on both sides. Use{" "}
+          <code>tabBarGutter</code> to change the space between tabs.
         </p>
         <Flex
           gap={4}
@@ -557,6 +646,43 @@ export function CardPage() {
               </Text>
             </Card.Body>
           </Card>
+          <Card
+            data-demo="tabs-extras"
+            style={{ width: 420 }}
+            tabBarGutter={4}
+            tabBarExtraContent={{
+              left: (
+                <Button size="sm" variant="ghost" color="neutral">
+                  Filter
+                </Button>
+              ),
+              right: (
+                <Button size="sm" variant="ghost" color="neutral">
+                  Add
+                </Button>
+              ),
+            }}
+            tabs={[
+              {
+                key: "one",
+                tab: "One",
+                content: (
+                  <Text size="sm" color="muted">
+                    First extra demo panel.
+                  </Text>
+                ),
+              },
+              {
+                key: "two",
+                tab: "Two",
+                content: (
+                  <Text size="sm" color="muted">
+                    Second extra demo panel.
+                  </Text>
+                ),
+              },
+            ]}
+          />
         </Flex>
         <ExampleCode
           code={`<Card\n  tabs={[\n    { key: "overview", tab: "Overview", content: <Text>Overview content</Text> },\n    { key: "activity", tab: "Activity", content: <Text>Activity content</Text> },\n    { key: "settings", tab: "Settings", disabled: true },\n  ]}\n>\n  <Card.Header title="Project settings" />\n</Card>\n\n<Card\n  tabList={tabItems}\n  activeTabKey={key}\n  onTabChange={setKey}\n>\n  <Card.Body>{content}</Card.Body>\n</Card>`}
@@ -617,13 +743,17 @@ export function CardPage() {
               {[
                 ["variant", "'outlined' | 'filled' | 'ghost'", "'outlined'"],
                 ["elevation", "'none' | 'sm' | 'md' | 'lg'", "'none'"],
-                ["padding", "'none' | 'sm' | 'md' | 'lg'", "'md'"],
+                ["size", "'small' | 'medium' | 'large'", "'medium'"],
+                ["padding", "'none' | 'sm' | 'md' | 'lg'", "by size (16px)"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'", "'lg'"],
                 ["hoverable", "boolean", "false"],
                 ["divided", "boolean", "true"],
                 ["fullWidth", "boolean", "false"],
                 ["bordered", "boolean", "—"],
                 ["cover", "ReactNode", "—"],
+                ["title", "ReactNode (header shortcut)", "—"],
+                ["subtitle", "ReactNode (header shortcut)", "—"],
+                ["extra", "ReactNode (header shortcut)", "—"],
                 ["actions", "ReactNode[]", "—"],
                 ["loading", "boolean", "false"],
                 ["loadingRows", "number", "3"],
@@ -632,7 +762,8 @@ export function CardPage() {
                 ["activeTabKey", "string", "—"],
                 ["defaultActiveTabKey", "string", "—"],
                 ["onTabChange", "(key: string) => void", "—"],
-                ["tabBarExtraContent", "ReactNode", "—"],
+                ["tabBarExtraContent", "ReactNode | { left?: ReactNode; right?: ReactNode }", "—"],
+                ["tabBarGutter", "number (px)", "—"],
                 ["tabsLabel", "string", "'Card tabs'"],
                 ["classNames", "Partial<Record<CardPart, string>>", "—"],
                 ["styles", "Partial<Record<CardPart, CSSProperties>>", "—"],
@@ -647,7 +778,8 @@ export function CardPage() {
           </table>
         </Box>
         <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          The root has <code>data-kx-card</code>, <code>data-variant</code> and, while loading,{" "}
+          The root has <code>data-kx-card</code>, <code>data-variant</code>, <code>data-size</code>{" "}
+          and, while loading,{" "}
           <code>data-loading</code>. Parts use <code>data-kx-card-header</code>,{" "}
           <code>data-kx-card-body</code>, <code>data-kx-card-footer</code>,{" "}
           <code>data-kx-card-actions</code>, <code>data-kx-card-meta</code>,{" "}
@@ -656,12 +788,15 @@ export function CardPage() {
           <code>data-kx-card-tab</code>, <code>data-kx-card-tabpanel</code> and{" "}
           <code>data-kx-card-skeleton</code>. The card accepts HTML props and a ref.{" "}
           <code>Card.Header</code> takes <code>title</code>, <code>subtitle</code>,{" "}
-          <code>avatar</code> and <code>extra</code>. <code>Card.Meta</code> takes{" "}
+          <code>avatar</code> and <code>extra</code>. The top-level <code>title</code>,{" "}
+          <code>subtitle</code> and <code>extra</code> props build a header when the card has no{" "}
+          <code>Card.Header</code> child. <code>size</code> sets the padding preset and an explicit{" "}
+          <code>padding</code> wins. <code>Card.Meta</code> takes{" "}
           <code>avatar</code>, <code>title</code> and <code>description</code>.{" "}
           <code>Card.Cover</code> (alias <code>Card.Media</code>) takes <code>src</code>,{" "}
           <code>alt</code>, <code>srcSet</code>, <code>sizes</code> and{" "}
-          <code>objectPosition</code>. <code>Card.Grid</code> takes <code>span</code> (1 to 12).{" "}
-          <code>Card.Content</code> is an alias for <code>Card.Body</code>. The{" "}
+          <code>objectPosition</code>. <code>Card.Grid</code> takes <code>span</code> (1 to 12) and{" "}
+          <code>hoverable</code> (default <code>true</code>). <code>Card.Content</code> is an alias for <code>Card.Body</code>. The{" "}
           <code>classNames</code> and <code>styles</code> parts are <code>root</code>,{" "}
           <code>header</code>, <code>body</code>, <code>footer</code>, <code>cover</code>,{" "}
           <code>actions</code>, <code>meta</code>, <code>grid</code>, <code>title</code>,{" "}
@@ -669,7 +804,8 @@ export function CardPage() {
           <code>avatar</code>, <code>skeleton</code>, <code>tabs</code>, <code>tabList</code>,{" "}
           <code>tab</code>, <code>tabExtra</code> and <code>tabPanel</code>. Tabs render as{" "}
           <code>role="tablist"</code> with <code>role="tab"</code> buttons and a{" "}
-          <code>role="tabpanel"</code> panel. <code>ThemeProvider</code> can set{" "}
+          <code>role="tabpanel"</code> panel. Tab extras use <code>data-kx-card-tab-extra</code>.{" "}
+          <code>ThemeProvider</code> can set{" "}
           <code>components.Card.defaultProps</code>.
         </p>
       </section>
