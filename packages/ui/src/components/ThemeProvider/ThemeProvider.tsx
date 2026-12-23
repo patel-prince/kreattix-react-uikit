@@ -11,6 +11,7 @@ import type {
   ButtonColor,
   ButtonIconPosition,
   ButtonRadius,
+  ButtonShape,
   ButtonSize,
   ButtonVariant,
 } from "../Button";
@@ -69,6 +70,7 @@ export interface ThemeComponents {
       color?: ButtonColor;
       size?: ButtonSize;
       radius?: ButtonRadius;
+      shape?: ButtonShape;
       iconPosition?: ButtonIconPosition;
     };
   };

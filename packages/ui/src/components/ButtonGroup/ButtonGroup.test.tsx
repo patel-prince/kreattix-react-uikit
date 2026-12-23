@@ -15,7 +15,8 @@ describe("ButtonGroup", () => {
     expect(screen.getByRole("group")).toBeInTheDocument();
     const one = screen.getByRole("button", { name: "One" });
     const two = screen.getByRole("button", { name: "Two" });
-    expect(one.className).toContain("outline-danger");
+    expect(one.className).toContain("variant-outline");
+    expect(one.className).toContain("color-danger");
     expect(two.className).toContain("sm");
   });
 

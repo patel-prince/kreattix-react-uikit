@@ -59,7 +59,8 @@ describe("ThemeProvider", () => {
     );
 
     const btn = screen.getByRole("button", { name: "Themed" });
-    expect(btn.className).toContain("outline-danger");
+    expect(btn.className).toContain("variant-outline");
+    expect(btn.className).toContain("color-danger");
     expect(btn.className).toContain("lg");
     expect(btn.className).toContain("radius-full");
   });

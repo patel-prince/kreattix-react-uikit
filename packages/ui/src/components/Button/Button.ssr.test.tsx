@@ -1,0 +1,41 @@
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { Button } from "./Button";
+
+describe("Button server render", () => {
+  it("renders a button with variant and color classes", () => {
+    const html = renderToString(
+      <Button variant="soft" color="success" shape="round">
+        Save
+      </Button>,
+    );
+    expect(html).toContain("data-kx-button");
+    expect(html).toContain("variant-soft");
+    expect(html).toContain("color-success");
+    expect(html).toContain("shape-round");
+    expect(html).toContain("Save");
+  });
+
+  it("renders the loading state", () => {
+    const html = renderToString(
+      <Button loading loadingText="Saving">
+        Save
+      </Button>,
+    );
+    expect(html).toContain("aria-busy=\"true\"");
+    expect(html).toContain("disabled");
+    expect(html).toContain("Saving");
+  });
+
+  it("renders an anchor when href is set", () => {
+    const html = renderToString(
+      <Button href="/docs" target="_blank">
+        Docs
+      </Button>,
+    );
+    expect(html).toContain("<a");
+    expect(html).toContain("href=\"/docs\"");
+    expect(html).toContain("rel=\"noopener noreferrer\"");
+    expect(html).toContain("Docs");
+  });
+});

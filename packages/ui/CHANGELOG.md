@@ -74,6 +74,18 @@
 - Forward the ref on normal render and merge the Box ref with the child ref for `asChild`.
 - Add unit, server render and browser tests, plus docs examples.
 
+### Button
+
+- Add `soft`, `dashed` and `link` variants, and `shape` (`default`, `round`, `circle`).
+- Add a `danger` shortcut for `color="danger"`.
+- Let `loading` take an object with `delay`, `icon` and `text`. The button disables at once and shows the spinner after the delay.
+- Add `href`, `target`, `rel`, `download` and `referrerPolicy`. With `href`, Button renders a link and keeps button styles. Disabled and loading links get `aria-disabled`, leave the tab order, and do not navigate. Links with `target="_blank"` get `rel="noopener noreferrer"` by default.
+- Pick a readable foreground for solid buttons from the final background color, so light theme colors keep contrast. Outline, ghost, soft, dashed and link colors use contrast-safe mixes.
+- Add `classNames` and `styles` for the parts `root`, `icon`, `spinner`, `loadingIcon` and `loadingText`.
+- Add `data-kx-button` and `data-loading` on the root element.
+- Move the shared color contrast helpers to `utils/color`.
+- Add unit, server render and browser tests, plus docs examples.
+
 ### ThemeProvider
 
 - Render portals inside the provider wrapper, so each provider keeps its own theme.
