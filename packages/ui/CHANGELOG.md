@@ -86,9 +86,23 @@
 - Move the shared color contrast helpers to `utils/color`.
 - Add unit, server render and browser tests, plus docs examples.
 
+### ButtonGroup
+
+- Add `shape` and `disabled` to pass to child Button and IconButton elements.
+- Add `block` as a shortcut for `fullWidth`.
+- Add `classNames` and `styles` for the part `root`.
+- Forward HTML props and the ref to the root element, and add `data-kx-buttongroup`, `data-orientation` and `data-attached`.
+- Use logical borders and corners for attached groups, so RTL keeps the correct shape.
+- Remove the extra wrapper element around the group when it passes props to its children.
+- Add `ButtonGroup.Split` for the Material split button pattern: a main action, a divider and a trailing `trigger` in one attached group.
+- Let `ThemeProvider` `components.ButtonGroup.defaultProps` take any ButtonGroup prop.
+- Add `shape` and `disabled` to the `IconButton` defaults in `ThemeProvider`.
+- Add unit, server render and browser tests, plus docs examples.
+
 ### ThemeProvider
 
 - Render portals inside the provider wrapper, so each provider keeps its own theme.
+- Add `ComponentDefaultsProvider`, which adds component defaults for a subtree without a wrapper element.
 
 ### Package
 

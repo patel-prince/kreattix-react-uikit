@@ -6,6 +6,7 @@ import type { AlertColor, AlertOwnProps } from "../Alert";
 import type { AvatarOwnProps } from "../Avatar";
 import type { BadgeOwnProps } from "../Badge";
 import type { BoxOwnProps } from "../Box";
+import type { ButtonGroupOwnProps } from "../ButtonGroup";
 import type { CardOwnProps } from "../Card";
 import type {
   ButtonColor,
@@ -72,6 +73,7 @@ export interface ThemeComponents {
       radius?: ButtonRadius;
       shape?: ButtonShape;
       iconPosition?: ButtonIconPosition;
+      disabled?: boolean;
     };
   };
   IconButton?: {
@@ -80,18 +82,12 @@ export interface ThemeComponents {
       color?: ButtonColor;
       size?: ButtonSize;
       radius?: ButtonRadius;
+      shape?: ButtonShape;
+      disabled?: boolean;
     };
   };
   ButtonGroup?: {
-    defaultProps?: {
-      orientation?: "horizontal" | "vertical";
-      attached?: boolean;
-      fullWidth?: boolean;
-      variant?: ButtonVariant;
-      color?: ButtonColor;
-      size?: ButtonSize;
-      radius?: ButtonRadius;
-    };
+    defaultProps?: Partial<ButtonGroupOwnProps>;
   };
   Accordion?: {
     defaultProps?: Partial<AccordionOwnProps>;
@@ -254,6 +250,44 @@ export function useComponentProps<
     ...(themeDefaults ? omitUndefined(themeDefaults) : undefined),
     ...definedProps,
   } as unknown as Omit<P, keyof D> & { [Key in keyof D]-?: NonNullable<D[Key]> };
+}
+
+export interface ComponentDefaultsProviderProps {
+  components?: ThemeComponents;
+  children: ReactNode;
+}
+
+/**
+ * Add component defaults for a subtree without adding a wrapper element.
+ * Defaults merge with the parent theme, and explicit props on a child still win.
+ */
+export function ComponentDefaultsProvider({
+  components: overrides,
+  children,
+}: ComponentDefaultsProviderProps) {
+  const parent = useContext(ThemeContext);
+  const value = useMemo<ThemeContextValue>(() => {
+    if (!overrides) return parent;
+    const components: ThemeComponents = { ...parent.components };
+    for (const name of Object.keys(overrides) as (keyof ThemeComponents)[]) {
+      const base = components[name] as { defaultProps?: object } | undefined;
+      const next = overrides[name] as { defaultProps?: object } | undefined;
+      if (base === undefined && next === undefined) continue;
+      (components as Record<string, unknown>)[name] = {
+        ...base,
+        ...next,
+        defaultProps: {
+          ...base?.defaultProps,
+          ...(next?.defaultProps
+            ? omitUndefined(next.defaultProps as Record<string, unknown>)
+            : undefined),
+        },
+      };
+    }
+    return { ...parent, components };
+  }, [parent, overrides]);
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function ThemeProvider({

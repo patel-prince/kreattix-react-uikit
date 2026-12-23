@@ -16,7 +16,7 @@
   width: 100%;
 }
 
-.fullWidth > * {
+.fullWidth > *:not(.splitDivider) {
   flex: 1;
 }
 
@@ -40,23 +40,23 @@
   gap: var(--kx-space-4);
 }
 
-/* Attached horizontal */
+/* Attached horizontal. Logical corners and borders keep RTL correct. */
 .attached.horizontal > *:not(:first-child):not(:last-child) {
   border-radius: 0;
 }
 
 .attached.horizontal > *:first-child:not(:last-child) {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .attached.horizontal > *:last-child:not(:first-child) {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 
 .attached.horizontal > *:not(:first-child) {
-  border-left-width: 0;
+  border-inline-start-width: 0;
 }
 
 /* Attached vertical */
@@ -65,21 +65,34 @@
 }
 
 .attached.vertical > *:first-child:not(:last-child) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .attached.vertical > *:last-child:not(:first-child) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .attached.vertical > *:not(:first-child) {
-  border-top-width: 0;
+  border-block-start-width: 0;
 }
 
 .attached > *:hover,
 .attached > *:focus-visible {
   position: relative;
   z-index: 1;
+}
+
+.splitDivider {
+  flex: none;
+  align-self: stretch;
+  inline-size: 1px;
+  background-color: var(--kx-border);
+  pointer-events: none;
+}
+
+.vertical .splitDivider {
+  inline-size: auto;
+  block-size: 1px;
 }

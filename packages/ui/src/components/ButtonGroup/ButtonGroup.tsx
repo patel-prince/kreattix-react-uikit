@@ -1,36 +1,64 @@
-import { useMemo, type ComponentProps, type ReactNode } from "react";
+import { useMemo, type ComponentPropsWithRef, type CSSProperties, type ReactNode } from "react";
 import clsx from "clsx";
-import type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant } from "../Button";
-import { ThemeProvider, useComponentProps, useTheme } from "../ThemeProvider";
+import type { ButtonColor, ButtonRadius, ButtonShape, ButtonSize, ButtonVariant } from "../Button";
+import { ComponentDefaultsProvider, useComponentProps } from "../ThemeProvider";
 import styles from "./ButtonGroup.module.css";
 
 export type ButtonGroupOrientation = "horizontal" | "vertical";
 export type ButtonGroupGap = "none" | "xs" | "sm" | "md" | "lg";
+export type ButtonGroupPart = "root";
 
-export interface ButtonGroupProps extends Omit<ComponentProps<"div">, "color"> {
+export interface ButtonGroupOwnProps {
+  /** Stack the buttons in a row or a column. */
   orientation?: ButtonGroupOrientation;
+  /** Join the buttons with shared borders. Set to false to add a gap. */
   attached?: boolean;
+  /** Space between buttons when attached is false. */
   gap?: ButtonGroupGap;
+  /** Stretch the group to the full width of its container. */
   fullWidth?: boolean;
+  /** Shortcut for fullWidth. */
+  block?: boolean;
+  /** Default variant for child Button and IconButton elements. */
   variant?: ButtonVariant;
+  /** Default color for child Button and IconButton elements. */
   color?: ButtonColor;
+  /** Default size for child Button and IconButton elements. */
   size?: ButtonSize;
+  /** Default radius for child Button and IconButton elements. */
   radius?: ButtonRadius;
-  children: ReactNode;
+  /** Default shape for child Button and IconButton elements. */
+  shape?: ButtonShape;
+  /** Disable every child Button and IconButton element. */
+  disabled?: boolean;
+  classNames?: Partial<Record<ButtonGroupPart, string>>;
+  styles?: Partial<Record<ButtonGroupPart, CSSProperties>>;
 }
 
-export function ButtonGroup(rawProps: ButtonGroupProps) {
+export type ButtonGroupProps = ButtonGroupOwnProps &
+  Omit<ComponentPropsWithRef<"div">, keyof ButtonGroupOwnProps | "color"> & {
+    children: ReactNode;
+  };
+
+function ButtonGroupRoot(rawProps: ButtonGroupProps) {
   const {
     orientation,
     attached,
     gap,
     fullWidth,
+    block,
     variant,
     color,
     size,
     radius,
+    shape,
+    disabled,
+    classNames,
+    styles: partStyles,
     className,
+    style,
     children,
+    ref,
     ...props
   } = useComponentProps("ButtonGroup", rawProps, {
     orientation: "horizontal",
@@ -39,59 +67,86 @@ export function ButtonGroup(rawProps: ButtonGroupProps) {
     fullWidth: false,
   });
 
-  const { theme, components } = useTheme();
+  const isFullWidth = Boolean(fullWidth || block);
 
   const classes = clsx(
     styles.group,
     styles[orientation],
     attached ? styles.attached : [styles.detached, styles[`gap-${gap}`]],
-    fullWidth && styles.fullWidth,
+    isFullWidth && styles.fullWidth,
+    classNames?.root,
     className,
   );
 
   const hasGroupDefaults =
-    variant !== undefined || color !== undefined || size !== undefined || radius !== undefined;
+    variant !== undefined ||
+    color !== undefined ||
+    size !== undefined ||
+    radius !== undefined ||
+    shape !== undefined ||
+    disabled !== undefined;
+
+  const groupComponents = useMemo(() => {
+    if (!hasGroupDefaults) return undefined;
+    const shared = {
+      ...(variant !== undefined ? { variant } : {}),
+      ...(color !== undefined ? { color } : {}),
+      ...(size !== undefined ? { size } : {}),
+      ...(radius !== undefined ? { radius } : {}),
+      ...(shape !== undefined ? { shape } : {}),
+      ...(disabled !== undefined ? { disabled } : {}),
+    };
+    return {
+      Button: { defaultProps: shared },
+      IconButton: { defaultProps: shared },
+    };
+  }, [hasGroupDefaults, variant, color, size, radius, shape, disabled]);
 
   const content = (
-    <div {...props} role="group" className={classes}>
+    <div
+      {...props}
+      ref={ref}
+      role="group"
+      data-kx-buttongroup=""
+      data-orientation={orientation}
+      data-attached={attached ? "" : undefined}
+      className={classes}
+      style={{ ...partStyles?.root, ...style }}
+    >
       {children}
     </div>
   );
 
-  if (!hasGroupDefaults) {
-    return content;
-  }
-
-  const mergedComponents = useMemo(
-    () => ({
-      ...components,
-      Button: {
-        ...components?.Button,
-        defaultProps: {
-          ...components?.Button?.defaultProps,
-          ...(variant !== undefined ? { variant } : {}),
-          ...(color !== undefined ? { color } : {}),
-          ...(size !== undefined ? { size } : {}),
-          ...(radius !== undefined ? { radius } : {}),
-        },
-      },
-      IconButton: {
-        ...components?.IconButton,
-        defaultProps: {
-          ...components?.IconButton?.defaultProps,
-          ...(variant !== undefined ? { variant } : {}),
-          ...(color !== undefined ? { color } : {}),
-          ...(size !== undefined ? { size } : {}),
-          ...(radius !== undefined ? { radius } : {}),
-        },
-      },
-    }),
-    [components, variant, color, size, radius],
-  );
-
-  return (
-    <ThemeProvider theme={theme} components={mergedComponents}>
-      {content}
-    </ThemeProvider>
+  return groupComponents ? (
+    <ComponentDefaultsProvider components={groupComponents}>{content}</ComponentDefaultsProvider>
+  ) : (
+    content
   );
 }
+
+export interface ButtonGroupSplitOwnProps extends Omit<ButtonGroupOwnProps, "attached"> {
+  /** Trailing control, for example an IconButton that opens a menu. */
+  trigger: ReactNode;
+  /** Main action buttons. */
+  children: ReactNode;
+}
+
+export type ButtonGroupSplitProps = ButtonGroupSplitOwnProps &
+  Omit<ComponentPropsWithRef<"div">, keyof ButtonGroupSplitOwnProps | "color" | "children">;
+
+function ButtonGroupSplit(rawProps: ButtonGroupSplitProps) {
+  const { trigger, children, ...props } = rawProps;
+  return (
+    <ButtonGroup {...props} attached>
+      {children}
+      <span
+        className={styles.splitDivider}
+        data-kx-buttongroup-divider=""
+        aria-hidden="true"
+      />
+      {trigger}
+    </ButtonGroup>
+  );
+}
+
+export const ButtonGroup = Object.assign(ButtonGroupRoot, { Split: ButtonGroupSplit });

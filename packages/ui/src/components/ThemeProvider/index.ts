@@ -1,6 +1,13 @@
-export { ThemeProvider, useTheme, useComponentProps, usePortalContainer } from "./ThemeProvider";
+export {
+  ThemeProvider,
+  ComponentDefaultsProvider,
+  useTheme,
+  useComponentProps,
+  usePortalContainer,
+} from "./ThemeProvider";
 export type {
   ThemeProviderProps,
+  ComponentDefaultsProviderProps,
   ThemeContextValue,
   ThemeMode,
   ThemeColors,
