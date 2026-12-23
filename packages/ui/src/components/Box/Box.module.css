@@ -1,5 +1,5 @@
 .border {
-  border: 1px solid var(--kx-border);
+  border: 1px var(--kx-box-border-style, solid) var(--kx-box-border-color, var(--kx-border));
 }
 
 /* Backgrounds */
@@ -14,6 +14,7 @@
 }
 .bg-primary {
   background-color: var(--kx-primary);
+  color: var(--kx-primary-fg);
 }
 .bg-primary-alt {
   background-color: color-mix(in oklch, var(--kx-primary) 8%, transparent);
@@ -30,19 +31,22 @@
   color: var(--kx-text-muted);
 }
 .color-primary {
-  color: var(--kx-primary);
+  color: color-mix(in oklch, var(--kx-primary) 65%, var(--kx-text));
 }
 .color-success {
-  color: var(--kx-success);
+  color: color-mix(in oklch, var(--kx-success) 65%, var(--kx-text));
 }
 .color-warning {
-  color: var(--kx-warning);
+  color: color-mix(in oklch, var(--kx-warning) 65%, var(--kx-text));
 }
 .color-danger {
-  color: var(--kx-danger);
+  color: color-mix(in oklch, var(--kx-danger) 65%, var(--kx-text));
 }
 .color-info {
-  color: var(--kx-info);
+  color: color-mix(in oklch, var(--kx-info) 65%, var(--kx-text));
+}
+.color-inverse {
+  color: var(--kx-primary-fg);
 }
 
 /* Radius */
@@ -1068,16 +1072,57 @@
 
 /* Directional Borders */
 .borderTop {
-  border-top: 1px solid var(--kx-border);
+  border-top: 1px var(--kx-box-border-style, solid) var(--kx-box-border-color, var(--kx-border));
 }
 .borderRight {
-  border-right: 1px solid var(--kx-border);
+  border-right: 1px var(--kx-box-border-style, solid) var(--kx-box-border-color, var(--kx-border));
 }
 .borderBottom {
-  border-bottom: 1px solid var(--kx-border);
+  border-bottom: 1px var(--kx-box-border-style, solid) var(--kx-box-border-color, var(--kx-border));
 }
 .borderLeft {
-  border-left: 1px solid var(--kx-border);
+  border-left: 1px var(--kx-box-border-style, solid) var(--kx-box-border-color, var(--kx-border));
+}
+.borderStart {
+  border-inline-start: 1px var(--kx-box-border-style, solid)
+    var(--kx-box-border-color, var(--kx-border));
+}
+.borderEnd {
+  border-inline-end: 1px var(--kx-box-border-style, solid)
+    var(--kx-box-border-color, var(--kx-border));
+}
+.borderColor-primary {
+  --kx-box-border-color: var(--kx-primary);
+}
+.borderColor-success {
+  --kx-box-border-color: var(--kx-success);
+}
+.borderColor-warning {
+  --kx-box-border-color: var(--kx-warning);
+}
+.borderColor-danger {
+  --kx-box-border-color: var(--kx-danger);
+}
+.borderColor-info {
+  --kx-box-border-color: var(--kx-info);
+}
+.borderColor-text {
+  --kx-box-border-color: var(--kx-text);
+}
+.borderColor-transparent {
+  --kx-box-border-color: transparent;
+}
+.borderStyle-solid {
+  --kx-box-border-style: solid;
+}
+.borderStyle-dashed {
+  --kx-box-border-style: dashed;
+}
+.borderStyle-dotted {
+  --kx-box-border-style: dotted;
+}
+.borderStyle-none {
+  --kx-box-border-style: none;
 }
 
 /* Positioning & Layering */
@@ -1109,7 +1154,25 @@
 .left-0 {
   left: 0;
 }
+.top-auto {
+  top: auto;
+}
+.right-auto {
+  right: auto;
+}
+.bottom-auto {
+  bottom: auto;
+}
+.left-auto {
+  left: auto;
+}
+.inset-0 {
+  inset: 0;
+}
 
+.z-auto {
+  z-index: auto;
+}
 .z-0 {
   z-index: 0;
 }
@@ -1315,4 +1378,54 @@
   .mr-responsive { margin-right: var(--kx-mr-xl, var(--kx-mr-lg, var(--kx-mr-md, var(--kx-mr-sm, var(--kx-mr-xs, 0px))))); }
   .mb-responsive { margin-bottom: var(--kx-mb-xl, var(--kx-mb-lg, var(--kx-mb-md, var(--kx-mb-sm, var(--kx-mb-xs, 0px))))); }
   .ml-responsive { margin-left: var(--kx-ml-xl, var(--kx-ml-lg, var(--kx-ml-md, var(--kx-ml-sm, var(--kx-ml-xs, 0px))))); }
+}
+
+/* Cursor */
+.cursor-default {
+  cursor: default;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.cursor-text {
+  cursor: text;
+}
+.cursor-move {
+  cursor: move;
+}
+.cursor-grab {
+  cursor: grab;
+}
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+.cursor-wait {
+  cursor: wait;
+}
+
+/* Text Align */
+.textAlign-start {
+  text-align: start;
+}
+.textAlign-center {
+  text-align: center;
+}
+.textAlign-end {
+  text-align: end;
+}
+.textAlign-justify {
+  text-align: justify;
+}
+
+/* Visually Hidden */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

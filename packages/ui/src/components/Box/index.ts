@@ -10,5 +10,13 @@ export type {
   BoxRadius,
   BoxShadow,
   BoxDisplay,
+  BoxOverflow,
+  BoxPosition,
+  BoxInset,
+  BoxZIndex,
+  BoxBorderColor,
+  BoxBorderStyle,
+  BoxCursor,
+  BoxTextAlign,
   BoxSizeValue,
 } from "./Box";

@@ -62,6 +62,18 @@
 - Add `components.Avatar.fallbackIcon` in `ThemeProvider`.
 - Add unit, server render and browser tests, plus docs examples.
 
+### Box
+
+- Add `borderColor` tokens (`primary`, `success`, `warning`, `danger`, `info`, `text`, `transparent`) and `borderStyle` (`solid`, `dashed`, `dotted`, `none`) for every border side.
+- Add `borderStart` and `borderEnd` logical borders, so they flip side in RTL.
+- Let `top`, `right`, `bottom` and `left` take `"auto"`, add `inset={0}`, and let `zIndex` take `"auto"`.
+- Add `cursor` and `textAlign` props, and the `color="inverse"` token.
+- Give `bg="primary"` the inverse text color by default, and use contrast-safe color mixes for the other `color` tokens in light and dark mode.
+- Add `visuallyHidden` to hide content on screen but keep it for screen readers.
+- Add `data-kx-box` on the root element.
+- Forward the ref on normal render and merge the Box ref with the child ref for `asChild`.
+- Add unit, server render and browser tests, plus docs examples.
+
 ### ThemeProvider
 
 - Render portals inside the provider wrapper, so each provider keeps its own theme.

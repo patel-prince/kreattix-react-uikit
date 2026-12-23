@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { cloneElement, isValidElement } from "react";
-import type { ComponentProps, CSSProperties, ElementType, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ElementType, ReactNode, Ref } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import type { ResponsiveValue } from "../../types/common";
 import { isResponsive, omitUndefined } from "../../utils/style";
@@ -10,14 +10,33 @@ export type BoxSpace = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | "auto";
 export type BoxResponsiveSpace = Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", BoxSpace>>;
 export type BoxSpaceProp = ResponsiveValue<BoxSpace>;
 export type BoxBg = "body" | "surface" | "surface-alt" | "primary" | "primary-alt" | "transparent";
-export type BoxColor = "text" | "muted" | "primary" | "success" | "warning" | "danger" | "info";
+export type BoxColor =
+  | "text"
+  | "muted"
+  | "primary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "info"
+  | "inverse";
 export type BoxRadius = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
 export type BoxShadow = "none" | "sm" | "md" | "lg";
 export type BoxDisplay = "block" | "inline-block" | "flex" | "inline-flex" | "grid" | "none";
 export type BoxOverflow = "auto" | "hidden" | "scroll" | "visible";
 export type BoxPosition = "static" | "relative" | "absolute" | "fixed" | "sticky";
-export type BoxInset = 0;
-export type BoxZIndex = 0 | 10 | 20 | 30 | 40 | 50;
+export type BoxInset = 0 | "auto";
+export type BoxZIndex = 0 | 10 | 20 | 30 | 40 | 50 | "auto";
+export type BoxBorderColor =
+  | "primary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "info"
+  | "text"
+  | "transparent";
+export type BoxBorderStyle = "solid" | "dashed" | "dotted" | "none";
+export type BoxCursor = "default" | "pointer" | "text" | "move" | "grab" | "not-allowed" | "wait";
+export type BoxTextAlign = "start" | "center" | "end" | "justify";
 export type BoxSizeValue =
   | 0
   | 8
@@ -76,11 +95,18 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   borderRight?: boolean;
   borderBottom?: boolean;
   borderLeft?: boolean;
+  /** Logical start border. It flips side in RTL. */
+  borderStart?: boolean;
+  /** Logical end border. It flips side in RTL. */
+  borderEnd?: boolean;
+  borderColor?: BoxBorderColor;
+  borderStyle?: BoxBorderStyle;
   position?: BoxPosition;
   top?: BoxInset;
   right?: BoxInset;
   bottom?: BoxInset;
   left?: BoxInset;
+  inset?: 0;
   zIndex?: BoxZIndex;
   display?: BoxDisplay;
   overflow?: BoxOverflow;
@@ -92,6 +118,10 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   maxW?: BoxSizeValue;
   minH?: BoxSizeValue;
   maxH?: BoxSizeValue;
+  cursor?: BoxCursor;
+  textAlign?: BoxTextAlign;
+  /** Hide the content for sighted users but keep it for screen readers. */
+  visuallyHidden?: boolean;
   children?: ReactNode;
 }
 
@@ -138,6 +168,24 @@ function getResponsiveVars(
   };
 }
 
+interface BoxChildProps {
+  className?: string;
+  style?: CSSProperties;
+  ref?: Ref<unknown>;
+}
+
+function mergeRefs<T>(...refs: Array<Ref<T> | undefined>) {
+  return (node: T | null) => {
+    for (const ref of refs) {
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref && typeof ref === "object") {
+        (ref as { current: T | null }).current = node;
+      }
+    }
+  };
+}
+
 export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
   const {
     as,
@@ -165,11 +213,16 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     borderRight,
     borderBottom,
     borderLeft,
+    borderStart,
+    borderEnd,
+    borderColor,
+    borderStyle,
     position,
     top,
     right,
     bottom,
     left,
+    inset,
     zIndex,
     display,
     overflow,
@@ -181,9 +234,13 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     maxW,
     minH,
     maxH,
+    cursor,
+    textAlign,
+    visuallyHidden,
     className,
     style,
     children,
+    ref,
     ...props
   } = useComponentProps("Box", rawProps as BoxProps<"div">, {});
 
@@ -219,11 +276,16 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     borderRight && styles.borderRight,
     borderBottom && styles.borderBottom,
     borderLeft && styles.borderLeft,
+    borderStart && styles.borderStart,
+    borderEnd && styles.borderEnd,
+    borderColor && styles[`borderColor-${borderColor}`],
+    borderStyle && styles[`borderStyle-${borderStyle}`],
     position && styles[`position-${position}`],
     top !== undefined && styles[`top-${top}`],
     right !== undefined && styles[`right-${right}`],
     bottom !== undefined && styles[`bottom-${bottom}`],
     left !== undefined && styles[`left-${left}`],
+    inset !== undefined && styles[`inset-${inset}`],
     zIndex !== undefined && styles[`z-${zIndex}`],
     w !== undefined && styles[`w-${w}`],
     h !== undefined && styles[`h-${h}`],
@@ -231,6 +293,9 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     maxW !== undefined && styles[`maxW-${maxW}`],
     minH !== undefined && styles[`minH-${minH}`],
     maxH !== undefined && styles[`maxH-${maxH}`],
+    cursor && styles[`cursor-${cursor}`],
+    textAlign && styles[`textAlign-${textAlign}`],
+    visuallyHidden && styles.visuallyHidden,
     spaceClasses,
     className,
   );
@@ -239,17 +304,29 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     ? { ...omitUndefined(respVars), ...style }
     : style;
 
-  if (asChild && isValidElement<{ className?: string; style?: CSSProperties }>(children)) {
-    const mergedClass = clsx(classes, children.props.className);
+  if (asChild && isValidElement<BoxChildProps>(children)) {
+    const childProps = children.props;
+    const mergedRef =
+      ref || childProps.ref
+        ? mergeRefs(childProps.ref, ref as Ref<unknown> | undefined)
+        : undefined;
     return cloneElement(children, {
       ...props,
-      className: mergedClass || undefined,
-      style: { ...computedStyle, ...children.props.style },
-    });
+      ...(mergedRef ? { ref: mergedRef } : null),
+      className: clsx(classes, childProps.className) || undefined,
+      style: { ...computedStyle, ...childProps.style },
+      "data-kx-box": "",
+    } as unknown as BoxChildProps);
   }
 
   return (
-    <Component className={classes || undefined} style={computedStyle} {...props}>
+    <Component
+      className={classes || undefined}
+      style={computedStyle}
+      ref={ref}
+      data-kx-box=""
+      {...props}
+    >
       {children}
     </Component>
   );
