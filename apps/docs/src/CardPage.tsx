@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
 import {
+  Avatar,
   Box,
   Button,
   Card,
   Flex,
-  Heading,
   Stack,
   Text,
   type BoxRadius,
@@ -13,47 +12,22 @@ import {
   type CardPadding,
   type CardVariant,
 } from "@kreattix/react-ui";
+import { ExampleCode } from "./components/ExampleCode";
 
 const VARIANTS: CardVariant[] = ["outlined", "filled", "ghost"];
 const ELEVATIONS: CardElevation[] = ["none", "sm", "md", "lg"];
 const PADDINGS: CardPadding[] = ["none", "sm", "md", "lg"];
 const RADII: BoxRadius[] = ["none", "sm", "md", "lg", "xl", "2xl"];
 
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
-        >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
-      )}
-    </Box>
-  );
-}
+const COVER_IMAGE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' fill='url(%23g)'/%3E%3C/svg%3E";
+
+const fieldStyle = {
+  padding: "6px 8px",
+  borderRadius: 6,
+  border: "1px solid var(--kx-border)",
+  background: "var(--kx-bg)",
+};
 
 export function CardPage() {
   const [variant, setVariant] = useState<CardVariant | "">("");
@@ -64,7 +38,7 @@ export function CardPage() {
   const [divided, setDivided] = useState(true);
   const [fullWidth, setFullWidth] = useState(false);
   const [bordered, setBordered] = useState<boolean | undefined>(undefined);
-  const [showCode, setShowCode] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const propsList: string[] = [];
   if (variant) propsList.push(`variant="${variant}"`);
@@ -76,19 +50,23 @@ export function CardPage() {
   if (fullWidth) propsList.push("fullWidth");
   if (bordered === true) propsList.push("bordered");
   if (bordered === false) propsList.push("bordered={false}");
+  if (loading) propsList.push("loading");
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Button, Card, Heading, Text } from "@kreattix/react-ui";
+  const code = `import { Avatar, Button, Card, Text } from "@kreattix/react-ui";
 
 <Card${propsStr}>
-  <Card.Header>
-    <Heading level={4}>Card Title</Heading>
-  </Card.Header>
+  <Card.Header
+    title="Card Title"
+    subtitle="A short subtitle"
+    avatar={<Avatar name="Ada Lovelace" size="sm" />}
+    extra={<Button size="sm" variant="ghost" color="neutral">Edit</Button>}
+  />
   <Card.Body>
-    <Text color="muted">Card body content goes here.</Text>
+    <Text size="sm" color="muted">Card body content goes here.</Text>
   </Card.Body>
   <Card.Footer>
-    <Button size="sm">Action</Button>
+    <Button size="sm">Save</Button>
   </Card.Footer>
 </Card>`;
 
@@ -100,14 +78,12 @@ export function CardPage() {
           border
           radius="lg"
           overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
+          data-kx-card-playground=""
+          style={{ display: "grid", gridTemplateColumns: "1fr 300px", minHeight: 460 }}
         >
-          <Flex p={6} bg="surface" align="center" justify="center" overflow="auto" minW={0}>
+          <Flex align="center" justify="center" p={6} bg="surface" style={{ overflow: "auto", minWidth: 0 }}>
             <Card
+              data-demo="playground"
               variant={variant || undefined}
               elevation={elevation || undefined}
               padding={padding || undefined}
@@ -116,14 +92,23 @@ export function CardPage() {
               divided={divided}
               fullWidth={fullWidth}
               bordered={bordered}
+              loading={loading}
               w={fullWidth ? undefined : 300}
             >
-              <Card.Header>
-                <Heading level={4}>Card Title</Heading>
-              </Card.Header>
+              <Card.Header
+                title="Card Title"
+                subtitle="A short subtitle"
+                avatar={<Avatar name="Ada Lovelace" size="sm" />}
+                extra={
+                  <Button size="sm" variant="ghost" color="neutral">
+                    Edit
+                  </Button>
+                }
+              />
               <Card.Body>
                 <Text size="sm" color="muted">
-                  Card body content goes here. Built on Box with Header, Body, and Footer slots.
+                  Card body content goes here. Built on Box with Header, Body, and Footer
+                  slots.
                 </Text>
               </Card.Body>
               <Card.Footer>
@@ -137,44 +122,70 @@ export function CardPage() {
             </Card>
           </Flex>
 
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
-          >
-            {(
-              [
-                ["Variant", variant, setVariant, VARIANTS],
-                ["Elevation", elevation, setElevation, ELEVATIONS],
-                ["Padding", padding, setPadding, PADDINGS],
-                ["Radius", radius, setRadius, RADII],
-              ] as const
-            ).map(([labelText, val, setter, opts]) => (
-              <label key={labelText} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span>{labelText}</span>
-                <select
-                  value={val}
-                  onChange={(e) => (setter as (v: string) => void)(e.target.value)}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: "var(--kx-radius-md)",
-                    border: "1px solid var(--kx-border)",
-                    backgroundColor: "var(--kx-bg)",
-                    color: "var(--kx-text)",
-                  }}
-                >
-                  <option value="">None (default)</option>
-                  {opts.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
+          <Stack gap={3} p={4} borderLeft style={{ fontSize: 13, overflowY: "auto" }}>
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Variant</span>
+              <select
+                value={variant}
+                onChange={(e) => setVariant(e.target.value as CardVariant | "")}
+                style={fieldStyle}
+              >
+                <option value="">None (default)</option>
+                {VARIANTS.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Elevation</span>
+              <select
+                value={elevation}
+                onChange={(e) => setElevation(e.target.value as CardElevation | "")}
+                style={fieldStyle}
+              >
+                <option value="">None (default)</option>
+                {ELEVATIONS.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Padding</span>
+              <select
+                value={padding}
+                onChange={(e) => setPadding(e.target.value as CardPadding | "")}
+                style={fieldStyle}
+              >
+                <option value="">None (default)</option>
+                {PADDINGS.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Radius</span>
+              <select
+                value={radius}
+                onChange={(e) => setRadius(e.target.value as BoxRadius | "")}
+                style={fieldStyle}
+              >
+                <option value="">None (default)</option>
+                {RADII.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
 
             <Flex gap={3} wrap="wrap">
               <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -204,88 +215,309 @@ export function CardPage() {
               <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <input
                   type="checkbox"
+                  checked={loading}
+                  onChange={(e) => setLoading(e.target.checked)}
+                />
+                loading
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <input
+                  type="checkbox"
                   checked={bordered ?? (variant !== "filled" && variant !== "ghost")}
                   onChange={(e) => setBordered(e.target.checked)}
                 />
                 bordered
               </label>
             </Flex>
-          </Flex>
+          </Stack>
         </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
+        <ExampleCode code={code} />
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants</h2>
-        <Flex gap={4} wrap="wrap">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants and hover</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Use <code>variant</code> for the surface style. Set <code>hoverable</code> to lift the
+          card on hover and focus.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-variants=""
+        >
           {VARIANTS.map((v) => (
-            <Card key={v} variant={v} w={200}>
+            <Card key={v} data-demo={v} variant={v} w={200}>
               <Card.Body>
-                <Heading level={5}>{v}</Heading>
-                <Text size="sm" color="muted" mt={1}>
+                <div style={{ fontWeight: 600 }}>{v}</div>
+                <Text size="sm" mt={1}>
                   variant=&quot;{v}&quot;
                 </Text>
               </Card.Body>
             </Card>
           ))}
+          <Card data-demo="hoverable" hoverable w={200}>
+            <Card.Body>
+              <div style={{ fontWeight: 600 }}>hoverable</div>
+              <Text size="sm" color="muted" mt={1}>
+                Hover to lift
+              </Text>
+            </Card.Body>
+          </Card>
         </Flex>
         <ExampleCode
-          code={VARIANTS.map((v) => `<Card variant="${v}"><Card.Body>${v}</Card.Body></Card>`).join(
-            "\n",
-          )}
+          code={`<Card variant="filled">\n  <Card.Body>Filled card</Card.Body>\n</Card>\n<Card hoverable>\n  <Card.Body>Hover me</Card.Body>\n</Card>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Header and Meta</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>Card.Header</code> takes <code>title</code>, <code>subtitle</code>,{" "}
+          <code>avatar</code> and <code>extra</code>. <code>Card.Meta</code> shows an avatar with
+          a title and a description.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-header-demo=""
+        >
+          <Card data-demo="header" style={{ width: 320 }}>
+            <Card.Header
+              title="Weekly report"
+              subtitle="Updated today"
+              avatar={<Avatar name="Ada Lovelace" size="sm" />}
+              extra={
+                <Button size="sm" variant="ghost" color="neutral">
+                  Edit
+                </Button>
+              }
+            />
+            <Card.Body>
+              <Text size="sm" color="muted">
+                Header shows an avatar, title, subtitle and extra content.
+              </Text>
+            </Card.Body>
+          </Card>
+          <Card data-demo="meta" style={{ width: 320 }}>
+            <Card.Body>
+              <Card.Meta
+                avatar={<Avatar name="Grace Hopper" />}
+                title="Grace Hopper"
+                description="Computer scientist and navy officer."
+              />
+            </Card.Body>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card.Header\n  title="Weekly report"\n  subtitle="Updated today"\n  avatar={<Avatar name="Ada Lovelace" size="sm" />}\n  extra={<Button size="sm">Edit</Button>}\n/>\n<Card.Meta\n  avatar={<Avatar name="Grace Hopper" />}\n  title="Grace Hopper"\n  description="Computer scientist."\n/>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Cover and media</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Use <code>Card.Cover</code> (or <code>Card.Media</code>) for an image or media area.
+          The <code>cover</code> prop also takes a URL string or any node.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-cover-demo=""
+        >
+          <Card data-demo="cover-slot" style={{ width: 320 }}>
+            <Card.Cover src={COVER_IMAGE} alt="Blue gradient cover" />
+            <Card.Body>
+              <Text size="sm" color="muted">
+                Card.Cover keeps a 16:9 frame and crops the image to fill it.
+              </Text>
+            </Card.Body>
+          </Card>
+          <Card data-demo="cover-prop" cover={COVER_IMAGE} style={{ width: 320 }}>
+            <Card.Body>
+              <Text size="sm" color="muted">
+                The cover prop accepts a URL string or any node.
+              </Text>
+            </Card.Body>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card>\n  <Card.Cover src="/images/cover.jpg" alt="Cover" />\n  <Card.Body>Content</Card.Body>\n</Card>\n<Card cover="/images/cover.jpg">\n  <Card.Body>Content</Card.Body>\n</Card>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Actions</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>Card.Actions</code> renders a footer row. The <code>actions</code> prop adds an
+          array of actions to the bottom of the card.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-actions-demo=""
+        >
+          <Card data-demo="actions-slot" style={{ width: 320 }}>
+            <Card.Header title="Publish changes" />
+            <Card.Body>
+              <Text size="sm" color="muted">
+                Use Card.Actions for a custom action row.
+              </Text>
+            </Card.Body>
+            <Card.Actions>
+              <Button size="sm" variant="ghost" color="neutral">
+                Cancel
+              </Button>
+              <Button size="sm">Publish</Button>
+            </Card.Actions>
+          </Card>
+          <Card
+            data-demo="actions-prop"
+            style={{ width: 320 }}
+            actions={[
+              <Button key="share" size="sm" variant="ghost" color="neutral">
+                Share
+              </Button>,
+              <Button key="copy" size="sm" variant="ghost" color="neutral">
+                Copy
+              </Button>,
+              <Button key="open" size="sm">
+                Open
+              </Button>,
+            ]}
+          >
+            <Card.Header title="Shared report" />
+            <Card.Body>
+              <Text size="sm" color="muted">
+                The actions prop renders buttons in a footer row.
+              </Text>
+            </Card.Body>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card actions={[<Button key="share">Share</Button>, <Button key="open">Open</Button>]}>\n  <Card.Header title="Shared report" />\n  <Card.Body>Content</Card.Body>\n</Card>\n<Card.Actions>\n  <Button variant="ghost">Cancel</Button>\n  <Button>Save</Button>\n</Card.Actions>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Loading</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>loading</code> to show a skeleton in place of the content. Use{" "}
+          <code>loadingRows</code> to change the number of lines. The card sets{" "}
+          <code>aria-busy</code> while it loads.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-loading=""
+        >
+          <Card data-demo="loading" loading style={{ width: 320 }}>
+            <Card.Body>Hidden while loading</Card.Body>
+          </Card>
+          <Card data-demo="loading-rows" loading loadingRows={5} style={{ width: 320 }}>
+            <Card.Body>Hidden while loading</Card.Body>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card loading>\n  <Card.Body>Hidden while loading</Card.Body>\n</Card>\n<Card loading loadingRows={5}>\n  ...\n</Card>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Grid</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>Card.Grid</code> divides the body into cells. Set <code>span</code> from 1 to 12
+          to choose the cell width. The default is 4.
+        </p>
+        <Box p={3} border radius="md" data-kx-card-grid-demo="">
+          <Card data-demo="grid" style={{ width: 420 }}>
+            <Card.Header title="Grid layout" />
+            <Card.Body>
+              {["One", "Two", "Three", "Four"].map((label) => (
+                <Card.Grid key={label} span={6} data-demo="grid-half">
+                  <div style={{ fontWeight: 600 }}>{label}</div>
+                </Card.Grid>
+              ))}
+              <Card.Grid span={12} data-demo="grid-full">
+                <Text size="sm" color="muted">
+                  Full width cell
+                </Text>
+              </Card.Grid>
+            </Card.Body>
+          </Card>
+        </Box>
+        <ExampleCode
+          code={`<Card>\n  <Card.Body>\n    <Card.Grid span={6}>Half</Card.Grid>\n    <Card.Grid span={6}>Half</Card.Grid>\n    <Card.Grid span={12}>Full width</Card.Grid>\n  </Card.Body>\n</Card>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>RTL</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Header, meta, actions, and grid use logical sides, so they flip in RTL.
+        </p>
+        <Flex gap={4} wrap="wrap" p={3} border radius="md" data-kx-card-rtl="">
+          <Card data-demo="rtl" dir="rtl" style={{ width: 320 }}>
+            <Card.Header
+              title="تقرير أسبوعي"
+              subtitle="تم التحديث اليوم"
+              extra={
+                <Button size="sm" variant="ghost" color="neutral">
+                  تعديل
+                </Button>
+              }
+            />
+            <Card.Body>
+              <Text size="sm" color="muted">
+                النص يبدأ من اليمين.
+              </Text>
+            </Card.Body>
+            <Card.Footer>
+              <Flex justify="start" gap={2}>
+                <Button size="sm">حفظ</Button>
+              </Flex>
+            </Card.Footer>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card dir="rtl">\n  <Card.Header title="تقرير أسبوعي" extra={<Button size="sm">تعديل</Button>} />\n  <Card.Body>النص يبدأ من اليمين.</Card.Body>\n</Card>`}
         />
       </section>
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
+        <Box border radius="lg" overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
+              <tr
+                style={{
+                  background: "var(--kx-surface)",
+                  borderBottom: "1px solid var(--kx-border)",
+                  textAlign: "left",
+                }}
+              >
+                <th style={{ padding: "10px 14px" }}>Prop</th>
+                <th style={{ padding: "10px 14px" }}>Type</th>
+                <th style={{ padding: "10px 14px" }}>Default</th>
               </tr>
             </thead>
             <tbody>
@@ -298,41 +530,43 @@ export function CardPage() {
                 ["divided", "boolean", "true"],
                 ["fullWidth", "boolean", "false"],
                 ["bordered", "boolean", "—"],
+                ["cover", "ReactNode", "—"],
+                ["actions", "ReactNode[]", "—"],
+                ["loading", "boolean", "false"],
+                ["loadingRows", "number", "3"],
+                ["classNames", "Partial<Record<CardPart, string>>", "—"],
+                ["styles", "Partial<Record<CardPart, CSSProperties>>", "—"],
               ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
+                <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
+                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
+                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{type}</td>
+                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{def}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </Box>
+        <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          The root has <code>data-kx-card</code>, <code>data-variant</code> and, while loading,{" "}
+          <code>data-loading</code>. Parts use <code>data-kx-card-header</code>,{" "}
+          <code>data-kx-card-body</code>, <code>data-kx-card-footer</code>,{" "}
+          <code>data-kx-card-actions</code>, <code>data-kx-card-meta</code>,{" "}
+          <code>data-kx-card-cover</code>, <code>data-kx-card-grid</code> and{" "}
+          <code>data-kx-card-skeleton</code>. The card accepts HTML props and a ref.{" "}
+          <code>Card.Header</code> takes <code>title</code>, <code>subtitle</code>,{" "}
+          <code>avatar</code> and <code>extra</code>. <code>Card.Meta</code> takes{" "}
+          <code>avatar</code>, <code>title</code> and <code>description</code>.{" "}
+          <code>Card.Cover</code> (alias <code>Card.Media</code>) takes <code>src</code>,{" "}
+          <code>alt</code>, <code>srcSet</code>, <code>sizes</code> and{" "}
+          <code>objectPosition</code>. <code>Card.Grid</code> takes <code>span</code> (1 to 12).{" "}
+          <code>Card.Content</code> is an alias for <code>Card.Body</code>. The{" "}
+          <code>classNames</code> and <code>styles</code> parts are <code>root</code>,{" "}
+          <code>header</code>, <code>body</code>, <code>footer</code>, <code>cover</code>,{" "}
+          <code>actions</code>, <code>meta</code>, <code>grid</code>, <code>title</code>,{" "}
+          <code>subtitle</code>, <code>description</code>, <code>extra</code>,{" "}
+          <code>avatar</code> and <code>skeleton</code>. <code>ThemeProvider</code> can set{" "}
+          <code>components.Card.defaultProps</code>.
+        </p>
       </section>
     </Stack>
   );

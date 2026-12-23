@@ -1,0 +1,55 @@
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { Card } from "./Card";
+
+describe("Card server render", () => {
+  it("renders the root with data markers and content", () => {
+    const html = renderToString(
+      <Card>
+        <Card.Header title="Title" subtitle="Subtitle" />
+        <Card.Body>Body</Card.Body>
+        <Card.Footer>Footer</Card.Footer>
+      </Card>,
+    );
+    expect(html.startsWith("<div")).toBe(true);
+    expect(html).toContain("data-kx-card");
+    expect(html).toContain("data-variant=\"outlined\"");
+    expect(html).toContain("Title");
+    expect(html).toContain("Subtitle");
+    expect(html).toContain("Body");
+    expect(html).toContain("Footer");
+  });
+
+  it("renders cover, meta, actions, and grid", () => {
+    const html = renderToString(
+      <Card
+        cover="https://example.com/cover.png"
+        actions={[<button key="save">Save</button>]}
+      >
+        <Card.Body>
+          <Card.Meta avatar={<span>AL</span>} title="Ada" description="Programmer" />
+          <Card.Grid span={6}>Cell</Card.Grid>
+        </Card.Body>
+      </Card>,
+    );
+    expect(html).toContain("data-kx-card-cover");
+    expect(html).toContain("https://example.com/cover.png");
+    expect(html).toContain("data-kx-card-meta");
+    expect(html).toContain("data-kx-card-actions");
+    expect(html).toContain("data-kx-card-grid");
+    expect(html).toContain("width:50%");
+  });
+
+  it("renders the loading skeleton instead of content", () => {
+    const html = renderToString(
+      <Card loading loadingRows={2}>
+        <Card.Body>Secret body</Card.Body>
+      </Card>,
+    );
+    expect(html).toContain("aria-busy=\"true\"");
+    expect(html).toContain("data-loading=\"true\"");
+    expect(html).toContain("data-kx-card-skeleton");
+    expect(html).toContain("Loading");
+    expect(html).not.toContain("Secret body");
+  });
+});

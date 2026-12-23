@@ -99,6 +99,20 @@
 - Add `shape` and `disabled` to the `IconButton` defaults in `ThemeProvider`.
 - Add unit, server render and browser tests, plus docs examples.
 
+### Card
+
+- Add `cover` to show media at the top of the card. It takes a URL string, a `Card.Cover` element or any node. Add `Card.Cover` (alias `Card.Media`) with `src`, `alt`, `srcSet`, `sizes` and `objectPosition` in a 16:9 frame.
+- Add `actions` to show a row of actions at the bottom of the card, and `Card.Actions` for a custom action row.
+- Add `Card.Header` props `title`, `subtitle`, `avatar` and `extra`, like Ant Design and Material card headers.
+- Add `Card.Meta` with `avatar`, `title` and `description`, like Ant Design `Card.Meta`.
+- Add `loading` and `loadingRows` to show a skeleton in place of the content. The card sets `aria-busy` and `data-loading` while it loads, and the skeleton stops for reduced motion.
+- Add `Card.Grid` with `span` (1 to 12) for grid cells inside the card body.
+- Add `Card.Content` as an alias for `Card.Body`.
+- Add `classNames` and `styles` for the parts `root`, `header`, `body`, `footer`, `cover`, `actions`, `meta`, `grid`, `title`, `subtitle`, `description`, `extra`, `avatar` and `skeleton`.
+- Add `data-kx-card`, `data-variant`, and part markers for header, body, footer, actions, meta, cover, grid and skeleton. Forward HTML props and the ref to the root.
+- Use logical CSS sides for header, actions, grid and borders, so RTL keeps the correct layout. Add a focus-within lift for `hoverable` cards.
+- Add unit, server render and browser tests, plus docs examples.
+
 ### ThemeProvider
 
 - Render portals inside the provider wrapper, so each provider keeps its own theme.

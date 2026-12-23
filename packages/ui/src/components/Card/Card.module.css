@@ -28,16 +28,25 @@
 }
 
 .variant-filled {
-  background-color: var(--kx-surface);
+  background-color: color-mix(in oklab, var(--kx-surface) 60%, var(--kx-bg));
 }
 
 .variant-ghost {
   background-color: transparent;
 }
 
-.hoverable:hover {
+.hoverable {
+  cursor: pointer;
+}
+
+.hoverable:hover,
+.hoverable:focus-within {
   box-shadow: var(--kx-shadow-lg);
   transform: translateY(-1px);
+}
+
+.loading {
+  cursor: progress;
 }
 
 .padding-none {
@@ -54,34 +63,203 @@
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
   padding: var(--kx-card-pad, var(--kx-space-4));
 }
 
 .divided .header {
-  border-bottom: 1px solid var(--kx-border);
+  border-block-end: 1px solid var(--kx-border);
+}
+
+.headerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--kx-text);
+  line-height: 1.4;
+}
+
+.subtitle {
+  font-size: var(--kx-text-sm, 0.875rem);
+  color: var(--kx-text-muted);
+  margin-block-start: 2px;
+}
+
+.extra {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kx-space-2);
+  flex: none;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
 }
 
 .body {
   padding: var(--kx-card-pad, var(--kx-space-4));
   flex: 1;
+  display: flow-root;
+  min-width: 0;
 }
 
 .footer {
   padding: var(--kx-card-pad, var(--kx-space-4));
 }
 
-.divided .footer {
-  border-top: 1px solid var(--kx-border);
+.divided .footer,
+.divided .actions {
+  border-block-start: 1px solid var(--kx-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kx-space-2);
+}
+
+.actionItem {
+  display: inline-flex;
+  align-items: center;
 }
 
 .card:not(.divided) .header {
-  padding-bottom: 0;
+  padding-block-end: 0;
 }
 
-.card:not(.divided) .footer {
-  padding-top: 0;
+.card:not(.divided) .footer,
+.card:not(.divided) .actions {
+  padding-block-start: 0;
 }
 
-.card:not(.divided) .header + .footer {
-  padding-top: var(--kx-card-pad, var(--kx-space-4));
+.card:not(.divided) .header + .footer,
+.card:not(.divided) .header + .actions {
+  padding-block-start: var(--kx-card-pad, var(--kx-space-4));
+}
+
+.coverFrame,
+.cover {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  flex: none;
+}
+
+.coverFrame > * {
+  display: block;
+  max-width: 100%;
+}
+
+.coverFrame img,
+.coverImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover {
+  aspect-ratio: 16 / 9;
+}
+
+.coverImage {
+  height: 100%;
+  object-fit: cover;
+}
+
+.meta {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kx-space-3);
+}
+
+.metaContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.description {
+  font-size: var(--kx-text-sm, 0.875rem);
+  color: var(--kx-text-muted);
+  margin-block-start: 2px;
+}
+
+/* Card.Grid lays out as floated cells. Remove body padding when cells are present. */
+.body:has(> [data-kx-card-grid]) {
+  padding: 0;
+}
+
+.gridItem {
+  float: inline-start;
+  box-sizing: border-box;
+  padding: var(--kx-card-pad, var(--kx-space-4));
+  border-inline-end: 1px solid var(--kx-border);
+  border-block-end: 1px solid var(--kx-border);
+  transition: background-color var(--kx-duration-fast, 150ms);
+}
+
+.gridItem:hover {
+  background-color: var(--kx-surface);
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--kx-space-3);
+  padding: var(--kx-card-pad, var(--kx-space-4));
+  flex: 1;
+}
+
+.skeletonLine {
+  height: 12px;
+  border-radius: var(--kx-radius-sm, 4px);
+  background: linear-gradient(
+    90deg,
+    var(--kx-surface) 25%,
+    var(--kx-border) 50%,
+    var(--kx-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeletonLine:first-child {
+  width: 45%;
+  height: 16px;
+}
+
+.skeletonLine:nth-child(3n) {
+  width: 80%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .gridItem {
+    transition: none;
+  }
+
+  .hoverable:hover,
+  .hoverable:focus-within {
+    transform: none;
+  }
+
+  .skeletonLine {
+    animation: none;
+  }
 }
