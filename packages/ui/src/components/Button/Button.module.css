@@ -1,11 +1,13 @@
 .button {
   --kx-btn-accent: var(--kx-primary);
   --kx-btn-on: var(--kx-primary-fg);
-  --kx-btn-text: color-mix(in oklch, var(--kx-primary) 65%, var(--kx-text));
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 65%, var(--kx-text));
   --kx-btn-border: var(--kx-btn-text);
-  --kx-btn-hover: color-mix(in oklch, var(--kx-primary) var(--kx-hover-pct), var(--kx-hover-mix));
-  --kx-btn-tint: color-mix(in oklch, var(--kx-primary) 12%, transparent);
-  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-primary) 18%, transparent);
+  --kx-btn-hover: color-mix(in oklch, var(--kx-btn-accent) var(--kx-hover-pct), var(--kx-hover-mix));
+  --kx-btn-tint: color-mix(in oklch, var(--kx-btn-accent) 12%, transparent);
+  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-btn-accent) 18%, transparent);
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -16,10 +18,10 @@
   border: 1px solid transparent;
   cursor: pointer;
   transition:
-    background-color var(--kx-duration-fast) var(--kx-ease-default),
-    border-color var(--kx-duration-fast) var(--kx-ease-default),
-    color var(--kx-duration-fast) var(--kx-ease-default),
-    opacity var(--kx-duration-fast) var(--kx-ease-default);
+    background-color var(--kx-duration-normal) var(--kx-ease-default),
+    border-color var(--kx-duration-normal) var(--kx-ease-default),
+    color var(--kx-duration-normal) var(--kx-ease-default),
+    opacity var(--kx-duration-normal) var(--kx-ease-default);
   user-select: none;
   white-space: nowrap;
   text-decoration: none;
@@ -45,46 +47,94 @@
 .color-primary {
   --kx-btn-accent: var(--kx-primary);
   --kx-btn-on: var(--kx-primary-fg);
-  --kx-btn-text: color-mix(in oklch, var(--kx-primary) 65%, var(--kx-text));
-  --kx-btn-hover: color-mix(in oklch, var(--kx-primary) var(--kx-hover-pct), var(--kx-hover-mix));
-  --kx-btn-tint: color-mix(in oklch, var(--kx-primary) 12%, transparent);
-  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-primary) 18%, transparent);
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
 }
-
 .color-success {
   --kx-btn-accent: var(--kx-success);
   --kx-btn-on: #ffffff;
-  --kx-btn-text: color-mix(in oklch, var(--kx-success) 65%, var(--kx-text));
-  --kx-btn-hover: color-mix(in oklch, var(--kx-success) var(--kx-hover-pct), var(--kx-hover-mix));
-  --kx-btn-tint: color-mix(in oklch, var(--kx-success) 12%, transparent);
-  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-success) 18%, transparent);
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
 }
-
 .color-warning {
   --kx-btn-accent: var(--kx-warning);
   --kx-btn-on: #ffffff;
-  --kx-btn-text: color-mix(in oklch, var(--kx-warning) 65%, var(--kx-text));
-  --kx-btn-hover: color-mix(in oklch, var(--kx-warning) var(--kx-hover-pct), var(--kx-hover-mix));
-  --kx-btn-tint: color-mix(in oklch, var(--kx-warning) 12%, transparent);
-  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-warning) 18%, transparent);
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
 }
-
 .color-danger {
   --kx-btn-accent: var(--kx-danger);
   --kx-btn-on: #ffffff;
-  --kx-btn-text: color-mix(in oklch, var(--kx-danger) 65%, var(--kx-text));
-  --kx-btn-hover: color-mix(in oklch, var(--kx-danger) var(--kx-hover-pct), var(--kx-hover-mix));
-  --kx-btn-tint: color-mix(in oklch, var(--kx-danger) 12%, transparent);
-  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-danger) 18%, transparent);
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
 }
-
 .color-info {
   --kx-btn-accent: var(--kx-info);
   --kx-btn-on: #ffffff;
-  --kx-btn-text: color-mix(in oklch, var(--kx-info) 65%, var(--kx-text));
-  --kx-btn-hover: color-mix(in oklch, var(--kx-info) var(--kx-hover-pct), var(--kx-hover-mix));
-  --kx-btn-tint: color-mix(in oklch, var(--kx-info) 12%, transparent);
-  --kx-btn-tint-hover: color-mix(in oklch, var(--kx-info) 18%, transparent);
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+
+/* Preset colors */
+.color-blue {
+  --kx-btn-accent: #1677ff;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-purple {
+  --kx-btn-accent: #722ed1;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-cyan {
+  --kx-btn-accent: #13c2c2;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-green {
+  --kx-btn-accent: #52c41a;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-magenta {
+  --kx-btn-accent: #eb2f96;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-pink {
+  --kx-btn-accent: #eb2f96;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-red {
+  --kx-btn-accent: #f5222d;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-orange {
+  --kx-btn-accent: #fa8c16;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-yellow {
+  --kx-btn-accent: #fadb14;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-volcano {
+  --kx-btn-accent: #fa541c;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-geekblue {
+  --kx-btn-accent: #2f54eb;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-lime {
+  --kx-btn-accent: #a0d911;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
+}
+.color-gold {
+  --kx-btn-accent: #faad14;
+  --kx-btn-on: #ffffff;
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 35%, var(--kx-text));
 }
 
 .color-neutral {
@@ -99,19 +149,19 @@
 
 /* Radius */
 .radius-none {
-  border-radius: 0;
+  --kx-btn-radius: 0px;
 }
 .radius-sm {
-  border-radius: var(--kx-radius-sm);
+  --kx-btn-radius: var(--kx-radius-sm);
 }
 .radius-md {
-  border-radius: var(--kx-radius-md);
+  --kx-btn-radius: var(--kx-radius-md);
 }
 .radius-lg {
-  border-radius: var(--kx-radius-lg);
+  --kx-btn-radius: var(--kx-radius-lg);
 }
 .radius-full {
-  border-radius: var(--kx-radius-full);
+  --kx-btn-radius: var(--kx-radius-full);
 }
 
 /* Sizes */
@@ -135,11 +185,11 @@
 
 /* Shapes */
 .shape-round {
-  border-radius: var(--kx-radius-full);
+  --kx-btn-radius: var(--kx-radius-full);
 }
 
 .shape-circle {
-  border-radius: var(--kx-radius-full);
+  --kx-btn-radius: var(--kx-radius-full);
   padding-inline: 0;
 }
 
@@ -154,6 +204,13 @@
 }
 
 /* Variants */
+/* Darker solid success and warning keep white text at AA contrast or better. */
+.variant-solid.color-success {
+  --kx-btn-accent: color-mix(in oklch, var(--kx-success) 70%, black);
+}
+.variant-solid.color-warning {
+  --kx-btn-accent: color-mix(in oklch, var(--kx-warning) 70%, black);
+}
 .variant-solid {
   background-color: var(--kx-btn-accent);
   color: var(--kx-btn-on);
@@ -235,6 +292,33 @@
   .loadingIcon,
   .loadingText::after {
     animation: none;
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: var(--kx-radius-full);
+  background-color: currentColor;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple calc(4 * var(--kx-duration-normal, 200ms)) var(--kx-ease-default, ease) forwards;
+}
+
+@keyframes ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    animation: none;
+    display: none;
   }
 }
 

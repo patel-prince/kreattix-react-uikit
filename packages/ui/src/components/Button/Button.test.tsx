@@ -243,6 +243,112 @@ describe("Button", () => {
     computed.mockRestore();
   });
 
+  it("applies all 13 preset colors", () => {
+    const presets = [
+      "blue",
+      "purple",
+      "cyan",
+      "green",
+      "magenta",
+      "pink",
+      "red",
+      "orange",
+      "yellow",
+      "volcano",
+      "geekblue",
+      "lime",
+      "gold",
+    ] as const;
+    const { rerender } = render(<Button color="blue">Preset</Button>);
+    for (const preset of presets) {
+      rerender(<Button color={preset}>Preset</Button>);
+      expect(screen.getByRole("button", { name: "Preset" }).className).toContain(`color-${preset}`);
+    }
+  });
+
+  it("supports the block alias for fullWidth", () => {
+    render(<Button block>Block</Button>);
+    expect(screen.getByRole("button", { name: "Block" }).className).toContain("fullWidth");
+  });
+
+  it("inserts a space between two Chinese characters unless turned off", () => {
+    const { rerender } = render(<Button>提交</Button>);
+    expect(screen.getByRole("button").textContent).toBe("提 交");
+
+    rerender(<Button autoInsertSpace={false}>提交</Button>);
+    expect(screen.getByRole("button").textContent).toBe("提交");
+
+    rerender(<Button variant="link">提交</Button>);
+    expect(screen.getByRole("button").textContent).toBe("提交");
+
+    rerender(<Button variant="ghost">提交</Button>);
+    expect(screen.getByRole("button").textContent).toBe("提交");
+
+    rerender(<Button>保存草稿</Button>);
+    expect(screen.getByRole("button").textContent).toBe("保存草稿");
+  });
+
+  it("shows a ripple on click and removes it after the animation", () => {
+    vi.useFakeTimers();
+    const { container } = render(<Button>Ripple</Button>);
+    const btn = screen.getByRole("button", { name: "Ripple" });
+    expect(container.querySelector('[class*="ripple"]')).toBeNull();
+
+    fireEvent.click(btn, { detail: 1, clientX: 10, clientY: 10 });
+    const ripple = container.querySelector('[class*="ripple"]') as HTMLElement;
+    expect(ripple).not.toBeNull();
+    expect(ripple).toHaveAttribute("aria-hidden", "true");
+
+    act(() => {
+      vi.advanceTimersByTime(799);
+    });
+    expect(container.querySelector('[class*="ripple"]')).not.toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(container.querySelector('[class*="ripple"]')).toBeNull();
+  });
+
+  it("keeps the ripple in sync with the duration token", () => {
+    vi.useFakeTimers();
+    const spy = vi.spyOn(window, "getComputedStyle").mockImplementation(
+      () =>
+        ({
+          backgroundColor: "rgb(79, 70, 229)",
+          getPropertyValue: (name: string) => (name === "--kx-duration-normal" ? "125ms" : ""),
+        }) as CSSStyleDeclaration,
+    );
+    const { container } = render(<Button>Ripple</Button>);
+    fireEvent.click(screen.getByRole("button", { name: "Ripple" }), { detail: 1 });
+    expect(container.querySelector('[class*="ripple"]')).not.toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(499);
+    });
+    expect(container.querySelector('[class*="ripple"]')).not.toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(container.querySelector('[class*="ripple"]')).toBeNull();
+    spy.mockRestore();
+  });
+
+  it("skips the ripple when off, disabled, or a link variant", () => {
+    const { container, rerender } = render(<Button ripple={false}>Ripple off</Button>);
+    fireEvent.click(screen.getByRole("button", { name: "Ripple off" }), { detail: 1 });
+    expect(container.querySelector('[class*="ripple"]')).toBeNull();
+
+    rerender(<Button disabled>Disabled</Button>);
+    fireEvent.click(screen.getByRole("button", { name: "Disabled" }), { detail: 1 });
+    expect(container.querySelector('[class*="ripple"]')).toBeNull();
+
+    rerender(<Button variant="link">Link</Button>);
+    fireEvent.click(screen.getByRole("button", { name: "Link" }), { detail: 1 });
+    expect(container.querySelector('[class*="ripple"]')).toBeNull();
+  });
+
   it("forwards HTML props and ref to the button element", () => {
     const ref = createRef<HTMLButtonElement>();
     render(

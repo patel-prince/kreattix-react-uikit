@@ -37,6 +37,8 @@ test.describe("Button in a real browser", () => {
     await loadAxe(page);
     for (const selector of [
       "[data-kx-button-variants]",
+      "[data-kx-button-presets]",
+      "[data-kx-button-extras]",
       "[data-kx-button-sizes]",
       "[data-kx-button-loading]",
       "[data-kx-button-links]",
@@ -64,8 +66,31 @@ test.describe("Button in a real browser", () => {
     const solidWarning = buttons.filter({ hasText: /^warning$/ }).first();
     await expect(solidWarning).toHaveClass(/variant-solid/);
     await expect(solidWarning).toHaveClass(/color-warning/);
-    // Light warning color gets a dark foreground for contrast.
-    await expect(solidWarning).toHaveCSS("color", "rgb(0, 0, 0)");
+    // Solid success and warning use a darker shade with white text.
+    await expect(solidWarning).toHaveCSS("color", "rgb(255, 255, 255)");
+
+    const solidSuccess = buttons.filter({ hasText: /^success$/ }).first();
+    await expect(solidSuccess).toHaveClass(/variant-solid/);
+    await expect(solidSuccess).toHaveClass(/color-success/);
+    await expect(solidSuccess).toHaveCSS("color", "rgb(255, 255, 255)");
+
+    for (const solid of [solidSuccess, solidWarning]) {
+      const ratio = await solid.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const parse = (value: string) =>
+          (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+        const lin = (c: number) => {
+          const v = c / 255;
+          return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        };
+        const lum = (rgb: number[]) =>
+          0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+        const fg = lum(parse(style.color));
+        const bg = lum(parse(style.backgroundColor));
+        return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+      });
+      expect(ratio).toBeGreaterThanOrEqual(4.5);
+    }
 
     const outlinePrimary = variants.locator(
       'button[class*="variant-outline"][class*="color-primary"]',
@@ -83,6 +108,52 @@ test.describe("Button in a real browser", () => {
 
     const linkInfo = variants.locator('button[class*="variant-link"][class*="color-info"]');
     await expect(linkInfo).toHaveCSS("text-decoration-line", "none");
+  });
+
+  test("preset colors keep contrast in light and dark mode", async ({ page }) => {
+    await openButtonPage(page);
+    await loadAxe(page);
+    expect(await runAxe(page, "[data-kx-button-presets]", { contrastOnly: true })).toEqual([]);
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await page.waitForTimeout(200);
+    expect(await runAxe(page, "[data-kx-button-presets]", { contrastOnly: true })).toEqual([]);
+  });
+
+  test("renders every preset color in solid, outline and soft variants", async ({ page }) => {
+    await openButtonPage(page);
+    const presets = page.locator("[data-kx-button-presets]");
+    await expect(presets.locator("button")).toHaveCount(39);
+    const solidBlue = presets.locator('button[class*="variant-solid"][class*="color-blue"]');
+    await expect(solidBlue).toHaveCSS("background-color", "rgb(22, 119, 255)");
+    const solidYellow = presets.getByRole("button", { name: "yellow", exact: true }).first();
+    await expect(solidYellow).toHaveCSS("color", "rgb(0, 0, 0)");
+    const softGold = presets.locator('button[class*="variant-soft"][class*="color-gold"]');
+    await expect(softGold).toHaveCount(1);
+  });
+
+  test("block alias, Chinese spacing, and ripple work", async ({ page }) => {
+    await openButtonPage(page);
+    const section = page.locator("[data-kx-button-extras]");
+    const block = section.locator("[data-demo='block']");
+    const sectionBox = await section.boundingBox();
+    const blockBox = await block.boundingBox();
+    expect((blockBox?.width ?? 0) > (sectionBox?.width ?? 0) - 32).toBe(true);
+
+    const textOf = (demo: string) =>
+      section.locator(`[data-demo='${demo}']`).evaluate((el) => el.textContent);
+    expect(await textOf("cjk-default")).toBe("提 交");
+    expect(await textOf("cjk-off")).toBe("提交");
+    expect(await textOf("cjk-link")).toBe("提交");
+    expect(await textOf("cjk-long")).toBe("保存草稿");
+
+    const rippleButton = section.locator("[data-demo='ripple']");
+    await rippleButton.click();
+    await expect(rippleButton.locator('[class*="ripple"]')).toHaveCount(1);
+    await expect(rippleButton.locator('[class*="ripple"]')).toHaveCount(0, { timeout: 2000 });
+
+    const noRipple = section.locator("[data-demo='ripple-off']");
+    await noRipple.click();
+    await expect(noRipple.locator('[class*="ripple"]')).toHaveCount(0);
   });
 
   test("sizes, circle shapes, and full width apply the matching CSS", async ({ page }) => {

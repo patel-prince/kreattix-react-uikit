@@ -16,7 +16,7 @@
   width: 100%;
 }
 
-.fullWidth > *:not(.splitDivider) {
+.fullWidth > * {
   flex: 1;
 }
 
@@ -84,15 +84,27 @@
   z-index: 1;
 }
 
-.splitDivider {
-  flex: none;
-  align-self: stretch;
-  inline-size: 1px;
-  background-color: var(--kx-border);
-  pointer-events: none;
+/* Split button: a 1px gap, and inner corners use half of the button radius. */
+.split {
+  gap: 1px;
 }
 
-.vertical .splitDivider {
-  inline-size: auto;
-  block-size: 1px;
+.split.horizontal > *:first-child:not(:last-child) {
+  border-start-end-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+  border-end-end-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+}
+
+.split.horizontal > *:last-child:not(:first-child) {
+  border-start-start-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+  border-end-start-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+}
+
+.split.vertical > *:first-child:not(:last-child) {
+  border-end-start-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+  border-end-end-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+}
+
+.split.vertical > *:last-child:not(:first-child) {
+  border-start-start-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
+  border-start-end-radius: calc(var(--kx-btn-radius, var(--kx-radius-md)) / 2);
 }

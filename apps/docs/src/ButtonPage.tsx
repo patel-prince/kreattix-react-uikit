@@ -31,6 +31,21 @@ import { ExampleCode } from "./components/ExampleCode";
 
 const VARIANTS: ButtonVariant[] = ["solid", "outline", "ghost", "soft", "dashed", "link"];
 const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
+const PRESET_COLORS: ButtonColor[] = [
+  "blue",
+  "purple",
+  "cyan",
+  "green",
+  "magenta",
+  "pink",
+  "red",
+  "orange",
+  "yellow",
+  "volcano",
+  "geekblue",
+  "lime",
+  "gold",
+];
 const SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
 const SHAPES: ButtonShape[] = ["default", "round", "circle"];
@@ -218,6 +233,13 @@ export function ButtonPage() {
                     {c}
                   </option>
                 ))}
+                <optgroup label="Preset colors">
+                  {PRESET_COLORS.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
             </label>
             <label style={{ display: "grid", gap: 4 }}>
@@ -393,8 +415,9 @@ export function ButtonPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants & Colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Solid buttons pick a readable text color for light theme colors. Outline, ghost, soft,
-          dashed and link use color mixes that keep contrast in light and dark mode.
+          Solid buttons pick a readable text color for light theme colors. Solid success and
+          warning use a darker shade of the theme color so white text keeps good contrast. Outline,
+          ghost, soft, dashed and link use color mixes that keep contrast in light and dark mode.
         </p>
         <Stack gap={3} p={3} border radius="md" data-kx-button-variants="">
           {VARIANTS.map((v) => (
@@ -412,6 +435,73 @@ export function ButtonPage() {
         </Stack>
         <ExampleCode
           code={`<Button variant="soft" color="primary">Soft</Button>\n<Button variant="dashed" color="success">Dashed</Button>\n<Button variant="link" color="info">Link</Button>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Preset colors</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Set <code>color</code> to one of 13 preset colors: <code>blue</code>, <code>purple</code>,{" "}
+          <code>cyan</code>, <code>green</code>, <code>magenta</code>, <code>pink</code>,{" "}
+          <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>volcano</code>,{" "}
+          <code>geekblue</code>, <code>lime</code> or <code>gold</code>. Preset colors work with
+          every variant. Solid buttons pick a readable text color.
+        </p>
+        <Stack gap={3} p={3} border radius="md" data-kx-button-presets="">
+          {(["solid", "outline", "soft"] as ButtonVariant[]).map((v) => (
+            <Flex key={v} gap={3} wrap="wrap" align="center">
+              <Box as="span" w={64} color="muted" style={{ fontSize: 13 }}>
+                {v}
+              </Box>
+              {PRESET_COLORS.map((c) => (
+                <Button key={c} variant={v} color={c}>
+                  {c}
+                </Button>
+              ))}
+            </Flex>
+          ))}
+        </Stack>
+        <ExampleCode
+          code={`<Button color="blue">Blue</Button>\n<Button variant="soft" color="purple">Purple</Button>\n<Button variant="outline" color="gold">Gold</Button>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Chinese spacing, block, and ripple
+        </h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>autoInsertSpace</code> (default on) inserts a space between two Chinese
+          characters on bordered buttons. Set it to <code>false</code> to turn it off.{" "}
+          <code>block</code> is an alias for <code>fullWidth</code>.{" "}
+          <code>ripple</code> (default on) shows a ripple on click. The ripple stops for
+          reduced motion, and when the button is disabled or a link variant.
+        </p>
+        <Stack gap={4} p={3} border radius="md" data-kx-button-extras="">
+          <Flex gap={3} align="center" wrap="wrap">
+            <Button data-demo="cjk-default">提交</Button>
+            <Button data-demo="cjk-off" autoInsertSpace={false}>
+              提交
+            </Button>
+            <Button data-demo="cjk-link" variant="link">
+              提交
+            </Button>
+            <Button data-demo="cjk-long">保存草稿</Button>
+          </Flex>
+          <Box>
+            <Button data-demo="block" block icon={<LuDownload />}>
+              Block button
+            </Button>
+          </Box>
+          <Flex gap={3} align="center" wrap="wrap">
+            <Button data-demo="ripple">Click for ripple</Button>
+            <Button data-demo="ripple-off" ripple={false}>
+              No ripple
+            </Button>
+          </Flex>
+        </Stack>
+        <ExampleCode
+          code={`<Button>提交</Button>\n<Button autoInsertSpace={false}>提交</Button>\n<Button block>Full width</Button>\n<Button ripple={false}>No ripple</Button>`}
         />
       </section>
 
@@ -540,7 +630,7 @@ export function ButtonPage() {
                 ["variant", "'solid' | 'outline' | 'ghost' | 'soft' | 'dashed' | 'link'", "'solid'"],
                 [
                   "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 13 preset colors",
                   "'primary'",
                 ],
                 ["danger", "boolean", "false"],
@@ -553,11 +643,14 @@ export function ButtonPage() {
                 ["loadingIcon", "ReactNode", "Built-in spinner"],
                 ["loadingText", "ReactNode", "—"],
                 ["fullWidth", "boolean", "false"],
+                ["block", "boolean (alias for fullWidth)", "false"],
+                ["autoInsertSpace", "boolean", "true"],
+                ["ripple", "boolean", "true"],
                 ["href", "string", "—"],
                 ["target / rel / download / referrerPolicy", "link attributes", "—"],
                 ["disabled", "boolean", "false"],
-                ["classNames", "{ root, icon, spinner, loadingIcon, loadingText }", "—"],
-                ["styles", "{ root, icon, spinner, loadingIcon, loadingText }", "—"],
+                ["classNames", "{ root, icon, spinner, loadingIcon, loadingText, ripple }", "—"],
+                ["styles", "{ root, icon, spinner, loadingIcon, loadingText, ripple }", "—"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>

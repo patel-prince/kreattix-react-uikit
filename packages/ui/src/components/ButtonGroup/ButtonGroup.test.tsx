@@ -105,7 +105,7 @@ describe("ButtonGroup", () => {
     expect(group.className).toContain("gap-md");
   });
 
-  it("renders Split with the main action, a divider and the trigger in one attached group", () => {
+  it("renders Split with the main action and trigger separated by a gap", () => {
     render(
       <ButtonGroup.Split variant="solid" trigger={<Button>More</Button>}>
         <Button>Save</Button>
@@ -113,11 +113,11 @@ describe("ButtonGroup", () => {
     );
 
     const group = screen.getByRole("group");
-    expect(group).toHaveAttribute("data-attached");
+    expect(group).not.toHaveAttribute("data-attached");
+    expect(group.className).toContain("split");
+    expect(group.querySelector("[data-kx-buttongroup-divider]")).toBeNull();
+    expect(group.children).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "More" })).toBeInTheDocument();
-    const divider = group.querySelector("[data-kx-buttongroup-divider]");
-    expect(divider).not.toBeNull();
-    expect(divider).toHaveAttribute("aria-hidden", "true");
   });
 });

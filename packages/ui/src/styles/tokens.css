@@ -309,19 +309,19 @@
   --kx-text-muted: var(--kx-slate-500);
   --kx-border: var(--kx-slate-200);
 
-  --kx-primary: var(--kx-indigo-600);
-  --kx-primary-hover: var(--kx-indigo-500);
+  --kx-primary: var(--kx-indigo-500);
+  --kx-primary-hover: var(--kx-indigo-400);
   --kx-primary-fg: #ffffff;
   --kx-hover-mix: black;
   --kx-hover-pct: 88%;
-  --kx-success: var(--kx-green-600);
-  --kx-success-hover: var(--kx-green-500);
-  --kx-warning: var(--kx-amber-600);
-  --kx-warning-hover: var(--kx-amber-500);
-  --kx-danger: var(--kx-red-600);
-  --kx-danger-hover: var(--kx-red-500);
-  --kx-info: var(--kx-sky-600);
-  --kx-info-hover: var(--kx-sky-500);
+  --kx-success: var(--kx-green-500);
+  --kx-success-hover: var(--kx-green-400);
+  --kx-warning: var(--kx-amber-500);
+  --kx-warning-hover: var(--kx-amber-400);
+  --kx-danger: var(--kx-red-500);
+  --kx-danger-hover: var(--kx-red-400);
+  --kx-info: var(--kx-sky-500);
+  --kx-info-hover: var(--kx-sky-400);
 
   /* =========================================================
      5. SPACING, TYPOGRAPHY, RADIUS, SHADOWS, Z-INDEX, MOTION
@@ -380,14 +380,14 @@
   --kx-border: var(--kx-slate-700);
   --kx-hover-mix: white;
   --kx-hover-pct: 88%;
-  --kx-primary: var(--kx-indigo-600);
-  --kx-primary-hover: var(--kx-indigo-500);
-  --kx-danger: var(--kx-red-600);
-  --kx-danger-hover: var(--kx-red-500);
-  --kx-success: var(--kx-green-600);
-  --kx-success-hover: var(--kx-green-500);
-  --kx-warning: var(--kx-amber-600);
-  --kx-warning-hover: var(--kx-amber-500);
-  --kx-info: var(--kx-sky-600);
-  --kx-info-hover: var(--kx-sky-500);
+  --kx-primary: var(--kx-indigo-500);
+  --kx-primary-hover: var(--kx-indigo-400);
+  --kx-danger: var(--kx-red-500);
+  --kx-danger-hover: var(--kx-red-400);
+  --kx-success: var(--kx-green-500);
+  --kx-success-hover: var(--kx-green-400);
+  --kx-warning: var(--kx-amber-500);
+  --kx-warning-hover: var(--kx-amber-400);
+  --kx-info: var(--kx-sky-500);
+  --kx-info-hover: var(--kx-sky-400);
 }

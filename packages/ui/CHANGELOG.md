@@ -81,7 +81,12 @@
 - Let `loading` take an object with `delay`, `icon` and `text`. The button disables at once and shows the spinner after the delay.
 - Add `href`, `target`, `rel`, `download` and `referrerPolicy`. With `href`, Button renders a link and keeps button styles. Disabled and loading links get `aria-disabled`, leave the tab order, and do not navigate. Links with `target="_blank"` get `rel="noopener noreferrer"` by default.
 - Pick a readable foreground for solid buttons from the final background color, so light theme colors keep contrast. Outline, ghost, soft, dashed and link colors use contrast-safe mixes.
+- Solid `success` and `warning` buttons use a darker shade of the theme color, so white text gets AA contrast or better. The contrast rule still picks the text color.
 - Add `classNames` and `styles` for the parts `root`, `icon`, `spinner`, `loadingIcon` and `loadingText`.
+- Add 13 preset colors: `blue`, `purple`, `cyan`, `green`, `magenta`, `pink`, `red`, `orange`, `yellow`, `volcano`, `geekblue`, `lime` and `gold`. They work with every variant and keep contrast in light and dark mode.
+- Add `block` as an alias for `fullWidth`.
+- Add `autoInsertSpace` (default `true`) to insert a space between two Chinese characters on bordered buttons.
+- Add a click ripple (`ripple`, default `true`) with a `ripple` part in `classNames` and `styles`. The ripple stops for reduced motion, and when the button is disabled or a link variant.
 - Add `data-kx-button` and `data-loading` on the root element.
 - Move the shared color contrast helpers to `utils/color`.
 - Add unit, server render and browser tests, plus docs examples.
@@ -94,7 +99,7 @@
 - Forward HTML props and the ref to the root element, and add `data-kx-buttongroup`, `data-orientation` and `data-attached`.
 - Use logical borders and corners for attached groups, so RTL keeps the correct shape.
 - Remove the extra wrapper element around the group when it passes props to its children.
-- Add `ButtonGroup.Split` for the Material split button pattern: a main action, a divider and a trailing `trigger` in one attached group.
+- Add `ButtonGroup.Split` for the Material split button pattern: a main action and a trailing `trigger` with a 1px gap between them. The inner corners at the connection point use half of the button radius.
 - Let `ThemeProvider` `components.ButtonGroup.defaultProps` take any ButtonGroup prop.
 - Add `shape` and `disabled` to the `IconButton` defaults in `ThemeProvider`.
 - Add unit, server render and browser tests, plus docs examples.
@@ -121,6 +126,7 @@
 
 ### ThemeProvider
 
+- Use the 500 scale shades for the theme colors `primary`, `success`, `warning`, `danger` and `info` in light and dark mode. The hover shades use the 400 scale.
 - Render portals inside the provider wrapper, so each provider keeps its own theme.
 - Add `ComponentDefaultsProvider`, which adds component defaults for a subtree without a wrapper element.
 

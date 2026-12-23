@@ -447,7 +447,8 @@ export function ButtonGroupPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Split button</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           <code>ButtonGroup.Split</code> joins the main action to a trailing <code>trigger</code>{" "}
-          with a divider between them, like the Material split button.
+          with a 1px gap between them. The inner corners use half of the button radius at the
+          connection point, like the Material split button.
         </p>
         <Flex
           gap={4}
@@ -552,8 +553,9 @@ export function ButtonGroupPage() {
           <code>data-orientation</code> and, when attached, <code>data-attached</code>. Add{" "}
           <code>aria-label</code> to name the group for screen readers. The group accepts HTML
           props and a ref. <code>ButtonGroup.Split</code> takes all group props except{" "}
-          <code>attached</code>, plus <code>trigger</code> and the main action buttons as{" "}
-          <code>children</code>. <code>ThemeProvider</code> can set{" "}
+          <code>attached</code> and <code>gap</code>, plus <code>trigger</code> and the main action
+          buttons as <code>children</code>. Split uses a 1px gap and rounds the inner corners to
+          half of the button radius. <code>ThemeProvider</code> can set{" "}
           <code>components.ButtonGroup.defaultProps</code>.
         </p>
       </section>

@@ -19,12 +19,39 @@ export type ButtonVariant =
   | "soft"
   | "dashed"
   | "link";
-export type ButtonColor = "primary" | "success" | "warning" | "danger" | "info" | "neutral";
+export type ButtonPresetColor =
+  | "blue"
+  | "purple"
+  | "cyan"
+  | "green"
+  | "magenta"
+  | "pink"
+  | "red"
+  | "orange"
+  | "yellow"
+  | "volcano"
+  | "geekblue"
+  | "lime"
+  | "gold";
+export type ButtonColor =
+  | "primary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "info"
+  | "neutral"
+  | ButtonPresetColor;
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonShape = "default" | "round" | "circle";
 export type ButtonIconPosition = "start" | "end";
-export type ButtonPart = "root" | "icon" | "spinner" | "loadingIcon" | "loadingText";
+export type ButtonPart =
+  | "root"
+  | "icon"
+  | "spinner"
+  | "loadingIcon"
+  | "loadingText"
+  | "ripple";
 
 export interface ButtonLoadingConfig {
   /** Show the loading state after this many milliseconds. The button is disabled at once. */
@@ -45,6 +72,12 @@ export interface ButtonOwnProps {
   loadingIcon?: ReactNode;
   loadingText?: ReactNode;
   fullWidth?: boolean;
+  /** Fit the button to its parent width. Alias for `fullWidth`. */
+  block?: boolean;
+  /** Insert a space between two Chinese characters. The default is true. */
+  autoInsertSpace?: boolean;
+  /** Show a ripple on click. The default is true. */
+  ripple?: boolean;
   icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   classNames?: Partial<Record<ButtonPart, string>>;
@@ -61,6 +94,24 @@ export type ButtonProps = ButtonOwnProps &
   Omit<ComponentPropsWithRef<typeof BaseButton>, keyof ButtonOwnProps | "color">;
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+const TWO_CJK_CHARS = /^[\u4e00-\u9fa5]{2}$/;
+// Match the ripple CSS: calc(4 * var(--kx-duration-normal, 200ms)).
+const RIPPLE_DURATION_MULTIPLIER = 4;
+const RIPPLE_FALLBACK_MS = 200;
+
+function parseDurationMs(value: string): number | null {
+  const match = /^([\d.]+)(ms|s)$/i.exec(value.trim());
+  if (!match) return null;
+  const amount = Number(match[1]);
+  if (!Number.isFinite(amount) || amount < 0) return null;
+  return match[2].toLowerCase() === "s" ? amount * 1000 : amount;
+}
+
+function formatLabel(children: ReactNode, enabled: boolean): ReactNode {
+  if (!enabled || typeof children !== "string" || !TWO_CJK_CHARS.test(children)) return children;
+  return `${children[0]} ${children[1]}`;
+}
 
 function useDelayedLoading(loading: boolean, delay: number) {
   const [visible, setVisible] = useState(loading && delay <= 0);
@@ -94,6 +145,9 @@ export function Button(rawProps: ButtonProps) {
     loadingIcon,
     loadingText,
     fullWidth,
+    block,
+    autoInsertSpace,
+    ripple,
     icon,
     iconPosition,
     classNames,
@@ -120,6 +174,9 @@ export function Button(rawProps: ButtonProps) {
     iconPosition: "start",
     loading: false,
     fullWidth: false,
+    block: false,
+    autoInsertSpace: true,
+    ripple: true,
   });
 
   const { theme, colors, components } = useTheme();
@@ -133,6 +190,7 @@ export function Button(rawProps: ButtonProps) {
   const resolvedLoadingIcon = loadingConfig?.icon ?? loadingIcon;
   const resolvedLoadingText = loadingConfig?.text ?? loadingText;
   const isDisabled = Boolean(disabled) || isLoading;
+  const isFullWidth = Boolean(fullWidth || block);
 
   const rootRef = useRef<HTMLElement | null>(null);
   const setsRef = useCallback(
@@ -172,6 +230,62 @@ export function Button(rawProps: ButtonProps) {
     variant,
   ]);
 
+  const [rippleState, setRippleState] = useState<{
+    key: number;
+    x: number;
+    y: number;
+    size: number;
+  } | null>(null);
+  const rippleKey = useRef(0);
+  const rippleRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    if (!rippleState) return;
+    const element = rippleRef.current;
+    const token = element
+      ? window.getComputedStyle(element).getPropertyValue("--kx-duration-normal")
+      : "";
+    const duration = (parseDurationMs(token) ?? RIPPLE_FALLBACK_MS) * RIPPLE_DURATION_MULTIPLIER;
+    const timer = window.setTimeout(() => setRippleState(null), duration);
+    return () => window.clearTimeout(timer);
+  }, [rippleState]);
+
+  const showRipple = (event: MouseEvent<HTMLElement>) => {
+    if (!ripple || isDisabled || variant === "link") return;
+    const element = rootRef.current;
+    if (!element) return;
+    if (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const rect = element.getBoundingClientRect();
+    const keyboardClick = event.detail === 0;
+    const x = keyboardClick ? rect.width / 2 : event.clientX - rect.left;
+    const y = keyboardClick ? rect.height / 2 : event.clientY - rect.top;
+    const size = Math.max(x, rect.width - x, y, rect.height - y) * 2;
+    rippleKey.current += 1;
+    setRippleState({ key: rippleKey.current, x, y, size });
+  };
+
+  const rippleNode = rippleState ? (
+    <span
+      key={rippleState.key}
+      ref={rippleRef}
+      className={clsx(styles.ripple, classNames?.ripple)}
+      style={{
+        left: rippleState.x,
+        top: rippleState.y,
+        width: rippleState.size,
+        height: rippleState.size,
+        ...partStyles?.ripple,
+      }}
+      aria-hidden="true"
+      onAnimationEnd={() => setRippleState(null)}
+    />
+  ) : null;
+
   const classes = clsx(
     styles.button,
     styles[size],
@@ -179,7 +293,7 @@ export function Button(rawProps: ButtonProps) {
     styles[`color-${effectiveColor}`],
     hasExplicitRadius && styles[`radius-${radius}`],
     shape !== "default" && styles[`shape-${shape}`],
-    fullWidth && styles.fullWidth,
+    isFullWidth && styles.fullWidth,
     classNames?.root,
     className,
   );
@@ -233,7 +347,7 @@ export function Button(rawProps: ButtonProps) {
           {resolvedLoadingText}
         </span>
       ) : (
-        children
+        formatLabel(children, autoInsertSpace && variant !== "ghost" && variant !== "link")
       )}
       {renderIcon("end")}
     </>
@@ -263,12 +377,14 @@ export function Button(rawProps: ButtonProps) {
             event.stopPropagation();
             return;
           }
+          showRipple(event);
           (onClick as unknown as ((event: MouseEvent<HTMLAnchorElement>) => void) | undefined)?.(
             event,
           );
         }}
       >
         {content}
+        {rippleNode}
       </a>
     );
   }
@@ -284,9 +400,13 @@ export function Button(rawProps: ButtonProps) {
       style={mergedStyle}
       data-kx-button=""
       data-loading={isLoading || undefined}
-      onClick={onClick}
+      onClick={(event) => {
+        showRipple(event);
+        onClick?.(event);
+      }}
     >
       {content}
+      {rippleNode}
     </BaseButton>
   );
 }

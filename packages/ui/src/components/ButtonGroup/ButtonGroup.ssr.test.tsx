@@ -39,13 +39,15 @@ describe("ButtonGroup server render", () => {
     expect(html).toContain("disabled");
   });
 
-  it("renders Split with a divider", () => {
+  it("renders Split with a gap and no divider", () => {
     const html = renderToString(
       <ButtonGroup.Split trigger={<Button>More</Button>}>
         <Button>Save</Button>
       </ButtonGroup.Split>,
     );
-    expect(html).toContain("data-kx-buttongroup-divider");
+    expect(html).not.toContain("data-kx-buttongroup-divider");
+    expect(html).not.toContain("data-attached");
+    expect(html).toContain("split");
     expect(html).toContain("Save");
     expect(html).toContain("More");
   });

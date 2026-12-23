@@ -106,11 +106,11 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
   const [globalTab, setGlobalTab] = useState<"color" | "size" | "style">("color");
-  const [primaryColor, setPrimaryColor] = useState("#4f46e5");
-  const [successColor, setSuccessColor] = useState("#16a34a");
-  const [warningColor, setWarningColor] = useState("#d97706");
-  const [dangerColor, setDangerColor] = useState("#dc2626");
-  const [infoColor, setInfoColor] = useState("#0284c7");
+  const [primaryColor, setPrimaryColor] = useState("#6366f1");
+  const [successColor, setSuccessColor] = useState("#22c55e");
+  const [warningColor, setWarningColor] = useState("#f59e0b");
+  const [dangerColor, setDangerColor] = useState("#ef4444");
+  const [infoColor, setInfoColor] = useState("#0ea5e9");
   const [globalRadius, setGlobalRadius] = useState(8);
   const [scale, setScale] = useState(1);
   const [btnRadiusOverride, setBtnRadiusOverride] = useState("");
@@ -411,31 +411,31 @@ export default function App() {
                             {
                               label: "colorPrimary",
                               value: primaryColor,
-                              def: "#4f46e5",
+                              def: "#6366f1",
                               set: setPrimaryColor,
                             },
                             {
                               label: "colorSuccess",
                               value: successColor,
-                              def: "#16a34a",
+                              def: "#22c55e",
                               set: setSuccessColor,
                             },
                             {
                               label: "colorWarning",
                               value: warningColor,
-                              def: "#d97706",
+                              def: "#f59e0b",
                               set: setWarningColor,
                             },
                             {
                               label: "colorDanger",
                               value: dangerColor,
-                              def: "#dc2626",
+                              def: "#ef4444",
                               set: setDangerColor,
                             },
                             {
                               label: "colorInfo",
                               value: infoColor,
-                              def: "#0284c7",
+                              def: "#0ea5e9",
                               set: setInfoColor,
                             },
                           ].map((item) => (
@@ -657,11 +657,11 @@ export default function App() {
                       variant="outline"
                       color="neutral"
                       onClick={() => {
-                        setPrimaryColor("#4f46e5");
-                        setSuccessColor("#16a34a");
-                        setWarningColor("#d97706");
-                        setDangerColor("#dc2626");
-                        setInfoColor("#0284c7");
+                        setPrimaryColor("#6366f1");
+                        setSuccessColor("#22c55e");
+                        setWarningColor("#f59e0b");
+                        setDangerColor("#ef4444");
+                        setInfoColor("#0ea5e9");
                         setGlobalRadius(6);
                         setScale(1);
                         setBtnRadiusOverride("");

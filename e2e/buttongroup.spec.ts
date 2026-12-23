@@ -128,22 +128,32 @@ test.describe("ButtonGroup in a real browser", () => {
     await expect(pill).toHaveCSS("border-top-right-radius", "0px");
   });
 
-  test("Split renders the main action, divider, and trigger in one attached group", async ({
+  test("Split separates the main action and trigger with a 1px gap and half-radius inner corners", async ({
     page,
   }) => {
     await openButtonGroupPage(page);
     const split = page.locator("[data-kx-buttongroup-split] [data-demo='split']");
-    await expect(split).toHaveAttribute("data-attached", "");
+    await expect(split).not.toHaveAttribute("data-attached", "");
     await expect(split.locator("button")).toHaveCount(2);
+    await expect(split).toHaveCSS("column-gap", "1px");
+    await expect(split.locator("[data-kx-buttongroup-divider]")).toHaveCount(0);
+
     const main = split.getByRole("button", { name: "Save", exact: true });
     const trigger = split.getByRole("button", { name: "More save options", exact: true });
-    await expect(main).toHaveCSS("border-top-right-radius", "0px");
-    await expect(trigger).toHaveCSS("border-top-left-radius", "0px");
+    // Outer corners keep the 8px radius. Inner corners use half: 4px.
+    await expect(main).toHaveCSS("border-top-left-radius", "8px");
+    await expect(main).toHaveCSS("border-top-right-radius", "4px");
+    await expect(main).toHaveCSS("border-bottom-right-radius", "4px");
+    await expect(trigger).toHaveCSS("border-top-left-radius", "4px");
+    await expect(trigger).toHaveCSS("border-bottom-left-radius", "4px");
+    await expect(trigger).toHaveCSS("border-top-right-radius", "8px");
 
-    const divider = split.locator("[data-kx-buttongroup-divider]");
-    await expect(divider).toHaveCount(1);
-    await expect(divider).toHaveAttribute("aria-hidden", "true");
-    await expect(divider).toHaveCSS("width", "1px");
+    const [mainBox, triggerBox] = await Promise.all([
+      main.boundingBox(),
+      trigger.boundingBox(),
+    ]);
+    const gap = (triggerBox?.x ?? 0) - ((mainBox?.x ?? 0) + (mainBox?.width ?? 0));
+    expect(Math.abs(gap - 1) < 1).toBe(true);
   });
 
   test("RTL flips the attached borders and corners", async ({ page }) => {

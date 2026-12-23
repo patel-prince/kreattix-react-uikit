@@ -124,7 +124,7 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
   );
 }
 
-export interface ButtonGroupSplitOwnProps extends Omit<ButtonGroupOwnProps, "attached"> {
+export interface ButtonGroupSplitOwnProps extends Omit<ButtonGroupOwnProps, "attached" | "gap"> {
   /** Trailing control, for example an IconButton that opens a menu. */
   trigger: ReactNode;
   /** Main action buttons. */
@@ -135,15 +135,15 @@ export type ButtonGroupSplitProps = ButtonGroupSplitOwnProps &
   Omit<ComponentPropsWithRef<"div">, keyof ButtonGroupSplitOwnProps | "color" | "children">;
 
 function ButtonGroupSplit(rawProps: ButtonGroupSplitProps) {
-  const { trigger, children, ...props } = rawProps;
+  const { trigger, children, className, ...props } = rawProps;
   return (
-    <ButtonGroup {...props} attached>
+    <ButtonGroup
+      {...props}
+      attached={false}
+      gap="none"
+      className={clsx(styles.split, className)}
+    >
       {children}
-      <span
-        className={styles.splitDivider}
-        data-kx-buttongroup-divider=""
-        aria-hidden="true"
-      />
       {trigger}
     </ButtonGroup>
   );

@@ -79,11 +79,11 @@ test.describe("Box in a real browser", () => {
     const primary = borders.locator("> [data-kx-box]").filter({ hasText: "Primary border" });
     await expect(primary).toHaveCSS("border-top-width", "1px");
     await expect(primary).toHaveCSS("border-top-style", "solid");
-    await expect(primary).toHaveCSS("border-top-color", "rgb(79, 70, 229)");
+    await expect(primary).toHaveCSS("border-top-color", "rgb(99, 102, 241)");
 
     const dashed = borders.locator("> [data-kx-box]").filter({ hasText: "Dashed border" });
     await expect(dashed).toHaveCSS("border-top-style", "dashed");
-    await expect(dashed).toHaveCSS("border-top-color", "rgb(22, 163, 74)");
+    await expect(dashed).toHaveCSS("border-top-color", "rgb(34, 197, 94)");
 
     const dotted = borders.locator("> [data-kx-box]").filter({ hasText: "Dotted border" });
     await expect(dotted).toHaveCSS("border-top-style", "dotted");

@@ -4,6 +4,7 @@ export type {
   ButtonOwnProps,
   ButtonVariant,
   ButtonColor,
+  ButtonPresetColor,
   ButtonSize,
   ButtonRadius,
   ButtonShape,
