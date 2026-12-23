@@ -210,6 +210,87 @@
   background-color: var(--kx-surface);
 }
 
+.hasTabs.divided .header {
+  border-block-end: none;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-3);
+  padding-inline: var(--kx-card-pad, var(--kx-space-4));
+  min-height: 44px;
+}
+
+.divided .tabs {
+  border-block-end: 1px solid var(--kx-border);
+}
+
+.tabList {
+  display: flex;
+  align-items: stretch;
+  gap: var(--kx-space-1);
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  color: color-mix(in oklab, var(--kx-text) 65%, var(--kx-bg));
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  padding-block: var(--kx-space-3);
+  padding-inline: var(--kx-space-2);
+  margin-block-end: -1px;
+  white-space: nowrap;
+  transition:
+    color var(--kx-duration-fast, 150ms),
+    border-color var(--kx-duration-fast, 150ms);
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--kx-text);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--kx-primary);
+  outline-offset: -2px;
+}
+
+.tabActive {
+  color: var(--kx-text);
+  border-block-end-color: var(--kx-primary);
+}
+
+.tabDisabled {
+  cursor: not-allowed;
+  color: var(--kx-text-muted);
+}
+
+.tabExtra {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kx-space-2);
+  flex: none;
+}
+
+.tabPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.tabPanel:focus-visible {
+  outline: 2px solid var(--kx-primary);
+  outline-offset: -2px;
+}
+
 .skeleton {
   display: grid;
   gap: var(--kx-space-3);
@@ -250,7 +331,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .gridItem {
+  .gridItem,
+  .tab {
     transition: none;
   }
 

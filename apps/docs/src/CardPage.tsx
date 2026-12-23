@@ -39,6 +39,7 @@ export function CardPage() {
   const [fullWidth, setFullWidth] = useState(false);
   const [bordered, setBordered] = useState<boolean | undefined>(undefined);
   const [loading, setLoading] = useState(false);
+  const [controlledTab, setControlledTab] = useState("overview");
 
   const propsList: string[] = [];
   if (variant) propsList.push(`variant="${variant}"`);
@@ -471,6 +472,98 @@ export function CardPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Tabs</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Use <code>tabs</code> (or Ant Design&apos;s <code>tabList</code>) to show tabs in the
+          card. Each item takes <code>key</code>, <code>tab</code> (or <code>label</code>),{" "}
+          <code>content</code> and <code>disabled</code>. The tab list supports arrow keys, Home
+          and End. Use <code>activeTabKey</code> and <code>onTabChange</code> for controlled tabs.
+        </p>
+        <Flex
+          gap={4}
+          wrap="wrap"
+          p={3}
+          border
+          radius="md"
+          align="start"
+          data-kx-card-tabs-demo=""
+        >
+          <Card
+            data-demo="tabs-content"
+            style={{ width: 420 }}
+            tabs={[
+              {
+                key: "overview",
+                tab: "Overview",
+                content: (
+                  <Text size="sm" color="muted">
+                    Overview content for the project.
+                  </Text>
+                ),
+              },
+              {
+                key: "activity",
+                tab: "Activity",
+                content: (
+                  <Text size="sm" color="muted">
+                    Recent activity appears here.
+                  </Text>
+                ),
+              },
+              {
+                key: "settings",
+                tab: "Settings",
+                disabled: true,
+                content: (
+                  <Text size="sm" color="muted">
+                    Settings are locked.
+                  </Text>
+                ),
+              },
+            ]}
+            tabBarExtraContent={
+              <Button size="sm" variant="ghost" color="neutral">
+                More
+              </Button>
+            }
+          >
+            <Card.Header
+              title="Project settings"
+              extra={
+                <Button size="sm" variant="ghost" color="neutral">
+                  Help
+                </Button>
+              }
+            />
+          </Card>
+          <Card
+            data-demo="tabs-controlled"
+            style={{ width: 420 }}
+            tabList={[
+              { key: "overview", tab: "Overview" },
+              { key: "activity", tab: "Activity" },
+              { key: "settings", tab: "Settings" },
+            ]}
+            activeTabKey={controlledTab}
+            onTabChange={setControlledTab}
+          >
+            <Card.Body>
+              <Text size="sm" color="muted">
+                {controlledTab === "overview"
+                  ? "Controlled overview content."
+                  : controlledTab === "activity"
+                    ? "Controlled activity content."
+                    : "Controlled settings content."}
+              </Text>
+            </Card.Body>
+          </Card>
+        </Flex>
+        <ExampleCode
+          code={`<Card\n  tabs={[\n    { key: "overview", tab: "Overview", content: <Text>Overview content</Text> },\n    { key: "activity", tab: "Activity", content: <Text>Activity content</Text> },\n    { key: "settings", tab: "Settings", disabled: true },\n  ]}\n>\n  <Card.Header title="Project settings" />\n</Card>\n\n<Card\n  tabList={tabItems}\n  activeTabKey={key}\n  onTabChange={setKey}\n>\n  <Card.Body>{content}</Card.Body>\n</Card>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>RTL</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Header, meta, actions, and grid use logical sides, so they flip in RTL.
@@ -534,6 +627,13 @@ export function CardPage() {
                 ["actions", "ReactNode[]", "—"],
                 ["loading", "boolean", "false"],
                 ["loadingRows", "number", "3"],
+                ["tabs", "CardTabItem[]", "—"],
+                ["tabList", "CardTabItem[] (alias for tabs)", "—"],
+                ["activeTabKey", "string", "—"],
+                ["defaultActiveTabKey", "string", "—"],
+                ["onTabChange", "(key: string) => void", "—"],
+                ["tabBarExtraContent", "ReactNode", "—"],
+                ["tabsLabel", "string", "'Card tabs'"],
                 ["classNames", "Partial<Record<CardPart, string>>", "—"],
                 ["styles", "Partial<Record<CardPart, CSSProperties>>", "—"],
               ].map(([prop, type, def]) => (
@@ -551,7 +651,9 @@ export function CardPage() {
           <code>data-loading</code>. Parts use <code>data-kx-card-header</code>,{" "}
           <code>data-kx-card-body</code>, <code>data-kx-card-footer</code>,{" "}
           <code>data-kx-card-actions</code>, <code>data-kx-card-meta</code>,{" "}
-          <code>data-kx-card-cover</code>, <code>data-kx-card-grid</code> and{" "}
+          <code>data-kx-card-cover</code>, <code>data-kx-card-grid</code>,{" "}
+          <code>data-kx-card-tabs</code>, <code>data-kx-card-tablist</code>,{" "}
+          <code>data-kx-card-tab</code>, <code>data-kx-card-tabpanel</code> and{" "}
           <code>data-kx-card-skeleton</code>. The card accepts HTML props and a ref.{" "}
           <code>Card.Header</code> takes <code>title</code>, <code>subtitle</code>,{" "}
           <code>avatar</code> and <code>extra</code>. <code>Card.Meta</code> takes{" "}
@@ -564,7 +666,10 @@ export function CardPage() {
           <code>header</code>, <code>body</code>, <code>footer</code>, <code>cover</code>,{" "}
           <code>actions</code>, <code>meta</code>, <code>grid</code>, <code>title</code>,{" "}
           <code>subtitle</code>, <code>description</code>, <code>extra</code>,{" "}
-          <code>avatar</code> and <code>skeleton</code>. <code>ThemeProvider</code> can set{" "}
+          <code>avatar</code>, <code>skeleton</code>, <code>tabs</code>, <code>tabList</code>,{" "}
+          <code>tab</code>, <code>tabExtra</code> and <code>tabPanel</code>. Tabs render as{" "}
+          <code>role="tablist"</code> with <code>role="tab"</code> buttons and a{" "}
+          <code>role="tabpanel"</code> panel. <code>ThemeProvider</code> can set{" "}
           <code>components.Card.defaultProps</code>.
         </p>
       </section>

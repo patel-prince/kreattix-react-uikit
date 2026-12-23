@@ -43,6 +43,7 @@ test.describe("Card in a real browser", () => {
       "[data-kx-card-actions-demo]",
       "[data-kx-card-loading]",
       "[data-kx-card-grid-demo]",
+      "[data-kx-card-tabs-demo]",
       "[data-kx-card-rtl]",
     ]) {
       expect(await runAxe(page, selector)).toEqual([]);
@@ -201,6 +202,66 @@ test.describe("Card in a real browser", () => {
     ).toBe(true);
     await expect(cells.nth(0)).toHaveCSS("border-right-width", "1px");
     await expect(cells.nth(0)).toHaveCSS("border-bottom-width", "1px");
+  });
+
+  test("tabs are accessible, switch content, and support the keyboard", async ({ page }) => {
+    await openCardPage(page);
+    const section = page.locator("[data-kx-card-tabs-demo]");
+    const card = section.locator("[data-demo='tabs-content']");
+    const tablist = card.getByRole("tablist", { name: "Card tabs" });
+    await expect(tablist).toBeVisible();
+
+    const overview = card.getByRole("tab", { name: "Overview", exact: true });
+    const activity = card.getByRole("tab", { name: "Activity", exact: true });
+    const settings = card.getByRole("tab", { name: "Settings", exact: true });
+    await expect(overview).toHaveAttribute("aria-selected", "true");
+    await expect(overview).toHaveAttribute("tabindex", "0");
+    await expect(activity).toHaveAttribute("tabindex", "-1");
+    await expect(settings).toBeDisabled();
+
+    const panel = card.getByRole("tabpanel");
+    await expect(panel).toHaveAttribute("id", (await overview.getAttribute("aria-controls")) ?? "");
+    await expect(panel).toHaveAttribute(
+      "aria-labelledby",
+      (await overview.getAttribute("id")) ?? "",
+    );
+    await expect(panel.getByText("Overview content for the project.")).toBeVisible();
+    await expect(card.getByRole("button", { name: "More", exact: true })).toBeVisible();
+
+    await activity.click();
+    await expect(activity).toHaveAttribute("aria-selected", "true");
+    await expect(overview).toHaveAttribute("aria-selected", "false");
+    await expect(panel.getByText("Recent activity appears here.")).toBeVisible();
+    await expect(panel).toHaveAttribute(
+      "aria-labelledby",
+      (await activity.getAttribute("id")) ?? "",
+    );
+
+    // ArrowRight skips the disabled Settings tab and wraps to Overview.
+    await activity.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(overview).toBeFocused();
+    await expect(overview).toHaveAttribute("aria-selected", "true");
+
+    await page.keyboard.press("End");
+    await expect(activity).toBeFocused();
+    await expect(activity).toHaveAttribute("aria-selected", "true");
+
+    await page.keyboard.press("Home");
+    await expect(overview).toBeFocused();
+    await expect(overview).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("controlled tabs update the content", async ({ page }) => {
+    await openCardPage(page);
+    const controlled = page.locator("[data-kx-card-tabs-demo] [data-demo='tabs-controlled']");
+    const panel = controlled.getByRole("tabpanel");
+    await expect(panel.getByText("Controlled overview content.")).toBeVisible();
+    await controlled.getByRole("tab", { name: "Settings", exact: true }).click();
+    await expect(panel.getByText("Controlled settings content.")).toBeVisible();
+    await expect(
+      controlled.getByRole("tab", { name: "Settings", exact: true }),
+    ).toHaveAttribute("aria-selected", "true");
   });
 
   test("RTL flips the header layout", async ({ page }) => {

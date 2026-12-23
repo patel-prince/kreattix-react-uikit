@@ -40,6 +40,27 @@ describe("Card server render", () => {
     expect(html).toContain("width:50%");
   });
 
+  it("renders tabs and the active panel", () => {
+    const html = renderToString(
+      <Card
+        tabs={[
+          { key: "a", tab: "First", content: "Panel A" },
+          { key: "b", tab: "Second", content: "Panel B" },
+        ]}
+      >
+        <Card.Header title="Title" />
+      </Card>,
+    );
+    expect(html).toContain('role="tablist"');
+    expect(html).toContain('aria-label="Card tabs"');
+    expect(html).toContain('role="tab"');
+    expect(html).toContain('aria-selected="true"');
+    expect(html).toContain('role="tabpanel"');
+    expect(html).toContain("data-kx-card-tabpanel");
+    expect(html).toContain("Panel A");
+    expect(html).not.toContain("Panel B");
+  });
+
   it("renders the loading skeleton instead of content", () => {
     const html = renderToString(
       <Card loading loadingRows={2}>

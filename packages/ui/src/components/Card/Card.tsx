@@ -1,6 +1,21 @@
 import clsx from "clsx";
-import { createContext, isValidElement, useContext, useMemo } from "react";
-import type { CSSProperties, ElementType, ReactElement, ReactNode } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type {
+  CSSProperties,
+  ElementType,
+  KeyboardEvent as ReactKeyboardEvent,
+  ReactElement,
+  ReactNode,
+} from "react";
 import { Box, type BoxProps, type BoxRadius, type BoxShadow } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Card.module.css";
@@ -22,10 +37,27 @@ export type CardPart =
   | "description"
   | "extra"
   | "avatar"
-  | "skeleton";
+  | "skeleton"
+  | "tabs"
+  | "tabList"
+  | "tab"
+  | "tabExtra"
+  | "tabPanel";
 
 export type CardClassNames = Partial<Record<CardPart, string>>;
 export type CardStyles = Partial<Record<CardPart, CSSProperties>>;
+
+export interface CardTabItem {
+  /** Unique key for the tab. */
+  key: string;
+  /** Tab label. `label` also works. */
+  tab?: ReactNode;
+  /** Tab label alias. */
+  label?: ReactNode;
+  /** Panel content. When set, Card renders the active tab content in a panel. */
+  content?: ReactNode;
+  disabled?: boolean;
+}
 
 export interface CardOwnProps {
   variant?: CardVariant;
@@ -44,6 +76,20 @@ export interface CardOwnProps {
   loading?: boolean;
   /** Number of skeleton lines. The default is 3. */
   loadingRows?: number;
+  /** Tabs shown in the card. */
+  tabs?: CardTabItem[];
+  /** Ant Design alias for `tabs`. */
+  tabList?: CardTabItem[];
+  /** Controlled active tab key. */
+  activeTabKey?: string;
+  /** Initial active tab key when uncontrolled. */
+  defaultActiveTabKey?: string;
+  /** Runs when the active tab changes. */
+  onTabChange?: (key: string) => void;
+  /** Content shown at the end of the tab bar. */
+  tabBarExtraContent?: ReactNode;
+  /** Accessible name for the tab list. The default is "Card tabs". */
+  tabsLabel?: string;
   /** Classes for the card parts. */
   classNames?: CardClassNames;
   /** Inline styles for the card parts. */
@@ -293,6 +339,13 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
     actions,
     loading,
     loadingRows,
+    tabs,
+    tabList,
+    activeTabKey,
+    defaultActiveTabKey,
+    onTabChange,
+    tabBarExtraContent,
+    tabsLabel,
     classNames,
     styles: partStyles,
     className,
@@ -309,12 +362,139 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
     fullWidth: false,
     loading: false,
     loadingRows: 3,
+    tabsLabel: "Card tabs",
   });
 
   const ctx = useMemo(
     () => ({ classNames, styles: partStyles }),
     [classNames, partStyles],
   );
+
+  const tabItems = tabs ?? tabList ?? [];
+  const hasTabs = tabItems.length > 0;
+  const baseId = useId();
+  const panelId = `${baseId}-panel`;
+  const [internalTabKey, setInternalTabKey] = useState<string | undefined>(defaultActiveTabKey);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const selectedTabKey = activeTabKey ?? internalTabKey;
+  const activeIndex = tabItems.findIndex(
+    (item) => item.key === selectedTabKey && !item.disabled,
+  );
+  const activeItem =
+    activeIndex >= 0 ? tabItems[activeIndex] : tabItems.find((item) => !item.disabled);
+  const activeItemIndex = activeItem ? tabItems.indexOf(activeItem) : -1;
+  const activeTabId =
+    activeItemIndex >= 0 ? `${baseId}-tab-${activeItemIndex}` : undefined;
+
+  const selectTab = (item: CardTabItem) => {
+    if (item.disabled) return;
+    if (item.key === activeItem?.key) return;
+    setInternalTabKey(item.key);
+    onTabChange?.(item.key);
+  };
+
+  const focusTab = (index: number) => {
+    const item = tabItems[index];
+    if (!item || item.disabled) return;
+    tabRefs.current[index]?.focus();
+    if (item.key !== activeItem?.key) {
+      setInternalTabKey(item.key);
+      onTabChange?.(item.key);
+    }
+  };
+
+  const handleTabKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (
+      event.key !== "ArrowRight" &&
+      event.key !== "ArrowLeft" &&
+      event.key !== "Home" &&
+      event.key !== "End"
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const enabledIndices = tabItems
+      .map((item, itemIndex) => (item.disabled ? -1 : itemIndex))
+      .filter((itemIndex) => itemIndex >= 0);
+    if (enabledIndices.length === 0) return;
+
+    if (event.key === "Home") {
+      focusTab(enabledIndices[0]);
+      return;
+    }
+    if (event.key === "End") {
+      focusTab(enabledIndices[enabledIndices.length - 1]);
+      return;
+    }
+
+    const currentPos = enabledIndices.indexOf(index);
+    const rtl = window.getComputedStyle(event.currentTarget).direction === "rtl";
+    const step = (event.key === "ArrowRight" ? 1 : -1) * (rtl ? -1 : 1);
+    const nextPos = (currentPos + step + enabledIndices.length) % enabledIndices.length;
+    focusTab(enabledIndices[nextPos]);
+  };
+
+  const tabBar = hasTabs ? (
+    <div
+      className={clsx(styles.tabs, classNames?.tabs)}
+      style={partStyles?.tabs}
+      data-kx-card-tabs=""
+    >
+      <div
+        role="tablist"
+        aria-label={tabsLabel}
+        className={clsx(styles.tabList, classNames?.tabList)}
+        style={partStyles?.tabList}
+        data-kx-card-tablist=""
+      >
+        {tabItems.map((item, index) => {
+          const selected = item.key === activeItem?.key;
+          return (
+            <button
+              key={item.key}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
+              type="button"
+              role="tab"
+              id={`${baseId}-tab-${index}`}
+              aria-selected={selected}
+              aria-controls={panelId}
+              aria-disabled={item.disabled || undefined}
+              disabled={item.disabled}
+              tabIndex={selected ? 0 : -1}
+              className={clsx(
+                styles.tab,
+                selected && styles.tabActive,
+                item.disabled && styles.tabDisabled,
+                classNames?.tab,
+              )}
+              style={partStyles?.tab}
+              data-kx-card-tab=""
+              data-active={selected ? "" : undefined}
+              onClick={() => selectTab(item)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+            >
+              {item.tab ?? item.label}
+            </button>
+          );
+        })}
+      </div>
+      {tabBarExtraContent !== undefined && (
+        <div
+          className={clsx(styles.tabExtra, classNames?.tabExtra)}
+          style={partStyles?.tabExtra}
+          data-kx-card-tab-extra=""
+        >
+          {tabBarExtraContent}
+        </div>
+      )}
+    </div>
+  ) : null;
 
   const classes = clsx(
     styles.card,
@@ -326,6 +506,7 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
     bordered === true && styles.bordered,
     bordered === false && styles.unbordered,
     loading && styles.loading,
+    hasTabs && styles.hasTabs,
     classNames?.root,
     className,
   );
@@ -353,22 +534,50 @@ function CardRoot<T extends ElementType = "div">(rawProps: CardProps<T>) {
   }
 
   const rows = Math.max(1, loadingRows);
-  const content = loading ? (
-    <div
-      className={clsx(styles.skeleton, classNames?.skeleton)}
-      style={partStyles?.skeleton}
-      data-kx-card-skeleton=""
-    >
-      {Array.from({ length: rows }, (_, index) => (
-        <div key={index} className={styles.skeletonLine} aria-hidden="true" />
-      ))}
-      <Box as="span" visuallyHidden>
-        Loading
-      </Box>
-    </div>
-  ) : (
-    children
-  );
+  let content: ReactNode;
+  if (loading) {
+    content = (
+      <div
+        className={clsx(styles.skeleton, classNames?.skeleton)}
+        style={partStyles?.skeleton}
+        data-kx-card-skeleton=""
+      >
+        {Array.from({ length: rows }, (_, index) => (
+          <div key={index} className={styles.skeletonLine} aria-hidden="true" />
+        ))}
+        <Box as="span" visuallyHidden>
+          Loading
+        </Box>
+      </div>
+    );
+  } else if (hasTabs) {
+    const childArray = Children.toArray(children);
+    const isHeaderChild = (child: ReactNode) =>
+      isValidElement(child) && (child.type as unknown) === (CardHeader as unknown);
+    const headerNodes = childArray.filter(isHeaderChild);
+    const restNodes = childArray.filter((child) => !isHeaderChild(child));
+    const activeContent =
+      activeItem?.content !== undefined ? <CardBody>{activeItem.content}</CardBody> : restNodes;
+    content = (
+      <>
+        {headerNodes}
+        {tabBar}
+        <div
+          id={panelId}
+          role="tabpanel"
+          aria-labelledby={activeTabId}
+          tabIndex={0}
+          className={clsx(styles.tabPanel, classNames?.tabPanel)}
+          style={partStyles?.tabPanel}
+          data-kx-card-tabpanel=""
+        >
+          {activeContent}
+        </div>
+      </>
+    );
+  } else {
+    content = children;
+  }
 
   const actionsNode =
     !loading && actions && actions.length > 0 ? (

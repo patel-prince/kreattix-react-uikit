@@ -1,6 +1,6 @@
 import { createRef } from "react";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { Card } from "./Card";
 import { ThemeProvider } from "../ThemeProvider";
 
@@ -184,6 +184,114 @@ describe("Card", () => {
     const title = screen.getByText("Title");
     expect(title.className).toContain("custom-title");
     expect(title.style.letterSpacing).toBe("1px");
+  });
+
+  it("renders accessible tabs and switches content", () => {
+    const onTabChange = vi.fn();
+    render(
+      <Card
+        onTabChange={onTabChange}
+        tabBarExtraContent={<button type="button">More</button>}
+        tabs={[
+          { key: "overview", tab: "Overview", content: "Overview content" },
+          { key: "activity", tab: "Activity", content: "Activity content" },
+          { key: "settings", tab: "Settings", disabled: true, content: "Settings content" },
+          { key: "members", label: "Members", content: "Members content" },
+        ]}
+      >
+        <Card.Header title="Project" />
+      </Card>,
+    );
+    const tablist = screen.getByRole("tablist", { name: "Card tabs" });
+    expect(tablist).toBeInTheDocument();
+    const overview = screen.getByRole("tab", { name: "Overview" });
+    const activity = screen.getByRole("tab", { name: "Activity" });
+    const settings = screen.getByRole("tab", { name: "Settings" });
+    const panel = screen.getByRole("tabpanel");
+    expect(overview).toHaveAttribute("aria-selected", "true");
+    expect(overview).toHaveAttribute("tabindex", "0");
+    expect(activity).toHaveAttribute("tabindex", "-1");
+    expect(overview).toHaveAttribute("aria-controls", panel.id);
+    expect(panel).toHaveAttribute("aria-labelledby", overview.id);
+    expect(settings).toBeDisabled();
+    expect(screen.getByRole("button", { name: "More" })).toBeInTheDocument();
+    expect(screen.getByText("Overview content")).toBeInTheDocument();
+
+    fireEvent.click(activity);
+    expect(activity).toHaveAttribute("aria-selected", "true");
+    expect(overview).toHaveAttribute("aria-selected", "false");
+    expect(screen.getByText("Activity content")).toBeInTheDocument();
+    expect(screen.queryByText("Overview content")).toBeNull();
+    expect(onTabChange).toHaveBeenCalledWith("activity");
+  });
+
+  it("moves tab focus and selection with arrow keys, Home and End", () => {
+    render(
+      <Card
+        tabs={[
+          { key: "one", tab: "One", content: "One content" },
+          { key: "two", tab: "Two", content: "Two content" },
+          { key: "three", tab: "Three", disabled: true, content: "Three content" },
+          { key: "four", tab: "Four", content: "Four content" },
+        ]}
+      />,
+    );
+    const one = screen.getByRole("tab", { name: "One" });
+    const two = screen.getByRole("tab", { name: "Two" });
+    const four = screen.getByRole("tab", { name: "Four" });
+
+    one.focus();
+    fireEvent.keyDown(one, { key: "ArrowRight" });
+    expect(two).toHaveFocus();
+    expect(two).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Two content")).toBeInTheDocument();
+
+    fireEvent.keyDown(two, { key: "ArrowRight" });
+    expect(four).toHaveFocus();
+    expect(four).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.keyDown(four, { key: "ArrowLeft" });
+    expect(two).toHaveFocus();
+    expect(two).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.keyDown(two, { key: "Home" });
+    expect(one).toHaveFocus();
+    expect(one).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.keyDown(one, { key: "End" });
+    expect(four).toHaveFocus();
+    expect(four).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("supports controlled activeTabKey and the tabList alias", () => {
+    const onTabChange = vi.fn();
+    const items = [
+      { key: "a", label: "A", content: "Panel A" },
+      { key: "b", tab: "B", content: "Panel B" },
+    ];
+    const { rerender } = render(
+      <Card tabList={items} activeTabKey="a" onTabChange={onTabChange} />,
+    );
+    expect(screen.getByRole("tab", { name: "A" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Panel A")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: "B" }));
+    expect(onTabChange).toHaveBeenCalledWith("b");
+    expect(screen.getByRole("tab", { name: "A" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Panel A")).toBeInTheDocument();
+
+    rerender(<Card tabList={items} activeTabKey="b" onTabChange={onTabChange} />);
+    expect(screen.getByRole("tab", { name: "B" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Panel B")).toBeInTheDocument();
+  });
+
+  it("hides tabs while loading", () => {
+    render(
+      <Card loading tabs={[{ key: "a", tab: "A", content: "Panel A" }]} />,
+    );
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(screen.queryByText("Panel A")).toBeNull();
+    expect(screen.getByText("Loading")).toBeInTheDocument();
   });
 
   it("exposes Content, Media, and Actions aliases", () => {

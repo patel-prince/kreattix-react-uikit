@@ -106,6 +106,7 @@
 - Add `Card.Header` props `title`, `subtitle`, `avatar` and `extra`, like Ant Design and Material card headers.
 - Add `Card.Meta` with `avatar`, `title` and `description`, like Ant Design `Card.Meta`.
 - Add `loading` and `loadingRows` to show a skeleton in place of the content. The card sets `aria-busy` and `data-loading` while it loads, and the skeleton stops for reduced motion.
+- Add `tabs` (and Ant Design alias `tabList`) with `activeTabKey`, `defaultActiveTabKey`, `onTabChange`, `tabBarExtraContent` and `tabsLabel`. Tabs render with `role="tablist"`, `role="tab"` buttons, roving focus, arrow key, Home and End movement, and a `role="tabpanel"` panel. Tab items take `key`, `tab` (or `label`), `content` and `disabled`.
 - Add `Card.Grid` with `span` (1 to 12) for grid cells inside the card body.
 - Add `Card.Content` as an alias for `Card.Body`.
 - Add `classNames` and `styles` for the parts `root`, `header`, `body`, `footer`, `cover`, `actions`, `meta`, `grid`, `title`, `subtitle`, `description`, `extra`, `avatar` and `skeleton`.
