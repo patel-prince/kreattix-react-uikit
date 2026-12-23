@@ -110,6 +110,18 @@ test.describe("Button in a real browser", () => {
     await expect(linkInfo).toHaveCSS("text-decoration-line", "none");
   });
 
+  test("textColor forces light or dark text on solid buttons", async ({ page }) => {
+    await openButtonPage(page);
+    const section = page.locator("[data-kx-button-text-color]");
+    await expect(section.locator("[data-demo='auto']")).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(section.locator("[data-demo='light']")).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(section.locator("[data-demo='dark']")).toHaveCSS("color", "rgb(0, 0, 0)");
+    const inlineOn = await section
+      .locator("[data-demo='outline']")
+      .evaluate((el) => (el as HTMLElement).style.getPropertyValue("--kx-btn-on"));
+    expect(inlineOn).toBe("");
+  });
+
   test("preset colors keep contrast in light and dark mode", async ({ page }) => {
     await openButtonPage(page);
     await loadAxe(page);

@@ -6,6 +6,7 @@ export type {
   ButtonColor,
   ButtonPresetColor,
   ButtonSize,
+  ButtonTextColor,
   ButtonRadius,
   ButtonShape,
   ButtonIconPosition,

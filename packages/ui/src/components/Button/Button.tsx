@@ -42,6 +42,7 @@ export type ButtonColor =
   | "neutral"
   | ButtonPresetColor;
 export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonTextColor = "auto" | "light" | "dark";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonShape = "default" | "round" | "circle";
 export type ButtonIconPosition = "start" | "end";
@@ -64,6 +65,8 @@ export interface ButtonOwnProps {
   variant?: ButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
+  /** Text color on solid buttons. `auto` picks the color with the best contrast. */
+  textColor?: ButtonTextColor;
   radius?: ButtonRadius;
   shape?: ButtonShape;
   /** Shortcut for color="danger". */
@@ -138,6 +141,7 @@ export function Button(rawProps: ButtonProps) {
     variant,
     color,
     size,
+    textColor,
     radius,
     shape,
     danger,
@@ -169,6 +173,7 @@ export function Button(rawProps: ButtonProps) {
     variant: "solid",
     color: "primary",
     size: "md",
+    textColor: "auto",
     radius: "md",
     shape: "default",
     iconPosition: "start",
@@ -202,13 +207,13 @@ export function Button(rawProps: ButtonProps) {
     [ref],
   );
 
-  // Solid buttons pick a readable foreground from the final background color,
-  // so light theme colors such as warning keep contrast.
+  // Solid buttons with textColor="auto" pick a readable foreground from the final
+  // background color, so light theme colors such as warning keep contrast.
   const solidNeedsContrast = variant === "solid" && effectiveColor !== "neutral";
   const [darkText, setDarkText] = useState(false);
 
   useIsomorphicLayoutEffect(() => {
-    if (!solidNeedsContrast) {
+    if (!solidNeedsContrast || textColor !== "auto") {
       setDarkText(false);
       return;
     }
@@ -227,6 +232,7 @@ export function Button(rawProps: ButtonProps) {
     classNames?.root,
     partStyles?.root,
     style,
+    textColor,
     variant,
   ]);
 
@@ -298,12 +304,20 @@ export function Button(rawProps: ButtonProps) {
     className,
   );
 
+  const forcedOn =
+    variant === "solid" && textColor !== "auto"
+      ? textColor === "light"
+        ? "#ffffff"
+        : "#000000"
+      : null;
+  const inlineOn = forcedOn ?? (textColor === "auto" && darkText ? "#000000" : null);
+
   const mergedStyle: CSSProperties | undefined =
-    darkText || partStyles?.root || (style && typeof style !== "function")
+    inlineOn || partStyles?.root || (style && typeof style !== "function")
       ? ({
           ...(typeof style === "object" ? style : undefined),
           ...partStyles?.root,
-          ...(darkText ? { "--kx-btn-on": "#000000" } : null),
+          ...(inlineOn ? { "--kx-btn-on": inlineOn } : null),
         } as CSSProperties)
       : typeof style === "function"
         ? (style as CSSProperties)

@@ -82,6 +82,7 @@
 - Add `href`, `target`, `rel`, `download` and `referrerPolicy`. With `href`, Button renders a link and keeps button styles. Disabled and loading links get `aria-disabled`, leave the tab order, and do not navigate. Links with `target="_blank"` get `rel="noopener noreferrer"` by default.
 - Pick a readable foreground for solid buttons from the final background color, so light theme colors keep contrast. Outline, ghost, soft, dashed and link colors use contrast-safe mixes.
 - Solid `success` and `warning` buttons use a darker shade of the theme color, so white text gets AA contrast or better. The contrast rule still picks the text color.
+- Add `textColor` (`auto`, `light` or `dark`) to force white or black text on solid buttons. The default `auto` keeps the contrast rule.
 - Add `classNames` and `styles` for the parts `root`, `icon`, `spinner`, `loadingIcon` and `loadingText`.
 - Add 13 preset colors: `blue`, `purple`, `cyan`, `green`, `magenta`, `pink`, `red`, `orange`, `yellow`, `volcano`, `geekblue`, `lime` and `gold`. They work with every variant and keep contrast in light and dark mode.
 - Add `block` as an alias for `fullWidth`.

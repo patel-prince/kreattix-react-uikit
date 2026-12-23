@@ -25,6 +25,7 @@ import {
   type ButtonRadius,
   type ButtonShape,
   type ButtonSize,
+  type ButtonTextColor,
   type ButtonVariant,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
@@ -88,6 +89,7 @@ export function ButtonPage() {
   const [variant, setVariant] = useState<ButtonVariant | "">("");
   const [color, setColor] = useState<ButtonColor | "">("");
   const [size, setSize] = useState<ButtonSize | "">("");
+  const [textColor, setTextColor] = useState<ButtonTextColor | "">("");
   const [radius, setRadius] = useState<ButtonRadius | "">("");
   const [shape, setShape] = useState<ButtonShape | "">("");
   const [selectedIcon, setSelectedIcon] = useState<IconName>("LuStar");
@@ -106,6 +108,7 @@ export function ButtonPage() {
     variant ? `variant="${variant}"` : "",
     color ? `color="${color}"` : "",
     size ? `size="${size}"` : "",
+    textColor ? `textColor="${textColor}"` : "",
     radius ? `radius="${radius}"` : "",
     shape ? `shape="${shape}"` : "",
     danger ? `danger` : "",
@@ -175,6 +178,7 @@ export function ButtonPage() {
               variant={variant || undefined}
               color={color || undefined}
               size={size || undefined}
+              textColor={textColor || undefined}
               radius={radius || undefined}
               shape={shape || undefined}
               danger={danger}
@@ -255,6 +259,19 @@ export function ButtonPage() {
                     {s}
                   </option>
                 ))}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Text Color</span>
+              <select
+                value={textColor}
+                onChange={(e) => setTextColor(e.target.value as ButtonTextColor | "")}
+                style={fieldStyle}
+              >
+                <option value="">Default (auto)</option>
+                <option value="auto">auto</option>
+                <option value="light">light</option>
+                <option value="dark">dark</option>
               </select>
             </label>
             <label style={{ display: "grid", gap: 4 }}>
@@ -435,6 +452,41 @@ export function ButtonPage() {
         </Stack>
         <ExampleCode
           code={`<Button variant="soft" color="primary">Soft</Button>\n<Button variant="dashed" color="success">Dashed</Button>\n<Button variant="link" color="info">Link</Button>`}
+        />
+      </section>
+
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>textColor</code> sets the text color on solid buttons. <code>auto</code> (default)
+          picks the color with the best contrast. <code>light</code> forces white text and{" "}
+          <code>dark</code> forces black text. Other variants ignore this prop. A forced color can
+          have lower contrast, so check it with your colors.
+        </p>
+        <Flex
+          gap={3}
+          p={3}
+          border
+          radius="md"
+          align="center"
+          wrap="wrap"
+          data-kx-button-text-color=""
+        >
+          <Button data-demo="auto" color="primary">
+            Auto
+          </Button>
+          <Button data-demo="light" color="primary" textColor="light">
+            Light
+          </Button>
+          <Button data-demo="dark" color="primary" textColor="dark">
+            Dark
+          </Button>
+          <Button data-demo="outline" variant="outline" textColor="light">
+            Outline
+          </Button>
+        </Flex>
+        <ExampleCode
+          code={`<Button textColor="light">Light text</Button>\n<Button textColor="dark">Dark text</Button>\n<Button textColor="auto">Auto text</Button>`}
         />
       </section>
 
@@ -635,6 +687,7 @@ export function ButtonPage() {
                 ],
                 ["danger", "boolean", "false"],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
+                ["textColor", "'auto' | 'light' | 'dark'", "'auto'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
                 ["shape", "'default' | 'round' | 'circle'", "'default'"],
                 ["icon", "ReactNode", "—"],

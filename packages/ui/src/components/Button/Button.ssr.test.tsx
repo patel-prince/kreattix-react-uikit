@@ -16,6 +16,15 @@ describe("Button server render", () => {
     expect(html).toContain("Save");
   });
 
+  it("renders a forced text color on solid buttons", () => {
+    const html = renderToString(
+      <Button textColor="light">
+        Save
+      </Button>,
+    );
+    expect(html).toContain("--kx-btn-on:#ffffff");
+  });
+
   it("renders the loading state", () => {
     const html = renderToString(
       <Button loading loadingText="Saving">

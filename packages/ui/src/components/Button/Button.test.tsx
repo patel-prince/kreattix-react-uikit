@@ -243,6 +243,42 @@ describe("Button", () => {
     computed.mockRestore();
   });
 
+  it("forces light or dark text on solid buttons and ignores it on other variants", () => {
+    const computed = vi
+      .spyOn(window, "getComputedStyle")
+      .mockImplementation(() => ({ backgroundColor: "rgb(250, 204, 21)" }) as CSSStyleDeclaration);
+
+    const { container, rerender } = render(
+      <Button variant="solid" color="warning" textColor="light">
+        Light
+      </Button>,
+    );
+    const btn = container.querySelector("button") as HTMLButtonElement;
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#ffffff");
+
+    rerender(
+      <Button variant="solid" color="warning" textColor="dark">
+        Dark
+      </Button>,
+    );
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
+
+    rerender(
+      <Button variant="solid" color="warning">
+        Auto
+      </Button>,
+    );
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
+
+    rerender(
+      <Button variant="outline" color="warning" textColor="light">
+        Outline
+      </Button>,
+    );
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("");
+    computed.mockRestore();
+  });
+
   it("applies all 13 preset colors", () => {
     const presets = [
       "blue",
