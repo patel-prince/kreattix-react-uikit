@@ -14,7 +14,6 @@ export type {
   BadgeRibbonProps,
   BadgeRibbonStyles,
   BadgeSize,
-  BadgeStatus,
   BadgeStyles,
   BadgeVariant,
 } from "./Badge";

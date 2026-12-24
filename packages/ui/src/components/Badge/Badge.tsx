@@ -10,7 +10,6 @@ export type BadgeVariant = "solid" | "soft" | "outline" | "subtle" | "dot";
 export type BadgeColor = SemanticColor;
 export type BadgeSize = Size;
 export type BadgeRadius = Radius;
-export type BadgeStatus = "success" | "processing" | "default" | "error" | "warning";
 export type BadgePart = "root" | "anchor" | "indicator" | "dot" | "status";
 export type BadgeClassNames = Partial<Record<BadgePart, string>>;
 export type BadgeStyles = Partial<Record<BadgePart, CSSProperties>>;
@@ -35,8 +34,8 @@ export interface BadgeOwnProps {
   showZero?: boolean;
   /** Hide the indicator and show only the content. */
   invisible?: boolean;
-  /** Standalone status dot, with optional text in `children`. */
-  status?: BadgeStatus;
+  /** Show a status dot using the badge's `color`. */
+  status?: boolean;
   /** Corner of the wrapped child for the indicator. Default is top right. */
   anchorOrigin?: BadgeAnchorOrigin;
   /** Move the indicator by pixels: `[x, y]`. Positive values move right and down. */
@@ -50,14 +49,6 @@ export interface BadgeOwnProps {
 
 export type BadgeProps = BadgeOwnProps &
   Omit<ComponentPropsWithRef<"span">, keyof BadgeOwnProps>;
-
-const STATUS_COLOR: Record<BadgeStatus, BadgeColor> = {
-  success: "success",
-  processing: "primary",
-  default: "neutral",
-  error: "danger",
-  warning: "warning",
-};
 
 function formatCount(count: ReactNode, max: number, showZero: boolean): ReactNode {
   if (count === undefined || count === null || count === false) return null;
@@ -172,16 +163,17 @@ function BadgeRoot(rawProps: BadgeProps) {
     size: "md",
     radius: "full",
     pulse: false,
+    status: false,
     max: 99,
     showZero: false,
     invisible: false,
   });
 
-  const effectiveColor: BadgeColor = status ? STATUS_COLOR[status] : color;
+  const effectiveColor: BadgeColor = color;
   const formattedCount = formatCount(count, max, showZero);
   const hasAnchor = children !== undefined && children !== null && children !== false;
 
-  if (status !== undefined) {
+  if (status) {
     return (
       <span
         {...mergePartProps(

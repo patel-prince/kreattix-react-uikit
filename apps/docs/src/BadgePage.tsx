@@ -10,7 +10,6 @@ import {
   type BadgeColor,
   type BadgeRadius,
   type BadgeSize,
-  type BadgeStatus,
   type BadgeVariant,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
@@ -19,7 +18,6 @@ const VARIANTS: BadgeVariant[] = ["soft", "solid", "outline", "subtle", "dot"];
 const COLORS: BadgeColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
 const SIZES: BadgeSize[] = ["sm", "md", "lg"];
 const RADII: BadgeRadius[] = ["none", "sm", "md", "lg", "full"];
-const STATUSES: BadgeStatus[] = ["success", "processing", "default", "error", "warning"];
 
 export function BadgePage() {
   const [variant, setVariant] = useState<BadgeVariant | "">("");
@@ -27,7 +25,7 @@ export function BadgePage() {
   const [size, setSize] = useState<BadgeSize | "">("");
   const [radius, setRadius] = useState<BadgeRadius | "">("");
   const [pulse, setPulse] = useState(false);
-  const [status, setStatus] = useState<BadgeStatus | "">("");
+  const [status, setStatus] = useState(false);
   const [count, setCount] = useState("");
   const [animatedCount, setAnimatedCount] = useState(5);
   const [showZero, setShowZero] = useState(false);
@@ -41,7 +39,7 @@ export function BadgePage() {
   if (color) propsList.push(`color="${color}"`);
   if (size) propsList.push(`size="${size}"`);
   if (radius) propsList.push(`radius="${radius}"`);
-  if (status) propsList.push(`status="${status}"`);
+  if (status) propsList.push("status");
   if (countValue !== undefined) {
     propsList.push(
       typeof countValue === "number" ? `count={${countValue}}` : `count="${countValue}"`,
@@ -191,24 +189,9 @@ export function BadgePage() {
                 ))}
               </select>
             </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Status</span>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as BadgeStatus | "")}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: 6,
-                  border: "1px solid var(--kx-border)",
-                }}
-              >
-                <option value="">None</option>
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
+            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <input type="checkbox" checked={status} onChange={(e) => setStatus(e.target.checked)} />
+              status
             </label>
             <label style={{ display: "grid", gap: 4 }}>
               <span style={{ fontWeight: 500 }}>Count</span>
@@ -293,16 +276,16 @@ export function BadgePage() {
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes & Dot</h2>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes &amp; Status</h2>
         <Flex gap={3} align="center" wrap="wrap">
           {SIZES.map((s) => (
-            <Badge key={s} size={s} dot color="success">
+            <Badge key={s} size={s} status color="success">
               size={s}
             </Badge>
           ))}
         </Flex>
         <ExampleCode
-          code={`<Badge size="sm" dot color="success">Active</Badge>\n<Badge size="md" dot color="warning">Pending</Badge>\n<Badge size="lg" dot color="danger">Error</Badge>`}
+          code={`<Badge size="sm" status color="success">Active</Badge>\n<Badge size="md" status color="warning">Pending</Badge>\n<Badge size="lg" status color="danger">Error</Badge>`}
         />
       </section>
 
@@ -311,7 +294,7 @@ export function BadgePage() {
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>count</code> to wrap a child and place the indicator on its corner. Numbers over{" "}
           <code>max</code> show as <code>max+</code>. Zero is hidden until you set{" "}
-          <code>showZero</code>. Use <code>dot</code> with an element child for a small corner dot,
+          <code>showZero</code>. Use <code>status</code> with a text badge for an inline dot,
           and <code>invisible</code> to hide the indicator.
         </p>
         <Flex gap={6} wrap="wrap" align="center" p={3} data-kx-badge-counts="">
@@ -330,7 +313,7 @@ export function BadgePage() {
           <Badge count="NEW" color="success">
             <Avatar name="Evan Wright" />
           </Badge>
-          <Badge dot color="success">
+          <Badge status color="success">
             <Avatar name="Fiona Gray" />
           </Badge>
           <Badge count={3} invisible>
@@ -381,23 +364,23 @@ export function BadgePage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Status</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>status</code> to <code>success</code>, <code>processing</code>,{" "}
-          <code>default</code>, <code>error</code> or <code>warning</code> to pick the dot color
-          while keeping the badge <code>variant</code> and <code>radius</code>. Add{" "}
-          <code>pulse</code> to animate the dot with a ripple (stops for reduced motion).
+          Set <code>status</code> to show a dot colored by <code>color</code> while keeping the
+          badge <code>variant</code> and <code>radius</code>. Use <code>variant=&quot;dot&quot;</code>{" "}
+          for a dot-only badge, and add <code>pulse</code> to animate the dot with a ripple (stops
+          for reduced motion).
         </p>
         <Flex gap={5} wrap="wrap" align="center" data-kx-badge-statuses="">
-          {STATUSES.map((s) => (
-            <Badge key={s} status={s} pulse={s === "processing"}>
-              {s === "processing" ? "Processing" : `${s[0].toUpperCase()}${s.slice(1)}`}
+          {COLORS.map((c) => (
+            <Badge key={c} status color={c} pulse={c === "primary"}>
+              {`${c[0].toUpperCase()}${c.slice(1)}`}
             </Badge>
           ))}
-          {STATUSES.map((s) => (
-            <Badge key={`${s}-dot`} variant="dot" status={s} pulse={s === "processing"} />
+          {COLORS.map((c) => (
+            <Badge key={`${c}-dot`} variant="dot" status color={c} pulse={c === "primary"} />
           ))}
         </Flex>
         <ExampleCode
-          code={`<Badge status="success">Success</Badge>\n<Badge status="processing" pulse>Processing</Badge>\n<Badge status="error">Error</Badge>\n<Badge status="warning" />`}
+          code={`<Badge status color="success">Success</Badge>\n<Badge status color="primary" pulse>Processing</Badge>\n<Badge status color="danger">Danger</Badge>\n<Badge variant="dot" status color="warning" />`}
         />
       </section>
 
@@ -510,7 +493,7 @@ export function BadgePage() {
                 ["max", "number", "99"],
                 ["showZero", "boolean", "false"],
                 ["invisible", "boolean", "false"],
-                ["status", "'success' | 'processing' | 'default' | 'error' | 'warning'", "—"],
+                ["status", "boolean", "false"],
                 ["pulse", "boolean", "false"],
                 [
                   "anchorOrigin",
