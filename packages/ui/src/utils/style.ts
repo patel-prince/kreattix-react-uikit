@@ -43,7 +43,7 @@ export function mergePartProps<Part extends string>(
     extraClass?: ClassValue;
     extraStyle?: CSSProperties | ((state: never) => CSSProperties | undefined);
   },
-) {
+): { className: string; style: CSSProperties | undefined } {
   const extraStyleObj = typeof options?.extraStyle === "object" ? options.extraStyle : undefined;
   const hasStyle =
     options?.configStyles?.[part] || partStyles?.[part] || extraStyleObj;

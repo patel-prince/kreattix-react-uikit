@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { isValidElement, useEffect, useState } from "react";
 import type { ComponentPropsWithRef, CSSProperties, ReactNode } from "react";
 import type { Radius, SemanticColor, Size } from "../../types/common";
+import { mergePartProps } from "../../utils/style";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Badge.module.css";
 
@@ -181,34 +182,35 @@ function BadgeRoot(rawProps: BadgeProps) {
   const childIsElement = hasAnchor && isValidElement(children);
 
   if (status !== undefined) {
-    const classes = clsx(styles.statusRoot, classNames?.root, className);
     return (
       <span
-        className={classes}
-        style={{ ...partStyles?.root, ...style }}
+        {...mergePartProps("root", styles.statusRoot, classNames, partStyles, {
+          extraClass: className,
+          extraStyle: style,
+        })}
         {...props}
         data-kx-badge=""
         data-kx-badge-status-root=""
       >
         {invisible ? null : (
           <span
-            className={clsx(
-              styles.statusDot,
-              styles[`status-dot-${size}`],
-              styles[`color-${effectiveColor}`],
-              status === "processing" && styles.statusProcessing,
-              classNames?.status,
+            {...mergePartProps(
+              "status",
+              clsx(
+                styles.statusDot,
+                styles[`status-dot-${size}`],
+                styles[`color-${effectiveColor}`],
+                status === "processing" && styles.statusProcessing,
+              ),
+              classNames,
+              partStyles,
             )}
-            style={partStyles?.status}
             aria-hidden="true"
             data-kx-badge-status=""
           />
         )}
         {hasAnchor ? (
-          <span
-            className={clsx(styles.statusText, classNames?.indicator)}
-            style={partStyles?.indicator}
-          >
+          <span {...mergePartProps("indicator", styles.statusText, classNames, partStyles)}>
             {children}
           </span>
         ) : null}
@@ -235,35 +237,40 @@ function BadgeRoot(rawProps: BadgeProps) {
 
     return (
       <span
-        className={clsx(styles.root, classNames?.root, className)}
-        style={{ ...partStyles?.root, ...style }}
+        {...mergePartProps("root", styles.root, classNames, partStyles, {
+          extraClass: className,
+          extraStyle: style,
+        })}
         {...props}
         data-kx-badge=""
         data-kx-badge-overlay=""
       >
         <span
-          className={clsx(styles.anchor, classNames?.anchor)}
-          style={partStyles?.anchor}
+          {...mergePartProps("anchor", styles.anchor, classNames, partStyles)}
           data-kx-badge-anchor=""
         >
           {children}
         </span>
         {indicatorVisible ? (
           <span
-            className={clsx(
-              styles.indicator,
-              styles[`pos-${vertical}-${horizontal}`],
-              dot
-                ? clsx(styles.dot, styles.dotIndicator, styles[`color-${effectiveColor}`], styles[`dot-size-${size}`])
-                : clsx(
-                    styles[`indicator-size-${size}`],
-                    styles[`variant-${variant}`],
-                    styles[`color-${effectiveColor}`],
-                    styles[`radius-${radius}`],
-                  ),
-              classNames?.indicator,
+            {...mergePartProps(
+              "indicator",
+              clsx(
+                styles.indicator,
+                styles[`pos-${vertical}-${horizontal}`],
+                dot
+                  ? clsx(styles.dot, styles.dotIndicator, styles[`color-${effectiveColor}`], styles[`dot-size-${size}`])
+                  : clsx(
+                      styles[`indicator-size-${size}`],
+                      styles[`variant-${variant}`],
+                      styles[`color-${effectiveColor}`],
+                      styles[`radius-${radius}`],
+                    ),
+              ),
+              classNames,
+              partStyles,
+              { extraStyle: indicatorStyle },
             )}
-            style={indicatorStyle}
             data-kx-badge-indicator=""
           >
             {dot ? null : <CountContent value={formattedCount} />}
@@ -388,22 +395,27 @@ function BadgeRibbon(rawProps: BadgeRibbonProps) {
 
   return (
     <div
-      className={clsx(styles.ribbonRoot, classNames?.root, className)}
-      style={{ ...partStyles?.root, ...style }}
+      {...mergePartProps("root", styles.ribbonRoot, classNames, partStyles, {
+        extraClass: className,
+        extraStyle: style,
+      })}
       {...props}
       data-kx-badge-ribbon-root=""
     >
       {children}
       <span
-        className={clsx(
-          styles.ribbon,
-          styles[`ribbon-${placement}`],
-          styles[`ribbon-size-${size}`],
-          styles["variant-solid"],
-          styles[`color-${color}`],
-          classNames?.ribbon,
+        {...mergePartProps(
+          "ribbon",
+          clsx(
+            styles.ribbon,
+            styles[`ribbon-${placement}`],
+            styles[`ribbon-size-${size}`],
+            styles["variant-solid"],
+            styles[`color-${color}`],
+          ),
+          classNames,
+          partStyles,
         )}
-        style={partStyles?.ribbon}
         data-kx-badge-ribbon=""
       >
         {text}

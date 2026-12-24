@@ -30,8 +30,8 @@
 .color-neutral { --kx-badge-color: var(--kx-text-muted); }
 
 .variant-solid {
-  background-color: color-mix(in oklch, var(--kx-badge-color) 82%, black);
-  color: #ffffff;
+  background-color: var(--kx-badge-color);
+  color: var(--kx-surface);
 }
 
 .variant-solid.color-neutral {
@@ -153,9 +153,9 @@
   font-size: calc(0.8125rem * var(--kx-scale, 1));
 }
 
-.dot-size-sm { width: 6px; height: 6px; }
-.dot-size-md { width: 8px; height: 8px; }
-.dot-size-lg { width: 10px; height: 10px; }
+.dot-size-sm, .status-dot-sm { width: 6px; height: 6px; }
+.dot-size-md, .status-dot-md { width: 8px; height: 8px; }
+.dot-size-lg, .status-dot-lg { width: 10px; height: 10px; }
 
 .dotIndicator {
   box-shadow: 0 0 0 2px var(--kx-bg);
@@ -175,7 +175,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform var(--kx-duration-normal, 200ms) var(--kx-ease-default, ease);
+  transition: transform var(--kx-duration-normal) var(--kx-ease-default);
 }
 
 .scrollUnit {
@@ -204,10 +204,6 @@
   background-color: var(--kx-badge-color);
   flex-shrink: 0;
 }
-
-.status-dot-sm { width: 6px; height: 6px; }
-.status-dot-md { width: 8px; height: 8px; }
-.status-dot-lg { width: 10px; height: 10px; }
 
 .statusProcessing::after {
   content: "";
