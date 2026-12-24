@@ -1,10 +1,11 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import type { AccordionRootChangeEventDetails } from "@base-ui/react/accordion";
-import clsx from "clsx";
+import clsx, { type ClassValue } from "clsx";
 import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ComponentPropsWithRef,
   type CSSProperties,
@@ -76,6 +77,25 @@ interface AccordionItemConfig {
 
 const AccordionItemConfigContext = createContext<AccordionItemConfig | null>(null);
 
+function partProps(
+  part: AccordionPart,
+  baseClass: string,
+  config: AccordionConfig,
+  classNames?: AccordionClassNames,
+  partStyles?: AccordionStyles,
+  extraClass?: ClassValue,
+  extraStyle?: CSSProperties | ((state: never) => CSSProperties | undefined),
+) {
+  return {
+    className: clsx(baseClass, config.classNames[part], classNames?.[part], extraClass),
+    style: {
+      ...config.styles[part],
+      ...partStyles?.[part],
+      ...(typeof extraStyle === "object" ? extraStyle : undefined),
+    },
+  };
+}
+
 export interface AccordionOwnProps {
   multiple?: boolean;
   value?: string[];
@@ -129,11 +149,12 @@ function AccordionItem({
   ...props
 }: AccordionItemProps) {
   const config = useContext(AccordionConfigContext);
+  const itemDisabled = Boolean(disabled);
+  const itemConfig = useMemo(() => ({ value, disabled: itemDisabled }), [value, itemDisabled]);
   return (
-    <AccordionItemConfigContext.Provider value={{ value, disabled: Boolean(disabled) }}>
+    <AccordionItemConfigContext.Provider value={itemConfig}>
       <BaseAccordion.Item
-        className={clsx(styles.item, config.classNames.item, classNames?.item, className)}
-        style={{ ...config.styles.item, ...partStyles?.item, ...style }}
+        {...partProps("item", styles.item, config, classNames, partStyles, className, style)}
         value={value}
         disabled={disabled}
         {...props}
@@ -214,8 +235,7 @@ function AccordionTrigger({
 
   const iconNode = hideIcon ? null : (
     <span
-      className={clsx(styles.chevron, config.classNames.icon, classNames?.icon)}
-      style={{ ...config.styles.icon, ...partStyles?.icon }}
+      {...partProps("icon", styles.chevron, config, classNames, partStyles)}
       data-kx-accordion-icon=""
       aria-hidden="true"
     >
@@ -229,32 +249,24 @@ function AccordionTrigger({
 
   return (
     <BaseAccordion.Header
-      className={clsx(styles.header, config.classNames.header, classNames?.header)}
-      style={{ ...config.styles.header, ...partStyles?.header }}
+      {...partProps("header", styles.header, config, classNames, partStyles)}
       data-kx-click-area={area}
       onClickCapture={iconOnlyClick ? handleHeaderClickCapture : undefined}
       onClick={area === "header" ? handleHeaderClick : undefined}
     >
       <BaseAccordion.Trigger
         data-kx-accordion-trigger=""
-        className={clsx(styles.trigger, config.classNames.trigger, classNames?.trigger, className)}
-        style={{ ...config.styles.trigger, ...partStyles?.trigger, ...style }}
+        {...partProps("trigger", styles.trigger, config, classNames, partStyles, className, style)}
         {...props}
       >
         {position === "start" && iconNode}
-        <span
-          className={clsx(styles.triggerContent, config.classNames.content, classNames?.content)}
-          style={{ ...config.styles.content, ...partStyles?.content }}
-        >
+        <span {...partProps("content", styles.triggerContent, config, classNames, partStyles)}>
           {children}
         </span>
         {position === "end" && iconNode}
       </BaseAccordion.Trigger>
       {extra != null && (
-        <span
-          className={clsx(styles.extra, config.classNames.extra, classNames?.extra)}
-          style={{ ...config.styles.extra, ...partStyles?.extra }}
-        >
+        <span {...partProps("extra", styles.extra, config, classNames, partStyles)}>
           {extra}
         </span>
       )}
@@ -299,19 +311,11 @@ function AccordionPanel({
 
   return (
     <BaseAccordion.Panel
-      className={clsx(styles.panel, config.classNames.panel, classNames?.panel, className)}
-      style={{ ...config.styles.panel, ...partStyles?.panel, ...style }}
+      {...partProps("panel", styles.panel, config, classNames, partStyles, className, style)}
       keepMounted={resolvedKeepMounted}
       {...props}
     >
-      <div
-        className={clsx(
-          styles.panelInner,
-          config.classNames.panelContent,
-          classNames?.panelContent,
-        )}
-        style={{ ...config.styles.panelContent, ...partStyles?.panelContent }}
-      >
+      <div {...partProps("panelContent", styles.panelInner, config, classNames, partStyles)}>
         {children}
       </div>
     </BaseAccordion.Panel>
@@ -408,16 +412,19 @@ function AccordionRoot(rawProps: AccordionProps) {
     if (!isControlled && !details.isCanceled) setUncontrolledValue(next);
   };
 
-  const config: AccordionConfig = {
-    iconPosition,
-    clickArea,
-    disabled,
-    classNames: classNames ?? {},
-    styles: partStyles ?? {},
-    destroyOnHidden,
-    forceRender,
-    openValues,
-  };
+  const config: AccordionConfig = useMemo(
+    () => ({
+      iconPosition,
+      clickArea,
+      disabled,
+      classNames: classNames ?? {},
+      styles: partStyles ?? {},
+      destroyOnHidden,
+      forceRender,
+      openValues,
+    }),
+    [iconPosition, clickArea, disabled, classNames, partStyles, destroyOnHidden, forceRender, openValues],
+  );
 
   return (
     <BaseAccordion.Root

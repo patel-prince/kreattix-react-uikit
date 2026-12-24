@@ -20,6 +20,12 @@
 :global([data-theme="dark"]) .color-danger { --kx-accordion-color: var(--kx-red-400); }
 :global([data-theme="dark"]) .color-info { --kx-accordion-color: var(--kx-sky-400); }
 
+:global([data-theme="light"]) .color-primary { --kx-accordion-color: var(--kx-primary); }
+:global([data-theme="light"]) .color-success { --kx-accordion-color: var(--kx-success); }
+:global([data-theme="light"]) .color-warning { --kx-accordion-color: var(--kx-warning); }
+:global([data-theme="light"]) .color-danger { --kx-accordion-color: var(--kx-danger); }
+:global([data-theme="light"]) .color-info { --kx-accordion-color: var(--kx-info); }
+
 .radius-none { --kx-accordion-radius: var(--kx-radius-none); }
 .radius-sm { --kx-accordion-radius: var(--kx-radius-sm); }
 .radius-md { --kx-accordion-radius: var(--kx-radius-md); }
@@ -219,43 +225,43 @@
 }
 
 /* Sizes */
-.size-sm .trigger {
-  padding: 10px 12px;
-  font-size: calc(0.8125rem * var(--kx-scale, 1));
-}
-.size-sm .panelInner {
-  padding: 0 12px 10px;
-  font-size: calc(0.8125rem * var(--kx-scale, 1));
-}
-.size-sm .extra {
-  padding-inline-end: 12px;
-  font-size: calc(0.8125rem * var(--kx-scale, 1));
+.size-sm {
+  --kx-acc-py: 10px;
+  --kx-acc-px: 12px;
+  --kx-acc-font: calc(0.8125rem * var(--kx-scale, 1));
+  --kx-acc-panel-font: calc(0.8125rem * var(--kx-scale, 1));
+  --kx-acc-extra-font: calc(0.8125rem * var(--kx-scale, 1));
 }
 
-.size-md .trigger {
-  padding: 12px 16px;
-  font-size: calc(0.875rem * var(--kx-scale, 1));
-}
-.size-md .panelInner {
-  padding: 0 16px 12px;
-  font-size: calc(0.875rem * var(--kx-scale, 1));
-}
-.size-md .extra {
-  padding-inline-end: 16px;
-  font-size: calc(0.875rem * var(--kx-scale, 1));
+.size-md {
+  --kx-acc-py: 12px;
+  --kx-acc-px: 16px;
+  --kx-acc-font: calc(0.875rem * var(--kx-scale, 1));
+  --kx-acc-panel-font: calc(0.875rem * var(--kx-scale, 1));
+  --kx-acc-extra-font: calc(0.875rem * var(--kx-scale, 1));
 }
 
-.size-lg .trigger {
-  padding: 16px 20px;
-  font-size: calc(1rem * var(--kx-scale, 1));
+.size-lg {
+  --kx-acc-py: 16px;
+  --kx-acc-px: 20px;
+  --kx-acc-font: calc(1rem * var(--kx-scale, 1));
+  --kx-acc-panel-font: calc(0.9375rem * var(--kx-scale, 1));
+  --kx-acc-extra-font: calc(0.875rem * var(--kx-scale, 1));
 }
-.size-lg .panelInner {
-  padding: 0 20px 16px;
-  font-size: calc(0.9375rem * var(--kx-scale, 1));
+
+.trigger {
+  padding: var(--kx-acc-py) var(--kx-acc-px);
+  font-size: var(--kx-acc-font);
 }
-.size-lg .extra {
-  padding-inline-end: 20px;
-  font-size: calc(0.875rem * var(--kx-scale, 1));
+
+.panelInner {
+  padding: 0 var(--kx-acc-px) var(--kx-acc-py);
+  font-size: var(--kx-acc-panel-font);
+}
+
+.extra {
+  padding-inline-end: var(--kx-acc-px);
+  font-size: var(--kx-acc-extra-font);
 }
 
 @media (prefers-reduced-motion: reduce) {

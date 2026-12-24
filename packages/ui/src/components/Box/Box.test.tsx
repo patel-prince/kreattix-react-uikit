@@ -147,7 +147,7 @@ describe("Box", () => {
   });
 
   it("merges the Box ref and the child ref with asChild", () => {
-    const boxRef = createRef<HTMLAnchorElement>();
+    const boxRef = createRef<HTMLDivElement>();
     const childRef = createRef<HTMLAnchorElement>();
     render(
       <Box asChild ref={boxRef} p={2}>
