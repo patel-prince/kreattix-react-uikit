@@ -2,12 +2,12 @@ import clsx from "clsx";
 import { cloneElement, isValidElement } from "react";
 import type { ComponentProps, CSSProperties, ElementType, ReactNode, Ref } from "react";
 import { useComponentProps } from "../ThemeProvider";
-import type { ResponsiveValue } from "../../types/common";
+import type { Breakpoint, ResponsiveValue } from "../../types/common";
 import { isResponsive, omitUndefined } from "../../utils/style";
 import styles from "./Box.module.css";
 
 export type BoxSpace = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | "auto";
-export type BoxResponsiveSpace = Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", BoxSpace>>;
+export type BoxResponsiveSpace = Partial<Record<Breakpoint, BoxSpace>>;
 export type BoxSpaceProp = ResponsiveValue<BoxSpace>;
 export type BoxBg = "body" | "surface" | "surface-alt" | "primary" | "primary-alt" | "transparent";
 export type BoxColor =
@@ -310,11 +310,15 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
       ref || childProps.ref
         ? mergeRefs(childProps.ref, ref as Ref<unknown> | undefined)
         : undefined;
+    const mergedStyle =
+      computedStyle || childProps.style
+        ? { ...computedStyle, ...childProps.style }
+        : undefined;
     return cloneElement(children, {
       ...props,
       ...(mergedRef ? { ref: mergedRef } : null),
       className: clsx(classes, childProps.className) || undefined,
-      style: { ...computedStyle, ...childProps.style },
+      style: mergedStyle,
       "data-kx-box": "",
     } as unknown as BoxChildProps);
   }
