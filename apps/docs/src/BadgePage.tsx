@@ -15,7 +15,7 @@ import {
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
 
-const VARIANTS: BadgeVariant[] = ["soft", "solid", "outline", "subtle"];
+const VARIANTS: BadgeVariant[] = ["soft", "solid", "outline", "subtle", "dot"];
 const COLORS: BadgeColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
 const SIZES: BadgeSize[] = ["sm", "md", "lg"];
 const RADII: BadgeRadius[] = ["none", "sm", "md", "lg", "full"];
@@ -27,6 +27,7 @@ export function BadgePage() {
   const [size, setSize] = useState<BadgeSize | "">("");
   const [radius, setRadius] = useState<BadgeRadius | "">("");
   const [dot, setDot] = useState(false);
+  const [pulse, setPulse] = useState(false);
   const [status, setStatus] = useState<BadgeStatus | "">("");
   const [count, setCount] = useState("");
   const [animatedCount, setAnimatedCount] = useState(5);
@@ -34,8 +35,7 @@ export function BadgePage() {
   const [label, setLabel] = useState("Badge");
   const [showCode, setShowCode] = useState(false);
 
-  const countValue =
-    count === "" ? undefined : /^\d+$/.test(count) ? Number(count) : count;
+  const countValue = count === "" ? undefined : /^\d+$/.test(count) ? Number(count) : count;
 
   const propsList: string[] = [];
   if (variant) propsList.push(`variant="${variant}"`);
@@ -44,10 +44,13 @@ export function BadgePage() {
   if (radius) propsList.push(`radius="${radius}"`);
   if (status) propsList.push(`status="${status}"`);
   if (countValue !== undefined) {
-    propsList.push(typeof countValue === "number" ? `count={${countValue}}` : `count="${countValue}"`);
+    propsList.push(
+      typeof countValue === "number" ? `count={${countValue}}` : `count="${countValue}"`,
+    );
   }
   if (showZero) propsList.push("showZero");
   if (dot) propsList.push("dot");
+  if (pulse) propsList.push("pulse");
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
   const usesAvatar = countValue !== undefined;
@@ -87,6 +90,7 @@ export function BadgePage() {
                 size={size || undefined}
                 radius={radius || undefined}
                 status={status}
+                pulse={pulse}
               >
                 {label}
               </Badge>
@@ -108,7 +112,11 @@ export function BadgePage() {
               <input
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               />
             </label>
             <label style={{ display: "grid", gap: 4 }}>
@@ -116,11 +124,17 @@ export function BadgePage() {
               <select
                 value={variant}
                 onChange={(e) => setVariant(e.target.value as BadgeVariant | "")}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               >
                 <option value="">Default (soft)</option>
                 {VARIANTS.map((v) => (
-                  <option key={v} value={v}>{v}</option>
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
                 ))}
               </select>
             </label>
@@ -129,11 +143,17 @@ export function BadgePage() {
               <select
                 value={color}
                 onChange={(e) => setColor(e.target.value as BadgeColor | "")}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               >
                 <option value="">Default (primary)</option>
                 {COLORS.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
                 ))}
               </select>
             </label>
@@ -142,11 +162,17 @@ export function BadgePage() {
               <select
                 value={size}
                 onChange={(e) => setSize(e.target.value as BadgeSize | "")}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               >
                 <option value="">Default (md)</option>
                 {SIZES.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
                 ))}
               </select>
             </label>
@@ -155,11 +181,17 @@ export function BadgePage() {
               <select
                 value={radius}
                 onChange={(e) => setRadius(e.target.value as BadgeRadius | "")}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               >
                 <option value="">Default (full)</option>
                 {RADII.map((r) => (
-                  <option key={r} value={r}>{r}</option>
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
                 ))}
               </select>
             </label>
@@ -168,11 +200,17 @@ export function BadgePage() {
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as BadgeStatus | "")}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               >
                 <option value="">None</option>
                 {STATUSES.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
                 ))}
               </select>
             </label>
@@ -182,25 +220,47 @@ export function BadgePage() {
                 value={count}
                 placeholder="Empty = no count"
                 onChange={(e) => setCount(e.target.value)}
-                style={{ padding: "6px 8px", borderRadius: 6, border: "1px solid var(--kx-border)" }}
+                style={{
+                  padding: "6px 8px",
+                  borderRadius: 6,
+                  border: "1px solid var(--kx-border)",
+                }}
               />
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <input type="checkbox" checked={showZero} onChange={(e) => setShowZero(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={showZero}
+                onChange={(e) => setShowZero(e.target.checked)}
+              />
               showZero
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <input type="checkbox" checked={dot} onChange={(e) => setDot(e.target.checked)} />
               dot
             </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <input type="checkbox" checked={pulse} onChange={(e) => setPulse(e.target.checked)} />
+              pulse
+            </label>
           </Stack>
         </Box>
         <Box mt={3} radius="md" border overflow="hidden">
           <Flex justify="between" align="center" p={3} bg="surface">
-            <Button variant="ghost" color="neutral" size="sm" onClick={() => setShowCode(!showCode)}>
+            <Button
+              variant="ghost"
+              color="neutral"
+              size="sm"
+              onClick={() => setShowCode(!showCode)}
+            >
               {showCode ? "Hide Code" : "Show Code"}
             </Button>
-            <Button variant="outline" color="neutral" size="sm" onClick={() => navigator.clipboard.writeText(code)}>
+            <Button
+              variant="outline"
+              color="neutral"
+              size="sm"
+              onClick={() => navigator.clipboard.writeText(code)}
+            >
               Copy
             </Button>
           </Flex>
@@ -330,22 +390,22 @@ export function BadgePage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Status</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>status</code> to <code>success</code>, <code>processing</code>,{" "}
-          <code>default</code>, <code>error</code> or <code>warning</code>. Text in{" "}
-          <code>children</code> shows next to the dot. The <code>processing</code> pulse stops for
-          reduced motion.
+          <code>default</code>, <code>error</code> or <code>warning</code> to pick the dot color
+          while keeping the badge <code>variant</code> and <code>radius</code>. Add{" "}
+          <code>pulse</code> to animate the dot with a ripple (stops for reduced motion).
         </p>
         <Flex gap={5} wrap="wrap" align="center" data-kx-badge-statuses="">
           {STATUSES.map((s) => (
-            <Badge key={s} status={s}>
+            <Badge key={s} status={s} pulse={s === "processing"}>
               {s === "processing" ? "Processing" : `${s[0].toUpperCase()}${s.slice(1)}`}
             </Badge>
           ))}
           {STATUSES.map((s) => (
-            <Badge key={`${s}-dot`} status={s} />
+            <Badge key={`${s}-dot`} variant="dot" status={s} pulse={s === "processing"} />
           ))}
         </Flex>
         <ExampleCode
-          code={`<Badge status="success">Success</Badge>\n<Badge status="processing">Processing</Badge>\n<Badge status="error">Error</Badge>\n<Badge status="warning" />`}
+          code={`<Badge status="success">Success</Badge>\n<Badge status="processing" pulse>Processing</Badge>\n<Badge status="error">Error</Badge>\n<Badge status="warning" />`}
         />
       </section>
 
@@ -431,7 +491,13 @@ export function BadgePage() {
         <Box border radius="lg" overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
-              <tr style={{ background: "var(--kx-surface)", borderBottom: "1px solid var(--kx-border)", textAlign: "left" }}>
+              <tr
+                style={{
+                  background: "var(--kx-surface)",
+                  borderBottom: "1px solid var(--kx-border)",
+                  textAlign: "left",
+                }}
+              >
                 <th style={{ padding: "10px 14px" }}>Prop</th>
                 <th style={{ padding: "10px 14px" }}>Type</th>
                 <th style={{ padding: "10px 14px" }}>Default</th>
@@ -440,8 +506,12 @@ export function BadgePage() {
             <tbody>
               {[
                 ["children", "ReactNode", "—"],
-                ["variant", "'soft' | 'solid' | 'outline' | 'subtle'", "'soft'"],
-                ["color", "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'", "'primary'"],
+                ["variant", "'soft' | 'solid' | 'outline' | 'subtle' | 'dot'", "'soft'"],
+                [
+                  "color",
+                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+                  "'primary'",
+                ],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'full'"],
                 ["dot", "boolean", "false"],
@@ -450,10 +520,23 @@ export function BadgePage() {
                 ["showZero", "boolean", "false"],
                 ["invisible", "boolean", "false"],
                 ["status", "'success' | 'processing' | 'default' | 'error' | 'warning'", "—"],
-                ["anchorOrigin", "{ vertical?: 'top' | 'bottom'; horizontal?: 'left' | 'right' }", "{ vertical: 'top', horizontal: 'right' }"],
+                ["pulse", "boolean", "false"],
+                [
+                  "anchorOrigin",
+                  "{ vertical?: 'top' | 'bottom'; horizontal?: 'left' | 'right' }",
+                  "{ vertical: 'top', horizontal: 'right' }",
+                ],
                 ["offset", "[number, number]", "—"],
-                ["classNames", "Partial<Record<'root' | 'anchor' | 'indicator' | 'dot' | 'status', string>>", "—"],
-                ["styles", "Partial<Record<'root' | 'anchor' | 'indicator' | 'dot' | 'status', CSSProperties>>", "—"],
+                [
+                  "classNames",
+                  "Partial<Record<'root' | 'anchor' | 'indicator' | 'dot' | 'status', string>>",
+                  "—",
+                ],
+                [
+                  "styles",
+                  "Partial<Record<'root' | 'anchor' | 'indicator' | 'dot' | 'status', CSSProperties>>",
+                  "—",
+                ],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
@@ -471,7 +554,13 @@ export function BadgePage() {
         <Box mt={4} border radius="lg" overflow="hidden">
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
             <thead>
-              <tr style={{ background: "var(--kx-surface)", borderBottom: "1px solid var(--kx-border)", textAlign: "left" }}>
+              <tr
+                style={{
+                  background: "var(--kx-surface)",
+                  borderBottom: "1px solid var(--kx-border)",
+                  textAlign: "left",
+                }}
+              >
                 <th style={{ padding: "10px 14px" }}>Badge.Ribbon prop</th>
                 <th style={{ padding: "10px 14px" }}>Type</th>
                 <th style={{ padding: "10px 14px" }}>Default</th>
@@ -481,7 +570,11 @@ export function BadgePage() {
               {[
                 ["text", "ReactNode", "—"],
                 ["children", "ReactNode", "—"],
-                ["color", "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'", "'danger'"],
+                [
+                  "color",
+                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+                  "'danger'",
+                ],
                 ["placement", "'start' | 'end'", "'end'"],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
                 ["classNames", "Partial<Record<'root' | 'ribbon', string>>", "—"],

@@ -6,7 +6,7 @@ import { mergePartProps } from "../../utils/style";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Badge.module.css";
 
-export type BadgeVariant = "solid" | "soft" | "outline" | "subtle";
+export type BadgeVariant = "solid" | "soft" | "outline" | "subtle" | "dot";
 export type BadgeColor = SemanticColor;
 export type BadgeSize = Size;
 export type BadgeRadius = Radius;
@@ -26,6 +26,8 @@ export interface BadgeOwnProps {
   size?: BadgeSize;
   radius?: BadgeRadius;
   dot?: boolean;
+  /** Animate the status dot with a ripple/pulse effect. */
+  pulse?: boolean;
   /** Number or content for the indicator. Numbers over `max` show as `max+`. */
   count?: ReactNode;
   /** Largest number shown before it becomes `max+`. */
@@ -152,6 +154,7 @@ function BadgeRoot(rawProps: BadgeProps) {
     size,
     radius,
     dot,
+    pulse,
     count,
     max,
     showZero,
@@ -171,6 +174,7 @@ function BadgeRoot(rawProps: BadgeProps) {
     size: "md",
     radius: "full",
     dot: false,
+    pulse: false,
     max: 99,
     showZero: false,
     invisible: false,
@@ -184,10 +188,22 @@ function BadgeRoot(rawProps: BadgeProps) {
   if (status !== undefined) {
     return (
       <span
-        {...mergePartProps("root", styles.statusRoot, classNames, partStyles, {
-          extraClass: className,
-          extraStyle: style,
-        })}
+        {...mergePartProps(
+          "root",
+          clsx(
+            styles.badge,
+            styles[`variant-${variant}`],
+            styles[`color-${effectiveColor}`],
+            styles[`size-${size}`],
+            styles[`radius-${radius}`],
+          ),
+          classNames,
+          partStyles,
+          {
+            extraClass: className,
+            extraStyle: style,
+          },
+        )}
         {...props}
         data-kx-badge=""
         data-kx-badge-status-root=""
@@ -200,7 +216,7 @@ function BadgeRoot(rawProps: BadgeProps) {
                 styles.statusDot,
                 styles[`status-dot-${size}`],
                 styles[`color-${effectiveColor}`],
-                status === "processing" && styles.statusProcessing,
+                pulse && styles.statusProcessing,
               ),
               classNames,
               partStyles,
