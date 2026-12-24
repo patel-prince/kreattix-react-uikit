@@ -39,6 +39,15 @@
   color: var(--kx-bg);
 }
 
+.variant-solid .dot,
+.variant-solid .statusDot {
+  background-color: color-mix(in oklch, var(--kx-badge-color) 25%, var(--kx-surface));
+}
+
+.variant-solid .statusProcessing::after {
+  border-color: color-mix(in oklch, var(--kx-badge-color) 25%, var(--kx-surface));
+}
+
 .variant-soft {
   background-color: color-mix(in srgb, var(--kx-badge-color) 14%, var(--kx-bg));
   color: color-mix(in oklch, var(--kx-badge-color) 65%, var(--kx-text));
