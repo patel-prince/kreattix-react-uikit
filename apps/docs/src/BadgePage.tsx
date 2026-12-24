@@ -295,7 +295,7 @@ export function BadgePage() {
           Set <code>count</code> to wrap a child and place the indicator on its corner. Numbers over{" "}
           <code>max</code> show as <code>max+</code>. Zero is hidden until you set{" "}
           <code>showZero</code>. Use <code>status</code> with a text badge for an inline dot,
-          and <code>invisible</code> to hide the indicator.
+          and <code>invisible</code> to hide the indicator or status dot.
         </p>
         <Flex gap={6} wrap="wrap" align="center" p={3} data-kx-badge-counts="">
           <Badge count={5}>
@@ -365,9 +365,10 @@ export function BadgePage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Status</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>status</code> to show a dot colored by <code>color</code> while keeping the
-          badge <code>variant</code> and <code>radius</code>. Use <code>variant=&quot;dot&quot;</code>{" "}
-          for a dot-only badge, and add <code>pulse</code> to animate the dot with a ripple (stops
-          for reduced motion).
+          badge <code>variant</code> and <code>radius</code>. Status uses the content and ignores{" "}
+          <code>count</code>, <code>max</code>, <code>showZero</code>, <code>anchorOrigin</code> and{" "}
+          <code>offset</code>. Use <code>variant=&quot;dot&quot;</code> for a dot-only badge, and add{" "}
+          <code>pulse</code> to animate the dot with a ripple (stops for reduced motion).
         </p>
         <Flex gap={5} wrap="wrap" align="center" data-kx-badge-statuses="">
           {COLORS.map((c) => (
@@ -417,8 +418,9 @@ export function BadgePage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Part classes and styles</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Use <code>classNames</code> and <code>styles</code> to style each part. Badge parts:{" "}
-          <code>root</code>, <code>anchor</code>, <code>indicator</code>, <code>dot</code>,{" "}
-          <code>status</code>.
+          <code>root</code> (the outer span), <code>anchor</code> (the wrapped child),{" "}
+          <code>indicator</code> (the count or status text) and <code>status</code> (the status
+          dot).
         </p>
         <Badge
           count={5}
@@ -474,12 +476,12 @@ export function BadgePage() {
                 ["offset", "[number, number]", "—"],
                 [
                   "classNames",
-                  "Partial<Record<'root' | 'anchor' | 'indicator' | 'dot' | 'status', string>>",
+                  "Partial<Record<'root' | 'anchor' | 'indicator' | 'status', string>>",
                   "—",
                 ],
                 [
                   "styles",
-                  "Partial<Record<'root' | 'anchor' | 'indicator' | 'dot' | 'status', CSSProperties>>",
+                  "Partial<Record<'root' | 'anchor' | 'indicator' | 'status', CSSProperties>>",
                   "—",
                 ],
               ].map(([prop, type, def]) => (
