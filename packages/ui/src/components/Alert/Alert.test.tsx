@@ -40,6 +40,58 @@ describe("Alert", () => {
     expect(screen.getByRole("alert").className).toContain("color-default");
   });
 
+  it("supports textColor on solid alerts and ignores it on other variants", () => {
+    let background = "rgb(250, 204, 21)";
+    const computed = vi
+      .spyOn(window, "getComputedStyle")
+      .mockImplementation(() => ({ backgroundColor: background }) as CSSStyleDeclaration);
+
+    const { rerender } = render(
+      <Alert variant="solid" color="warning">
+        Default
+      </Alert>,
+    );
+    const root = screen.getByRole("alert");
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
+
+    rerender(
+      <Alert variant="solid" color="warning" textColor="auto">
+        Auto
+      </Alert>,
+    );
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("#000000");
+
+    background = "rgb(79, 70, 229)";
+    rerender(
+      <Alert variant="solid" color="info" textColor="auto">
+        Auto dark bg
+      </Alert>,
+    );
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
+
+    rerender(
+      <Alert variant="solid" color="warning" textColor="light">
+        Light
+      </Alert>,
+    );
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("#ffffff");
+
+    rerender(
+      <Alert variant="solid" color="warning" textColor="dark">
+        Dark
+      </Alert>,
+    );
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("#000000");
+
+    rerender(
+      <Alert variant="outline" color="warning" textColor="light">
+        Outline
+      </Alert>,
+    );
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
+    computed.mockRestore();
+  });
+
   it("renders a custom icon and hides the icon when icon={false}", () => {
     const { rerender } = render(<Alert icon={<span data-testid="icon" />}>Message</Alert>);
     expect(screen.getByTestId("icon")).toBeInTheDocument();
