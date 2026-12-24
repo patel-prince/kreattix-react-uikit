@@ -18,8 +18,8 @@
 .color-default { --kx-alert-color: var(--kx-text-muted); }
 
 .variant-solid {
-  background-color: color-mix(in oklch, var(--kx-alert-color) 82%, black);
-  color: var(--kx-surface);
+  background-color: var(--kx-alert-color);
+  color: var(--kx-alert-fg, var(--kx-surface));
 }
 
 .variant-solid.color-neutral {

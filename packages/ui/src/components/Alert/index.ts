@@ -8,5 +8,6 @@ export type {
   AlertPart,
   AlertProps,
   AlertRadius,
+  AlertTextColor,
   AlertVariant,
 } from "./Alert";

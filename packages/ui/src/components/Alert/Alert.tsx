@@ -3,6 +3,7 @@ import {
   Component,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -16,6 +17,7 @@ import type {
 import type { PartStyleProps, Radius } from "../../types/common";
 import { mergePartProps } from "../../utils/style";
 import { useComponentProps, useTheme } from "../ThemeProvider";
+import { needsDarkForeground, relativeLuminance } from "../../utils/color";
 import styles from "./Alert.module.css";
 
 export type AlertVariant = "soft" | "solid" | "outline" | "subtle";
@@ -28,6 +30,7 @@ export type AlertColor =
   | "danger"
   | "neutral";
 export type AlertRadius = Radius;
+export type AlertTextColor = "default" | "auto" | "light" | "dark";
 export type AlertPart = "root" | "icon" | "content" | "title" | "description" | "action" | "close";
 
 export interface AlertClosableConfig {
@@ -41,6 +44,8 @@ export interface AlertClosableConfig {
 export interface AlertOwnProps {
   variant?: AlertVariant;
   color?: AlertColor;
+  /** Text color on solid alerts. `default` uses `var(--kx-surface)`. */
+  textColor?: AlertTextColor;
   radius?: AlertRadius;
   title?: ReactNode;
   icon?: ReactNode | false;
@@ -69,6 +74,8 @@ function partProps(
 ) {
   return mergePartProps(part, baseClass, classNames, partStyles, { extraClass, extraStyle });
 }
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function IconSvg({ size = 18, children }: { size?: number; children: ReactNode }) {
   return (
@@ -129,6 +136,7 @@ function AlertRoot(rawProps: AlertProps) {
   const {
     variant,
     color,
+    textColor,
     radius,
     title,
     icon,
@@ -149,6 +157,7 @@ function AlertRoot(rawProps: AlertProps) {
   } = useComponentProps("Alert", rawProps, {
     variant: "subtle",
     color: "info",
+    textColor: "default",
     radius: "md",
     closable: false,
     closeLabel: "Close alert",
@@ -265,6 +274,40 @@ function AlertRoot(rawProps: AlertProps) {
     else if (currentRef) currentRef.current = node;
   }, []);
 
+  const solidNeedsContrast =
+    variant === "solid" &&
+    textColor === "auto" &&
+    effectiveColor !== "neutral" &&
+    effectiveColor !== "default";
+  const [darkSolidText, setDarkSolidText] = useState(false);
+
+  useIsomorphicLayoutEffect(() => {
+    if (!solidNeedsContrast) {
+      setDarkSolidText(false);
+      return;
+    }
+    const element = rootRef.current;
+    if (!element) return;
+    const background = window.getComputedStyle(element).backgroundColor;
+    const luminance = relativeLuminance(background);
+    setDarkSolidText(luminance !== null && needsDarkForeground(luminance));
+  }, [
+    solidNeedsContrast,
+    effectiveColor,
+    className,
+    classNames?.root,
+    partStyles?.root,
+    style,
+  ]);
+
+  const forcedFg =
+    variant === "solid" && (textColor === "light" || textColor === "dark")
+      ? textColor === "light"
+        ? "#ffffff"
+        : "#000000"
+      : null;
+  const inlineFg = forcedFg ?? (textColor === "auto" && darkSolidText ? "#000000" : null);
+
   const rootBaseClass = clsx(
     styles.alert,
     styles[`variant-${variant}`],
@@ -293,7 +336,9 @@ function AlertRoot(rawProps: AlertProps) {
         classNames,
         partStyles,
         className,
-        style,
+        inlineFg
+          ? ({ ...style, "--kx-alert-fg": inlineFg } as CSSProperties)
+          : style,
       )}
       {...htmlProps}
       data-kx-alert=""
@@ -361,6 +406,8 @@ export interface AlertErrorBoundaryProps {
   description?: ReactNode;
   variant?: AlertVariant;
   color?: AlertColor;
+  /** Text color on solid alerts. `default` uses `var(--kx-surface)`. */
+  textColor?: AlertTextColor;
   radius?: AlertRadius;
   icon?: ReactNode | false;
   action?: ReactNode;

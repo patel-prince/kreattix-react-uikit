@@ -378,6 +378,33 @@ export function AlertPage() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
+        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          <code>textColor</code> sets the text and icon color on solid alerts.{" "}
+          <code>default</code> (default) uses <code>var(--kx-surface)</code>. <code>auto</code>{" "}
+          picks black or white from the background luminance. <code>light</code> forces white and{" "}
+          <code>dark</code> forces black.
+        </p>
+        <Stack gap={3}>
+          <Alert variant="solid" color="warning" title="Default">
+            Uses var(--kx-surface) from the active theme.
+          </Alert>
+          <Alert variant="solid" color="warning" textColor="auto" title="Auto">
+            Picks a readable contrast color automatically.
+          </Alert>
+          <Alert variant="solid" color="primary" textColor="light" title="Light">
+            Forces white text and icon.
+          </Alert>
+          <Alert variant="solid" color="primary" textColor="dark" title="Dark">
+            Forces black text and icon.
+          </Alert>
+        </Stack>
+        <ExampleCode
+          code={`<Alert variant="solid" color="warning" title="Default">...</Alert>\n<Alert variant="solid" color="warning" textColor="auto" title="Auto">...</Alert>\n<Alert variant="solid" color="primary" textColor="light" title="Light">...</Alert>\n<Alert variant="solid" color="primary" textColor="dark" title="Dark">...</Alert>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Banner</h2>
         <Stack gap={3}>
           <Alert banner title="Planned maintenance">
@@ -581,6 +608,7 @@ export function AlertPage() {
                   "'default' | 'primary' | 'info' | 'success' | 'warning' | 'danger' | 'neutral'",
                   "'info'",
                 ],
+                ["textColor", "'default' | 'auto' | 'light' | 'dark'", "'default'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
                 ["title", "ReactNode", "—"],
                 ["icon", "ReactNode | false", "Default status icon"],

@@ -1,9 +1,9 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import clsx from "clsx";
-import { Children, createContext, useContext, useEffect, useRef, useState } from "react";
+import { Children, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentPropsWithRef, CSSProperties, ReactNode } from "react";
 import type { Breakpoint, Radius, SemanticColor } from "../../types/common";
-import { isResponsive } from "../../utils/style";
+import { isResponsive, mergePartProps } from "../../utils/style";
 import { useComponentProps, useTheme } from "../ThemeProvider";
 import styles from "./Avatar.module.css";
 
@@ -192,13 +192,11 @@ function AvatarRoot(rawProps: AvatarProps) {
 
   const { className: sizeClassName, style: sizeStyle } = getSizeProps(size);
 
-  const classes = clsx(
+  const rootBaseClass = clsx(
     styles.avatar,
     sizeClassName,
     styles[`radius-${effectiveRadius}`],
     styles[`color-${color}`],
-    classNames?.root,
-    className,
   );
 
   let renderedFallback: ReactNode;
@@ -217,10 +215,14 @@ function AvatarRoot(rawProps: AvatarProps) {
   const imageVisible = Boolean(src) && imageStatus === "loaded";
   const brokenPrevented = Boolean(src) && keepBrokenImage && imageStatus === "error";
 
+  const imagePart = mergePartProps("image", styles.img, classNames, partStyles);
+
   return (
     <BaseAvatar.Root
-      className={classes}
-      style={{ ...(sizeStyle as CSSProperties | undefined), ...partStyles?.root, ...style }}
+      {...mergePartProps("root", rootBaseClass, classNames, partStyles, {
+        extraClass: className,
+        extraStyle: { ...(sizeStyle as CSSProperties | undefined), ...style },
+      })}
       {...props}
       data-kx-avatar=""
       role={props.role ?? (imageVisible ? undefined : "img")}
@@ -229,8 +231,7 @@ function AvatarRoot(rawProps: AvatarProps) {
       {src ? (
         brokenPrevented ? (
           <img
-            className={clsx(styles.img, classNames?.image)}
-            style={partStyles?.image}
+            {...imagePart}
             src={src}
             srcSet={srcSet}
             sizes={sizes}
@@ -252,25 +253,25 @@ function AvatarRoot(rawProps: AvatarProps) {
             referrerPolicy={referrerPolicy}
             draggable={draggable}
             loading={loading}
-            className={clsx(styles.img, classNames?.image)}
-            style={partStyles?.image}
+            {...imagePart}
             data-kx-avatar-image=""
             onLoadingStatusChange={handleLoadingStatusChange}
           />
         )
       ) : null}
       {brokenPrevented ? null : (
-        <BaseAvatar.Fallback
-          className={clsx(styles.fallback, classNames?.fallback)}
-          style={partStyles?.fallback}
-        >
+        <BaseAvatar.Fallback {...mergePartProps("fallback", styles.fallback, classNames, partStyles)}>
           {renderedFallback}
         </BaseAvatar.Fallback>
       )}
       {status ? (
         <span
-          className={clsx(styles.status, styles[`status-${status}`], classNames?.status)}
-          style={partStyles?.status}
+          {...mergePartProps(
+            "status",
+            clsx(styles.status, styles[`status-${status}`]),
+            classNames,
+            partStyles,
+          )}
           data-kx-avatar-status=""
           aria-hidden="true"
         />
@@ -343,22 +344,22 @@ function AvatarGroup({
     components?.Avatar?.defaultProps?.radius ??
     (shape === "square" ? "md" : "full");
   const overlap = resolveSpacing(spacing);
+  const groupContextValue = useMemo(() => ({ size, radius, shape }), [size, radius, shape]);
 
   return (
     <div
-      className={clsx(styles.group, classNames?.root, className)}
-      style={
-        {
+      {...mergePartProps("root", styles.group, classNames, partStyles, {
+        extraClass: className,
+        extraStyle: {
           ...(overlap ? { "--kx-avatar-group-spacing": overlap } : null),
-          ...partStyles?.root,
           ...style,
-        } as CSSProperties
-      }
+        } as CSSProperties,
+      })}
       dir={dir}
       data-kx-avatar-group=""
       {...props}
     >
-      <AvatarGroupContext.Provider value={{ size, radius, shape }}>
+      <AvatarGroupContext.Provider value={groupContextValue}>
         {visible}
       </AvatarGroupContext.Provider>
       {excess > 0 ? (
@@ -366,21 +367,19 @@ function AvatarGroup({
           maxConfig.render(excess)
         ) : (
           <span
-            className={clsx(
-              styles.avatar,
-              excessSize.className,
-              styles[`radius-${excessRadius}`],
-              styles.excess,
-              classNames?.excess,
-              maxConfig.className,
-            )}
-            style={
+            {...mergePartProps(
+              "excess",
+              clsx(styles.avatar, excessSize.className, styles[`radius-${excessRadius}`], styles.excess),
+              classNames,
+              partStyles,
               {
-                ...(excessSize.style as CSSProperties | undefined),
-                ...partStyles?.excess,
-                ...maxConfig.style,
-              } as CSSProperties
-            }
+                extraClass: maxConfig.className,
+                extraStyle: {
+                  ...(excessSize.style as CSSProperties | undefined),
+                  ...maxConfig.style,
+                } as CSSProperties,
+              },
+            )}
             data-kx-avatar-excess=""
           >
             +{excess}
