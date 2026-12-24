@@ -26,7 +26,6 @@ export function BadgePage() {
   const [color, setColor] = useState<BadgeColor | "">("");
   const [size, setSize] = useState<BadgeSize | "">("");
   const [radius, setRadius] = useState<BadgeRadius | "">("");
-  const [dot, setDot] = useState(false);
   const [pulse, setPulse] = useState(false);
   const [status, setStatus] = useState<BadgeStatus | "">("");
   const [count, setCount] = useState("");
@@ -49,7 +48,6 @@ export function BadgePage() {
     );
   }
   if (showZero) propsList.push("showZero");
-  if (dot) propsList.push("dot");
   if (pulse) propsList.push("pulse");
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
@@ -77,7 +75,6 @@ export function BadgePage() {
                 color={color || undefined}
                 size={size || undefined}
                 radius={radius || undefined}
-                dot={dot}
                 count={countValue}
                 showZero={showZero}
               >
@@ -100,7 +97,6 @@ export function BadgePage() {
                 color={color || undefined}
                 size={size || undefined}
                 radius={radius || undefined}
-                dot={dot}
               >
                 {label}
               </Badge>
@@ -234,10 +230,6 @@ export function BadgePage() {
                 onChange={(e) => setShowZero(e.target.checked)}
               />
               showZero
-            </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <input type="checkbox" checked={dot} onChange={(e) => setDot(e.target.checked)} />
-              dot
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <input type="checkbox" checked={pulse} onChange={(e) => setPulse(e.target.checked)} />
@@ -514,7 +506,6 @@ export function BadgePage() {
                 ],
                 ["size", "'sm' | 'md' | 'lg'", "'md'"],
                 ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'full'"],
-                ["dot", "boolean", "false"],
                 ["count", "ReactNode", "—"],
                 ["max", "number", "99"],
                 ["showZero", "boolean", "false"],

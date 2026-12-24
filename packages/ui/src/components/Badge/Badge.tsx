@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { isValidElement, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ComponentPropsWithRef, CSSProperties, ReactNode } from "react";
 import type { Radius, SemanticColor, Size } from "../../types/common";
 import { mergePartProps } from "../../utils/style";
@@ -25,7 +25,6 @@ export interface BadgeOwnProps {
   color?: BadgeColor;
   size?: BadgeSize;
   radius?: BadgeRadius;
-  dot?: boolean;
   /** Animate the status dot with a ripple/pulse effect. */
   pulse?: boolean;
   /** Number or content for the indicator. Numbers over `max` show as `max+`. */
@@ -153,7 +152,6 @@ function BadgeRoot(rawProps: BadgeProps) {
     color,
     size,
     radius,
-    dot,
     pulse,
     count,
     max,
@@ -173,7 +171,6 @@ function BadgeRoot(rawProps: BadgeProps) {
     color: "primary",
     size: "md",
     radius: "full",
-    dot: false,
     pulse: false,
     max: 99,
     showZero: false,
@@ -183,7 +180,6 @@ function BadgeRoot(rawProps: BadgeProps) {
   const effectiveColor: BadgeColor = status ? STATUS_COLOR[status] : color;
   const formattedCount = formatCount(count, max, showZero);
   const hasAnchor = children !== undefined && children !== null && children !== false;
-  const childIsElement = hasAnchor && isValidElement(children);
 
   if (status !== undefined) {
     return (
@@ -235,12 +231,11 @@ function BadgeRoot(rawProps: BadgeProps) {
   }
 
   const isCountOverlay = hasAnchor && count !== undefined;
-  const isDotOverlay = hasAnchor && dot && childIsElement;
 
-  if (isCountOverlay || isDotOverlay) {
+  if (isCountOverlay) {
     const vertical = anchorOrigin?.vertical ?? "top";
     const horizontal = anchorOrigin?.horizontal ?? "right";
-    const indicatorVisible = !invisible && (dot || formattedCount !== null);
+    const indicatorVisible = !invisible && formattedCount !== null;
     const indicatorStyle = {
       ...(offset
         ? {
@@ -274,14 +269,10 @@ function BadgeRoot(rawProps: BadgeProps) {
               clsx(
                 styles.indicator,
                 styles[`pos-${vertical}-${horizontal}`],
-                dot
-                  ? clsx(styles.dot, styles.dotIndicator, styles[`color-${effectiveColor}`], styles[`dot-size-${size}`])
-                  : clsx(
-                      styles[`indicator-size-${size}`],
-                      styles[`variant-${variant}`],
-                      styles[`color-${effectiveColor}`],
-                      styles[`radius-${radius}`],
-                    ),
+                styles[`indicator-size-${size}`],
+                styles[`variant-${variant}`],
+                styles[`color-${effectiveColor}`],
+                styles[`radius-${radius}`],
               ),
               classNames,
               partStyles,
@@ -289,7 +280,7 @@ function BadgeRoot(rawProps: BadgeProps) {
             )}
             data-kx-badge-indicator=""
           >
-            {dot ? null : <CountContent value={formattedCount} />}
+            <CountContent value={formattedCount} />
           </span>
         ) : null}
       </span>
@@ -298,30 +289,6 @@ function BadgeRoot(rawProps: BadgeProps) {
 
   if (count !== undefined) {
     if (invisible) return null;
-    if (dot) {
-      return (
-        <span
-          className={clsx(
-            styles.badge,
-            styles[`color-${effectiveColor}`],
-            styles[`size-${size}`],
-            styles[`radius-${radius}`],
-            classNames?.root,
-            className,
-          )}
-          style={{ ...partStyles?.root, ...style }}
-          {...props}
-          data-kx-badge=""
-        >
-          <span
-            className={clsx(styles.dot, styles.dotInline, classNames?.dot)}
-            style={partStyles?.dot}
-            aria-hidden="true"
-            data-kx-badge-dot=""
-          />
-        </span>
-      );
-    }
     if (formattedCount === null) return null;
     return (
       <span
@@ -360,14 +327,6 @@ function BadgeRoot(rawProps: BadgeProps) {
       {...props}
       data-kx-badge=""
     >
-      {dot && !invisible ? (
-        <span
-          className={clsx(styles.dot, styles.dotInline, classNames?.dot)}
-          style={partStyles?.dot}
-          aria-hidden="true"
-          data-kx-badge-dot=""
-        />
-      ) : null}
       {children}
     </span>
   );
