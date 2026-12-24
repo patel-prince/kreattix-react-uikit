@@ -359,8 +359,8 @@ export function AlertPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Custom theme colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Solid alerts pick black or white text and icon from the final background color. A light
-          custom theme color keeps its contrast.
+          Solid alerts use <code>var(--kx-surface)</code> for text and icon so they follow the
+          active light or dark theme.
         </p>
         <ThemeProvider colors={{ warning: "#facc15", primary: "#a3e635" }}>
           <Stack gap={3}>

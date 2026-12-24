@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Radius, SemanticColor, Size } from "../../types/common";
+import { mergePartProps } from "../../utils/style";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Accordion.module.css";
 
@@ -86,14 +87,12 @@ function partProps(
   extraClass?: ClassValue,
   extraStyle?: CSSProperties | ((state: never) => CSSProperties | undefined),
 ) {
-  return {
-    className: clsx(baseClass, config.classNames[part], classNames?.[part], extraClass),
-    style: {
-      ...config.styles[part],
-      ...partStyles?.[part],
-      ...(typeof extraStyle === "object" ? extraStyle : undefined),
-    },
-  };
+  return mergePartProps(part, baseClass, classNames, partStyles, {
+    configClassNames: config.classNames,
+    configStyles: config.styles,
+    extraClass,
+    extraStyle,
+  });
 }
 
 export interface AccordionOwnProps {

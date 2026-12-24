@@ -1,3 +1,5 @@
+import clsx, { type ClassValue } from "clsx";
+import type { CSSProperties } from "react";
 import type { Breakpoint, ResponsiveValue } from "../types/common";
 
 const BREAKPOINTS: Breakpoint[] = ["xs", "sm", "md", "lg", "xl"];
@@ -28,4 +30,33 @@ export function omitUndefined<T extends Record<string, unknown>>(obj: T): Partia
   return Object.fromEntries(
     Object.entries(obj).filter(([, v]) => v !== undefined),
   ) as Partial<T>;
+}
+
+export function mergePartProps<Part extends string>(
+  part: Part,
+  baseClass: string,
+  classNames?: Partial<Record<Part, string>>,
+  partStyles?: Partial<Record<Part, CSSProperties>>,
+  options?: {
+    configClassNames?: Partial<Record<Part, string>>;
+    configStyles?: Partial<Record<Part, CSSProperties>>;
+    extraClass?: ClassValue;
+    extraStyle?: CSSProperties | ((state: never) => CSSProperties | undefined);
+  },
+) {
+  const extraStyleObj = typeof options?.extraStyle === "object" ? options.extraStyle : undefined;
+  const hasStyle =
+    options?.configStyles?.[part] || partStyles?.[part] || extraStyleObj;
+
+  return {
+    className: clsx(
+      baseClass,
+      options?.configClassNames?.[part],
+      classNames?.[part],
+      options?.extraClass,
+    ),
+    style: hasStyle
+      ? { ...options?.configStyles?.[part], ...partStyles?.[part], ...extraStyleObj }
+      : undefined,
+  };
 }

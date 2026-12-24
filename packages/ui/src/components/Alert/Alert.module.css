@@ -19,7 +19,7 @@
 
 .variant-solid {
   background-color: color-mix(in oklch, var(--kx-alert-color) 82%, black);
-  color: var(--kx-alert-fg, #ffffff);
+  color: var(--kx-surface);
 }
 
 .variant-solid.color-neutral {
@@ -85,12 +85,7 @@
 }
 
 .variant-solid .icon {
-  color: var(--kx-alert-fg, #ffffff);
-}
-
-.variant-solid.color-neutral .icon,
-.variant-solid.color-default .icon {
-  color: var(--kx-bg);
+  color: currentColor;
 }
 
 .content {
@@ -122,7 +117,7 @@
   cursor: pointer;
   border-radius: var(--kx-radius-sm);
   flex-shrink: 0;
-  transition: opacity var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+  transition: opacity var(--kx-duration-fast) var(--kx-ease-default);
 }
 
 .closeBtn:hover {

@@ -40,54 +40,6 @@ describe("Alert", () => {
     expect(screen.getByRole("alert").className).toContain("color-default");
   });
 
-  it("chooses a readable solid foreground for light and dark computed backgrounds", () => {
-    let background = "oklch(0.70566 0.14196 91.9217)";
-    const computed = vi
-      .spyOn(window, "getComputedStyle")
-      .mockImplementation(() => ({ backgroundColor: background }) as CSSStyleDeclaration);
-
-    const { rerender } = render(
-      <Alert variant="solid" color="warning">
-        Message
-      </Alert>,
-    );
-    const root = screen.getByRole("alert");
-    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("#000000");
-
-    background = "oklch(0.418654 0.188636 276.97)";
-    rerender(
-      <Alert variant="solid" color="info">
-        Message
-      </Alert>,
-    );
-    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
-
-    background = "rgb(250, 204, 21)";
-    rerender(
-      <Alert variant="solid" color="danger">
-        Message
-      </Alert>,
-    );
-    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("#000000");
-
-    background = "unknown-color";
-    rerender(
-      <Alert variant="solid" color="success">
-        Message
-      </Alert>,
-    );
-    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
-
-    background = "rgb(250, 204, 21)";
-    rerender(
-      <Alert variant="solid" color="neutral">
-        Message
-      </Alert>,
-    );
-    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
-    computed.mockRestore();
-  });
-
   it("renders a custom icon and hides the icon when icon={false}", () => {
     const { rerender } = render(<Alert icon={<span data-testid="icon" />}>Message</Alert>);
     expect(screen.getByTestId("icon")).toBeInTheDocument();

@@ -3,7 +3,6 @@ import {
   Component,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -14,9 +13,9 @@ import type {
   MouseEvent,
   ReactNode,
 } from "react";
-import type { Radius } from "../../types/common";
+import type { PartStyleProps, Radius } from "../../types/common";
+import { mergePartProps } from "../../utils/style";
 import { useComponentProps, useTheme } from "../ThemeProvider";
-import { needsDarkForeground, relativeLuminance } from "../../utils/color";
 import styles from "./Alert.module.css";
 
 export type AlertVariant = "soft" | "solid" | "outline" | "subtle";
@@ -60,7 +59,16 @@ export interface AlertOwnProps {
 export type AlertProps = AlertOwnProps &
   Omit<ComponentPropsWithRef<"div">, keyof AlertOwnProps | "title">;
 
-const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+function partProps(
+  part: AlertPart,
+  baseClass: string,
+  classNames?: PartStyleProps<AlertPart>["classNames"],
+  partStyles?: PartStyleProps<AlertPart>["styles"],
+  extraClass?: string,
+  extraStyle?: CSSProperties,
+) {
+  return mergePartProps(part, baseClass, classNames, partStyles, { extraClass, extraStyle });
+}
 
 function IconSvg({ size = 18, children }: { size?: number; children: ReactNode }) {
   return (
@@ -116,7 +124,7 @@ function CloseIcon() {
 }
 
 function AlertRoot(rawProps: AlertProps) {
-  const { components, theme, colors } = useTheme();
+  const { components } = useTheme();
   const alertTheme = components?.Alert;
   const {
     variant,
@@ -257,48 +265,19 @@ function AlertRoot(rawProps: AlertProps) {
     else if (currentRef) currentRef.current = node;
   }, []);
 
-  const solidNeedsContrast =
-    variant === "solid" && effectiveColor !== "neutral" && effectiveColor !== "default";
-  const [darkSolidText, setDarkSolidText] = useState(false);
-
-  useIsomorphicLayoutEffect(() => {
-    if (!solidNeedsContrast) {
-      setDarkSolidText(false);
-      return;
-    }
-    const element = rootRef.current;
-    if (!element) return;
-    const background = window.getComputedStyle(element).backgroundColor;
-    const luminance = relativeLuminance(background);
-    setDarkSolidText(luminance !== null && needsDarkForeground(luminance));
-  }, [
-    solidNeedsContrast,
-    effectiveColor,
-    theme,
-    colors,
-    components,
-    className,
-    classNames?.root,
-    partStyles?.root,
-    style,
-  ]);
-
-  const classes = clsx(
+  const rootBaseClass = clsx(
     styles.alert,
     styles[`variant-${variant}`],
     styles[`color-${effectiveColor}`],
     styles[`radius-${effectiveRadius}`],
     banner && styles.banner,
-    classNames?.root,
-    className,
   );
 
   const themeIcon = alertTheme?.icons?.[effectiveColor];
   const renderedIcon =
     icon === false ? null : (
       <span
-        className={clsx(styles.icon, classNames?.icon)}
-        style={partStyles?.icon}
+        {...partProps("icon", styles.icon, classNames, partStyles)}
         aria-hidden="true"
       >
         {icon ?? themeIcon ?? <DefaultIcon color={effectiveColor} />}
@@ -308,14 +287,14 @@ function AlertRoot(rawProps: AlertProps) {
   return (
     <div
       ref={setRootRef}
-      className={classes}
-      style={
-        {
-          ...partStyles?.root,
-          ...style,
-          ...(darkSolidText ? { "--kx-alert-fg": "#000000" } : null),
-        } as CSSProperties
-      }
+      {...partProps(
+        "root",
+        rootBaseClass,
+        classNames,
+        partStyles,
+        className,
+        style,
+      )}
       {...htmlProps}
       data-kx-alert=""
       role={props.role ?? "alert"}
@@ -339,31 +318,27 @@ function AlertRoot(rawProps: AlertProps) {
       }}
     >
       {renderedIcon}
-      <div className={clsx(styles.content, classNames?.content)} style={partStyles?.content}>
+      <div {...partProps("content", styles.content, classNames, partStyles)}>
         {title ? (
-          <div className={clsx(styles.title, classNames?.title)} style={partStyles?.title}>
+          <div {...partProps("title", styles.title, classNames, partStyles)}>
             {title}
           </div>
         ) : null}
         {children ? (
-          <div
-            className={clsx(styles.description, classNames?.description)}
-            style={partStyles?.description}
-          >
+          <div {...partProps("description", styles.description, classNames, partStyles)}>
             {children}
           </div>
         ) : null}
       </div>
       {action ? (
-        <div className={clsx(styles.action, classNames?.action)} style={partStyles?.action}>
+        <div {...partProps("action", styles.action, classNames, partStyles)}>
           {action}
         </div>
       ) : null}
       {isClosable ? (
         <button
           type="button"
-          className={clsx(styles.closeBtn, classNames?.close)}
-          style={partStyles?.close}
+          {...partProps("close", styles.closeBtn, classNames, partStyles)}
           onClick={handleClose}
           aria-label={resolvedCloseLabel}
           disabled={closeConfig.disabled}
