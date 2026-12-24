@@ -17,7 +17,7 @@ export function IconButton(rawProps: IconButtonProps) {
     size: "md",
   });
 
-  const classes = clsx(styles.iconButton, styles[size], className);
+  const classes = clsx(styles.iconButton, className);
 
   return <Button {...props} size={size} icon={icon} className={classes} />;
 }

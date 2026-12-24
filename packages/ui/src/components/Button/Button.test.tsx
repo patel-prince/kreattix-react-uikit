@@ -218,7 +218,7 @@ describe("Button", () => {
       .mockImplementation(() => ({ backgroundColor: background }) as CSSStyleDeclaration);
 
     const { container, rerender } = render(
-      <Button variant="solid" color="warning">
+      <Button variant="solid" color="warning" textColor="auto">
         Warning
       </Button>,
     );
@@ -227,7 +227,7 @@ describe("Button", () => {
 
     background = "rgb(79, 70, 229)";
     rerender(
-      <Button variant="solid" color="primary">
+      <Button variant="solid" color="primary" textColor="auto">
         Primary
       </Button>,
     );
@@ -235,7 +235,7 @@ describe("Button", () => {
 
     background = "rgb(250, 204, 21)";
     rerender(
-      <Button variant="solid" color="neutral">
+      <Button variant="solid" color="neutral" textColor="auto">
         Neutral
       </Button>,
     );
@@ -264,7 +264,7 @@ describe("Button", () => {
     expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
 
     rerender(
-      <Button variant="solid" color="warning">
+      <Button variant="solid" color="warning" textColor="auto">
         Auto
       </Button>,
     );

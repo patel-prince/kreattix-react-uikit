@@ -25,7 +25,6 @@ describe("ButtonGroup server render", () => {
       </ButtonGroup>,
     );
     expect(html).toContain("vertical");
-    expect(html).toContain("detached");
     expect(html).toContain("gap-lg");
     expect(html).not.toContain("data-attached");
   });

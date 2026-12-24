@@ -1,19 +1,5 @@
 .iconButton {
   padding: 0;
   flex-shrink: 0;
-}
-
-.sm {
-  width: calc(32px * var(--kx-scale, 1));
-  height: calc(32px * var(--kx-scale, 1));
-}
-
-.md {
-  width: calc(38px * var(--kx-scale, 1));
-  height: calc(38px * var(--kx-scale, 1));
-}
-
-.lg {
-  width: calc(44px * var(--kx-scale, 1));
-  height: calc(44px * var(--kx-scale, 1));
+  width: var(--kx-btn-height);
 }

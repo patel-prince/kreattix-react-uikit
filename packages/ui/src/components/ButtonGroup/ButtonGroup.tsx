@@ -82,7 +82,7 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
   const classes = clsx(
     styles.group,
     styles[orientation],
-    attached ? styles.attached : [styles.detached, styles[`gap-${gap}`]],
+    attached ? styles.attached : styles[`gap-${gap}`],
     isFullWidth && styles.fullWidth,
     classNames?.root,
     className,

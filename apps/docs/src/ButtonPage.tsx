@@ -33,19 +33,27 @@ import { ExampleCode } from "./components/ExampleCode";
 const VARIANTS: ButtonVariant[] = ["solid", "outline", "ghost", "soft", "dashed", "link"];
 const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
 const PRESET_COLORS: ButtonColor[] = [
-  "blue",
-  "purple",
-  "cyan",
+  "red",
+  "volcano",
+  "orange",
+  "amber",
+  "gold",
+  "yellow",
+  "lime",
   "green",
+  "emerald",
+  "teal",
+  "cyan",
+  "sky",
+  "blue",
+  "geekblue",
+  "indigo",
+  "violet",
+  "purple",
+  "fuchsia",
   "magenta",
   "pink",
-  "red",
-  "orange",
-  "yellow",
-  "volcano",
-  "geekblue",
-  "lime",
-  "gold",
+  "rose",
 ];
 const SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
@@ -203,11 +211,7 @@ export function ButtonPage() {
           <Stack gap={3} p={4} borderLeft style={{ fontSize: 13, overflowY: "auto" }}>
             <label style={{ display: "grid", gap: 4 }}>
               <span style={{ fontWeight: 500 }}>Label</span>
-              <input
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-                style={fieldStyle}
-              />
+              <input value={label} onChange={(e) => setLabel(e.target.value)} style={fieldStyle} />
             </label>
             <label style={{ display: "grid", gap: 4 }}>
               <span style={{ fontWeight: 500 }}>Variant</span>
@@ -433,9 +437,9 @@ export function ButtonPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants & Colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Solid buttons pick a readable text color for light theme colors. Solid success and
-          warning use a darker shade of the theme color so white text keeps good contrast. Outline,
-          ghost, soft, dashed and link use color mixes that keep contrast in light and dark mode.
+          Solid buttons pick a readable text color for light theme colors. Solid success and warning
+          use a darker shade of the theme color so white text keeps good contrast. Outline, ghost,
+          soft, dashed and link use color mixes that keep contrast in light and dark mode.
         </p>
         <Stack gap={3} p={3} border radius="md" data-kx-button-variants="">
           {VARIANTS.map((v) => (
@@ -459,11 +463,11 @@ export function ButtonPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          <code>textColor</code> sets the text color on solid buttons. <code>default</code> (default)
-          uses white in light mode and black in dark mode. <code>auto</code>
-          picks the color with the best contrast. <code>light</code> forces white text and{" "}
-          <code>dark</code> forces black text. Other variants ignore this prop. A forced color can
-          have lower contrast, so check it with your colors.
+          <code>textColor</code> sets the text color on solid buttons. <code>default</code>{" "}
+          (default) uses <code>var(--kx-surface)</code> so it follows the active theme.{" "}
+          <code>auto</code> picks the color with the best contrast. <code>light</code> forces white
+          text and <code>dark</code> forces black text. Other variants ignore this prop. A forced
+          color can have lower contrast, so check it with your colors.
         </p>
         <Flex
           gap={3}
@@ -474,7 +478,10 @@ export function ButtonPage() {
           wrap="wrap"
           data-kx-button-text-color=""
         >
-          <Button data-demo="auto" color="primary">
+          <Button data-demo="default" color="primary">
+            Default
+          </Button>
+          <Button data-demo="auto" color="primary" textColor="auto">
             Auto
           </Button>
           <Button data-demo="light" color="primary" textColor="light">
@@ -495,23 +502,23 @@ export function ButtonPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Preset colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>color</code> to one of 13 preset colors: <code>blue</code>, <code>purple</code>,{" "}
-          <code>cyan</code>, <code>green</code>, <code>magenta</code>, <code>pink</code>,{" "}
-          <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>volcano</code>,{" "}
-          <code>geekblue</code>, <code>lime</code> or <code>gold</code>. Preset colors work with
-          every variant. Solid buttons pick a readable text color.
+          Set <code>color</code> to any of the {PRESET_COLORS.length} palette colors. Preset colors
+          work with every variant. Solid buttons use <code>var(--kx-surface)</code> by default; pass{" "}
+          <code>textColor=&quot;auto&quot;</code> to pick a contrast color automatically.
         </p>
         <Stack gap={3} p={3} border radius="md" data-kx-button-presets="">
           {(["solid", "outline", "soft"] as ButtonVariant[]).map((v) => (
-            <Flex key={v} gap={3} wrap="wrap" align="center">
-              <Box as="span" w={64} color="muted" style={{ fontSize: 13 }}>
+            <Flex key={v} gap={3} align="start">
+              <Box as="span" w={64} color="muted" style={{ fontSize: 13, flexShrink: 0, paddingTop: 9 }}>
                 {v}
               </Box>
-              {PRESET_COLORS.map((c) => (
-                <Button key={c} variant={v} color={c}>
-                  {c}
-                </Button>
-              ))}
+              <Flex gap={3} wrap="wrap" align="center" style={{ flex: 1, minWidth: 0 }}>
+                {PRESET_COLORS.map((c) => (
+                  <Button key={c} variant={v} color={c}>
+                    {c}
+                  </Button>
+                ))}
+              </Flex>
             </Flex>
           ))}
         </Stack>
@@ -525,11 +532,11 @@ export function ButtonPage() {
           Chinese spacing, block, and ripple
         </h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          <code>autoInsertSpace</code> (default on) inserts a space between two Chinese
-          characters on bordered buttons. Set it to <code>false</code> to turn it off.{" "}
-          <code>block</code> is an alias for <code>fullWidth</code>.{" "}
-          <code>ripple</code> (default on) shows a ripple on click. The ripple stops for
-          reduced motion, and when the button is disabled or a link variant.
+          <code>autoInsertSpace</code> (default on) inserts a space between two Chinese characters
+          on bordered buttons. Set it to <code>false</code> to turn it off. <code>block</code> is an
+          alias for <code>fullWidth</code>. <code>ripple</code> (default on) shows a ripple on
+          click. The ripple stops for reduced motion, and when the button is disabled or a link
+          variant.
         </p>
         <Stack gap={4} p={3} border radius="md" data-kx-button-extras="">
           <Flex gap={3} align="center" wrap="wrap">
@@ -560,7 +567,9 @@ export function ButtonPage() {
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes, shapes, and radius</h2>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Sizes, shapes, and radius
+        </h2>
         <Stack gap={4} p={3} border radius="md" data-kx-button-sizes="">
           <Flex gap={3} align="center" wrap="wrap">
             {SIZES.map((s) => (
@@ -613,9 +622,7 @@ export function ButtonPage() {
               Sync
             </Button>
             <Button
-              loading={
-                delayedLoading ? { delay: 500, text: "Saving", icon: <LuLoader /> } : false
-              }
+              loading={delayedLoading ? { delay: 500, text: "Saving", icon: <LuLoader /> } : false}
               onClick={startDelayedLoading}
               data-kx-button-delay=""
             >
@@ -681,10 +688,14 @@ export function ButtonPage() {
             </thead>
             <tbody>
               {[
-                ["variant", "'solid' | 'outline' | 'ghost' | 'soft' | 'dashed' | 'link'", "'solid'"],
+                [
+                  "variant",
+                  "'solid' | 'outline' | 'ghost' | 'soft' | 'dashed' | 'link'",
+                  "'solid'",
+                ],
                 [
                   "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 13 preset colors",
+                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 21 preset colors",
                   "'primary'",
                 ],
                 ["danger", "boolean", "false"],

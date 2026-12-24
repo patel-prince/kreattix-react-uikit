@@ -37,7 +37,6 @@ describe("ButtonGroup", () => {
 
     const group = screen.getByRole("group");
     expect(group.className).toContain("vertical");
-    expect(group.className).toContain("detached");
     expect(group.className).toContain("gap-lg");
     expect(group).not.toHaveAttribute("data-attached");
   });

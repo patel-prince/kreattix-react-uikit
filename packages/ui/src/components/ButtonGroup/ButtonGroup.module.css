@@ -20,10 +20,6 @@
   flex: 1;
 }
 
-.detached {
-  gap: var(--kx-space-2);
-}
-
 .gap-none {
   gap: 0;
 }

@@ -61,42 +61,68 @@
 }
 
 /* Preset colors */
-.color-blue {
-  --kx-btn-accent: #1677ff;
-}
-.color-purple {
-  --kx-btn-accent: #722ed1;
-}
-.color-cyan {
-  --kx-btn-accent: #13c2c2;
-}
-.color-green {
-  --kx-btn-accent: #52c41a;
-}
-.color-magenta,
-.color-pink {
-  --kx-btn-accent: #eb2f96;
-}
 .color-red {
-  --kx-btn-accent: #f5222d;
-}
-.color-orange {
-  --kx-btn-accent: #fa8c16;
-}
-.color-yellow {
-  --kx-btn-accent: #fadb14;
+  --kx-btn-accent: var(--kx-red-500);
 }
 .color-volcano {
-  --kx-btn-accent: #fa541c;
+  --kx-btn-accent: var(--kx-volcano-500);
 }
-.color-geekblue {
-  --kx-btn-accent: #2f54eb;
+.color-orange {
+  --kx-btn-accent: var(--kx-orange-500);
 }
-.color-lime {
-  --kx-btn-accent: #a0d911;
+.color-amber {
+  --kx-btn-accent: var(--kx-amber-500);
 }
 .color-gold {
-  --kx-btn-accent: #faad14;
+  --kx-btn-accent: var(--kx-gold-500);
+}
+.color-yellow {
+  --kx-btn-accent: var(--kx-yellow-500);
+}
+.color-lime {
+  --kx-btn-accent: var(--kx-lime-500);
+}
+.color-green {
+  --kx-btn-accent: var(--kx-green-500);
+}
+.color-emerald {
+  --kx-btn-accent: var(--kx-emerald-500);
+}
+.color-teal {
+  --kx-btn-accent: var(--kx-teal-500);
+}
+.color-cyan {
+  --kx-btn-accent: var(--kx-cyan-500);
+}
+.color-sky {
+  --kx-btn-accent: var(--kx-sky-500);
+}
+.color-blue {
+  --kx-btn-accent: var(--kx-blue-500);
+}
+.color-geekblue {
+  --kx-btn-accent: var(--kx-geekblue-500);
+}
+.color-indigo {
+  --kx-btn-accent: var(--kx-indigo-500);
+}
+.color-violet {
+  --kx-btn-accent: var(--kx-violet-500);
+}
+.color-purple {
+  --kx-btn-accent: var(--kx-purple-500);
+}
+.color-fuchsia {
+  --kx-btn-accent: var(--kx-fuchsia-500);
+}
+.color-magenta {
+  --kx-btn-accent: var(--kx-magenta-500);
+}
+.color-pink {
+  --kx-btn-accent: var(--kx-pink-500);
+}
+.color-rose {
+  --kx-btn-accent: var(--kx-rose-500);
 }
 
 .color-neutral {
@@ -128,19 +154,22 @@
 
 /* Sizes */
 .sm {
-  height: calc(32px * var(--kx-scale, 1));
+  --kx-btn-height: calc(32px * var(--kx-scale, 1));
+  height: var(--kx-btn-height);
   padding: 0 var(--kx-space-3);
   font-size: var(--kx-text-xs);
 }
 
 .md {
-  height: calc(38px * var(--kx-scale, 1));
+  --kx-btn-height: calc(38px * var(--kx-scale, 1));
+  height: var(--kx-btn-height);
   padding: 0 var(--kx-space-4);
   font-size: var(--kx-text-sm);
 }
 
 .lg {
-  height: calc(44px * var(--kx-scale, 1));
+  --kx-btn-height: calc(44px * var(--kx-scale, 1));
+  height: var(--kx-btn-height);
   padding: 0 var(--kx-space-5);
   font-size: var(--kx-text-md);
 }
@@ -171,7 +200,7 @@
   background-color: var(--kx-btn-accent);
   color: var(--kx-btn-on);
 }
-.variant-solid:hover:not(:disabled):not([aria-disabled="true"]) {
+.variant-solid:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   background-color: var(--kx-btn-hover);
 }
 
@@ -184,8 +213,8 @@
 .variant-dashed {
   border-style: dashed;
 }
-.variant-outline:hover:not(:disabled):not([aria-disabled="true"]),
-.variant-dashed:hover:not(:disabled):not([aria-disabled="true"]) {
+.variant-outline:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]),
+.variant-dashed:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   background-color: var(--kx-btn-tint);
 }
 
@@ -194,7 +223,7 @@
   background-color: transparent;
   color: var(--kx-btn-text);
 }
-.variant-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+.variant-ghost:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   background-color: var(--kx-btn-tint);
 }
 
@@ -202,7 +231,7 @@
   background-color: var(--kx-btn-tint);
   color: var(--kx-btn-text);
 }
-.variant-soft:hover:not(:disabled):not([aria-disabled="true"]) {
+.variant-soft:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   background-color: var(--kx-btn-tint-hover);
 }
 
@@ -210,7 +239,7 @@
   padding-inline: 0;
   height: auto;
 }
-.variant-link:hover:not(:disabled):not([aria-disabled="true"]) {
+.variant-link:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   text-decoration: underline;
 }
 
@@ -282,7 +311,7 @@
   content: "";
   display: inline-block;
   width: 1.2em;
-  text-align: left;
+  text-align: start;
   animation: dots 1.2s steps(4, end) infinite;
 }
 

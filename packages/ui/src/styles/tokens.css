@@ -9,10 +9,12 @@
   --kx-neutral-base: #737373;
   --kx-stone-base: #78716c;
 
-  /* Full Rainbow Spectrum (17 Colors) */
+  /* Full Rainbow Spectrum (21 Colors) */
   --kx-red-base: #ef4444;
   --kx-orange-base: #f97316;
+  --kx-volcano-base: #fa541c;
   --kx-amber-base: #f59e0b;
+  --kx-gold-base: #faad14;
   --kx-yellow-base: #eab308;
   --kx-lime-base: #84cc16;
   --kx-green-base: #22c55e;
@@ -22,10 +24,12 @@
   --kx-sky-base: #0ea5e9;
   --kx-blue-base: #3b82f6;
   --kx-indigo-base: #6366f1;
+  --kx-geekblue-base: #2f54eb;
   --kx-violet-base: #8b5cf6;
   --kx-purple-base: #a855f7;
   --kx-fuchsia-base: #d946ef;
   --kx-pink-base: #ec4899;
+  --kx-magenta-base: #eb2f96;
   --kx-rose-base: #f43f5e;
 
   /* =========================================================
@@ -285,6 +289,54 @@
   --kx-pink-800: color-mix(in oklch, var(--kx-pink-base) 45%, black);
   --kx-pink-900: color-mix(in oklch, var(--kx-pink-base) 28%, black);
   --kx-pink-950: color-mix(in oklch, var(--kx-pink-base) 20%, black);
+
+  --kx-magenta-50: color-mix(in oklch, var(--kx-magenta-base) 8%, white);
+  --kx-magenta-100: color-mix(in oklch, var(--kx-magenta-base) 16%, white);
+  --kx-magenta-200: color-mix(in oklch, var(--kx-magenta-base) 30%, white);
+  --kx-magenta-300: color-mix(in oklch, var(--kx-magenta-base) 50%, white);
+  --kx-magenta-400: color-mix(in oklch, var(--kx-magenta-base) 75%, white);
+  --kx-magenta-500: var(--kx-magenta-base);
+  --kx-magenta-600: color-mix(in oklch, var(--kx-magenta-base) 82%, black);
+  --kx-magenta-700: color-mix(in oklch, var(--kx-magenta-base) 65%, black);
+  --kx-magenta-800: color-mix(in oklch, var(--kx-magenta-base) 45%, black);
+  --kx-magenta-900: color-mix(in oklch, var(--kx-magenta-base) 28%, black);
+  --kx-magenta-950: color-mix(in oklch, var(--kx-magenta-base) 20%, black);
+
+  --kx-volcano-50: color-mix(in oklch, var(--kx-volcano-base) 8%, white);
+  --kx-volcano-100: color-mix(in oklch, var(--kx-volcano-base) 16%, white);
+  --kx-volcano-200: color-mix(in oklch, var(--kx-volcano-base) 30%, white);
+  --kx-volcano-300: color-mix(in oklch, var(--kx-volcano-base) 50%, white);
+  --kx-volcano-400: color-mix(in oklch, var(--kx-volcano-base) 75%, white);
+  --kx-volcano-500: var(--kx-volcano-base);
+  --kx-volcano-600: color-mix(in oklch, var(--kx-volcano-base) 82%, black);
+  --kx-volcano-700: color-mix(in oklch, var(--kx-volcano-base) 65%, black);
+  --kx-volcano-800: color-mix(in oklch, var(--kx-volcano-base) 45%, black);
+  --kx-volcano-900: color-mix(in oklch, var(--kx-volcano-base) 28%, black);
+  --kx-volcano-950: color-mix(in oklch, var(--kx-volcano-base) 20%, black);
+
+  --kx-gold-50: color-mix(in oklch, var(--kx-gold-base) 8%, white);
+  --kx-gold-100: color-mix(in oklch, var(--kx-gold-base) 16%, white);
+  --kx-gold-200: color-mix(in oklch, var(--kx-gold-base) 30%, white);
+  --kx-gold-300: color-mix(in oklch, var(--kx-gold-base) 50%, white);
+  --kx-gold-400: color-mix(in oklch, var(--kx-gold-base) 75%, white);
+  --kx-gold-500: var(--kx-gold-base);
+  --kx-gold-600: color-mix(in oklch, var(--kx-gold-base) 82%, black);
+  --kx-gold-700: color-mix(in oklch, var(--kx-gold-base) 65%, black);
+  --kx-gold-800: color-mix(in oklch, var(--kx-gold-base) 45%, black);
+  --kx-gold-900: color-mix(in oklch, var(--kx-gold-base) 28%, black);
+  --kx-gold-950: color-mix(in oklch, var(--kx-gold-base) 20%, black);
+
+  --kx-geekblue-50: color-mix(in oklch, var(--kx-geekblue-base) 8%, white);
+  --kx-geekblue-100: color-mix(in oklch, var(--kx-geekblue-base) 16%, white);
+  --kx-geekblue-200: color-mix(in oklch, var(--kx-geekblue-base) 30%, white);
+  --kx-geekblue-300: color-mix(in oklch, var(--kx-geekblue-base) 50%, white);
+  --kx-geekblue-400: color-mix(in oklch, var(--kx-geekblue-base) 75%, white);
+  --kx-geekblue-500: var(--kx-geekblue-base);
+  --kx-geekblue-600: color-mix(in oklch, var(--kx-geekblue-base) 82%, black);
+  --kx-geekblue-700: color-mix(in oklch, var(--kx-geekblue-base) 65%, black);
+  --kx-geekblue-800: color-mix(in oklch, var(--kx-geekblue-base) 45%, black);
+  --kx-geekblue-900: color-mix(in oklch, var(--kx-geekblue-base) 28%, black);
+  --kx-geekblue-950: color-mix(in oklch, var(--kx-geekblue-base) 20%, black);
 
   --kx-rose-50: color-mix(in oklch, var(--kx-rose-base) 8%, white);
   --kx-rose-100: color-mix(in oklch, var(--kx-rose-base) 16%, white);

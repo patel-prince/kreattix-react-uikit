@@ -46,8 +46,10 @@ const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
 const RAINBOW_SCALES = [
   "red",
+  "volcano",
   "orange",
   "amber",
+  "gold",
   "yellow",
   "lime",
   "green",
@@ -56,10 +58,12 @@ const RAINBOW_SCALES = [
   "cyan",
   "sky",
   "blue",
+  "geekblue",
   "indigo",
   "violet",
   "purple",
   "fuchsia",
+  "magenta",
   "pink",
   "rose",
 ] as const;
@@ -758,7 +762,7 @@ export default function App() {
 
                 <section>
                   <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
-                    Rainbow Scales (17)
+                    Rainbow Scales ({RAINBOW_SCALES.length})
                   </h2>
                   {RAINBOW_SCALES.map(renderScale)}
                 </section>
