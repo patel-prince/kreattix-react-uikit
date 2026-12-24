@@ -242,74 +242,6 @@
   }
 }
 
-/* Ribbon */
-.ribbonRoot {
-  position: relative;
-  display: inline-block;
-}
-
-.ribbon {
-  position: absolute;
-  top: 8px;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--kx-space-1);
-  font-weight: 500;
-  line-height: 1.5;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  --kx-badge-color: var(--kx-primary);
-}
-
-.ribbon-end {
-  inset-inline-end: -8px;
-  border-start-start-radius: var(--kx-radius-sm);
-  border-end-start-radius: var(--kx-radius-sm);
-}
-
-.ribbon-start {
-  inset-inline-start: -8px;
-  border-start-end-radius: var(--kx-radius-sm);
-  border-end-end-radius: var(--kx-radius-sm);
-}
-
-.ribbon-end::after,
-.ribbon-start::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  border-top: 6px solid color-mix(in oklch, var(--kx-badge-color) 50%, black);
-}
-
-.ribbon-end::after {
-  inset-inline-end: 0;
-  border-inline-start: 8px solid transparent;
-}
-
-.ribbon-start::after {
-  inset-inline-start: 0;
-  border-inline-end: 8px solid transparent;
-}
-
-.ribbon-size-sm {
-  font-size: calc(0.6875rem * var(--kx-scale, 1));
-  padding: 1px 6px;
-  top: 6px;
-}
-
-.ribbon-size-md {
-  font-size: calc(0.75rem * var(--kx-scale, 1));
-  padding: 1px 8px;
-}
-
-.ribbon-size-lg {
-  font-size: calc(0.8125rem * var(--kx-scale, 1));
-  padding: 3px 10px;
-  top: 10px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .statusProcessing::after {
     animation: none;
@@ -324,8 +256,7 @@
 @media (forced-colors: active) {
   .dot,
   .statusDot,
-  .indicator,
-  .ribbon {
+  .indicator {
     border-color: CanvasText;
   }
 }

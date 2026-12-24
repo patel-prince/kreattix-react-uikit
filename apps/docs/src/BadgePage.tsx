@@ -414,40 +414,11 @@ export function BadgePage() {
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Ribbon</h2>
-        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Use <code>Badge.Ribbon</code> to place a ribbon on the top corner of content. Set{" "}
-          <code>text</code>, <code>color</code>, <code>size</code> and <code>placement</code> (
-          <code>start</code> or <code>end</code>).
-        </p>
-        <Flex gap={8} wrap="wrap" align="center">
-          <Badge.Ribbon text="New">
-            <Box border radius="md" p={6} bg="surface" style={{ width: 170, minHeight: 88 }}>
-              Card content
-            </Box>
-          </Badge.Ribbon>
-          <Badge.Ribbon text="Hot" placement="start" color="info">
-            <Box border radius="md" p={6} bg="surface" style={{ width: 170, minHeight: 88 }}>
-              Second card
-            </Box>
-          </Badge.Ribbon>
-          <Badge.Ribbon text="Beta" color="success" size="sm">
-            <Box border radius="md" p={6} bg="surface" style={{ width: 170, minHeight: 88 }}>
-              Small ribbon
-            </Box>
-          </Badge.Ribbon>
-        </Flex>
-        <ExampleCode
-          code={`<Badge.Ribbon text="New">\n  <Box border radius="md" p={6}>\n    Card content\n  </Box>\n</Badge.Ribbon>\n<Badge.Ribbon text="Hot" placement="start" color="info">\n  ...\n</Badge.Ribbon>`}
-        />
-      </section>
-
-      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Part classes and styles</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Use <code>classNames</code> and <code>styles</code> to style each part. Badge parts:{" "}
           <code>root</code>, <code>anchor</code>, <code>indicator</code>, <code>dot</code>,{" "}
-          <code>status</code>. Ribbon parts: <code>root</code>, <code>ribbon</code>.
+          <code>status</code>.
         </p>
         <Badge
           count={5}
@@ -525,44 +496,6 @@ export function BadgePage() {
           Badge also accepts span HTML props and a ref. <code>ThemeProvider</code> can set{" "}
           <code>components.Badge.defaultProps</code>.
         </p>
-        <Box mt={4} border radius="lg" overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr
-                style={{
-                  background: "var(--kx-surface)",
-                  borderBottom: "1px solid var(--kx-border)",
-                  textAlign: "left",
-                }}
-              >
-                <th style={{ padding: "10px 14px" }}>Badge.Ribbon prop</th>
-                <th style={{ padding: "10px 14px" }}>Type</th>
-                <th style={{ padding: "10px 14px" }}>Default</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["text", "ReactNode", "—"],
-                ["children", "ReactNode", "—"],
-                [
-                  "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
-                  "'danger'",
-                ],
-                ["placement", "'start' | 'end'", "'end'"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                ["classNames", "Partial<Record<'root' | 'ribbon', string>>", "—"],
-                ["styles", "Partial<Record<'root' | 'ribbon', CSSProperties>>", "—"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
-                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
-                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{type}</td>
-                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{def}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
       </section>
     </Stack>
   );
