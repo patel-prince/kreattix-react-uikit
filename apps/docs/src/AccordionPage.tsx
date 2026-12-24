@@ -103,7 +103,6 @@ export function AccordionPage() {
   const [separated, setSeparated] = useState(false);
   const [filled, setFilled] = useState(true);
   const [hoverable, setHoverable] = useState(true);
-  const [horizontal, setHorizontal] = useState(false);
   const [showCode, setShowCode] = useState(false);
 
   const propsList: string[] = ['defaultValue={["item-1"]}'];
@@ -115,7 +114,6 @@ export function AccordionPage() {
   if (separated) propsList.push("separated");
   if (!filled) propsList.push("filled={false}");
   if (!hoverable) propsList.push("hoverable={false}");
-  if (horizontal) propsList.push('orientation="horizontal"');
 
   const code = `import { Accordion } from "@kreattix/react-ui";\n\n<Accordion ${propsList.join(" ")}>\n  <Accordion.Item value="item-1">\n    <Accordion.Trigger>What is @kreattix/react-ui?</Accordion.Trigger>\n    <Accordion.Panel>An enterprise React 19+ UI kit built on Base UI.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="item-2">\n    <Accordion.Trigger>Does it support dark mode?</Accordion.Trigger>\n    <Accordion.Panel>Yes, via ThemeProvider and CSS variables.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`;
 
@@ -140,7 +138,7 @@ export function AccordionPage() {
               separated={separated}
               filled={filled}
               hoverable={hoverable}
-              orientation={horizontal ? "horizontal" : "vertical"}
+              orientation="vertical"
             >
               <Accordion.Item value="item-1">
                 <Accordion.Trigger>What is @kreattix/react-ui?</Accordion.Trigger>
@@ -230,10 +228,6 @@ export function AccordionPage() {
             <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <input type="checkbox" checked={hoverable} onChange={(e) => setHoverable(e.target.checked)} />
               hoverable
-            </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <input type="checkbox" checked={horizontal} onChange={(e) => setHorizontal(e.target.checked)} />
-              horizontal
             </label>
           </Stack>
         </Box>
@@ -411,31 +405,6 @@ export function AccordionPage() {
         </Stack>
         <ExampleCode
           code={`<Accordion filled={false}>...</Accordion>\n<Accordion hoverable={false}>...</Accordion>`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Horizontal</h2>
-        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>orientation="horizontal"</code> to place items in one row. Left and right arrow
-          keys move focus between triggers.
-        </p>
-        <Accordion orientation="horizontal" defaultValue={["one"]}>
-          <Accordion.Item value="one">
-            <Accordion.Trigger>Row — One</Accordion.Trigger>
-            <Accordion.Panel>The first item opens under its trigger.</Accordion.Panel>
-          </Accordion.Item>
-          <Accordion.Item value="two">
-            <Accordion.Trigger>Row — Two</Accordion.Trigger>
-            <Accordion.Panel>The second item sits in the same row.</Accordion.Panel>
-          </Accordion.Item>
-          <Accordion.Item value="three">
-            <Accordion.Trigger>Row — Three</Accordion.Trigger>
-            <Accordion.Panel>Each item takes an equal share of the width.</Accordion.Panel>
-          </Accordion.Item>
-        </Accordion>
-        <ExampleCode
-          code={`<Accordion orientation="horizontal" defaultValue={["one"]}>\n  <Accordion.Item value="one">\n    <Accordion.Trigger>One</Accordion.Trigger>\n    <Accordion.Panel>The first panel.</Accordion.Panel>\n  </Accordion.Item>\n  <Accordion.Item value="two">\n    <Accordion.Trigger>Two</Accordion.Trigger>\n    <Accordion.Panel>The second panel.</Accordion.Panel>\n  </Accordion.Item>\n</Accordion>`}
         />
       </section>
 
@@ -658,7 +627,7 @@ export function AccordionPage() {
           Set <code>dir="rtl"</code> on the Accordion, or on a parent element. Layout, borders,
           icon side and horizontal arrow keys follow the right-to-left direction.
         </p>
-        <Accordion dir="rtl" orientation="horizontal" defaultValue={["account"]}>
+        <Accordion dir="rtl" defaultValue={["account"]}>
           <Accordion.Item value="account">
             <Accordion.Trigger>
               <span lang="ar" dir="rtl">إعدادات الحساب</span>

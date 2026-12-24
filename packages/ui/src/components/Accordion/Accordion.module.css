@@ -68,28 +68,6 @@
   overflow: hidden;
 }
 
-/* Horizontal orientation */
-.root[data-orientation="horizontal"] {
-  flex-direction: row;
-}
-
-.root[data-orientation="horizontal"] .item {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.root[data-orientation="horizontal"]:not(.separated) .item:not(:last-child) {
-  border-bottom: none;
-  border-inline-end: 1px solid var(--kx-border);
-}
-
-.variant-default[data-orientation="horizontal"].separated .item:not(:last-child) {
-  border-bottom: none;
-  border-inline-end: 1px solid var(--kx-border);
-}
-
 .header {
   margin: 0;
   display: flex;

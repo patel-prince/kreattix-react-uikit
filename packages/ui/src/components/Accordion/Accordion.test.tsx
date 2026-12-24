@@ -302,17 +302,10 @@ describe("Accordion", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(["a"], expect.anything());
   });
 
-  it("sets dir on the root and flips horizontal arrow keys in RTL", () => {
-    const { container } = render(<Demo orientation="horizontal" dir="rtl" defaultValue={[]} />);
+  it("sets dir on the root for RTL layout", () => {
+    const { container } = render(<Demo dir="rtl" defaultValue={[]} />);
     const root = container.firstElementChild as HTMLElement;
     expect(root).toHaveAttribute("dir", "rtl");
-    const a = screen.getByRole("button", { name: "Section A" });
-    const b = screen.getByRole("button", { name: "Section B" });
-    a.focus();
-    fireEvent.keyDown(a, { key: "ArrowLeft" });
-    expect(b).toHaveFocus();
-    fireEvent.keyDown(b, { key: "ArrowRight" });
-    expect(a).toHaveFocus();
   });
 
   it("keeps arrow-key focus inside a nested accordion without moving the outer one", () => {

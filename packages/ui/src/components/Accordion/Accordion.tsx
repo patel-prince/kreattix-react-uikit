@@ -322,19 +322,8 @@ function AccordionPanel({
   );
 }
 
-function isRtlElement(element: HTMLElement) {
-  const closest = element.closest("[dir]");
-  if (closest) return closest.getAttribute("dir") === "rtl";
-  return getComputedStyle(element).direction === "rtl";
-}
-
 function handleArrowKeys(event: KeyboardEvent<HTMLDivElement>) {
-  let key = event.key;
-  const horizontal = event.currentTarget.getAttribute("data-orientation") === "horizontal";
-  if (horizontal && isRtlElement(event.currentTarget)) {
-    if (key === "ArrowRight") key = "ArrowLeft";
-    else if (key === "ArrowLeft") key = "ArrowRight";
-  }
+  const key = event.key;
 
   const forward = key === "ArrowDown" || key === "ArrowRight";
   const backward = key === "ArrowUp" || key === "ArrowLeft";
