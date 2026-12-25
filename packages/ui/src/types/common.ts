@@ -6,7 +6,8 @@ export type FieldVariant = "outline" | "filled" | "ghost";
 
 export type Radius = "none" | "sm" | "md" | "lg" | "full";
 
-export type Breakpoint = "xs" | "sm" | "md" | "lg" | "xl";
+export const BREAKPOINTS = ["xs", "sm", "md", "lg", "xl"] as const;
+export type Breakpoint = (typeof BREAKPOINTS)[number];
 
 export type ResponsiveValue<T> = T | Partial<Record<Breakpoint, T>>;
 

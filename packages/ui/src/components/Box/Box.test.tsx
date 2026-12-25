@@ -307,6 +307,19 @@ describe("Box", () => {
     expect(parentRef.current).toBeNull();
   });
 
+  it("does not call an identical Box and child ref twice", () => {
+    const cleanup = vi.fn();
+    const ref = vi.fn(() => cleanup);
+    const { unmount } = render(
+      <Box asChild ref={ref}>
+        <button ref={ref}>Click</button>
+      </Box>,
+    );
+    expect(ref).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
   it("does not detach stable merged refs during ordinary rerenders", () => {
     const childRef = vi.fn();
     const parentRef = createRef<HTMLAnchorElement>();
