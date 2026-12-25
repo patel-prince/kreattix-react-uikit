@@ -20,6 +20,7 @@ import {
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
 import { BoxPositionExamples } from "./components/BoxPositionExamples";
+import { BoxPolymorphicExamples, BoxAccessibilityExamples } from "./components/BoxSemanticExamples";
 import { appearanceGrid, appearanceLabel } from "./components/DemoCard";
 import {
   BoxDisplayExamples,
@@ -1642,53 +1643,8 @@ export function BoxPage() {
 
       <BoxPositionExamples />
 
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Polymorphic element</h2>
-        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>as</code> to change the element. Use <code>asChild</code> to move the Box
-          classes and styles onto a single non-Fragment child element. Box merges child classes,
-          styles, and refs. Child event handlers run first; calling preventDefault prevents the
-          corresponding Box handler. A Fragment, multiple children or non-element content falls back
-          to the Box wrapper.
-        </p>
-        <Stack gap={3} p={3} border radius="md" data-kx-box-as="">
-          <Box as="section" p={2} bg="primary-subtle" radius="md">
-            as="section"
-          </Box>
-          <Box as="article" p={2} bg="primary-subtle" radius="md">
-            as="article"
-          </Box>
-          <Box as="aside" p={2} bg="primary-subtle" radius="md">
-            as="aside"
-          </Box>
-          <Box as="span" p={2} bg="primary-subtle" radius="md">
-            as="span"
-          </Box>
-          <Box asChild p={3} bg="primary-subtle" radius="md">
-            <a href="#box">asChild link</a>
-          </Box>
-        </Stack>
-        <ExampleCode
-          code={`<Box as="section" p={4}>Section content</Box>\n<Box asChild p={2} bg="primary-subtle" radius="md">\n  <a href="/home">Home link</a>\n</Box>`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Visually hidden</h2>
-        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>visuallyHidden</code> to hide content on screen but keep it for screen readers.
-          The text stays in the page and in the accessibility tree.
-        </p>
-        <Flex gap={2} align="center" p={3} border radius="md" data-kx-box-a11y="">
-          <Box as="span">Visible text</Box>
-          <Box as="span" visuallyHidden>
-            Extra text for screen readers
-          </Box>
-        </Flex>
-        <ExampleCode
-          code={`<Box as="span" visuallyHidden>\n  Extra text for screen readers\n</Box>`}
-        />
-      </section>
+      <BoxPolymorphicExamples />
+      <BoxAccessibilityExamples />
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>

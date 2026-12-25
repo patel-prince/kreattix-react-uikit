@@ -52,6 +52,11 @@ test.describe("Box in a real browser", () => {
         violations.filter((item) => !(item.id === "color-contrast" && item.rawSwatchesOnly)),
       ).toEqual([]);
     }
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await page.waitForTimeout(200);
+    for (const selector of ["[data-kx-box-as]", "[data-kx-box-a11y]"]) {
+      expect(await runAxe(page, selector)).toEqual([]);
+    }
   });
 
   test("readable appearance tokens keep contrast in both themes; raw swatches are documented", async ({
@@ -428,29 +433,50 @@ test.describe("Box in a real browser", () => {
     }
   });
 
-  test("polymorphic as and asChild render the right element", async ({ page }) => {
+  test("polymorphic as and asChild render the right element and compose events", async ({
+    page,
+  }) => {
     await openBoxPage(page);
-    const section = page.locator("[data-kx-box-as] > [data-kx-box]").first();
-    expect(await section.evaluate((el) => el.tagName)).toBe("SECTION");
-    const link = page.locator("[data-kx-box-as] a");
+    const section = page.locator("[data-kx-box-as]");
+    for (const tag of ["div", "section", "article", "aside", "span", "a", "button"]) {
+      expect(
+        await section
+          .locator(`[data-box-element="${tag}"]`)
+          .evaluate((el) => el.tagName.toLowerCase()),
+      ).toBe(tag);
+    }
+    await expect(section.locator('[data-box-element="custom"]')).toHaveAttribute("href", "#box");
+    const link = page.getByTestId("box-slotted-link");
     await expect(link).toHaveAttribute("href", "#box");
     await expect(link).toHaveAttribute("data-kx-box");
     await expect(link).toHaveText("asChild link");
-    const classNames = await link.getAttribute("class");
-    expect(classNames).toContain("bg-primary-subtle");
+    expect(await link.getAttribute("class")).toContain("bg-primary-subtle");
+    expect(await page.getByTestId("box-slot-fallback").evaluate((el) => el.tagName)).toBe("DIV");
+    const button = section.getByRole("button", { name: "Run handlers" });
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("box-event-order")).toHaveText("Child → Box");
+    await section.getByRole("checkbox", { name: "Prevent default in child" }).check();
+    await button.click();
+    await expect(page.getByTestId("box-event-order")).toHaveText("Child");
   });
 
-  test("visuallyHidden keeps text for screen readers but hides it on screen", async ({ page }) => {
+  test("visuallyHidden preserves accessible text and differs from display none", async ({
+    page,
+  }) => {
     await openBoxPage(page);
-    const hidden = page
-      .locator("[data-kx-box-a11y] [data-kx-box]")
-      .filter({ hasText: "Extra text for screen readers" });
-    await expect(hidden).toHaveCount(1);
+    const section = page.locator("[data-kx-box-a11y]");
+    const hidden = page.getByTestId("box-hidden-text");
     const box = await hidden.boundingBox();
     expect(box?.width).toBeLessThanOrEqual(1);
     expect(box?.height).toBeLessThanOrEqual(1);
-    const overflow = await hidden.evaluate((el) => getComputedStyle(el).overflow);
-    expect(overflow).toBe("hidden");
+    await expect(hidden).toHaveCSS("overflow", "hidden");
+    await expect(section.getByRole("button", { name: "Add item" })).toHaveCount(1);
+    await expect(section.getByRole("region", { name: "Account information" })).toHaveCount(1);
+    const snapshot = await section.ariaSnapshot();
+    expect(snapshot).toContain("Extra text for screen readers");
+    expect(snapshot).not.toContain("Hidden from everyone");
+    await expect(page.getByTestId("box-display-none")).toBeHidden();
   });
 
   test("mixed responsive spacing preserves shorthand below a supplied breakpoint", async ({
