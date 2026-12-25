@@ -131,7 +131,7 @@ function CloseIcon() {
 }
 
 function AlertRoot(rawProps: AlertProps) {
-  const { components } = useTheme();
+  const { theme, colors, components } = useTheme();
   const alertTheme = components?.Alert;
   const {
     variant,
@@ -279,21 +279,23 @@ function AlertRoot(rawProps: AlertProps) {
     textColor === "auto" &&
     effectiveColor !== "neutral" &&
     effectiveColor !== "default";
-  const [darkSolidText, setDarkSolidText] = useState(false);
+  const [darkSolidText, setDarkSolidText] = useState<boolean | null>(null);
 
   useIsomorphicLayoutEffect(() => {
     if (!solidNeedsContrast) {
-      setDarkSolidText(false);
+      setDarkSolidText(null);
       return;
     }
     const element = rootRef.current;
     if (!element) return;
     const background = window.getComputedStyle(element).backgroundColor;
     const luminance = relativeLuminance(background);
-    setDarkSolidText(luminance !== null && needsDarkForeground(luminance));
+    setDarkSolidText(luminance === null ? null : needsDarkForeground(luminance));
   }, [
     solidNeedsContrast,
     effectiveColor,
+    theme,
+    colors,
     className,
     classNames?.root,
     partStyles?.root,
@@ -306,7 +308,7 @@ function AlertRoot(rawProps: AlertProps) {
         ? "#ffffff"
         : "#000000"
       : null;
-  const inlineFg = forcedFg ?? (textColor === "auto" && darkSolidText ? "#000000" : null);
+  const inlineFg = forcedFg ?? (solidNeedsContrast && darkSolidText !== null ? (darkSolidText ? "#000000" : "#ffffff") : null);
 
   const rootBaseClass = clsx(
     styles.alert,

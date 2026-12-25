@@ -21,18 +21,19 @@ describe("Badge server render", () => {
     expect(html).toContain("Inbox");
   });
 
-  it("renders status and ribbon output", () => {
+  it("renders pulsing and standalone status output", () => {
     const html = renderToString(
       <>
-        <Badge status="processing">Processing</Badge>
-        <Badge.Ribbon text="New">
-          <span>Card</span>
-        </Badge.Ribbon>
+        <Badge status color="primary" pulse>
+          Processing
+        </Badge>
+        <Badge variant="dot" status color="success" />
       </>,
     );
     expect(html).toContain("data-kx-badge-status");
     expect(html).toContain("Processing");
-    expect(html).toContain("data-kx-badge-ribbon");
-    expect(html).toContain("New");
+    expect(html).toContain("statusProcessing");
+    expect(html).toContain("variant-dot");
+    expect(html).toContain("color-success");
   });
 });

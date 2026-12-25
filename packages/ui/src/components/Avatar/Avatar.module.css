@@ -16,7 +16,7 @@
   --kx-avatar-base: var(--kx-primary);
   background-color: color-mix(in srgb, var(--kx-avatar-base) 14%, var(--kx-bg));
   /* Mix with the theme text color so the label keeps contrast in light and dark mode. */
-  color: color-mix(in oklch, var(--kx-avatar-base) 65%, var(--kx-text));
+  color: color-mix(in oklch, var(--kx-avatar-base) 40%, var(--kx-text));
 }
 
 .color-primary { --kx-avatar-base: var(--kx-primary); }

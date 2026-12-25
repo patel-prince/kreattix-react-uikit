@@ -15,34 +15,52 @@ describe("Badge", () => {
     expect(el).toHaveAttribute("data-kx-badge");
   });
 
-  it("renders dot when dot prop is true on a text badge", () => {
-    const { container } = render(<Badge dot color="success">Active</Badge>);
-    const dot = container.querySelector("[data-kx-badge-dot]");
+  it("renders a status dot on a text badge", () => {
+    const { container } = render(
+      <Badge status color="success">
+        Active
+      </Badge>,
+    );
+    const dot = container.querySelector("[data-kx-badge-status]");
     expect(dot).toBeInTheDocument();
     expect(dot).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByText("Active").className).toContain("color-success");
+    expect(screen.getByText("Active").closest("[data-kx-badge]")?.className).toContain(
+      "color-success",
+    );
     expect(container.querySelector("[data-kx-badge-overlay]")).toBeNull();
   });
 
   it("renders a standalone status dot with optional text", () => {
-    const { container, rerender } = render(<Badge status="success">Success</Badge>);
+    const { container, rerender } = render(
+      <Badge status color="success">
+        Success
+      </Badge>,
+    );
     const root = container.querySelector("[data-kx-badge-status-root]") as HTMLElement;
     expect(root).toHaveTextContent("Success");
     const dot = root.querySelector("[data-kx-badge-status]") as HTMLElement;
     expect(dot).toHaveAttribute("aria-hidden", "true");
     expect(dot.className).toContain("color-success");
 
-    rerender(<Badge status="error" />);
+    rerender(<Badge status color="danger" />);
     expect(root.querySelector("[data-kx-badge-status]")?.className).toContain("color-danger");
     expect(root).not.toHaveTextContent("Success");
   });
 
   it("animates the processing status and hides the dot when invisible", () => {
-    const { container, rerender } = render(<Badge status="processing">Processing</Badge>);
+    const { container, rerender } = render(
+      <Badge status color="primary" pulse>
+        Processing
+      </Badge>,
+    );
     const root = container.querySelector("[data-kx-badge-status-root]") as HTMLElement;
     expect(root.querySelector("[data-kx-badge-status]")?.className).toContain("statusProcessing");
 
-    rerender(<Badge status="processing" invisible>Processing</Badge>);
+    rerender(
+      <Badge status color="primary" pulse invisible>
+        Processing
+      </Badge>,
+    );
     expect(root.querySelector("[data-kx-badge-status]")).toBeNull();
     expect(root).toHaveTextContent("Processing");
   });
@@ -111,9 +129,9 @@ describe("Badge", () => {
         </Badge>,
       );
       expect(indicator).toHaveTextContent("87");
-      expect((indicator.querySelector("[data-kx-badge-scroll]") as HTMLElement).style.transform).toBe(
-        "translateY(1em)",
-      );
+      expect(
+        (indicator.querySelector("[data-kx-badge-scroll]") as HTMLElement).style.transform,
+      ).toBe("translateY(1em)");
       act(() => {
         vi.advanceTimersByTime(1000);
       });
@@ -177,26 +195,21 @@ describe("Badge", () => {
     expect(screen.getByTestId("custom-count")).toBeInTheDocument();
   });
 
-  it("shows a dot overlay on an element child and inline dot on a text badge", () => {
-    const { container } = render(
-      <Badge dot color="success">
-        <span data-testid="icon" />
-      </Badge>,
-    );
-    const indicator = container.querySelector("[data-kx-badge-indicator]") as HTMLElement;
-    expect(indicator).toHaveTextContent("");
-    expect(indicator.className).toContain("dotIndicator");
-    expect(indicator.className).toContain("color-success");
-    expect(container.querySelector("[data-kx-badge-overlay]")).toBeInTheDocument();
+  it("renders the dot variant as a standalone decorative status", () => {
+    const { container } = render(<Badge variant="dot" status color="success" size="sm" />);
+    const root = container.querySelector("[data-kx-badge-status-root]") as HTMLElement;
+    const dot = root.querySelector("[data-kx-badge-status]") as HTMLElement;
+    expect(root.className).toContain("variant-dot");
+    expect(dot.className).toContain("status-dot-sm");
+    expect(dot.className).toContain("color-success");
+    expect(dot).toHaveAttribute("aria-hidden", "true");
+    expect(root).toHaveTextContent("");
+    expect(container.querySelector("[data-kx-badge-overlay]")).toBeNull();
   });
 
   it("supports anchorOrigin, offset and invisible", () => {
     const { container, rerender } = render(
-      <Badge
-        count={3}
-        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-        offset={[6, 4]}
-      >
+      <Badge count={3} anchorOrigin={{ vertical: "bottom", horizontal: "left" }} offset={[6, 4]}>
         <span>Inbox</span>
       </Badge>,
     );
@@ -227,8 +240,8 @@ describe("Badge", () => {
     rerender(<Badge count={0} showZero />);
     expect(screen.getByText("0")).toBeInTheDocument();
 
-    rerender(<Badge dot count={3} color="info" />);
-    expect(container.querySelector("[data-kx-badge-dot]")).toBeInTheDocument();
+    rerender(<Badge count={3} color="info" />);
+    expect(container.querySelector("[data-kx-badge]")).toHaveTextContent("3");
     expect(container.querySelector("[data-kx-badge]")?.className).toContain("color-info");
   });
 
@@ -257,7 +270,9 @@ describe("Badge", () => {
 
   it("uses ThemeProvider defaultProps", () => {
     render(
-      <ThemeProvider components={{ Badge: { defaultProps: { variant: "outline", color: "info" } } }}>
+      <ThemeProvider
+        components={{ Badge: { defaultProps: { variant: "outline", color: "info" } } }}
+      >
         <Badge>Info</Badge>
       </ThemeProvider>,
     );
@@ -267,50 +282,30 @@ describe("Badge", () => {
   });
 });
 
-describe("Badge.Ribbon", () => {
-  it("renders ribbon text with placement, color and size classes", () => {
-    const { container, rerender } = render(
-      <Badge.Ribbon text="New">
-        <span>Card</span>
-      </Badge.Ribbon>,
-    );
-    const ribbon = container.querySelector("[data-kx-badge-ribbon]") as HTMLElement;
-    expect(ribbon).toHaveTextContent("New");
-    expect(ribbon.className).toContain("ribbon-end");
-    expect(ribbon.className).toContain("color-danger");
-    expect(ribbon.className).toContain("ribbon-size-md");
-
-    rerender(
-      <Badge.Ribbon text="Hot" placement="start" color="info" size="sm">
-        <span>Card</span>
-      </Badge.Ribbon>,
-    );
-    expect(ribbon.className).toContain("ribbon-start");
-    expect(ribbon.className).toContain("color-info");
-    expect(ribbon.className).toContain("ribbon-size-sm");
-  });
-
-  it("applies ribbon parts and forwards ref and HTML props", () => {
-    const ref = createRef<HTMLDivElement>();
+describe("Badge status parts", () => {
+  it("supports custom parts, styles, ref and HTML attributes", () => {
+    const ref = createRef<HTMLSpanElement>();
     const { container } = render(
-      <Badge.Ribbon
+      <Badge
         ref={ref}
-        text="New"
-        id="ribbon-card"
-        title="Ribbon card"
-        classNames={{ root: "ribbon-root-part", ribbon: "ribbon-part" }}
-        styles={{ root: { padding: 4 }, ribbon: { letterSpacing: "0.04em" } }}
+        status
+        color="info"
+        id="status-badge"
+        title="Status"
+        classNames={{ root: "custom-root", status: "custom-status", indicator: "custom-indicator" }}
+        styles={{ root: { padding: 4 }, status: { width: 12 }, indicator: { fontWeight: 700 } }}
       >
-        <span>Card</span>
-      </Badge.Ribbon>,
+        Ready
+      </Badge>,
     );
-    const root = container.querySelector("[data-kx-badge-ribbon-root]") as HTMLElement;
-    expect(root).toHaveClass("ribbon-root-part");
-    expect(root).toHaveAttribute("id", "ribbon-card");
-    expect(root).toHaveAttribute("title", "Ribbon card");
+    const root = container.querySelector("[data-kx-badge-status-root]") as HTMLElement;
+    expect(root).toHaveClass("custom-root");
+    expect(root).toHaveAttribute("id", "status-badge");
+    expect(root).toHaveAttribute("title", "Status");
     expect(root).toHaveStyle({ padding: "4px" });
     expect(ref.current).toBe(root);
-    const ribbon = container.querySelector("[data-kx-badge-ribbon]") as HTMLElement;
-    expect(ribbon.style.letterSpacing).toBe("0.04em");
+    expect(root.querySelector(".custom-status")).toHaveStyle({ width: "12px" });
+    expect(root.querySelector(".custom-indicator")).toHaveTextContent("Ready");
+    expect(root.querySelector(".custom-indicator")).toHaveStyle({ fontWeight: "700" });
   });
 });

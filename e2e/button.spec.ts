@@ -66,13 +66,13 @@ test.describe("Button in a real browser", () => {
     const solidWarning = buttons.filter({ hasText: /^warning$/ }).first();
     await expect(solidWarning).toHaveClass(/variant-solid/);
     await expect(solidWarning).toHaveClass(/color-warning/);
-    // Solid success and warning use a darker shade with white text.
-    await expect(solidWarning).toHaveCSS("color", "rgb(255, 255, 255)");
+    // The docs opt into automatic readable text on solid buttons.
+    await expect(solidWarning).toHaveCSS("color", "rgb(0, 0, 0)");
 
     const solidSuccess = buttons.filter({ hasText: /^success$/ }).first();
     await expect(solidSuccess).toHaveClass(/variant-solid/);
     await expect(solidSuccess).toHaveClass(/color-success/);
-    await expect(solidSuccess).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(solidSuccess).toHaveCSS("color", "rgb(0, 0, 0)");
 
     for (const solid of [solidSuccess, solidWarning]) {
       const ratio = await solid.evaluate((el) => {
@@ -134,9 +134,9 @@ test.describe("Button in a real browser", () => {
   test("renders every preset color in solid, outline and soft variants", async ({ page }) => {
     await openButtonPage(page);
     const presets = page.locator("[data-kx-button-presets]");
-    await expect(presets.locator("button")).toHaveCount(39);
+    await expect(presets.locator("button")).toHaveCount(63);
     const solidBlue = presets.locator('button[class*="variant-solid"][class*="color-blue"]');
-    await expect(solidBlue).toHaveCSS("background-color", "rgb(22, 119, 255)");
+    await expect(solidBlue).toHaveCSS("background-color", "rgb(59, 130, 246)");
     const solidYellow = presets.getByRole("button", { name: "yellow", exact: true }).first();
     await expect(solidYellow).toHaveCSS("color", "rgb(0, 0, 0)");
     const softGold = presets.locator('button[class*="variant-soft"][class*="color-gold"]');

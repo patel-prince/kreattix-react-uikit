@@ -97,7 +97,7 @@ export function ButtonPage() {
   const [variant, setVariant] = useState<ButtonVariant | "">("");
   const [color, setColor] = useState<ButtonColor | "">("");
   const [size, setSize] = useState<ButtonSize | "">("");
-  const [textColor, setTextColor] = useState<ButtonTextColor | "">("");
+  const [textColor, setTextColor] = useState<ButtonTextColor | "">("auto");
   const [radius, setRadius] = useState<ButtonRadius | "">("");
   const [shape, setShape] = useState<ButtonShape | "">("");
   const [selectedIcon, setSelectedIcon] = useState<IconName>("LuStar");
@@ -272,7 +272,7 @@ export function ButtonPage() {
                 onChange={(e) => setTextColor(e.target.value as ButtonTextColor | "")}
                 style={fieldStyle}
               >
-                <option value="">Default (default)</option>
+                <option value="">Inherit docs theme (auto)</option>
                 <option value="default">default</option>
                 <option value="auto">auto</option>
                 <option value="light">light</option>
@@ -478,7 +478,7 @@ export function ButtonPage() {
           wrap="wrap"
           data-kx-button-text-color=""
         >
-          <Button data-demo="default" color="primary">
+          <Button data-demo="default" color="primary" textColor="default">
             Default
           </Button>
           <Button data-demo="auto" color="primary" textColor="auto">
@@ -503,7 +503,7 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Preset colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>color</code> to any of the {PRESET_COLORS.length} palette colors. Preset colors
-          work with every variant. Solid buttons use <code>var(--kx-surface)</code> by default; pass{" "}
+          work with every variant. The library default uses <code>var(--kx-surface)</code>; these docs opt in to{" "}
           <code>textColor=&quot;auto&quot;</code> to pick a contrast color automatically.
         </p>
         <Stack gap={3} p={3} border radius="md" data-kx-button-presets="">

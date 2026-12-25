@@ -148,6 +148,7 @@ export function AlertPage() {
   }, [playgroundVisible]);
 
   const propsList: string[] = [];
+  propsList.push('textColor="auto"');
   if (variant) propsList.push(`variant="${variant}"`);
   if (color) propsList.push(`color="${color}"`);
   if (radius) propsList.push(`radius="${radius}"`);
@@ -179,6 +180,7 @@ export function AlertPage() {
               {playgroundVisible ? (
                 <Alert
                   variant={variant || undefined}
+                    textColor="auto"
                   color={color || undefined}
                   radius={radius || undefined}
                   title={title || undefined}
@@ -364,16 +366,16 @@ export function AlertPage() {
         </p>
         <ThemeProvider colors={{ warning: "#facc15", primary: "#a3e635" }}>
           <Stack gap={3}>
-            <Alert variant="solid" color="warning" title="Custom warning">
+            <Alert variant="solid" color="warning" textColor="auto" title="Custom warning">
               This solid alert uses a light custom color.
             </Alert>
-            <Alert variant="solid" color="primary" title="Custom primary">
+            <Alert variant="solid" color="primary" textColor="auto" title="Custom primary">
               This solid alert uses a light custom primary color.
             </Alert>
           </Stack>
         </ThemeProvider>
         <ExampleCode
-          code={`<ThemeProvider colors={{ warning: "#facc15" }}>\n  <Alert variant="solid" color="warning" title="Custom warning">\n    Text stays readable on a light custom color.\n  </Alert>\n</ThemeProvider>`}
+          code={`<ThemeProvider colors={{ warning: "#facc15" }}>\n  <Alert variant="solid" color="warning" textColor="auto" title="Custom warning">\n    Text stays readable on a light custom color.\n  </Alert>\n</ThemeProvider>`}
         />
       </section>
 
@@ -386,7 +388,7 @@ export function AlertPage() {
           <code>dark</code> forces black.
         </p>
         <Stack gap={3}>
-          <Alert variant="solid" color="warning" title="Default">
+          <Alert variant="solid" color="warning" textColor="default" title="Default">
             Uses var(--kx-surface) from the active theme.
           </Alert>
           <Alert variant="solid" color="warning" textColor="auto" title="Auto">
@@ -400,7 +402,7 @@ export function AlertPage() {
           </Alert>
         </Stack>
         <ExampleCode
-          code={`<Alert variant="solid" color="warning" title="Default">...</Alert>\n<Alert variant="solid" color="warning" textColor="auto" title="Auto">...</Alert>\n<Alert variant="solid" color="primary" textColor="light" title="Light">...</Alert>\n<Alert variant="solid" color="primary" textColor="dark" title="Dark">...</Alert>`}
+          code={`<Alert variant="solid" color="warning" textColor="default" title="Default">...</Alert>\n<Alert variant="solid" color="warning" textColor="auto" title="Auto">...</Alert>\n<Alert variant="solid" color="primary" textColor="light" title="Light">...</Alert>\n<Alert variant="solid" color="primary" textColor="dark" title="Dark">...</Alert>`}
         />
       </section>
 

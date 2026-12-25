@@ -70,8 +70,9 @@ test.describe("Badge in a real browser", () => {
     await expect(counts.getByText("5", { exact: true })).toBeVisible();
     await expect(counts.getByText("99+", { exact: true })).toBeVisible();
     await expect(counts.getByText("NEW", { exact: true })).toBeVisible();
-    await expect(counts.locator("[data-kx-badge-overlay]")).toHaveCount(7);
+    await expect(counts.locator("[data-kx-badge-overlay]")).toHaveCount(6);
 
+    await expect(counts.locator("[data-kx-badge-overlay]").filter({ has: page.locator('[aria-label="Diana Prince"]') }).locator("[data-kx-badge-indicator]")).toHaveCount(0);
     const overlay = counts.locator("[data-kx-badge-overlay]").first();
     const anchor = overlay.locator("[data-kx-badge-anchor]");
     const indicator = overlay.locator("[data-kx-badge-indicator]");
@@ -100,7 +101,9 @@ test.describe("Badge in a real browser", () => {
     const centerX = (indicatorBox?.x ?? 0) + (indicatorBox?.width ?? 0) / 2;
     const centerY = (indicatorBox?.y ?? 0) + (indicatorBox?.height ?? 0) / 2;
     expect(Math.abs(centerX - ((anchorBox?.x ?? 0) + 6))).toBeLessThan(2);
-    expect(Math.abs(centerY - ((anchorBox?.y ?? 0) + (anchorBox?.height ?? 0) + 4))).toBeLessThan(2);
+    expect(Math.abs(centerY - ((anchorBox?.y ?? 0) + (anchorBox?.height ?? 0) + 4))).toBeLessThan(
+      2,
+    );
   });
 
   test("count change scrolls digits and stops for reduced motion", async ({ page }) => {
@@ -158,11 +161,9 @@ test.describe("Badge in a real browser", () => {
     await openBadgePage(page);
     const processing = page
       .locator("[data-kx-badge-status-root]")
-      .filter({ hasText: "Processing" })
+      .filter({ hasText: "Primary" })
       .locator("[data-kx-badge-status]");
-    const normal = await processing.evaluate(
-      (el) => getComputedStyle(el, "::after").animationName,
-    );
+    const normal = await processing.evaluate((el) => getComputedStyle(el, "::after").animationName);
     expect(normal).not.toBe("none");
 
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -173,12 +174,21 @@ test.describe("Badge in a real browser", () => {
     expect(reduced).toBe("none");
   });
 
-  test("renders ribbon badges", async ({ page }) => {
+  test("renders each semantic status color and the standalone dot variant", async ({ page }) => {
     await openBadgePage(page);
-    const ribbons = page.locator("[data-kx-badge-ribbon]");
-    await expect(ribbons).toHaveCount(3);
-    await expect(ribbons.first()).toBeVisible();
-    await expect(ribbons.first()).toHaveText("New");
-    await expect(ribbons.nth(1)).toHaveText("Hot");
+    const statuses = page.locator("[data-kx-badge-statuses]");
+    const roots = statuses.locator("[data-kx-badge-status-root]");
+    await expect(roots).toHaveCount(12);
+    for (const color of ["primary", "success", "warning", "danger", "info", "neutral"]) {
+      const dot = statuses.locator("[data-kx-badge-status]").filter({ hasNotText: /./ });
+      await expect(dot.and(statuses.locator('[class*="color-' + color + '"]'))).toHaveCount(2);
+    }
+    const standalone = statuses.locator('[data-kx-badge-status-root][class*="variant-dot"]');
+    await expect(standalone).toHaveCount(6);
+    await expect(standalone.first()).toBeVisible();
+    await expect(standalone.first().locator("[data-kx-badge-status]")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
   });
 });
