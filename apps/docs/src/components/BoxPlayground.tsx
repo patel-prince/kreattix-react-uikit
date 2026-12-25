@@ -22,7 +22,7 @@ import {
   CURSORS,
   TEXT_ALIGNS,
 } from "./BoxExampleTokens";
-import styles from "./BoxPlayground.module.css";
+import styles from "./Playground.module.css";
 import { CodeBlock } from "./CodeBlock";
 
 type Values = Omit<BoxOwnProps, "as" | "asChild" | "children">;

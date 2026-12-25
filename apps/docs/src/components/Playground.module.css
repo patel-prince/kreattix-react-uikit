@@ -53,6 +53,7 @@
 .presetSelect:focus-visible,
 .tab:focus-visible,
 .field select:focus-visible,
+.field input:focus-visible,
 .field textarea:focus-visible,
 .controls:focus-visible,
 .previewFrame:focus-visible {
@@ -169,6 +170,7 @@
   font-size: 11px;
 }
 .field select,
+.field input,
 .field textarea {
   width: 100%;
   min-width: 0;
