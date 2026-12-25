@@ -215,7 +215,7 @@ export default function App() {
         backgroundColor: "var(--kx-bg)",
         color: "var(--kx-text)",
         fontFamily: "var(--kx-font-sans)",
-        padding: "32px 40px",
+        padding: "16px 40px 32px",
         transition: "background-color 150ms, color 150ms",
       }}
     >
@@ -229,15 +229,24 @@ export default function App() {
           justify="between"
           align="center"
           wrap="wrap"
-          gap={4}
-          mb={6}
-          pt={3}
-          pb={4}
+          gap={2}
+          mb={4}
+          pt={1}
+          pb={2}
           borderBottom
         >
           <div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>@kreattix/react-ui</h1>
-            <p style={{ fontSize: 13, color: "var(--kx-text-muted)", marginTop: 4 }}>
+            <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0, lineHeight: 1.25 }}>
+              @kreattix/react-ui
+            </h1>
+            <p
+              style={{
+                fontSize: 12,
+                color: "var(--kx-text-muted)",
+                margin: "2px 0 0",
+                lineHeight: 1.4,
+              }}
+            >
               v{VERSION} · Enterprise React UI Kit & Design System
             </p>
           </div>

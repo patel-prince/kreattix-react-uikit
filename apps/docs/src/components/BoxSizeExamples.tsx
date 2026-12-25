@@ -2,10 +2,8 @@ import { Box, Stack, Flex, ThemeProvider, useTheme } from "@kreattix/react-ui";
 import { ExampleCode } from "./ExampleCode";
 import { appearanceGrid, appearanceLabel } from "./DemoCard";
 
-const SIZE_PIXEL_TOKENS = [
-  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000,
-] as const;
-const SIZE_NAMED_TOKENS = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
+import { SIZE_PIXEL_TOKENS, SIZE_NAMED_TOKENS, OVERFLOW_VALUES } from "./BoxExampleTokens";
+
 const SIZE_DEMOS = [
   { key: "w", label: "w={100} h={6}", props: { w: 100, h: 6 } },
   { key: "h", label: "h={8}", props: { h: 8, w: "full" } },
@@ -14,7 +12,6 @@ const SIZE_DEMOS = [
   { key: "minH", label: "h={4} minH={8}", props: { h: 4, minH: 8, w: "full" } },
   { key: "maxH", label: "h={100} maxH={8}", props: { h: 100, maxH: 8, w: "full" } },
 ] as const;
-const OVERFLOW_VALUES = ["auto", "hidden", "scroll", "visible"] as const;
 
 export function BoxSizeExamples() {
   const { theme, sizeUnit } = useTheme();

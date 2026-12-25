@@ -36,6 +36,7 @@ test.describe("Box in a real browser", () => {
     await openBoxPage(page);
     await loadAxe(page);
     for (const selector of [
+      "[data-kx-box-playground]",
       "[data-kx-box-spacing]",
       "[data-kx-box-surfaces]",
       "[data-kx-box-borders]",
@@ -54,9 +55,75 @@ test.describe("Box in a real browser", () => {
     }
     await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
     await page.waitForTimeout(200);
-    for (const selector of ["[data-kx-box-as]", "[data-kx-box-a11y]"]) {
+    for (const selector of ["[data-kx-box-playground]", "[data-kx-box-as]", "[data-kx-box-a11y]"]) {
       expect(await runAxe(page, selector)).toEqual([]);
     }
+  });
+
+  test("playground covers every Box prop with a compact workspace and live responsive JSX", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await openBoxPage(page);
+    const playground = page.locator("[data-kx-box-playground]");
+    const preview = page.getByTestId("box-playground-preview");
+    const workspace = page.getByTestId("box-playground-workspace");
+    await expect(preview).toBeVisible();
+    const height = (await workspace.boundingBox())?.height;
+    expect(height).toBeLessThan(450);
+    expect(
+      await playground.evaluate((el) => el.getBoundingClientRect().bottom <= window.innerHeight),
+    ).toBe(true);
+    const names = new Set<string>();
+    for (const group of [
+      "Appearance",
+      "Spacing",
+      "Border",
+      "Size & overflow",
+      "Display",
+      "Position",
+      "Semantics",
+    ]) {
+      await playground.getByRole("button", { name: group, exact: true }).click();
+      for (const prop of await playground
+        .locator("[data-playground-prop]")
+        .evaluateAll((elements) => elements.map((el) => el.getAttribute("data-playground-prop")))) {
+        if (prop) names.add(prop);
+      }
+      expect((await workspace.boundingBox())?.height).toBe(height);
+    }
+    expect(names.size).toBe(55);
+    await playground.getByRole("button", { name: "Spacing", exact: true }).click();
+    const controls = playground.getByRole("region", { name: "Spacing controls" });
+    expect(await controls.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+    await playground.getByLabel("p", { exact: true }).selectOption("0");
+    await playground.getByLabel("Responsive breakpoint").selectOption("md");
+    await playground.getByLabel("p", { exact: true }).selectOption("6");
+    await expect(preview).toHaveCSS("padding-top", "24px");
+    await page.setViewportSize({ width: 600, height: 720 });
+    await expect(preview).toHaveCSS("padding-top", "0px");
+    const narrowHeight = (await workspace.boundingBox())?.height;
+    expect(
+      await playground.evaluate((el) => el.getBoundingClientRect().height < window.innerHeight),
+    ).toBe(true);
+    await playground.getByRole("button", { name: "Show code" }).click();
+    expect((await workspace.boundingBox())?.height).toBe(narrowHeight);
+    await expect(page.getByTestId("box-playground-code")).toContainText("p={{ xs: 0, md: 6 }}");
+    const codeView = page.getByTestId("box-playground-code");
+    expect(await codeView.locator(".token").count()).toBeGreaterThan(0);
+    await expect(codeView).toHaveCSS("background-color", "rgb(30, 30, 30)");
+    await playground.getByRole("button", { name: "Show preview" }).click();
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await playground.getByRole("button", { name: "Clear", exact: true }).click();
+    await playground.getByRole("button", { name: "Semantics", exact: true }).click();
+    await playground.getByLabel("as", { exact: true }).selectOption("span");
+    await playground.locator('[data-playground-prop="asChild"] input').check();
+    await playground.getByLabel("children", { exact: true }).fill("Slotted playground");
+    await expect(preview).toHaveText("Slotted playground");
+    expect(await preview.evaluate((el) => el.tagName)).toBe("SPAN");
+    await playground.getByRole("button", { name: "Show code" }).click();
+    await expect(page.getByTestId("box-playground-code")).toContainText("asChild");
+    await expect(page.getByTestId("box-playground-code")).toContainText("Slotted playground");
   });
 
   test("readable appearance tokens keep contrast in both themes; raw swatches are documented", async ({

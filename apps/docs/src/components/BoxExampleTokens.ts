@@ -6,6 +6,11 @@ import type {
   BoxBorderColor,
   BoxBorderStyle,
   BoxPadding,
+  BoxPosition,
+  BoxZIndex,
+  BoxDisplay,
+  BoxCursor,
+  BoxTextAlign,
 } from "@kreattix/react-ui";
 
 export const BGS: BoxBg[] = [
@@ -73,3 +78,59 @@ export const BORDER_SIDES = [
   ["borderEnd", "End (logical)"],
 ] as const;
 export const SPACES: BoxPadding[] = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12];
+
+export const PADDING_DEMOS = [
+  ["p", "All sides"],
+  ["px", "Inline axis"],
+  ["py", "Block axis"],
+  ["pt", "Top"],
+  ["pr", "Right (physical)"],
+  ["pb", "Bottom"],
+  ["pl", "Left (physical)"],
+  ["ps", "Start (logical)"],
+  ["pe", "End (logical)"],
+] as const;
+
+export const MARGIN_DEMOS = [
+  ["m", "All sides"],
+  ["mx", "Inline axis"],
+  ["my", "Block axis"],
+  ["mt", "Top"],
+  ["mr", "Right (physical)"],
+  ["mb", "Bottom"],
+  ["ml", "Left (physical)"],
+  ["ms", "Start (logical)"],
+  ["me", "End (logical)"],
+] as const;
+
+export const SIZE_PIXEL_TOKENS = [
+  0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000,
+] as const;
+export const SIZE_NAMED_TOKENS = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
+
+export const OVERFLOW_VALUES = ["auto", "hidden", "scroll", "visible"] as const;
+
+export const POSITION_MODES: BoxPosition[] = ["static", "relative", "absolute", "fixed", "sticky"];
+export const SIDES = ["top", "right", "bottom", "left"] as const;
+export const Z_VALUES: BoxZIndex[] = ["auto", 0, 10, 20, 30, 40, 50, "dropdown", "modal", "toast"];
+
+export const DISPLAYS: BoxDisplay[] = [
+  "block",
+  "inline",
+  "inline-block",
+  "flex",
+  "inline-flex",
+  "grid",
+  "inline-grid",
+  "none",
+];
+export const CURSORS: BoxCursor[] = [
+  "default",
+  "pointer",
+  "text",
+  "move",
+  "grab",
+  "not-allowed",
+  "wait",
+];
+export const TEXT_ALIGNS: BoxTextAlign[] = ["start", "center", "end", "justify"];

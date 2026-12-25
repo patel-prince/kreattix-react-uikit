@@ -1,27 +1,8 @@
-import { Box, Stack, type BoxDisplay, type BoxCursor, type BoxTextAlign } from "@kreattix/react-ui";
+import { Box, Stack, type BoxDisplay, type BoxCursor } from "@kreattix/react-ui";
 import { DemoCard, appearanceGrid } from "./DemoCard";
 import { ExampleCode } from "./ExampleCode";
 
-export const DISPLAYS: BoxDisplay[] = [
-  "block",
-  "inline",
-  "inline-block",
-  "flex",
-  "inline-flex",
-  "grid",
-  "inline-grid",
-  "none",
-];
-export const CURSORS: BoxCursor[] = [
-  "default",
-  "pointer",
-  "text",
-  "move",
-  "grab",
-  "not-allowed",
-  "wait",
-];
-export const TEXT_ALIGNS: BoxTextAlign[] = ["start", "center", "end", "justify"];
+import { DISPLAYS, CURSORS, TEXT_ALIGNS } from "./BoxExampleTokens";
 
 const DISPLAY_DESCRIPTIONS: Record<BoxDisplay, string> = {
   block: "Starts a new line",

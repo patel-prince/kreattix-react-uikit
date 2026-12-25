@@ -2,7 +2,7 @@ import { Box, Stack, type BoxPosition, type BoxZIndex } from "@kreattix/react-ui
 import { DemoCard, appearanceGrid } from "./DemoCard";
 import { ExampleCode } from "./ExampleCode";
 
-const POSITION_MODES: BoxPosition[] = ["static", "relative", "absolute", "fixed", "sticky"];
+import { POSITION_MODES, SIDES, Z_VALUES } from "./BoxExampleTokens";
 const POSITION_DESCRIPTIONS: Record<BoxPosition, string> = {
   static: "Normal document flow",
   relative: "In flow; establishes a containing block",
@@ -10,8 +10,6 @@ const POSITION_DESCRIPTIONS: Record<BoxPosition, string> = {
   fixed: "Stays at a fixed viewport position",
   sticky: "Sticks to an edge while scrolling",
 };
-const SIDES = ["top", "right", "bottom", "left"] as const;
-const Z_VALUES: BoxZIndex[] = ["auto", 0, 10, 20, 30, 40, 50, "dropdown", "modal", "toast"];
 const zLabel = (value: BoxZIndex) => (typeof value === "number" ? `{${value}}` : `"${value}"`);
 
 function PositionPreview({ value }: { value: BoxPosition }) {

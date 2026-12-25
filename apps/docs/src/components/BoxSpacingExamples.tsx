@@ -1,30 +1,6 @@
 import { Box, Stack, Flex } from "@kreattix/react-ui";
 import { ExampleCode } from "./ExampleCode";
-import { SPACES } from "./BoxExampleTokens";
-
-const PADDING_DEMOS = [
-  ["p", "All sides"],
-  ["px", "Inline axis"],
-  ["py", "Block axis"],
-  ["pt", "Top"],
-  ["pr", "Right (physical)"],
-  ["pb", "Bottom"],
-  ["pl", "Left (physical)"],
-  ["ps", "Start (logical)"],
-  ["pe", "End (logical)"],
-] as const;
-
-const MARGIN_DEMOS = [
-  ["m", "All sides"],
-  ["mx", "Inline axis"],
-  ["my", "Block axis"],
-  ["mt", "Top"],
-  ["mr", "Right (physical)"],
-  ["mb", "Bottom"],
-  ["ml", "Left (physical)"],
-  ["ms", "Start (logical)"],
-  ["me", "End (logical)"],
-] as const;
+import { SPACES, PADDING_DEMOS, MARGIN_DEMOS } from "./BoxExampleTokens";
 
 function SpacingGallery({ kind }: { kind: "padding" | "margin" }) {
   const demos = kind === "padding" ? PADDING_DEMOS : MARGIN_DEMOS;

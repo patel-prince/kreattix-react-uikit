@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
+import { CodeBlock } from "./CodeBlock";
 import { Box, Button, Flex } from "@kreattix/react-ui";
 
 export function ExampleCode({ code }: { code: string }) {
@@ -19,21 +19,7 @@ export function ExampleCode({ code }: { code: string }) {
           Copy
         </Button>
       </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
-      )}
+      {open && <CodeBlock code={code} />}
     </Box>
   );
 }
