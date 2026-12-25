@@ -75,7 +75,7 @@ export function LayoutPlayground({
   labels,
   renderPreview,
 }: {
-  name: "Grid" | "Flex";
+  name: "Grid" | "Flex" | "Stack";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   labels: readonly string[];
@@ -89,15 +89,17 @@ export function LayoutPlayground({
   const [view, setView] = useState<"preview" | "code">("preview");
   const [copyStatus, setCopyStatus] = useState("");
   const current = groups.find((value) => value.label === group) ?? groups[0];
+  const hasItems = name !== "Stack";
+  const childTag = hasItems ? name + ".Item" : "Box";
   const itemAttrs = jsxProps(item),
     rootAttrs = jsxProps(root);
   const code = [
-    `import { ${name} } from "@kreattix/react-ui";`,
+    `import { ${hasItems ? name : "Box, " + name} } from "@kreattix/react-ui";`,
     "",
     `<${name}${rootAttrs ? " " + rootAttrs : ""} bg="surface" border radius="md" p={2} style={{ minHeight: 160 }}>`,
     ...labels.map(
       (label) =>
-        `  <${name}.Item${label === "B" && itemAttrs ? " " + itemAttrs : ""} bg="primary-subtle" border radius="xs" p={3}>${label}</${name}.Item>`,
+        `  <${childTag}${hasItems && label === "B" && itemAttrs ? " " + itemAttrs : ""} bg="primary-subtle" border radius="xs" p={3}>${label}</${childTag}>`,
     ),
     `</${name}>`,
   ].join("\n");
@@ -126,8 +128,9 @@ export function LayoutPlayground({
     <section className={styles.playground} {...{ [`data-kx-${key}-playground`]: "" }}>
       <h2 className={styles.heading}>Playground</h2>
       <p className={styles.description}>
-        Try all {name} and {name}.Item props. Edit a breakpoint, preview the layout and copy the
-        exact JSX.
+        Try all {name}
+        {hasItems ? " and " + name + ".Item" : ""} props. Edit a breakpoint, preview the layout and
+        copy the exact JSX.
       </p>
       <Box border radius="lg" overflow="hidden" bg="surface">
         <div className={styles.toolbar}>
@@ -194,7 +197,7 @@ export function LayoutPlayground({
           <div className={styles.previewArea}>
             <div className={styles.previewHeader}>
               <strong>{view === "preview" ? "Live preview" : "Generated JSX"}</strong>
-              <span className={styles.muted}>Item B is configurable</span>
+              {hasItems && <span className={styles.muted}>Item B is configurable</span>}
             </div>
             {view === "preview" ? (
               <div
