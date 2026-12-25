@@ -24,6 +24,7 @@ import { DrawerPage } from "./DrawerPage";
 import { FlexPage } from "./FlexPage";
 import { FormPage } from "./FormPage";
 import { GridPage } from "./GridPage";
+import { RowPage } from "./RowPage";
 import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
@@ -79,6 +80,7 @@ export default function App() {
     | "flex"
     | "stack"
     | "grid"
+    | "row"
     | "container"
     | "divider"
     | "drawer"
@@ -314,6 +316,7 @@ export default function App() {
                 ["menu", "Menu"],
                 ["modal", "Modal"],
                 ["progress", "Progress"],
+                ["row", "Row & Col"],
                 ["select", "Select"],
                 ["spinner", "Spinner"],
                 ["stack", "Stack"],
@@ -713,6 +716,8 @@ export default function App() {
               <StackPage />
             ) : page === "grid" ? (
               <GridPage />
+            ) : page === "row" ? (
+              <RowPage />
             ) : page === "container" ? (
               <ContainerPage />
             ) : page === "divider" ? (
