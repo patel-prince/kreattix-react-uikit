@@ -1,12 +1,4 @@
-.grid {
-  display: grid;
-}
-
-.inline-grid {
-  display: inline-grid;
-}
-
-/* Columns */
+/* Columns and rows */
 .cols-1 {
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }
@@ -25,6 +17,21 @@
 .cols-6 {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
+.cols-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.cols-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.cols-9 {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.cols-10 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.cols-11 {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
 .cols-12 {
   grid-template-columns: repeat(12, minmax(0, 1fr));
 }
@@ -32,52 +39,6 @@
   grid-template-columns: none;
 }
 
-.cols-responsive {
-  grid-template-columns: var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr)));
-}
-@media (min-width: 576px) {
-  .cols-responsive {
-    grid-template-columns: var(
-      --kx-grid-cols-sm,
-      var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr)))
-    );
-  }
-}
-@media (min-width: 768px) {
-  .cols-responsive {
-    grid-template-columns: var(
-      --kx-grid-cols-md,
-      var(--kx-grid-cols-sm, var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr))))
-    );
-  }
-}
-@media (min-width: 1024px) {
-  .cols-responsive {
-    grid-template-columns: var(
-      --kx-grid-cols-lg,
-      var(
-        --kx-grid-cols-md,
-        var(--kx-grid-cols-sm, var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr))))
-      )
-    );
-  }
-}
-@media (min-width: 1280px) {
-  .cols-responsive {
-    grid-template-columns: var(
-      --kx-grid-cols-xl,
-      var(
-        --kx-grid-cols-lg,
-        var(
-          --kx-grid-cols-md,
-          var(--kx-grid-cols-sm, var(--kx-grid-cols-xs, repeat(1, minmax(0, 1fr))))
-        )
-      )
-    );
-  }
-}
-
-/* Rows */
 .rows-1 {
   grid-template-rows: repeat(1, minmax(0, 1fr));
 }
@@ -96,8 +57,65 @@
 .rows-6 {
   grid-template-rows: repeat(6, minmax(0, 1fr));
 }
+.rows-7 {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+.rows-8 {
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+}
+.rows-9 {
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+}
+.rows-10 {
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+}
+.rows-11 {
+  grid-template-rows: repeat(11, minmax(0, 1fr));
+}
+.rows-12 {
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+}
 .rows-none {
   grid-template-rows: none;
+}
+
+.cols-responsive-xs {
+  grid-template-columns: var(--kx-grid-cols-xs);
+}
+.rows-responsive-xs {
+  grid-template-rows: var(--kx-grid-rows-xs);
+}
+@media (min-width: 576px) {
+  .cols-responsive-sm {
+    grid-template-columns: var(--kx-grid-cols-sm);
+  }
+  .rows-responsive-sm {
+    grid-template-rows: var(--kx-grid-rows-sm);
+  }
+}
+@media (min-width: 768px) {
+  .cols-responsive-md {
+    grid-template-columns: var(--kx-grid-cols-md);
+  }
+  .rows-responsive-md {
+    grid-template-rows: var(--kx-grid-rows-md);
+  }
+}
+@media (min-width: 1024px) {
+  .cols-responsive-lg {
+    grid-template-columns: var(--kx-grid-cols-lg);
+  }
+  .rows-responsive-lg {
+    grid-template-rows: var(--kx-grid-rows-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .cols-responsive-xl {
+    grid-template-columns: var(--kx-grid-cols-xl);
+  }
+  .rows-responsive-xl {
+    grid-template-rows: var(--kx-grid-rows-xl);
+  }
 }
 
 /* Flow */
@@ -177,26 +195,35 @@
 }
 
 .gap-responsive {
-  gap: var(--kx-gap-xs, 0px);
+  --kx-gap-xs: initial;
+  --kx-gap-sm: initial;
+  --kx-gap-md: initial;
+  --kx-gap-lg: initial;
+  --kx-gap-xl: initial;
+  --kx-grid-gap-value: var(--kx-gap-xs, 0px);
+  gap: var(--kx-grid-gap-value);
 }
 @media (min-width: 576px) {
   .gap-responsive {
-    gap: var(--kx-gap-sm, var(--kx-gap-xs, 0px));
+    --kx-grid-gap-value: var(--kx-gap-sm, var(--kx-gap-xs, 0px));
   }
 }
 @media (min-width: 768px) {
   .gap-responsive {
-    gap: var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px)));
+    --kx-grid-gap-value: var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px)));
   }
 }
 @media (min-width: 1024px) {
   .gap-responsive {
-    gap: var(--kx-gap-lg, var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px))));
+    --kx-grid-gap-value: var(
+      --kx-gap-lg,
+      var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px)))
+    );
   }
 }
 @media (min-width: 1280px) {
   .gap-responsive {
-    gap: var(
+    --kx-grid-gap-value: var(
       --kx-gap-xl,
       var(--kx-gap-lg, var(--kx-gap-md, var(--kx-gap-sm, var(--kx-gap-xs, 0px))))
     );
@@ -324,6 +351,242 @@
 .rowSpan-6 {
   grid-row: span 6 / span 6;
 }
+.rowSpan-7 {
+  grid-row: span 7 / span 7;
+}
+.rowSpan-8 {
+  grid-row: span 8 / span 8;
+}
+.rowSpan-9 {
+  grid-row: span 9 / span 9;
+}
+.rowSpan-10 {
+  grid-row: span 10 / span 10;
+}
+.rowSpan-11 {
+  grid-row: span 11 / span 11;
+}
+.rowSpan-12 {
+  grid-row: span 12 / span 12;
+}
 .rowSpan-full {
   grid-row: 1 / -1;
+}
+
+.flow-responsive-xs {
+  grid-auto-flow: var(--kx-grid-flow-xs);
+}
+.align-responsive-xs {
+  align-items: var(--kx-grid-align-xs);
+}
+.justify-responsive-xs {
+  justify-items: var(--kx-grid-justify-xs);
+}
+.rowGap-responsive-xs {
+  row-gap: var(--kx-grid-rowGap-xs);
+}
+.colGap-responsive-xs {
+  column-gap: var(--kx-grid-colGap-xs);
+}
+.colSpan-responsive-xs {
+  grid-column: var(--kx-grid-colSpan-xs);
+}
+.rowSpan-responsive-xs {
+  grid-row: var(--kx-grid-rowSpan-xs);
+}
+
+@media (min-width: 576px) {
+  .flow-responsive-sm {
+    grid-auto-flow: var(--kx-grid-flow-sm);
+  }
+  .align-responsive-sm {
+    align-items: var(--kx-grid-align-sm);
+  }
+  .justify-responsive-sm {
+    justify-items: var(--kx-grid-justify-sm);
+  }
+  .rowGap-responsive-sm {
+    row-gap: var(--kx-grid-rowGap-sm);
+  }
+  .colGap-responsive-sm {
+    column-gap: var(--kx-grid-colGap-sm);
+  }
+  .colSpan-responsive-sm {
+    grid-column: var(--kx-grid-colSpan-sm);
+  }
+  .rowSpan-responsive-sm {
+    grid-row: var(--kx-grid-rowSpan-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .flow-responsive-md {
+    grid-auto-flow: var(--kx-grid-flow-md);
+  }
+  .align-responsive-md {
+    align-items: var(--kx-grid-align-md);
+  }
+  .justify-responsive-md {
+    justify-items: var(--kx-grid-justify-md);
+  }
+  .rowGap-responsive-md {
+    row-gap: var(--kx-grid-rowGap-md);
+  }
+  .colGap-responsive-md {
+    column-gap: var(--kx-grid-colGap-md);
+  }
+  .colSpan-responsive-md {
+    grid-column: var(--kx-grid-colSpan-md);
+  }
+  .rowSpan-responsive-md {
+    grid-row: var(--kx-grid-rowSpan-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .flow-responsive-lg {
+    grid-auto-flow: var(--kx-grid-flow-lg);
+  }
+  .align-responsive-lg {
+    align-items: var(--kx-grid-align-lg);
+  }
+  .justify-responsive-lg {
+    justify-items: var(--kx-grid-justify-lg);
+  }
+  .rowGap-responsive-lg {
+    row-gap: var(--kx-grid-rowGap-lg);
+  }
+  .colGap-responsive-lg {
+    column-gap: var(--kx-grid-colGap-lg);
+  }
+  .colSpan-responsive-lg {
+    grid-column: var(--kx-grid-colSpan-lg);
+  }
+  .rowSpan-responsive-lg {
+    grid-row: var(--kx-grid-rowSpan-lg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .flow-responsive-xl {
+    grid-auto-flow: var(--kx-grid-flow-xl);
+  }
+  .align-responsive-xl {
+    align-items: var(--kx-grid-align-xl);
+  }
+  .justify-responsive-xl {
+    justify-items: var(--kx-grid-justify-xl);
+  }
+  .rowGap-responsive-xl {
+    row-gap: var(--kx-grid-rowGap-xl);
+  }
+  .colGap-responsive-xl {
+    column-gap: var(--kx-grid-colGap-xl);
+  }
+  .colSpan-responsive-xl {
+    grid-column: var(--kx-grid-colSpan-xl);
+  }
+  .rowSpan-responsive-xl {
+    grid-row: var(--kx-grid-rowSpan-xl);
+  }
+}
+
+/* Advanced track, content and item alignment */
+.alignContent-responsive-xs {
+  align-content: var(--kx-grid-alignContent-xs);
+}
+.justifyContent-responsive-xs {
+  justify-content: var(--kx-grid-justifyContent-xs);
+}
+.autoRows-responsive-xs {
+  grid-auto-rows: var(--kx-grid-autoRows-xs);
+}
+.autoColumns-responsive-xs {
+  grid-auto-columns: var(--kx-grid-autoColumns-xs);
+}
+.alignSelf-responsive-xs {
+  align-self: var(--kx-grid-alignSelf-xs);
+}
+.justifySelf-responsive-xs {
+  justify-self: var(--kx-grid-justifySelf-xs);
+}
+@media (min-width: 576px) {
+  .alignContent-responsive-sm {
+    align-content: var(--kx-grid-alignContent-sm);
+  }
+  .justifyContent-responsive-sm {
+    justify-content: var(--kx-grid-justifyContent-sm);
+  }
+  .autoRows-responsive-sm {
+    grid-auto-rows: var(--kx-grid-autoRows-sm);
+  }
+  .autoColumns-responsive-sm {
+    grid-auto-columns: var(--kx-grid-autoColumns-sm);
+  }
+  .alignSelf-responsive-sm {
+    align-self: var(--kx-grid-alignSelf-sm);
+  }
+  .justifySelf-responsive-sm {
+    justify-self: var(--kx-grid-justifySelf-sm);
+  }
+}
+@media (min-width: 768px) {
+  .alignContent-responsive-md {
+    align-content: var(--kx-grid-alignContent-md);
+  }
+  .justifyContent-responsive-md {
+    justify-content: var(--kx-grid-justifyContent-md);
+  }
+  .autoRows-responsive-md {
+    grid-auto-rows: var(--kx-grid-autoRows-md);
+  }
+  .autoColumns-responsive-md {
+    grid-auto-columns: var(--kx-grid-autoColumns-md);
+  }
+  .alignSelf-responsive-md {
+    align-self: var(--kx-grid-alignSelf-md);
+  }
+  .justifySelf-responsive-md {
+    justify-self: var(--kx-grid-justifySelf-md);
+  }
+}
+@media (min-width: 1024px) {
+  .alignContent-responsive-lg {
+    align-content: var(--kx-grid-alignContent-lg);
+  }
+  .justifyContent-responsive-lg {
+    justify-content: var(--kx-grid-justifyContent-lg);
+  }
+  .autoRows-responsive-lg {
+    grid-auto-rows: var(--kx-grid-autoRows-lg);
+  }
+  .autoColumns-responsive-lg {
+    grid-auto-columns: var(--kx-grid-autoColumns-lg);
+  }
+  .alignSelf-responsive-lg {
+    align-self: var(--kx-grid-alignSelf-lg);
+  }
+  .justifySelf-responsive-lg {
+    justify-self: var(--kx-grid-justifySelf-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .alignContent-responsive-xl {
+    align-content: var(--kx-grid-alignContent-xl);
+  }
+  .justifyContent-responsive-xl {
+    justify-content: var(--kx-grid-justifyContent-xl);
+  }
+  .autoRows-responsive-xl {
+    grid-auto-rows: var(--kx-grid-autoRows-xl);
+  }
+  .autoColumns-responsive-xl {
+    grid-auto-columns: var(--kx-grid-autoColumns-xl);
+  }
+  .alignSelf-responsive-xl {
+    align-self: var(--kx-grid-alignSelf-xl);
+  }
+  .justifySelf-responsive-xl {
+    justify-self: var(--kx-grid-justifySelf-xl);
+  }
 }

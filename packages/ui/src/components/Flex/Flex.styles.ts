@@ -1,7 +1,9 @@
 import clsx from "clsx";
 import type { CSSProperties } from "react";
-import type { Breakpoint, ResponsiveValue } from "../../types/common";
+import type { ResponsiveValue } from "../../types/common";
 import {
+  addResponsiveStyle,
+  type ResponsiveStyleState,
   buildGapVars,
   forEachResponsiveValue,
   isResponsive,
@@ -12,7 +14,7 @@ import {
 import type { FlexBasis, FlexItemOwnProps, FlexOwnProps, FlexRatio } from "./Flex.types";
 import styles from "./Flex.module.css";
 
-type StyleState = { classes: string[]; vars: Record<string, string> };
+type StyleState = ResponsiveStyleState;
 
 const ALIGNMENT_VALUES: Partial<Record<string, string>> = {
   start: "flex-start",
@@ -38,7 +40,6 @@ function resolveBasis(value: FlexBasis): string | undefined {
   return resolveSizeCss(value);
 }
 
-/** Only explicitly set breakpoints get a class and local value, preventing inheritance from parents. */
 function addStyle<T>(
   state: StyleState,
   key: string,
@@ -46,22 +47,7 @@ function addStyle<T>(
   resolve: (value: T) => string | undefined,
   staticKey: (value: T) => string = String,
 ) {
-  const add = (breakpoint: Breakpoint, item: T) => {
-    const resolved = resolve(item);
-    if (resolved === undefined) return;
-    state.classes.push(styles[`${key}-responsive-${breakpoint}`]);
-    state.vars[`--kx-flex-${key}-${breakpoint}`] = resolved;
-  };
-  if (value === undefined) return;
-  if (isResponsive(value)) {
-    forEachResponsiveValue(value, add);
-    return;
-  }
-  const resolved = resolve(value);
-  if (resolved === undefined) return;
-  const staticClass = styles[`${key}-${staticKey(value)}`];
-  if (staticClass) state.classes.push(staticClass);
-  else add("xs", value);
+  addResponsiveStyle(state, styles, "flex", key, value, resolve, staticKey);
 }
 
 function result(state: StyleState, className?: string, style?: CSSProperties) {
