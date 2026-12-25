@@ -740,6 +740,12 @@
   position: sticky;
 }
 
+.inset-0 {
+  inset: 0;
+}
+.inset-auto {
+  inset: auto;
+}
 .top-0 {
   top: 0;
 }
@@ -763,9 +769,6 @@
 }
 .left-auto {
   left: auto;
-}
-.inset-0 {
-  inset: 0;
 }
 
 .z-auto {

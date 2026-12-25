@@ -19,6 +19,7 @@ import {
   type BoxTextAlign,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
+import { BoxPositionExamples } from "./components/BoxPositionExamples";
 import { appearanceGrid, appearanceLabel } from "./components/DemoCard";
 import {
   BoxDisplayExamples,
@@ -1639,55 +1640,7 @@ export function BoxPage() {
 
       <BoxDisplayExamples />
 
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Position and inset</h2>
-        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>position</code> with <code>top</code>, <code>right</code>, <code>bottom</code>{" "}
-          and <code>left</code> (<code>0</code> or <code>auto</code>),{" "}
-          <code>
-            inset={"{"}0{"}"}
-          </code>
-          , and <code>zIndex</code> with numeric values or named <code>dropdown</code>,{" "}
-          <code>modal</code>, <code>toast</code> tokens.
-        </p>
-        <Flex gap={4} wrap="wrap" p={3} data-kx-box-position="">
-          <Box position="relative" w={200} h={100} border radius="md" overflow="hidden">
-            <Box position="absolute" top={0} left={0} p={2} bg="primary-subtle" radius="sm">
-              top / left
-            </Box>
-            <Box position="absolute" bottom={0} right={0} p={2} bg="primary-subtle" radius="sm">
-              bottom / right
-            </Box>
-          </Box>
-          <Box position="relative" w={200} h={100} border radius="md" overflow="hidden">
-            <Box
-              position="absolute"
-              inset={0}
-              zIndex={10}
-              p={2}
-              bg="primary-subtle"
-              radius="sm"
-              display="flex"
-              style={{ alignItems: "center", justifyContent: "center" }}
-            >
-              inset 0 + zIndex 10
-            </Box>
-          </Box>
-          <Box
-            position="relative"
-            zIndex="modal"
-            p={2}
-            border
-            radius="xs"
-            data-testid="box-named-z"
-          >
-            zIndex modal
-          </Box>
-        </Flex>
-        <ExampleCode
-          code={`<Box position="relative" h={100}>\n  <Box position="absolute" top={0} left={0} p={2}>top / left</Box>\n  <Box position="absolute" inset={0} zIndex={10} p={2}>inset 0</Box>\n</Box>`}
-        />
-      </section>
+      <BoxPositionExamples />
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Polymorphic element</h2>
@@ -1813,7 +1766,7 @@ export function BoxPage() {
                 ],
                 ["position", "'static' | 'relative' | 'absolute' | 'fixed' | 'sticky'", "None"],
                 ["top / right / bottom / left", "0 | 'auto'", "None"],
-                ["inset", "0", "None"],
+                ["inset", "0 | 'auto'", "None"],
                 ["zIndex", "0 | 10 | 20 | 30 | 40 | 50 | auto | dropdown | modal | toast", "None"],
                 [
                   "cursor",

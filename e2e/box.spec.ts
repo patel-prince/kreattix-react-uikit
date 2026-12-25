@@ -369,33 +369,63 @@ test.describe("Box in a real browser", () => {
   test("position, inset, and z-index place boxes", async ({ page }) => {
     await openBoxPage(page);
     const position = page.locator("[data-kx-box-position]");
-    const relative = position.locator("> [data-kx-box]").first();
-    // Absolute children sit inside the container border, so compare with its padding box.
-    const origin = await relative.evaluate((el) => {
-      const rect = el.getBoundingClientRect();
-      return { x: rect.x + el.clientLeft, y: rect.y + el.clientTop };
+    await expect(position.locator("[data-position-value]")).toHaveCount(5);
+    for (const value of ["static", "relative", "absolute", "fixed", "sticky"]) {
+      await expect(
+        position.locator(`[data-position-value="${value}"] [data-position-sample]`),
+      ).toHaveCSS("position", value);
+    }
+    const stickyFrame = position.locator('[data-position-value="sticky"] [data-position-frame]');
+    const sticky = stickyFrame.locator("[data-position-sample]");
+    await stickyFrame.evaluate((element) => {
+      element.scrollTop = 100;
     });
-    const topLeft = relative.locator("[data-kx-box]").filter({ hasText: "top / left" });
-    const topLeftBox = await topLeft.boundingBox();
-    expect(Math.abs((topLeftBox?.x ?? 0) - origin.x)).toBeLessThan(1);
-    expect(Math.abs((topLeftBox?.y ?? 0) - origin.y)).toBeLessThan(1);
-
-    const insetContainer = position.locator("> [data-kx-box]").nth(1);
-    const innerSize = await insetContainer.evaluate((el) => ({
+    const stickyBounds = await sticky.boundingBox();
+    const frameBounds = await stickyFrame.boundingBox();
+    const stickyInset = await stickyFrame.evaluate(
+      (element) => element.clientTop + Number.parseFloat(getComputedStyle(element).paddingTop),
+    );
+    expect(Math.abs((stickyBounds?.y ?? 0) - (frameBounds?.y ?? 0) - stickyInset)).toBeLessThan(2);
+    for (const side of ["top", "right", "bottom", "left"]) {
+      await expect(position.locator(`[data-inset-side="${side}"] [data-offset-sample]`)).toHaveCSS(
+        side,
+        "0px",
+      );
+    }
+    const frame = page.getByTestId("box-inset-frame");
+    const inner = await frame.evaluate((el) => ({
       width: el.clientWidth,
       height: el.clientHeight,
     }));
-    const insetBox = await insetContainer
-      .locator("[data-kx-box]")
-      .filter({ hasText: "inset 0 + zIndex 10" })
-      .boundingBox();
-    expect(Math.abs((insetBox?.width ?? 0) - innerSize.width)).toBeLessThan(1);
-    expect(Math.abs((insetBox?.height ?? 0) - innerSize.height)).toBeLessThan(1);
-    const zIndex = await insetContainer
-      .locator("[data-kx-box]")
-      .filter({ hasText: "inset 0 + zIndex 10" })
-      .evaluate((el) => getComputedStyle(el).zIndex);
-    expect(zIndex).toBe("10");
+    const fill = await page.getByTestId("box-inset-fill").boundingBox();
+    expect(Math.abs((fill?.width ?? 0) - inner.width)).toBeLessThan(1);
+    expect(Math.abs((fill?.height ?? 0) - inner.height)).toBeLessThan(1);
+    const auto = page.getByTestId("box-inset-auto");
+    const autoFrame = await auto.evaluate((el) => el.parentElement!.clientHeight);
+    expect((await auto.boundingBox())!.height).toBeLessThan(autoFrame);
+    const override = await page.getByTestId("box-inset-override").boundingBox();
+    const overrideFrame = await page.getByTestId("box-inset-override-frame").boundingBox();
+    expect(
+      Math.abs(override!.y + override!.height - (overrideFrame!.y + overrideFrame!.height - 1)),
+    ).toBeLessThan(2);
+    await expect(position.locator("[data-z-value]")).toHaveCount(10);
+    for (const [value, computed] of [
+      ["auto", "auto"],
+      ["0", "0"],
+      ["10", "10"],
+      ["20", "20"],
+      ["30", "30"],
+      ["40", "40"],
+      ["50", "50"],
+      ["dropdown", "50"],
+      ["modal", "100"],
+      ["toast", "150"],
+    ]) {
+      await expect(position.locator(`[data-z-value="${value}"] [data-z-sample]`)).toHaveCSS(
+        "z-index",
+        computed,
+      );
+    }
   });
 
   test("polymorphic as and asChild render the right element", async ({ page }) => {

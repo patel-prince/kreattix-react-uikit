@@ -133,7 +133,7 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   right?: BoxInset;
   bottom?: BoxInset;
   left?: BoxInset;
-  inset?: 0;
+  inset?: BoxInset;
   zIndex?: BoxZIndex;
   display?: ResponsiveValue<BoxDisplay>;
   overflow?: BoxOverflow;
