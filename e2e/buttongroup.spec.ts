@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import axe from "axe-core";
 import { openButtonGroupPage } from "./buttongroup-helpers";
+import { waitForVisualSettled } from "./settle-visuals";
 
 async function loadAxe(page: Page) {
   await page.addScriptTag({ content: axe.source });
@@ -11,6 +12,7 @@ async function runAxe(
   selector: string,
   options?: { contrastOnly?: boolean },
 ) {
+  await waitForVisualSettled(page, selector);
   return page.evaluate(
     async ({ selector, contrastOnly }) => {
       const element = document.querySelector(selector);
@@ -55,8 +57,6 @@ test.describe("ButtonGroup in a real browser", () => {
       [],
     );
     await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
-    // Wait for the docs theme background fade to finish before checking contrast.
-    await page.waitForTimeout(200);
     expect(await runAxe(page, "[data-kx-buttongroup-variants]", { contrastOnly: true })).toEqual(
       [],
     );
