@@ -22,14 +22,40 @@ describe("ThemeProvider", () => {
     expect(wrapper.style.getPropertyValue("--kx-radius-md")).toBe("12px");
   });
 
+  it("inherits a custom Box sizing unit and copies it to portal hosts", () => {
+    render(
+      <ThemeProvider sizeUnit={4}>
+        <span>Outer</span>
+        <ThemeProvider theme="dark">
+          <span>Nested</span>
+          <Modal defaultOpen title="Sized modal">
+            Content
+          </Modal>
+        </ThemeProvider>
+      </ThemeProvider>,
+    );
+    expect(screen.getByText("Outer").parentElement?.style.getPropertyValue("--kx-size-unit")).toBe(
+      "4px",
+    );
+    expect(screen.getByText("Nested").parentElement?.style.getPropertyValue("--kx-size-unit")).toBe(
+      "4px",
+    );
+    const host = screen.getByText("Sized modal").closest<HTMLElement>("[data-kx-portal-host]");
+    expect(host?.style.getPropertyValue("--kx-size-unit")).toBe("4px");
+  });
+
   it("gives each provider its own themed portal host on body", () => {
     render(
       <>
         <ThemeProvider theme="light">
-          <Modal defaultOpen title="Light modal">Light content</Modal>
+          <Modal defaultOpen title="Light modal">
+            Light content
+          </Modal>
         </ThemeProvider>
         <ThemeProvider theme="dark">
-          <Modal defaultOpen title="Dark modal">Dark content</Modal>
+          <Modal defaultOpen title="Dark modal">
+            Dark content
+          </Modal>
         </ThemeProvider>
       </>,
     );

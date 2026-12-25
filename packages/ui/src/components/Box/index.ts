@@ -23,4 +23,5 @@ export type {
   BoxCursor,
   BoxTextAlign,
   BoxSizeValue,
+  BoxMaxSizeValue,
 } from "./Box";

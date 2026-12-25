@@ -260,10 +260,66 @@ test.describe("Box in a real browser", () => {
   test("sizes, overflow, and display apply the matching CSS", async ({ page }) => {
     await openBoxPage(page);
     const sizes = page.locator("[data-kx-box-sizes]");
-    const fixed = sizes.locator("> [data-kx-box]").filter({ hasText: "w=100 h=48" });
-    const box = await fixed.boundingBox();
-    expect(box?.width).toBe(100);
-    expect(box?.height).toBe(48);
+    const fixed = sizes.locator('[data-size-prop="w"] [data-size-sample]');
+    await expect(fixed).toHaveCSS("width", "100px");
+    await expect(fixed).toHaveCSS("height", "48px");
+    for (const [key, property, value] of [
+      ["h", "height", "64px"],
+      ["minW", "width", "100px"],
+      ["maxW", "width", "200px"],
+      ["minH", "height", "64px"],
+      ["maxH", "height", "64px"],
+    ]) {
+      await expect(sizes.locator(`[data-size-prop="${key}"] [data-size-sample]`)).toHaveCSS(
+        property,
+        value,
+      );
+    }
+    await expect(sizes.locator("[data-size-prop]")).toHaveCount(6);
+    const namedStatic = page.getByTestId("box-named-static");
+    const namedResponsive = page.getByTestId("box-named-responsive");
+    await expect(namedStatic).toHaveCSS("width", "480px");
+    await expect(namedResponsive).toHaveCSS("width", "480px");
+    const namedScope = page.getByTestId("box-named-token-scope");
+    await namedScope.evaluate((element) =>
+      element.style.setProperty("--kx-breakpoint-xs", "160px"),
+    );
+    await expect(namedStatic).toHaveCSS("width", "160px");
+    await expect(namedResponsive).toHaveCSS("width", "160px");
+    await namedScope.evaluate((element) => element.style.removeProperty("--kx-breakpoint-xs"));
+    for (const unit of [4, 6, 8]) {
+      const custom = sizes.locator(`[data-size-unit="${unit}"]`);
+      await expect(custom.locator("[data-custom-step]")).toHaveCSS("width", `${10 * unit}px`);
+      await expect(custom.locator("[data-custom-fixed]")).toHaveCSS("width", "100px");
+    }
+    await expect(sizes.locator("[data-overflow-prop]")).toHaveCount(12);
+    for (const prop of ["overflow", "overflowX", "overflowY"]) {
+      for (const value of ["auto", "hidden", "scroll", "visible"]) {
+        const sample = sizes.locator(
+          `[data-overflow-prop="${prop}"][data-overflow-value="${value}"] [data-overflow-sample]`,
+        );
+        const cssProp =
+          prop === "overflowX" ? "overflow-x" : prop === "overflowY" ? "overflow-y" : "overflow";
+        await expect(sample).toHaveCSS(cssProp, value);
+        if (value === "auto" || value === "scroll") {
+          await expect(sample).toHaveAttribute("tabindex", "0");
+          expect(
+            await sample.evaluate(
+              (el, axis) =>
+                axis === "overflowY"
+                  ? el.scrollHeight > el.clientHeight
+                  : el.scrollWidth > el.clientWidth,
+              prop,
+            ),
+          ).toBe(true);
+        }
+      }
+    }
+    await page.setViewportSize({ width: 550, height: 900 });
+    await expect(page.getByTestId("box-size-max-none")).toHaveCSS("max-width", "100px");
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await expect(page.getByTestId("box-size-max-none")).toHaveCSS("max-width", "none");
+    await expect(page.getByTestId("box-size-default")).toHaveCSS("overflow", "visible");
 
     const display = page.locator("[data-kx-box-display]");
     const inlineBlock = display

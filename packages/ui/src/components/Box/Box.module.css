@@ -189,35 +189,35 @@
 /* Responsive Padding & Margin */
 
 /* Size Helpers */
+.minH-1 {
+  min-height: var(--kx-size-1);
+}
+.minH-2 {
+  min-height: var(--kx-size-2);
+}
+.minH-3 {
+  min-height: var(--kx-size-3);
+}
+.minH-4 {
+  min-height: var(--kx-size-4);
+}
+.minH-5 {
+  min-height: var(--kx-size-5);
+}
+.minH-6 {
+  min-height: var(--kx-size-6);
+}
+.minH-7 {
+  min-height: var(--kx-size-7);
+}
 .minH-8 {
-  min-height: 8px;
+  min-height: var(--kx-size-8);
 }
-.minH-16 {
-  min-height: 16px;
+.minH-9 {
+  min-height: var(--kx-size-9);
 }
-.minH-24 {
-  min-height: 24px;
-}
-.minH-32 {
-  min-height: 32px;
-}
-.minH-40 {
-  min-height: 40px;
-}
-.minH-48 {
-  min-height: 48px;
-}
-.minH-56 {
-  min-height: 56px;
-}
-.minH-64 {
-  min-height: 64px;
-}
-.minH-72 {
-  min-height: 72px;
-}
-.minH-80 {
-  min-height: 80px;
+.minH-10 {
+  min-height: var(--kx-size-10);
 }
 .minH-100 {
   min-height: 100px;
@@ -258,35 +258,35 @@
 .minH-auto {
   min-height: auto;
 }
+.maxH-1 {
+  max-height: var(--kx-size-1);
+}
+.maxH-2 {
+  max-height: var(--kx-size-2);
+}
+.maxH-3 {
+  max-height: var(--kx-size-3);
+}
+.maxH-4 {
+  max-height: var(--kx-size-4);
+}
+.maxH-5 {
+  max-height: var(--kx-size-5);
+}
+.maxH-6 {
+  max-height: var(--kx-size-6);
+}
+.maxH-7 {
+  max-height: var(--kx-size-7);
+}
 .maxH-8 {
-  max-height: 8px;
+  max-height: var(--kx-size-8);
 }
-.maxH-16 {
-  max-height: 16px;
+.maxH-9 {
+  max-height: var(--kx-size-9);
 }
-.maxH-24 {
-  max-height: 24px;
-}
-.maxH-32 {
-  max-height: 32px;
-}
-.maxH-40 {
-  max-height: 40px;
-}
-.maxH-48 {
-  max-height: 48px;
-}
-.maxH-56 {
-  max-height: 56px;
-}
-.maxH-64 {
-  max-height: 64px;
-}
-.maxH-72 {
-  max-height: 72px;
-}
-.maxH-80 {
-  max-height: 80px;
+.maxH-10 {
+  max-height: var(--kx-size-10);
 }
 .maxH-100 {
   max-height: 100px;
@@ -324,38 +324,38 @@
 .maxH-full {
   max-height: 100%;
 }
-.maxH-auto {
-  max-height: auto;
+.maxH-none {
+  max-height: none;
+}
+.minW-1 {
+  min-width: var(--kx-size-1);
+}
+.minW-2 {
+  min-width: var(--kx-size-2);
+}
+.minW-3 {
+  min-width: var(--kx-size-3);
+}
+.minW-4 {
+  min-width: var(--kx-size-4);
+}
+.minW-5 {
+  min-width: var(--kx-size-5);
+}
+.minW-6 {
+  min-width: var(--kx-size-6);
+}
+.minW-7 {
+  min-width: var(--kx-size-7);
 }
 .minW-8 {
-  min-width: 8px;
+  min-width: var(--kx-size-8);
 }
-.minW-16 {
-  min-width: 16px;
+.minW-9 {
+  min-width: var(--kx-size-9);
 }
-.minW-24 {
-  min-width: 24px;
-}
-.minW-32 {
-  min-width: 32px;
-}
-.minW-40 {
-  min-width: 40px;
-}
-.minW-48 {
-  min-width: 48px;
-}
-.minW-56 {
-  min-width: 56px;
-}
-.minW-64 {
-  min-width: 64px;
-}
-.minW-72 {
-  min-width: 72px;
-}
-.minW-80 {
-  min-width: 80px;
+.minW-10 {
+  min-width: var(--kx-size-10);
 }
 .minW-100 {
   min-width: 100px;
@@ -396,35 +396,35 @@
 .minW-auto {
   min-width: auto;
 }
+.h-1 {
+  height: var(--kx-size-1);
+}
+.h-2 {
+  height: var(--kx-size-2);
+}
+.h-3 {
+  height: var(--kx-size-3);
+}
+.h-4 {
+  height: var(--kx-size-4);
+}
+.h-5 {
+  height: var(--kx-size-5);
+}
+.h-6 {
+  height: var(--kx-size-6);
+}
+.h-7 {
+  height: var(--kx-size-7);
+}
 .h-8 {
-  height: 8px;
+  height: var(--kx-size-8);
 }
-.h-16 {
-  height: 16px;
+.h-9 {
+  height: var(--kx-size-9);
 }
-.h-24 {
-  height: 24px;
-}
-.h-32 {
-  height: 32px;
-}
-.h-40 {
-  height: 40px;
-}
-.h-48 {
-  height: 48px;
-}
-.h-56 {
-  height: 56px;
-}
-.h-64 {
-  height: 64px;
-}
-.h-72 {
-  height: 72px;
-}
-.h-80 {
-  height: 80px;
+.h-10 {
+  height: var(--kx-size-10);
 }
 .h-100 {
   height: 100px;
@@ -465,35 +465,35 @@
 .h-auto {
   height: auto;
 }
+.maxW-1 {
+  max-width: var(--kx-size-1);
+}
+.maxW-2 {
+  max-width: var(--kx-size-2);
+}
+.maxW-3 {
+  max-width: var(--kx-size-3);
+}
+.maxW-4 {
+  max-width: var(--kx-size-4);
+}
+.maxW-5 {
+  max-width: var(--kx-size-5);
+}
+.maxW-6 {
+  max-width: var(--kx-size-6);
+}
+.maxW-7 {
+  max-width: var(--kx-size-7);
+}
 .maxW-8 {
-  max-width: 8px;
+  max-width: var(--kx-size-8);
 }
-.maxW-16 {
-  max-width: 16px;
+.maxW-9 {
+  max-width: var(--kx-size-9);
 }
-.maxW-24 {
-  max-width: 24px;
-}
-.maxW-32 {
-  max-width: 32px;
-}
-.maxW-40 {
-  max-width: 40px;
-}
-.maxW-48 {
-  max-width: 48px;
-}
-.maxW-56 {
-  max-width: 56px;
-}
-.maxW-64 {
-  max-width: 64px;
-}
-.maxW-72 {
-  max-width: 72px;
-}
-.maxW-80 {
-  max-width: 80px;
+.maxW-10 {
+  max-width: var(--kx-size-10);
 }
 .maxW-100 {
   max-width: 100px;
@@ -531,38 +531,38 @@
 .maxW-full {
   max-width: 100%;
 }
-.maxW-auto {
-  max-width: auto;
+.maxW-none {
+  max-width: none;
+}
+.w-1 {
+  width: var(--kx-size-1);
+}
+.w-2 {
+  width: var(--kx-size-2);
+}
+.w-3 {
+  width: var(--kx-size-3);
+}
+.w-4 {
+  width: var(--kx-size-4);
+}
+.w-5 {
+  width: var(--kx-size-5);
+}
+.w-6 {
+  width: var(--kx-size-6);
+}
+.w-7 {
+  width: var(--kx-size-7);
 }
 .w-8 {
-  width: 8px;
+  width: var(--kx-size-8);
 }
-.w-16 {
-  width: 16px;
+.w-9 {
+  width: var(--kx-size-9);
 }
-.w-24 {
-  width: 24px;
-}
-.w-32 {
-  width: 32px;
-}
-.w-40 {
-  width: 40px;
-}
-.w-48 {
-  width: 48px;
-}
-.w-56 {
-  width: 56px;
-}
-.w-64 {
-  width: 64px;
-}
-.w-72 {
-  width: 72px;
-}
-.w-80 {
-  width: 80px;
+.w-10 {
+  width: var(--kx-size-10);
 }
 .w-100 {
   width: 100px;
@@ -646,22 +646,22 @@
 
 /* Size 0 */
 .w-0 {
-  width: 0px;
+  width: var(--kx-size-0);
 }
 .h-0 {
-  height: 0px;
+  height: var(--kx-size-0);
 }
 .minW-0 {
-  min-width: 0px;
+  min-width: var(--kx-size-0);
 }
 .maxW-0 {
-  max-width: 0px;
+  max-width: var(--kx-size-0);
 }
 .minH-0 {
-  min-height: 0px;
+  min-height: var(--kx-size-0);
 }
 .maxH-0 {
-  max-height: 0px;
+  max-height: var(--kx-size-0);
 }
 
 /* Directional Borders */
@@ -792,117 +792,117 @@
 
 /* Breakpoint Sizes */
 .w-xs {
-  width: 480px;
+  width: var(--kx-breakpoint-xs);
 }
 .w-sm {
-  width: 540px;
+  width: var(--kx-breakpoint-sm);
 }
 .w-md {
-  width: 768px;
+  width: var(--kx-breakpoint-md);
 }
 .w-lg {
-  width: 1024px;
+  width: var(--kx-breakpoint-lg);
 }
 .w-xl {
-  width: 1280px;
+  width: var(--kx-breakpoint-xl);
 }
 .w-2xl {
-  width: 1440px;
+  width: var(--kx-breakpoint-2xl);
 }
 
 .minW-xs {
-  min-width: 480px;
+  min-width: var(--kx-breakpoint-xs);
 }
 .minW-sm {
-  min-width: 540px;
+  min-width: var(--kx-breakpoint-sm);
 }
 .minW-md {
-  min-width: 768px;
+  min-width: var(--kx-breakpoint-md);
 }
 .minW-lg {
-  min-width: 1024px;
+  min-width: var(--kx-breakpoint-lg);
 }
 .minW-xl {
-  min-width: 1280px;
+  min-width: var(--kx-breakpoint-xl);
 }
 .minW-2xl {
-  min-width: 1440px;
+  min-width: var(--kx-breakpoint-2xl);
 }
 
 .maxW-xs {
-  max-width: 480px;
+  max-width: var(--kx-breakpoint-xs);
 }
 .maxW-sm {
-  max-width: 540px;
+  max-width: var(--kx-breakpoint-sm);
 }
 .maxW-md {
-  max-width: 768px;
+  max-width: var(--kx-breakpoint-md);
 }
 .maxW-lg {
-  max-width: 1024px;
+  max-width: var(--kx-breakpoint-lg);
 }
 .maxW-xl {
-  max-width: 1280px;
+  max-width: var(--kx-breakpoint-xl);
 }
 .maxW-2xl {
-  max-width: 1440px;
+  max-width: var(--kx-breakpoint-2xl);
 }
 
 .h-xs {
-  height: 480px;
+  height: var(--kx-breakpoint-xs);
 }
 .h-sm {
-  height: 540px;
+  height: var(--kx-breakpoint-sm);
 }
 .h-md {
-  height: 768px;
+  height: var(--kx-breakpoint-md);
 }
 .h-lg {
-  height: 1024px;
+  height: var(--kx-breakpoint-lg);
 }
 .h-xl {
-  height: 1280px;
+  height: var(--kx-breakpoint-xl);
 }
 .h-2xl {
-  height: 1440px;
+  height: var(--kx-breakpoint-2xl);
 }
 
 .minH-xs {
-  min-height: 480px;
+  min-height: var(--kx-breakpoint-xs);
 }
 .minH-sm {
-  min-height: 540px;
+  min-height: var(--kx-breakpoint-sm);
 }
 .minH-md {
-  min-height: 768px;
+  min-height: var(--kx-breakpoint-md);
 }
 .minH-lg {
-  min-height: 1024px;
+  min-height: var(--kx-breakpoint-lg);
 }
 .minH-xl {
-  min-height: 1280px;
+  min-height: var(--kx-breakpoint-xl);
 }
 .minH-2xl {
-  min-height: 1440px;
+  min-height: var(--kx-breakpoint-2xl);
 }
 
 .maxH-xs {
-  max-height: 480px;
+  max-height: var(--kx-breakpoint-xs);
 }
 .maxH-sm {
-  max-height: 540px;
+  max-height: var(--kx-breakpoint-sm);
 }
 .maxH-md {
-  max-height: 768px;
+  max-height: var(--kx-breakpoint-md);
 }
 .maxH-lg {
-  max-height: 1024px;
+  max-height: var(--kx-breakpoint-lg);
 }
 .maxH-xl {
-  max-height: 1280px;
+  max-height: var(--kx-breakpoint-xl);
 }
 .maxH-2xl {
-  max-height: 1440px;
+  max-height: var(--kx-breakpoint-2xl);
 }
 
 /* Cursor */

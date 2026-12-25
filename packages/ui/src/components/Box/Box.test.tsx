@@ -241,7 +241,7 @@ describe("Box", () => {
         display={{ xs: "block", md: "inline-grid" }}
         w={{ md: "sm" }}
         h={{ lg: "screen" }}
-        minH={{ sm: 48 }}
+        minH={{ sm: 6 }}
       >
         Content
       </Box>,
@@ -251,9 +251,9 @@ describe("Box", () => {
     expect(el.className).toContain("px-responsive-md");
     expect(el.className).toContain("display-responsive-xs");
     expect(el.style.getPropertyValue("--kx-display-md")).toBe("inline-grid");
-    expect(el.style.getPropertyValue("--kx-w-md")).toBe("540px");
+    expect(el.style.getPropertyValue("--kx-w-md")).toBe("var(--kx-breakpoint-sm)");
     expect(el.style.getPropertyValue("--kx-h-lg")).toBe("100vh");
-    expect(el.style.getPropertyValue("--kx-minH-sm")).toBe("48px");
+    expect(el.style.getPropertyValue("--kx-minH-sm")).toBe("var(--kx-size-6)");
   });
 
   it("runs both child and parent event handlers, with child first", () => {

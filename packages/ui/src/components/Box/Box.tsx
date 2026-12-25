@@ -60,16 +60,16 @@ export type BoxCursor = "default" | "pointer" | "text" | "move" | "grab" | "not-
 export type BoxTextAlign = "start" | "center" | "end" | "justify";
 export type BoxSizeValue =
   | 0
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
   | 8
-  | 16
-  | 24
-  | 32
-  | 40
-  | 48
-  | 56
-  | 64
-  | 72
-  | 80
+  | 9
+  | 10
   | 100
   | 200
   | 300
@@ -89,6 +89,7 @@ export type BoxSizeValue =
   | "lg"
   | "xl"
   | "2xl";
+export type BoxMaxSizeValue = Exclude<BoxSizeValue, "auto"> | "none";
 
 export interface BoxOwnProps<T extends ElementType = "div"> {
   as?: T;
@@ -141,9 +142,9 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   w?: ResponsiveValue<BoxSizeValue>;
   h?: ResponsiveValue<BoxSizeValue>;
   minW?: ResponsiveValue<BoxSizeValue>;
-  maxW?: ResponsiveValue<BoxSizeValue>;
+  maxW?: ResponsiveValue<BoxMaxSizeValue>;
   minH?: ResponsiveValue<BoxSizeValue>;
-  maxH?: ResponsiveValue<BoxSizeValue>;
+  maxH?: ResponsiveValue<BoxMaxSizeValue>;
   cursor?: BoxCursor;
   textAlign?: BoxTextAlign;
   /** Hide the content for sighted users but keep it for screen readers. */
@@ -184,7 +185,7 @@ const SPACE_KEYS = [
 
 const BREAKPOINTS: Breakpoint[] = ["xs", "sm", "md", "lg", "xl"];
 const LAYOUT_KEYS = ["display", "w", "h", "minW", "maxW", "minH", "maxH"] as const;
-const SIZE_VALUES = { xs: 480, sm: 540, md: 768, lg: 1024, xl: 1280, "2xl": 1440 } as const;
+const NAMED_SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
 
 function addResponsiveClasses<T>(
   key: string,
@@ -203,13 +204,16 @@ function addResponsiveClasses<T>(
   }
 }
 
-function resolveLayoutValue(key: (typeof LAYOUT_KEYS)[number], value: BoxDisplay | BoxSizeValue) {
+function resolveLayoutValue(
+  key: (typeof LAYOUT_KEYS)[number],
+  value: BoxDisplay | BoxSizeValue | BoxMaxSizeValue,
+) {
   if (key === "display") return String(value);
-  if (typeof value === "number") return `${value}px`;
+  if (typeof value === "number") return value <= 10 ? `var(--kx-size-${value})` : `${value}px`;
   if (value === "full") return "100%";
   if (value === "screen") return key.toLowerCase().endsWith("h") ? "100vh" : "100vw";
-  if (value === "auto") return value;
-  if (value in SIZE_VALUES) return `${SIZE_VALUES[value as keyof typeof SIZE_VALUES]}px`;
+  if (value === "auto" || value === "none") return value;
+  if (NAMED_SIZES.some((size) => size === value)) return `var(--kx-breakpoint-${value})`;
   return undefined;
 }
 
@@ -361,7 +365,7 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T> | BoxAs
     if (value === undefined) continue;
     if (isResponsive(value)) {
       respVars ??= {};
-      addResponsiveClasses<BoxDisplay | BoxSizeValue>(
+      addResponsiveClasses<BoxDisplay | BoxSizeValue | BoxMaxSizeValue>(
         key,
         value,
         (v) => resolveLayoutValue(key, v),

@@ -14,9 +14,12 @@ export function boxTypeChecks() {
   const invalid = <Box p="auto" />;
   // @ts-expect-error anchor element refs are not div refs.
   const wrongRef = <Box as="a" ref={createRef<HTMLDivElement>()} />;
-  return [link, slotted, valid, invalid, wrongRef];
+  const maxNone = <Box maxW={{ xs: 100, md: "none" }} maxH="none" />;
+  // @ts-expect-error CSS maximum dimensions use none, not auto.
+  const maxAuto = <Box maxW="auto" />;
+  return [link, slotted, valid, invalid, wrongRef, maxNone, maxAuto];
 }
 
 it("typechecks the public Box API", () => {
-  expect(boxTypeChecks()).toHaveLength(5);
+  expect(boxTypeChecks()).toHaveLength(7);
 });
