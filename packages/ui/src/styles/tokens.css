@@ -355,11 +355,12 @@
      ========================================================= */
   --kx-bg: #ffffff;
   --kx-surface: var(--kx-slate-50);
-  --kx-surface-alt: var(--kx-slate-100);
+  --kx-surface-subtle: var(--kx-slate-100);
   --kx-surface-hover: var(--kx-slate-100);
   --kx-text: var(--kx-slate-900);
-  --kx-text-muted: var(--kx-slate-500);
+  --kx-text-muted: var(--kx-slate-600);
   --kx-border: var(--kx-slate-200);
+  --kx-neutral: var(--kx-neutral-500);
 
   --kx-primary: var(--kx-indigo-500);
   --kx-primary-hover: var(--kx-indigo-400);
@@ -400,6 +401,15 @@
   --kx-font-semibold: 600;
   --kx-font-bold: 700;
 
+  /* Default Box sizing unit and named dimension values. */
+  --kx-size-unit: 8px;
+  --kx-breakpoint-xs: 480px;
+  --kx-breakpoint-sm: 576px;
+  --kx-breakpoint-md: 768px;
+  --kx-breakpoint-lg: 1024px;
+  --kx-breakpoint-xl: 1280px;
+  --kx-breakpoint-2xl: 1440px;
+
   --kx-radius-xs: 0.25rem;
   --kx-radius-sm: 0.375rem;
   --kx-radius-md: 0.5rem;
@@ -422,10 +432,47 @@
   --kx-ease-default: ease-in-out;
 }
 
+/* Recompute size tokens within each theme scope, including portal hosts. */
+:root,
+[data-theme] {
+  --kx-size-0: 0px;
+  --kx-size-1: calc(var(--kx-size-unit) * 1);
+  --kx-size-2: calc(var(--kx-size-unit) * 2);
+  --kx-size-3: calc(var(--kx-size-unit) * 3);
+  --kx-size-4: calc(var(--kx-size-unit) * 4);
+  --kx-size-5: calc(var(--kx-size-unit) * 5);
+  --kx-size-6: calc(var(--kx-size-unit) * 6);
+  --kx-size-7: calc(var(--kx-size-unit) * 7);
+  --kx-size-8: calc(var(--kx-size-unit) * 8);
+  --kx-size-9: calc(var(--kx-size-unit) * 9);
+  --kx-size-10: calc(var(--kx-size-unit) * 10);
+}
+
+/* Semantic foregrounds follow the active theme and custom status colors. */
+:root,
+[data-theme] {
+  --kx-primary-text: color-mix(in oklch, var(--kx-primary) 65%, var(--kx-text));
+  --kx-success-text: color-mix(in oklch, var(--kx-success) 65%, var(--kx-text));
+  --kx-warning-text: color-mix(in oklch, var(--kx-warning) 65%, var(--kx-text));
+  --kx-danger-text: color-mix(in oklch, var(--kx-danger) 65%, var(--kx-text));
+  --kx-info-text: color-mix(in oklch, var(--kx-info) 65%, var(--kx-text));
+}
+
+/* Reset Box-specific dark elevation when a light theme is nested. */
+[data-theme="light"] {
+  --kx-box-shadow-sm: initial;
+  --kx-box-shadow-md: initial;
+  --kx-box-shadow-lg: initial;
+}
+
 [data-theme="dark"] {
+  /* Box elevation needs stronger shadows against dark surfaces. */
+  --kx-box-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.55);
+  --kx-box-shadow-md: 0 4px 8px -1px rgb(0 0 0 / 0.7);
+  --kx-box-shadow-lg: 0 10px 18px -3px rgb(0 0 0 / 0.85);
   --kx-bg: var(--kx-slate-950);
   --kx-surface: var(--kx-slate-900);
-  --kx-surface-alt: var(--kx-slate-800);
+  --kx-surface-subtle: var(--kx-slate-800);
   --kx-surface-hover: var(--kx-slate-800);
   --kx-text: var(--kx-slate-50);
   --kx-text-muted: var(--kx-slate-400);

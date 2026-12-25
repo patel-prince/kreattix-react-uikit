@@ -7,5 +7,5 @@ export async function openBoxPage(page: Page) {
 }
 
 export function boxRoot(page: Page): Locator {
-  return page.locator("[data-kx-box]").filter({ hasText: "Box Content" }).first();
+  return page.getByTestId("box-playground-preview");
 }

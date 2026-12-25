@@ -153,7 +153,7 @@
 }
 
 .excess {
-  background-color: var(--kx-surface-alt);
+  background-color: var(--kx-surface-subtle);
   color: var(--kx-text);
   border: 1px solid var(--kx-border);
 }

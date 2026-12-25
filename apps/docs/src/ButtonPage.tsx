@@ -444,7 +444,7 @@ export function ButtonPage() {
         <Stack gap={3} p={3} border radius="md" data-kx-button-variants="">
           {VARIANTS.map((v) => (
             <Flex key={v} gap={3} wrap="wrap" align="center">
-              <Box as="span" w={64} color="muted" style={{ fontSize: 13 }}>
+              <Box as="span" w={8} color="muted" style={{ fontSize: 13 }}>
                 {v}
               </Box>
               {COLORS.map((c) => (
@@ -509,7 +509,12 @@ export function ButtonPage() {
         <Stack gap={3} p={3} border radius="md" data-kx-button-presets="">
           {(["solid", "outline", "soft"] as ButtonVariant[]).map((v) => (
             <Flex key={v} gap={3} align="start">
-              <Box as="span" w={64} color="muted" style={{ fontSize: 13, flexShrink: 0, paddingTop: 9 }}>
+              <Box
+                as="span"
+                w={8}
+                color="muted"
+                style={{ fontSize: 13, flexShrink: 0, paddingTop: 9 }}
+              >
                 {v}
               </Box>
               <Flex gap={3} wrap="wrap" align="center" style={{ flex: 1, minWidth: 0 }}>

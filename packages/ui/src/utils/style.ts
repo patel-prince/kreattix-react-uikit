@@ -1,15 +1,28 @@
 import clsx, { type ClassValue } from "clsx";
 import type { CSSProperties } from "react";
-import type { Breakpoint, ResponsiveValue } from "../types/common";
+import { BREAKPOINTS, type Breakpoint, type ResponsiveValue } from "../types/common";
 
-const BREAKPOINTS: Breakpoint[] = ["xs", "sm", "md", "lg", "xl"];
-
-export function isResponsive<T>(val: ResponsiveValue<T> | undefined): val is Partial<Record<Breakpoint, T>> {
+export function isResponsive<T>(
+  val: ResponsiveValue<T> | undefined,
+): val is Partial<Record<Breakpoint, T>> {
   return typeof val === "object" && val !== null;
 }
 
-export function resolveGapCss(val: number | string): string {
+/** Resolve spacing tokens consistently across Box, Flex, and Grid. */
+export function resolveSpacingCss(val: number | string): string {
+  if (val === 0) return "0px";
   return typeof val === "number" ? `var(--kx-space-${val})` : val;
+}
+
+/** Visit only explicitly provided responsive values, in mobile-first order. */
+export function forEachResponsiveValue<T>(
+  value: Partial<Record<Breakpoint, T>>,
+  visit: (breakpoint: Breakpoint, value: T) => void,
+): void {
+  for (const breakpoint of BREAKPOINTS) {
+    const item = value[breakpoint];
+    if (item !== undefined) visit(breakpoint, item);
+  }
 }
 
 export function buildGapVars(
@@ -17,19 +30,14 @@ export function buildGapVars(
 ): Record<string, string | undefined> {
   if (!isResponsive(gap)) return {};
   const vars: Record<string, string | undefined> = {};
-  for (const bp of BREAKPOINTS) {
-    const v = gap[bp];
-    if (v !== undefined) {
-      vars[`--kx-gap-${bp}`] = resolveGapCss(v);
-    }
-  }
+  forEachResponsiveValue(gap, (bp, value) => {
+    vars[`--kx-gap-${bp}`] = resolveSpacingCss(value);
+  });
   return vars;
 }
 
 export function omitUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
-  return Object.fromEntries(
-    Object.entries(obj).filter(([, v]) => v !== undefined),
-  ) as Partial<T>;
+  return Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== undefined)) as Partial<T>;
 }
 
 export function mergePartProps<Part extends string>(
@@ -45,8 +53,7 @@ export function mergePartProps<Part extends string>(
   },
 ): { className: string; style: CSSProperties | undefined } {
   const extraStyleObj = typeof options?.extraStyle === "object" ? options.extraStyle : undefined;
-  const hasStyle =
-    options?.configStyles?.[part] || partStyles?.[part] || extraStyleObj;
+  const hasStyle = options?.configStyles?.[part] || partStyles?.[part] || extraStyleObj;
 
   return {
     className: clsx(

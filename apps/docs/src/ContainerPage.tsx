@@ -12,7 +12,7 @@ export function ContainerPage() {
   if (size) propsList.push(`size="${size}"`);
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Box, Container } from "@kreattix/react-ui";\n\n<Container${propsStr}>\n  <Box p={4} bg="primary-alt" radius="md" border>\n    Container (${size})\n  </Box>\n</Container>`;
+  const code = `import { Box, Container } from "@kreattix/react-ui";\n\n<Container${propsStr}>\n  <Box p={4} bg="primary-subtle" radius="md" border>\n    Container (${size})\n  </Box>\n</Container>`;
 
   return (
     <Stack gap={8}>
@@ -30,7 +30,7 @@ export function ContainerPage() {
         >
           <Box p={6} bg="surface" overflow="auto" minW={0}>
             <Container size={size || undefined}>
-              <Box p={4} bg="primary-alt" radius="md" border>
+              <Box p={4} bg="primary-subtle" radius="md" border>
                 Container ({size || "default"})
               </Box>
             </Container>
@@ -123,7 +123,7 @@ export function ContainerPage() {
               </tr>
             </thead>
             <tbody>
-              {[["size", "'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fluid' | 'full'", "—"]].map(
+              {[["size", "'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'fluid' | 'full'", "â€”"]].map(
                 ([prop, type, def]) => (
                   <tr key={prop}>
                     <td

@@ -29,13 +29,27 @@ describe("Box server render", () => {
 
   it("merges classes and attributes into the asChild element", () => {
     const html = renderToString(
-      <Box asChild p={2} bg="primary-alt">
+      <Box asChild p={2} bg="primary-subtle">
         <a href="/home">Home</a>
       </Box>,
     );
     expect(html).toContain("<a");
     expect(html).toContain("data-kx-box");
-    expect(html).toContain("bg-primary-alt");
+    expect(html).toContain("bg-primary-subtle");
     expect(html).toContain('href="/home"');
+  });
+
+  it("renders semantic backgrounds and supplied responsive properties without browser APIs", () => {
+    const html = renderToString(
+      <Box bg="danger-subtle" radius="xs" display={{ md: "inline-grid" }} w={{ md: "full" }} ps={2}>
+        Content
+      </Box>,
+    );
+    expect(html).toContain("bg-danger-subtle");
+    expect(html).toContain("radius-xs");
+    expect(html).toContain("display-responsive-md");
+    expect(html).toContain("--kx-w-md:100%");
+    expect(html).toContain("ps-2");
+    expect(html).not.toContain("display-responsive-xs");
   });
 });

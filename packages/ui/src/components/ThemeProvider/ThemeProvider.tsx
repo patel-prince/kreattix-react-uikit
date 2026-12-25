@@ -189,6 +189,8 @@ export interface ThemeProviderProps {
   fontSize?: ThemeFontSize;
   spacing?: number;
   scale?: number;
+  /** Pixel unit for Box sizing steps 0–10. Defaults to the shared 8px token. */
+  sizeUnit?: number;
   components?: ThemeComponents;
   children: ReactNode;
   className?: string;
@@ -198,6 +200,7 @@ export interface ThemeProviderProps {
 export interface ThemeContextValue {
   theme: ThemeMode;
   colors?: ThemeColors;
+  sizeUnit?: number;
   components?: ThemeComponents;
 }
 
@@ -301,11 +304,17 @@ export function ThemeProvider({
   fontSize,
   spacing,
   scale,
+  sizeUnit,
   components,
   children,
   className,
   style,
 }: ThemeProviderProps) {
+  const parent = useContext(ThemeContext);
+  const resolvedSizeUnit =
+    sizeUnit !== undefined && Number.isFinite(sizeUnit) && sizeUnit > 0
+      ? sizeUnit
+      : parent.sizeUnit;
   const themeVars = useMemo(() => {
     const effectiveSpace = scale ?? spacing;
     const cssVars: Record<string, string | undefined> = {
@@ -319,6 +328,7 @@ export function ThemeProvider({
       "--kx-radius-lg": radius?.lg,
       "--kx-font-sans": fontFamily,
       "--kx-scale": scale !== undefined ? String(scale) : undefined,
+      "--kx-size-unit": resolvedSizeUnit !== undefined ? `${resolvedSizeUnit}px` : undefined,
       "--kx-text-xs": fontSize?.xs ?? (scale !== undefined ? `${0.75 * scale}rem` : undefined),
       "--kx-text-sm": fontSize?.sm ?? (scale !== undefined ? `${0.875 * scale}rem` : undefined),
       "--kx-text-md": fontSize?.md ?? (scale !== undefined ? `${1 * scale}rem` : undefined),
@@ -341,12 +351,15 @@ export function ThemeProvider({
     };
 
     return omitUndefined(cssVars) as CSSProperties;
-  }, [colors, radius, fontFamily, fontSize, spacing, scale, components]);
+  }, [colors, radius, fontFamily, fontSize, spacing, scale, resolvedSizeUnit, components]);
 
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
   const portalHostRef = useRef<HTMLDivElement | null>(null);
   const mergedStyle = useMemo(() => ({ ...themeVars, ...style }), [themeVars, style]);
-  const contextValue = useMemo(() => ({ theme, colors, components }), [theme, colors, components]);
+  const contextValue = useMemo(
+    () => ({ theme, colors, components, sizeUnit: resolvedSizeUnit }),
+    [theme, colors, components, resolvedSizeUnit],
+  );
 
   useEffect(() => {
     let host = portalHostRef.current;

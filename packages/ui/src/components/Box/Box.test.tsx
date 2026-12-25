@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ThemeProvider } from "../ThemeProvider";
 import { Box } from "./Box";
 
@@ -147,7 +147,7 @@ describe("Box", () => {
   });
 
   it("merges the Box ref and the child ref with asChild", () => {
-    const boxRef = createRef<HTMLDivElement>();
+    const boxRef = createRef<HTMLAnchorElement>();
     const childRef = createRef<HTMLAnchorElement>();
     render(
       <Box asChild ref={boxRef} p={2}>
@@ -200,5 +200,144 @@ describe("Box", () => {
     const el = screen.getByTestId("box");
     expect(el.className).toContain("p-4");
     expect(el.className).toContain("radius-md");
+  });
+
+  it("exposes the new semantic, radius, stacking, border and logical spacing tokens", () => {
+    render(
+      <Box
+        data-testid="box"
+        bg="success-subtle"
+        radius="xs"
+        zIndex="modal"
+        borderStart
+        borderWidth="medium"
+        ps={2}
+        me="auto"
+        display="inline-grid"
+      >
+        Content
+      </Box>,
+    );
+    const el = screen.getByTestId("box");
+    for (const token of [
+      "bg-success-subtle",
+      "radius-xs",
+      "z-modal",
+      "borderWidth-medium",
+      "ps-2",
+      "me-auto",
+      "display-inline-grid",
+    ]) {
+      expect(el.className).toContain(token);
+    }
+  });
+
+  it("emits responsive layout and spacing classes only for the supplied breakpoints", () => {
+    render(
+      <Box
+        data-testid="box"
+        p={4}
+        px={{ md: 2 }}
+        display={{ xs: "block", md: "inline-grid" }}
+        w={{ md: "sm" }}
+        h={{ lg: "screen" }}
+        minH={{ sm: 6 }}
+      >
+        Content
+      </Box>,
+    );
+    const el = screen.getByTestId("box");
+    expect(el.className).not.toContain("px-responsive-xs");
+    expect(el.className).toContain("px-responsive-md");
+    expect(el.className).toContain("display-responsive-xs");
+    expect(el.style.getPropertyValue("--kx-display-md")).toBe("inline-grid");
+    expect(el.style.getPropertyValue("--kx-w-md")).toBe("var(--kx-breakpoint-sm)");
+    expect(el.style.getPropertyValue("--kx-h-lg")).toBe("100vh");
+    expect(el.style.getPropertyValue("--kx-minH-sm")).toBe("var(--kx-size-6)");
+  });
+
+  it("runs both child and parent event handlers, with child first", () => {
+    const order: string[] = [];
+    render(
+      <Box asChild onClick={() => order.push("parent")}>
+        <button onClick={() => order.push("child")}>Click</button>
+      </Box>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Click" }));
+    expect(order).toEqual(["child", "parent"]);
+  });
+
+  it("skips the Box event handler if the child prevents default", () => {
+    const parent = vi.fn();
+    render(
+      <Box asChild onClick={parent}>
+        <button onClick={(event) => event.preventDefault()}>Click</button>
+      </Box>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Click" }));
+    expect(parent).not.toHaveBeenCalled();
+  });
+
+  it("falls back to a wrapper for Fragment children", () => {
+    render(
+      <Box asChild p={2} data-testid="box">
+        <>
+          <span>First</span>
+          <span>Second</span>
+        </>
+      </Box>,
+    );
+    expect(screen.getByTestId("box").tagName).toBe("DIV");
+    expect(screen.getByTestId("box").className).toContain("p-2");
+  });
+
+  it("preserves callback ref cleanups and resets ordinary refs on unmount", () => {
+    const cleanup = vi.fn();
+    const childRef = vi.fn(() => cleanup);
+    const parentRef = createRef<HTMLButtonElement>();
+    const { unmount } = render(
+      <Box asChild ref={parentRef}>
+        <button ref={childRef}>Click</button>
+      </Box>,
+    );
+    expect(parentRef.current).toBe(screen.getByRole("button"));
+    expect(childRef).toHaveBeenCalledWith(parentRef.current);
+    unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(parentRef.current).toBeNull();
+  });
+
+  it("does not call an identical Box and child ref twice", () => {
+    const cleanup = vi.fn();
+    const ref = vi.fn(() => cleanup);
+    const { unmount } = render(
+      <Box asChild ref={ref}>
+        <button ref={ref}>Click</button>
+      </Box>,
+    );
+    expect(ref).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not detach stable merged refs during ordinary rerenders", () => {
+    const childRef = vi.fn();
+    const parentRef = createRef<HTMLAnchorElement>();
+    const { rerender } = render(
+      <Box asChild ref={parentRef} p={1}>
+        <a href="/home" ref={childRef}>
+          Home
+        </a>
+      </Box>,
+    );
+    rerender(
+      <Box asChild ref={parentRef} p={2}>
+        <a href="/home" ref={childRef}>
+          Home
+        </a>
+      </Box>,
+    );
+    expect(childRef).toHaveBeenCalledTimes(1);
+    expect(parentRef.current).toBe(screen.getByRole("link"));
   });
 });

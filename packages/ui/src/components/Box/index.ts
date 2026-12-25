@@ -2,10 +2,13 @@ export { Box } from "./Box";
 export type {
   BoxProps,
   BoxOwnProps,
+  BoxPadding,
+  BoxPaddingProp,
   BoxSpace,
   BoxResponsiveSpace,
   BoxSpaceProp,
   BoxBg,
+  BoxSemanticBg,
   BoxColor,
   BoxRadius,
   BoxShadow,
@@ -16,7 +19,9 @@ export type {
   BoxZIndex,
   BoxBorderColor,
   BoxBorderStyle,
+  BoxBorderWidth,
   BoxCursor,
   BoxTextAlign,
   BoxSizeValue,
+  BoxMaxSizeValue,
 } from "./Box";

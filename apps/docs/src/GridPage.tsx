@@ -50,9 +50,9 @@ export function GridPage() {
   if (inline) propsList.push("inline");
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Box, Grid } from "@kreattix/react-ui";\n\n<Grid${propsStr}>\n  <Box p={3} bg="primary-alt" radius="md" border>1</Box>\n  <Box p={3} bg="primary-alt" radius="md" border>2</Box>\n  <Box p={3} bg="primary-alt" radius="md" border>3</Box>\n  <Box p={3} bg="primary-alt" radius="md" border>4</Box>\n  <Box p={3} bg="primary-alt" radius="md" border>5</Box>\n  <Box p={3} bg="primary-alt" radius="md" border>6</Box>\n</Grid>`;
+  const code = `import { Box, Grid } from "@kreattix/react-ui";\n\n<Grid${propsStr}>\n  <Box p={3} bg="primary-subtle" radius="md" border>1</Box>\n  <Box p={3} bg="primary-subtle" radius="md" border>2</Box>\n  <Box p={3} bg="primary-subtle" radius="md" border>3</Box>\n  <Box p={3} bg="primary-subtle" radius="md" border>4</Box>\n  <Box p={3} bg="primary-subtle" radius="md" border>5</Box>\n  <Box p={3} bg="primary-subtle" radius="md" border>6</Box>\n</Grid>`;
 
-  const itemCode = `import { Grid } from "@kreattix/react-ui";\n\n<Grid columns={4} gap={3}>\n  <Grid.Item colSpan={2} p={3} bg="primary-alt" radius="md" border>colSpan=2</Grid.Item>\n  <Grid.Item p={3} bg="primary-alt" radius="md" border>1</Grid.Item>\n  <Grid.Item p={3} bg="primary-alt" radius="md" border>1</Grid.Item>\n  <Grid.Item colSpan="full" p={3} bg="surface-alt" radius="md" border>colSpan="full"</Grid.Item>\n</Grid>`;
+  const itemCode = `import { Grid } from "@kreattix/react-ui";\n\n<Grid columns={4} gap={3}>\n  <Grid.Item colSpan={2} p={3} bg="primary-subtle" radius="md" border>colSpan=2</Grid.Item>\n  <Grid.Item p={3} bg="primary-subtle" radius="md" border>1</Grid.Item>\n  <Grid.Item p={3} bg="primary-subtle" radius="md" border>1</Grid.Item>\n  <Grid.Item colSpan="full" p={3} bg="surface-subtle" radius="md" border>colSpan="full"</Grid.Item>\n</Grid>`;
 
   return (
     <Stack gap={8}>
@@ -83,7 +83,7 @@ export function GridPage() {
               w={inline ? undefined : "full"}
             >
               {[1, 2, 3, 4, 5, 6].map((n) => (
-                <Box key={n} p={3} bg="primary-alt" radius="md" border>
+                <Box key={n} p={3} bg="primary-subtle" radius="md" border>
                   {n}
                 </Box>
               ))}
@@ -308,16 +308,16 @@ export function GridPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Grid.Item</h2>
         <Box p={4} bg="surface" border radius="lg">
           <Grid columns={4} gap={3}>
-            <Grid.Item colSpan={2} p={3} bg="primary-alt" radius="md" border>
+            <Grid.Item colSpan={2} p={3} bg="primary-subtle" radius="md" border>
               colSpan=2
             </Grid.Item>
-            <Grid.Item p={3} bg="primary-alt" radius="md" border>
+            <Grid.Item p={3} bg="primary-subtle" radius="md" border>
               1
             </Grid.Item>
-            <Grid.Item p={3} bg="primary-alt" radius="md" border>
+            <Grid.Item p={3} bg="primary-subtle" radius="md" border>
               1
             </Grid.Item>
-            <Grid.Item colSpan="full" p={3} bg="surface-alt" radius="md" border>
+            <Grid.Item colSpan="full" p={3} bg="surface-subtle" radius="md" border>
               colSpan="full"
             </Grid.Item>
           </Grid>
@@ -380,14 +380,14 @@ export function GridPage() {
             <tbody>
               {[
                 ["columns", "1 | 2 | 3 | 4 | 5 | 6 | 12 | 'none' | Responsive", "1"],
-                ["rows", "1 | 2 | 3 | 4 | 5 | 6 | 'none'", "—"],
-                ["flow", "'row' | 'col' | 'dense' | 'row-dense' | 'col-dense'", "—"],
-                ["align", "'start' | 'center' | 'end' | 'stretch'", "—"],
-                ["justify", "'start' | 'center' | 'end' | 'stretch'", "—"],
+                ["rows", "1 | 2 | 3 | 4 | 5 | 6 | 'none'", "â€”"],
+                ["flow", "'row' | 'col' | 'dense' | 'row-dense' | 'col-dense'", "â€”"],
+                ["align", "'start' | 'center' | 'end' | 'stretch'", "â€”"],
+                ["justify", "'start' | 'center' | 'end' | 'stretch'", "â€”"],
                 [
                   "gap / rowGap / columnGap",
                   "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | Responsive",
-                  "—",
+                  "â€”",
                 ],
                 ["inline", "boolean", "false"],
               ].map(([prop, type, def]) => (
@@ -446,8 +446,8 @@ export function GridPage() {
             </thead>
             <tbody>
               {[
-                ["colSpan", "1..12 | 'full'", "—"],
-                ["rowSpan", "1..6 | 'full'", "—"],
+                ["colSpan", "1..12 | 'full'", "â€”"],
+                ["rowSpan", "1..6 | 'full'", "â€”"],
               ].map(([prop, type, def]) => (
                 <tr key={prop}>
                   <td
