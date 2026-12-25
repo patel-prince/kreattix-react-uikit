@@ -1,7 +1,8 @@
 import clsx from "clsx";
-import type { ElementType, ReactNode } from "react";
+import { cloneElement, Fragment, isValidElement, type ElementType, type ReactNode } from "react";
 import { Box, type BoxProps } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
+import { hasRenderableNode } from "../../utils/react";
 import styles from "./Divider.module.css";
 
 export type DividerOrientation = "horizontal" | "vertical";
@@ -28,34 +29,59 @@ export type DividerProps<T extends ElementType = "div"> = DividerOwnProps &
   Omit<BoxProps<T>, keyof DividerOwnProps>;
 
 function DividerRoot<T extends ElementType = "div">(rawProps: DividerProps<T>) {
-  const { orientation, variant, color, label, labelPosition, className, ...props } =
-    useComponentProps("Divider", rawProps as DividerProps<"div">, {
-      orientation: "horizontal",
-      variant: "solid",
-      color: "default",
-      labelPosition: "center",
-    });
-
-  const hasLabel =
-    label !== undefined && label !== null && label !== "" && orientation === "horizontal";
+  const {
+    orientation,
+    variant,
+    color,
+    label,
+    labelPosition,
+    className,
+    as,
+    asChild,
+    children,
+    ...props
+  } = useComponentProps("Divider", rawProps as DividerProps<"div">, {
+    orientation: "horizontal",
+    variant: "solid",
+    color: "default",
+    labelPosition: "center",
+  });
+  const slot =
+    asChild && isValidElement<{ children?: ReactNode }>(children) && children.type !== Fragment
+      ? children
+      : undefined;
+  const rootElement = slot?.type ?? as;
+  const hasLabel = orientation === "horizontal" && rootElement !== "hr" && hasRenderableNode(label);
+  const labelText =
+    hasLabel && (typeof label === "string" || typeof label === "number")
+      ? String(label)
+      : undefined;
+  const content = hasLabel ? <span className={styles.labelText}>{label}</span> : null;
+  const rendered =
+    slot && (content || slot.props.children != null)
+      ? cloneElement(slot, {}, content)
+      : (slot ?? content);
 
   const classes = clsx(
     styles.divider,
     hasLabel ? styles.withLabel : orientation === "vertical" ? styles.vertical : styles.horizontal,
-    hasLabel && labelPosition && styles[`label-${labelPosition}`],
-    variant && styles[`variant-${variant}`],
-    color && styles[`color-${color}`],
+    hasLabel && styles[`label-${labelPosition}`],
+    styles[`variant-${variant}`],
+    styles[`color-${color}`],
     className,
   );
 
   return (
     <Box
+      as={as}
+      asChild={Boolean(slot)}
       role="separator"
       aria-orientation={orientation}
+      aria-label={labelText}
       className={classes}
       {...(props as BoxProps<"div">)}
     >
-      {hasLabel ? <span>{label}</span> : null}
+      {rendered}
     </Box>
   );
 }

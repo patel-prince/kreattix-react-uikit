@@ -9,6 +9,7 @@ import {
 import type { Breakpoint, ResponsiveValue } from "../../types/common";
 import { forEachResponsiveValue, isResponsive } from "../../utils/style";
 import { useComponentProps } from "../ThemeProvider";
+import { hasRenderableNode } from "../../utils/react";
 import styles from "./Stack.module.css";
 
 export type StackDirection = "vertical" | "horizontal";
@@ -44,8 +45,7 @@ function StackRoot<T extends ElementType = "div">(rawProps: StackProps<T>) {
 
   const flexDirection = resolveDirection(direction);
 
-  const hasDivider =
-    divider !== undefined && divider !== null && typeof divider !== "boolean" && divider !== "";
+  const hasDivider = hasRenderableNode(divider);
   const content = hasDivider
     ? Children.toArray(children).map((child, index, arr) => (
         <Fragment key={isValidElement(child) ? (child.key ?? index) : index}>
