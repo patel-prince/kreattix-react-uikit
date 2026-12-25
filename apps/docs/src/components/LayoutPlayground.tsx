@@ -74,12 +74,16 @@ export function LayoutPlayground({
   defaults,
   labels,
   renderPreview,
+  description,
+  formatCode,
 }: {
-  name: "Grid" | "Flex" | "Stack";
+  name: "Grid" | "Flex" | "Stack" | "Container";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   labels: readonly string[];
   renderPreview: (root: PlaygroundState, item: PlaygroundState) => ReactNode;
+  description?: string;
+  formatCode?: (rootAttrs: string, itemAttrs: string) => string;
 }) {
   const key = name.toLowerCase();
   const [root, setRoot] = useState<PlaygroundState>(defaults);
@@ -89,20 +93,22 @@ export function LayoutPlayground({
   const [view, setView] = useState<"preview" | "code">("preview");
   const [copyStatus, setCopyStatus] = useState("");
   const current = groups.find((value) => value.label === group) ?? groups[0];
-  const hasItems = name !== "Stack";
+  const hasItems = name === "Flex" || name === "Grid";
   const childTag = hasItems ? name + ".Item" : "Box";
   const itemAttrs = jsxProps(item),
     rootAttrs = jsxProps(root);
-  const code = [
-    `import { ${hasItems ? name : "Box, " + name} } from "@kreattix/react-ui";`,
-    "",
-    `<${name}${rootAttrs ? " " + rootAttrs : ""} bg="surface" border radius="md" p={2} style={{ minHeight: 160 }}>`,
-    ...labels.map(
-      (label) =>
-        `  <${childTag}${hasItems && label === "B" && itemAttrs ? " " + itemAttrs : ""} bg="primary-subtle" border radius="xs" p={3}>${label}</${childTag}>`,
-    ),
-    `</${name}>`,
-  ].join("\n");
+  const code =
+    formatCode?.(rootAttrs, itemAttrs) ??
+    [
+      `import { ${hasItems ? name : "Box, " + name} } from "@kreattix/react-ui";`,
+      "",
+      `<${name}${rootAttrs ? " " + rootAttrs : ""} bg="surface" border radius="md" p={2} style={{ minHeight: 160 }}>`,
+      ...labels.map(
+        (label) =>
+          `  <${childTag}${hasItems && label === "B" && itemAttrs ? " " + itemAttrs : ""} bg="primary-subtle" border radius="xs" p={3}>${label}</${childTag}>`,
+      ),
+      `</${name}>`,
+    ].join("\n");
   const selectField = (field: Field, text: string) => {
     const scope = field.responsive === false ? "static" : mode;
     let value: Scalar | undefined;
@@ -128,9 +134,11 @@ export function LayoutPlayground({
     <section className={styles.playground} {...{ [`data-kx-${key}-playground`]: "" }}>
       <h2 className={styles.heading}>Playground</h2>
       <p className={styles.description}>
-        Try all {name}
-        {hasItems ? " and " + name + ".Item" : ""} props. Edit a breakpoint, preview the layout and
-        copy the exact JSX.
+        {description ??
+          "Try all " +
+            name +
+            (hasItems ? " and " + name + ".Item" : "") +
+            " props. Edit a breakpoint, preview the layout and copy the exact JSX."}
       </p>
       <Box border radius="lg" overflow="hidden" bg="surface">
         <div className={styles.toolbar}>

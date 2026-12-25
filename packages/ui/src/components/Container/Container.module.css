@@ -1,60 +1,46 @@
-.container {
+:where(.container) {
+  box-sizing: border-box;
   width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--kx-space-4);
-  padding-right: var(--kx-space-4);
+  margin-inline: auto;
+  padding-inline: var(--kx-space-4);
 }
 
-.size-full,
-.size-fluid {
+/* Keep these as defaults: inherited Box width, maxW, margin and padding win. */
+:where(.size-full, .size-fluid) {
   max-width: 100%;
 }
 
-/* Bootstrap-style responsive container: snaps at each breakpoint */
+/* Sizes select the first breakpoint that constrains the container.
+   Subsequent breakpoints follow the same mobile-first width scale. */
 @media (min-width: 576px) {
-  .container:not(.size-md):not(.size-lg):not(.size-xl):not(.size-2xl):not(.size-fluid):not(
-      .size-full
-    ),
-  .size-sm {
+  :where(
+    .container:not(.size-sm, .size-md, .size-lg, .size-xl, .size-2xl, .size-fluid, .size-full),
+    .container.size-sm
+  ) {
     max-width: 540px;
   }
 }
 
 @media (min-width: 768px) {
-  .container:not(.size-lg):not(.size-xl):not(.size-2xl):not(.size-fluid):not(.size-full),
-  .size-sm,
-  .size-md {
-    max-width: 768px;
+  :where(.container:not(.size-lg, .size-xl, .size-2xl, .size-fluid, .size-full)) {
+    max-width: var(--kx-breakpoint-md, 768px);
   }
 }
 
 @media (min-width: 1024px) {
-  .container:not(.size-xl):not(.size-2xl):not(.size-fluid):not(.size-full),
-  .size-sm,
-  .size-md,
-  .size-lg {
-    max-width: 1024px;
+  :where(.container:not(.size-xl, .size-2xl, .size-fluid, .size-full)) {
+    max-width: var(--kx-breakpoint-lg, 1024px);
   }
 }
 
 @media (min-width: 1280px) {
-  .container:not(.size-2xl):not(.size-fluid):not(.size-full),
-  .size-sm,
-  .size-md,
-  .size-lg,
-  .size-xl {
-    max-width: 1280px;
+  :where(.container:not(.size-2xl, .size-fluid, .size-full)) {
+    max-width: var(--kx-breakpoint-xl, 1280px);
   }
 }
 
 @media (min-width: 1440px) {
-  .container:not(.size-fluid):not(.size-full),
-  .size-sm,
-  .size-md,
-  .size-lg,
-  .size-xl,
-  .size-2xl {
-    max-width: 1440px;
+  :where(.container:not(.size-fluid, .size-full)) {
+    max-width: var(--kx-breakpoint-2xl, 1440px);
   }
 }
