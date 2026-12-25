@@ -60,8 +60,15 @@ export function BoxAppearanceExamples() {
           </h3>
           <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
             Raw color swatches show exact theme tokens on the current body surface; some may not
-            meet text contrast requirements. Use the -text variants for readable labels. Inverse
-            uses the current theme's body color on the opposite surface.
+            meet text contrast requirements. The -text variants are tuned for readable labels on the
+            default light and dark surfaces. Inverse uses the current theme's body color on the
+            opposite surface.
+          </Box>
+          <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
+            <strong>Custom themes and contrast:</strong> Box keeps foreground and background choices
+            independent. When overriding theme colors or pairing bg and color, choose a suitable
+            combination and verify contrast against the actual rendered surface (at least 4.5:1 for
+            normal text). No text token guarantees contrast on every custom background.
           </Box>
           <div style={appearanceGrid}>
             {COLORS.map((value) => (
