@@ -1,0 +1,115 @@
+/* Defaults reset on each instance, including nested rows and columns. */
+.row {
+  --kx-row-columns: 12;
+  --kx-row-gutter: 0px;
+  gap: var(--kx-row-gutter);
+  min-width: 0;
+}
+
+.col {
+  --kx-col-span: var(--kx-row-columns, 12);
+  --kx-col-offset: 0;
+  --kx-col-order: 0;
+  /* A span is never wider than its active Row. Offset uses remaining tracks. */
+  --kx-col-effective-span: min(var(--kx-col-span), var(--kx-row-columns, 12));
+  --kx-col-effective-offset: min(
+    var(--kx-col-offset),
+    calc(var(--kx-row-columns, 12) - var(--kx-col-effective-span))
+  );
+  /* Each virtual track includes its share of the gap; subtract the final gap. */
+  --kx-col-track: calc((100% + var(--kx-row-gutter, 0px)) / var(--kx-row-columns, 12));
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 0 0
+    max(0px, calc(var(--kx-col-track) * var(--kx-col-effective-span) - var(--kx-row-gutter, 0px)));
+  margin-inline-start: calc(var(--kx-col-track) * var(--kx-col-effective-offset));
+  order: var(--kx-col-order);
+}
+
+.columns-responsive-xs {
+  --kx-row-columns: var(--kx-rowcol-columns-xs);
+}
+.gutter-responsive-xs {
+  --kx-row-gutter: var(--kx-rowcol-gutter-xs);
+}
+.span-responsive-xs {
+  --kx-col-span: var(--kx-rowcol-span-xs);
+}
+.offset-responsive-xs {
+  --kx-col-offset: var(--kx-rowcol-offset-xs);
+}
+.order-responsive-xs {
+  --kx-col-order: var(--kx-rowcol-order-xs);
+}
+
+@media (min-width: 576px) {
+  .columns-responsive-sm {
+    --kx-row-columns: var(--kx-rowcol-columns-sm);
+  }
+  .gutter-responsive-sm {
+    --kx-row-gutter: var(--kx-rowcol-gutter-sm);
+  }
+  .span-responsive-sm {
+    --kx-col-span: var(--kx-rowcol-span-sm);
+  }
+  .offset-responsive-sm {
+    --kx-col-offset: var(--kx-rowcol-offset-sm);
+  }
+  .order-responsive-sm {
+    --kx-col-order: var(--kx-rowcol-order-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .columns-responsive-md {
+    --kx-row-columns: var(--kx-rowcol-columns-md);
+  }
+  .gutter-responsive-md {
+    --kx-row-gutter: var(--kx-rowcol-gutter-md);
+  }
+  .span-responsive-md {
+    --kx-col-span: var(--kx-rowcol-span-md);
+  }
+  .offset-responsive-md {
+    --kx-col-offset: var(--kx-rowcol-offset-md);
+  }
+  .order-responsive-md {
+    --kx-col-order: var(--kx-rowcol-order-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .columns-responsive-lg {
+    --kx-row-columns: var(--kx-rowcol-columns-lg);
+  }
+  .gutter-responsive-lg {
+    --kx-row-gutter: var(--kx-rowcol-gutter-lg);
+  }
+  .span-responsive-lg {
+    --kx-col-span: var(--kx-rowcol-span-lg);
+  }
+  .offset-responsive-lg {
+    --kx-col-offset: var(--kx-rowcol-offset-lg);
+  }
+  .order-responsive-lg {
+    --kx-col-order: var(--kx-rowcol-order-lg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .columns-responsive-xl {
+    --kx-row-columns: var(--kx-rowcol-columns-xl);
+  }
+  .gutter-responsive-xl {
+    --kx-row-gutter: var(--kx-rowcol-gutter-xl);
+  }
+  .span-responsive-xl {
+    --kx-col-span: var(--kx-rowcol-span-xl);
+  }
+  .offset-responsive-xl {
+    --kx-col-offset: var(--kx-rowcol-offset-xl);
+  }
+  .order-responsive-xl {
+    --kx-col-order: var(--kx-rowcol-order-xl);
+  }
+}

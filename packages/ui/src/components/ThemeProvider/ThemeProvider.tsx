@@ -24,6 +24,8 @@ import type { DrawerOwnProps } from "../Drawer";
 import type { FlexOwnProps } from "../Flex";
 import type { FormOwnProps } from "../Form";
 import type { GridOwnProps } from "../Grid";
+import type { RowOwnProps } from "../Row";
+import type { ColOwnProps } from "../Col";
 import type { HeadingOwnProps } from "../Heading";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
@@ -134,6 +136,8 @@ export interface ThemeComponents {
   Grid?: {
     defaultProps?: Partial<GridOwnProps>;
   };
+  Row?: { defaultProps?: Partial<RowOwnProps> };
+  Col?: { defaultProps?: Partial<ColOwnProps> };
   Heading?: {
     defaultProps?: Partial<HeadingOwnProps>;
   };

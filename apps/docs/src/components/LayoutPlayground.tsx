@@ -9,6 +9,7 @@ type Mode = "static" | Breakpoint;
 type Scalar = string | number | boolean;
 type Value = Scalar | Partial<Record<Breakpoint, Scalar>>;
 export type PlaygroundState = Record<string, Value>;
+const EMPTY_STATE: PlaygroundState = {};
 type Field = {
   key: string;
   options?: readonly Scalar[];
@@ -72,14 +73,16 @@ export function LayoutPlayground({
   name,
   groups,
   defaults,
+  itemDefaults = EMPTY_STATE,
   labels,
   renderPreview,
   description,
   formatCode,
 }: {
-  name: "Grid" | "Flex" | "Stack" | "Container";
+  name: "Grid" | "Flex" | "Stack" | "Container" | "Row";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
+  itemDefaults?: PlaygroundState;
   labels: readonly string[];
   renderPreview: (root: PlaygroundState, item: PlaygroundState) => ReactNode;
   description?: string;
@@ -87,13 +90,13 @@ export function LayoutPlayground({
 }) {
   const key = name.toLowerCase();
   const [root, setRoot] = useState<PlaygroundState>(defaults);
-  const [item, setItem] = useState<PlaygroundState>({});
+  const [item, setItem] = useState<PlaygroundState>(itemDefaults);
   const [group, setGroup] = useState(groups[0].label);
   const [mode, setMode] = useState<Mode>("static");
   const [view, setView] = useState<"preview" | "code">("preview");
   const [copyStatus, setCopyStatus] = useState("");
   const current = groups.find((value) => value.label === group) ?? groups[0];
-  const hasItems = name === "Flex" || name === "Grid";
+  const hasItems = name === "Flex" || name === "Grid" || name === "Row";
   const childTag = hasItems ? name + ".Item" : "Box";
   const itemAttrs = jsxProps(item),
     rootAttrs = jsxProps(root);
@@ -148,7 +151,7 @@ export function LayoutPlayground({
               className={styles.button}
               onClick={() => {
                 setRoot(defaults);
-                setItem({});
+                setItem(itemDefaults);
                 setMode("static");
                 setCopyStatus("");
               }}
