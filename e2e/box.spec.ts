@@ -322,17 +322,48 @@ test.describe("Box in a real browser", () => {
     await expect(page.getByTestId("box-size-default")).toHaveCSS("overflow", "visible");
 
     const display = page.locator("[data-kx-box-display]");
-    const inlineBlock = display
-      .locator("[data-kx-box]")
-      .filter({ hasText: /^inline-block$/ })
-      .first();
-    await expect(inlineBlock).toHaveCSS("display", "inline-block");
-    const grid = display.locator("[data-kx-box]").filter({ hasText: "grid cell" }).first();
-    await expect(grid).toHaveCSS("display", "grid");
-    const centered = display.locator("[data-kx-box]").filter({ hasText: "Center text" });
-    await expect(centered).toHaveCSS("text-align", "center");
-    const pointer = display.locator("[data-kx-box]").filter({ hasText: /^Pointer cursor$/ });
-    await expect(pointer).toHaveCSS("cursor", "pointer");
+    await expect(display.locator("[data-display-value]")).toHaveCount(8);
+    for (const value of [
+      "block",
+      "inline",
+      "inline-block",
+      "flex",
+      "inline-flex",
+      "grid",
+      "inline-grid",
+      "none",
+    ]) {
+      const sample = display.locator(`[data-display-value="${value}"] [data-display-sample]`);
+      await expect(sample).toHaveCSS("display", value);
+      if (value === "none") await expect(sample).toBeHidden();
+    }
+    await expect(display.locator("[data-text-align]")).toHaveCount(4);
+    for (const value of ["start", "center", "end", "justify"]) {
+      await expect(display.locator(`[data-text-align="${value}"] [data-align-sample]`)).toHaveCSS(
+        "text-align",
+        value,
+      );
+    }
+    for (const dir of ["ltr", "rtl"]) {
+      for (const align of ["start", "end"]) {
+        const sample = display.locator(`[data-align-direction="${dir}-${align}"]`);
+        await expect(sample).toHaveCSS("direction", dir);
+        await expect(sample).toHaveCSS("text-align", align);
+      }
+    }
+    await expect(display.locator("[data-cursor-value]")).toHaveCount(7);
+    for (const value of ["default", "pointer", "text", "move", "grab", "not-allowed", "wait"]) {
+      await expect(
+        display.locator(`[data-cursor-value="${value}"] [data-cursor-sample]`),
+      ).toHaveCSS("cursor", value);
+    }
+    await page.setViewportSize({ width: 550, height: 900 });
+    await expect(page.getByTestId("box-responsive-display")).toHaveCSS("display", "block");
+    await expect(page.getByTestId("box-responsive-visible")).toBeHidden();
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await expect(page.getByTestId("box-responsive-display")).toHaveCSS("display", "flex");
+    await expect(page.getByTestId("box-responsive-visible")).toBeVisible();
+    await expect(page.getByTestId("box-display-default")).toHaveCSS("display", "block");
   });
 
   test("position, inset, and z-index place boxes", async ({ page }) => {

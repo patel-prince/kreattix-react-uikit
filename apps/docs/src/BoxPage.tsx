@@ -19,6 +19,13 @@ import {
   type BoxTextAlign,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
+import { appearanceGrid, appearanceLabel } from "./components/DemoCard";
+import {
+  BoxDisplayExamples,
+  DISPLAYS,
+  TEXT_ALIGNS,
+  CURSORS,
+} from "./components/BoxDisplayExamples";
 
 const BGS: BoxBg[] = [
   "body",
@@ -54,16 +61,6 @@ const COLORS: BoxColor[] = [
 const RAW_STATUS_COLORS: readonly BoxColor[] = ["primary", "success", "warning", "danger", "info"];
 const RADII: BoxRadius[] = ["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"];
 const SHADOWS: BoxShadow[] = ["none", "sm", "md", "lg"];
-const DISPLAYS: BoxDisplay[] = [
-  "block",
-  "inline",
-  "inline-block",
-  "flex",
-  "inline-flex",
-  "grid",
-  "inline-grid",
-  "none",
-];
 const BORDER_COLORS: BoxBorderColor[] = [
   "primary",
   "success",
@@ -88,8 +85,6 @@ const BORDER_SIDES = [
   ["borderStart", "Start (logical)"],
   ["borderEnd", "End (logical)"],
 ] as const;
-const CURSORS: BoxCursor[] = ["default", "pointer", "text", "move", "grab", "not-allowed", "wait"];
-const TEXT_ALIGNS: BoxTextAlign[] = ["start", "center", "end", "justify"];
 const SPACES: BoxPadding[] = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12];
 
 const PADDING_DEMOS = [
@@ -182,12 +177,6 @@ const SIZE_DEMOS = [
 ] as const;
 const OVERFLOW_VALUES = ["auto", "hidden", "scroll", "visible"] as const;
 
-const appearanceGrid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
-  gap: 12,
-} as const;
-const appearanceLabel = { fontSize: 13, fontWeight: 600 } as const;
 const radiusLabels: Record<BoxRadius, string> = {
   none: "0px",
   xs: "4px",
@@ -1648,52 +1637,7 @@ export function BoxPage() {
         </Stack>
       </section>
 
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
-          Display, alignment, and cursor
-        </h2>
-        <Stack gap={3} p={3} data-kx-box-display="">
-          <Box border radius="md" p={3}>
-            <Box display="inline-block" p={2} bg="primary-subtle" radius="md">
-              inline-block
-            </Box>{" "}
-            <Box display="inline-block" p={2} bg="primary-subtle" radius="md">
-              inline-block
-            </Box>{" "}
-            <Box display="inline-flex" p={2} bg="primary-subtle" radius="md">
-              inline-flex
-            </Box>
-          </Box>
-          <Box display="grid" style={{ gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
-            <Box border p={2} radius="md">
-              grid cell
-            </Box>
-            <Box border p={2} radius="md">
-              grid cell
-            </Box>
-            <Box border p={2} radius="md">
-              grid cell
-            </Box>
-          </Box>
-          <Box textAlign="center" border p={2} radius="md">
-            Center text
-          </Box>
-          <Box textAlign="end" border p={2} radius="md">
-            End text
-          </Box>
-          <Flex gap={2} wrap="wrap">
-            <Box cursor="pointer" border p={2} radius="md">
-              Pointer cursor
-            </Box>
-            <Box cursor="not-allowed" border p={2} radius="md">
-              Not allowed cursor
-            </Box>
-          </Flex>
-        </Stack>
-        <ExampleCode
-          code={`<Box display="inline-flex" p={2}>inline-flex</Box>\n<Box display="grid" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>...</Box>\n<Box textAlign="center" p={2}>Centered text</Box>\n<Box cursor="pointer" p={2}>Clickable look</Box>`}
-        />
-      </section>
+      <BoxDisplayExamples />
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Position and inset</h2>
