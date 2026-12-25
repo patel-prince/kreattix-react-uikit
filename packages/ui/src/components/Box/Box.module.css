@@ -704,8 +704,8 @@
 .borderColor-info {
   --kx-box-border-color: var(--kx-info);
 }
-.borderColor-text {
-  --kx-box-border-color: var(--kx-text);
+.borderColor-neutral {
+  --kx-box-border-color: var(--kx-neutral);
 }
 .borderColor-transparent {
   --kx-box-border-color: transparent;

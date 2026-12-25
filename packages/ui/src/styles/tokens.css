@@ -360,6 +360,7 @@
   --kx-text: var(--kx-slate-900);
   --kx-text-muted: var(--kx-slate-600);
   --kx-border: var(--kx-slate-200);
+  --kx-neutral: var(--kx-neutral-500);
 
   --kx-primary: var(--kx-indigo-500);
   --kx-primary-hover: var(--kx-indigo-400);

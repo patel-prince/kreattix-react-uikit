@@ -53,7 +53,7 @@ export type BoxBorderColor =
   | "warning"
   | "danger"
   | "info"
-  | "text"
+  | "neutral"
   | "transparent";
 export type BoxBorderStyle = "solid" | "dashed" | "dotted" | "none";
 export type BoxCursor = "default" | "pointer" | "text" | "move" | "grab" | "not-allowed" | "wait";

@@ -21,6 +21,10 @@ async function runAxe(page: Page, selector: string, options?: { contrastOnly?: b
         id: item.id,
         impact: item.impact,
         nodes: item.nodes.map((node) => node.target.join(" ")),
+        rawSwatchesOnly: item.nodes.every((node) => {
+          const target = document.querySelector(node.target.join(" "));
+          return Boolean(target?.closest("[data-raw-color-swatch]"));
+        }),
       }));
     },
     { selector, contrastOnly: options?.contrastOnly ?? false },
@@ -28,7 +32,7 @@ async function runAxe(page: Page, selector: string, options?: { contrastOnly?: b
 }
 
 test.describe("Box in a real browser", () => {
-  test("has no axe accessibility violations", async ({ page }) => {
+  test("has no axe violations outside the documented raw color swatches", async ({ page }) => {
     await openBoxPage(page);
     await loadAxe(page);
     for (const selector of [
@@ -41,14 +45,24 @@ test.describe("Box in a real browser", () => {
       "[data-kx-box-as]",
       "[data-kx-box-a11y]",
     ]) {
-      expect(await runAxe(page, selector)).toEqual([]);
+      const violations = await runAxe(page, selector);
+      // Raw swatches deliberately demonstrate exact hues, including insufficient contrast.
+      // Real text, accessible -text variants, and all other examples must remain compliant.
+      expect(
+        violations.filter((item) => !(item.id === "color-contrast" && item.rawSwatchesOnly)),
+      ).toEqual([]);
     }
   });
 
-  test("surfaces and text tokens keep contrast in light and dark mode", async ({ page }) => {
+  test("readable appearance tokens keep contrast in both themes; raw swatches are documented", async ({
+    page,
+  }) => {
     await openBoxPage(page);
     await loadAxe(page);
-    expect(await runAxe(page, "[data-kx-box-surfaces]", { contrastOnly: true })).toEqual([]);
+    const violations = await runAxe(page, "[data-kx-box-surfaces]", { contrastOnly: true });
+    expect(
+      violations.filter((item) => !(item.id === "color-contrast" && item.rawSwatchesOnly)),
+    ).toEqual([]);
     const inverse = page.locator('[data-appearance-color="inverse"] [data-appearance-sample]');
     const text = page.locator('[data-appearance-color="text"] [data-appearance-sample]');
     const inversePair = () =>
@@ -64,6 +78,10 @@ test.describe("Box in a real browser", () => {
       expect(pair.background).toBe(
         await text.evaluate((element) => getComputedStyle(element).color),
       );
+      for (const value of ["primary", "success", "warning", "danger", "info"]) {
+        const swatch = page.locator(`[data-appearance-color="${value}"] [data-appearance-sample]`);
+        await expect(swatch).toHaveCSS("background-color", pair.color);
+      }
       return pair;
     };
     const shadowValues = () =>
@@ -84,7 +102,10 @@ test.describe("Box in a real browser", () => {
     const dark = await checkPair();
     expect(dark.color).not.toBe(light.color);
     expect(dark.background).not.toBe(light.background);
-    expect(await runAxe(page, "[data-kx-box-surfaces]", { contrastOnly: true })).toEqual([]);
+    const darkViolations = await runAxe(page, "[data-kx-box-surfaces]", { contrastOnly: true });
+    expect(
+      darkViolations.filter((item) => !(item.id === "color-contrast" && item.rawSwatchesOnly)),
+    ).toEqual([]);
   });
 
   test("documents every appearance token and renders the actual styles", async ({ page }) => {
@@ -149,29 +170,91 @@ test.describe("Box in a real browser", () => {
     await expect(responsive).toHaveCSS("padding-top", "40px");
   });
 
-  test("border sides, colors, styles, and RTL logical borders apply", async ({ page }) => {
+  test("border sides, colors, styles, widths and logical directions apply", async ({ page }) => {
     await openBoxPage(page);
-    const borders = page.locator("[data-kx-box-borders]");
-
-    const primary = borders.locator("> [data-kx-box]").filter({ hasText: "Primary border" });
-    await expect(primary).toHaveCSS("border-top-width", "1px");
-    await expect(primary).toHaveCSS("border-top-style", "solid");
-    await expect(primary).toHaveCSS("border-top-color", "rgb(99, 102, 241)");
-
-    const dashed = borders.locator("> [data-kx-box]").filter({ hasText: "Dashed border" });
-    await expect(dashed).toHaveCSS("border-top-style", "dashed");
-    await expect(dashed).toHaveCSS("border-top-color", "rgb(34, 197, 94)");
-
-    const dotted = borders.locator("> [data-kx-box]").filter({ hasText: "Dotted border" });
-    await expect(dotted).toHaveCSS("border-top-style", "dotted");
-
-    const ltrStart = borders.locator("> [data-kx-box]").filter({ hasText: "borderStart LTR" });
-    await expect(ltrStart).toHaveCSS("border-left-width", "1px");
-    await expect(ltrStart).toHaveCSS("border-right-width", "0px");
-
-    const rtlStart = borders.locator("> [data-kx-box]").filter({ hasText: "borderStart RTL" });
-    await expect(rtlStart).toHaveCSS("border-right-width", "1px");
-    await expect(rtlStart).toHaveCSS("border-left-width", "0px");
+    const sample = (group: string, value: string) =>
+      page.locator(`[data-border-${group}="${value}"] [data-border-sample]`);
+    for (const [group, count] of [
+      ["side", 7],
+      ["color", 8],
+      ["style", 4],
+      ["width", 3],
+    ] as const) {
+      await expect(page.locator(`[data-border-${group}]`)).toHaveCount(count);
+    }
+    const sides = ["top", "right", "bottom", "left"] as const;
+    for (const [prop, active] of [
+      ["border", sides],
+      ["borderTop", ["top"]],
+      ["borderRight", ["right"]],
+      ["borderBottom", ["bottom"]],
+      ["borderLeft", ["left"]],
+      ["borderStart", ["left"]],
+      ["borderEnd", ["right"]],
+    ] as const) {
+      for (const side of sides) {
+        await expect(sample("side", prop)).toHaveCSS(
+          `border-${side}-width`,
+          (active as readonly string[]).includes(side) ? "2px" : "0px",
+        );
+      }
+    }
+    for (const color of [
+      "primary",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "neutral",
+      "default",
+      "transparent",
+    ]) {
+      const el = sample("color", color);
+      const expected = await el.evaluate((element, value) => {
+        const probe = document.createElement("span");
+        probe.style.color =
+          value === "transparent"
+            ? "transparent"
+            : `var(--kx-${value === "default" ? "border" : value})`;
+        element.appendChild(probe);
+        const color = getComputedStyle(probe).color;
+        probe.remove();
+        return color;
+      }, color);
+      await expect(el).toHaveCSS("border-top-color", expected);
+      await expect(el).toHaveCSS("border-top-width", "2px");
+    }
+    for (const style of ["solid", "dashed", "dotted", "none"]) {
+      await expect(sample("style", style)).toHaveCSS("border-top-style", style);
+      await expect(sample("style", style)).toHaveCSS(
+        "border-top-width",
+        style === "none" ? "0px" : "2px",
+      );
+    }
+    for (const [value, width] of [
+      ["thin", "1px"],
+      ["medium", "2px"],
+      ["thick", "4px"],
+    ]) {
+      await expect(sample("width", value)).toHaveCSS("border-top-width", width);
+    }
+    for (const [direction, prop, side, opposite] of [
+      ["ltr", "borderStart", "left", "right"],
+      ["ltr", "borderEnd", "right", "left"],
+      ["rtl", "borderStart", "right", "left"],
+      ["rtl", "borderEnd", "left", "right"],
+    ]) {
+      const element = page.locator(
+        `[data-logical-border="${direction}-${prop}"] [data-border-sample]`,
+      );
+      await expect(element).toHaveCSS(`border-${side}-width`, "2px");
+      await expect(element).toHaveCSS(`border-${opposite}-width`, "0px");
+    }
+    await expect(page.getByTestId("box-nested-border")).toHaveCSS("border-top-width", "1px");
+    await expect(page.getByTestId("box-nested-border")).toHaveCSS("border-top-style", "solid");
+    await expect(page.getByTestId("box-border-off")).toHaveCSS("border-top-width", "0px");
+    await expect(page.getByTestId("box-border-modifiers")).toHaveCSS("border-top-width", "0px");
+    await expect(page.getByTestId("box-border-default")).toHaveCSS("border-top-width", "1px");
   });
 
   test("sizes, overflow, and display apply the matching CSS", async ({ page }) => {
