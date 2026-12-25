@@ -622,3 +622,20 @@ test.describe("Box in a real browser", () => {
     expect(margins[0]).toBe(margins[1]);
   });
 });
+
+test("Box props reference documents every prop with a description", async ({ page }) => {
+  await openBoxPage(page);
+  const table = page.getByRole("table", { name: "Box Props", exact: true });
+  await expect(table).toBeVisible();
+  await expect(table.getByRole("columnheader")).toHaveCount(4);
+  await expect(table.getByRole("columnheader", { name: "Description", exact: true })).toBeVisible();
+  const rows = table.locator("tbody tr");
+  await expect(rows).toHaveCount(55);
+  const descriptions = await rows.locator("td:last-child").allTextContents();
+  expect(descriptions.every((description) => description.trim().length > 0)).toBe(true);
+  await loadAxe(page);
+  expect(await runAxe(page, 'table[aria-label="Box Props"]')).toEqual([]);
+  await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+  await page.waitForTimeout(200);
+  expect(await runAxe(page, 'table[aria-label="Box Props"]')).toEqual([]);
+});

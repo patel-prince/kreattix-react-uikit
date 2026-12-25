@@ -14,6 +14,19 @@ export function resolveSpacingCss(val: number | string): string {
   return typeof val === "number" ? `var(--kx-space-${val})` : val;
 }
 
+/** Resolve the shared size scale for Box dimensions and Flex basis. */
+export function resolveSizeCss(
+  value: number | string,
+  axis: "width" | "height" = "width",
+): string | undefined {
+  if (typeof value === "number") return value <= 10 ? `var(--kx-size-${value})` : `${value}px`;
+  if (value === "full") return "100%";
+  if (value === "screen") return axis === "height" ? "100vh" : "100vw";
+  if (value === "auto" || value === "none") return value;
+  if (["xs", "sm", "md", "lg", "xl", "2xl"].includes(value)) return `var(--kx-breakpoint-${value})`;
+  return undefined;
+}
+
 /** Visit only explicitly provided responsive values, in mobile-first order. */
 export function forEachResponsiveValue<T>(
   value: Partial<Record<Breakpoint, T>>,

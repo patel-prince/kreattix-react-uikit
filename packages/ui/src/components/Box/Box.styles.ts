@@ -1,7 +1,12 @@
 import clsx from "clsx";
 import type { CSSProperties } from "react";
 import type { Breakpoint } from "../../types/common";
-import { forEachResponsiveValue, isResponsive, resolveSpacingCss } from "../../utils/style";
+import {
+  forEachResponsiveValue,
+  isResponsive,
+  resolveSizeCss,
+  resolveSpacingCss,
+} from "../../utils/style";
 import type { BoxDisplay, BoxMaxSizeValue, BoxProps, BoxSizeValue } from "./Box.types";
 import styles from "./Box.module.css";
 
@@ -27,7 +32,6 @@ const SPACE_KEYS = [
 ] as const;
 
 const LAYOUT_KEYS = ["display", "w", "h", "minW", "maxW", "minH", "maxH"] as const;
-const NAMED_SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"] as const;
 
 function addResponsiveClasses<T>(
   key: string,
@@ -49,12 +53,7 @@ function resolveLayoutValue(
   value: BoxDisplay | BoxSizeValue | BoxMaxSizeValue,
 ) {
   if (key === "display") return String(value);
-  if (typeof value === "number") return value <= 10 ? `var(--kx-size-${value})` : `${value}px`;
-  if (value === "full") return "100%";
-  if (value === "screen") return key.toLowerCase().endsWith("h") ? "100vh" : "100vw";
-  if (value === "auto" || value === "none") return value;
-  if (NAMED_SIZES.some((size) => size === value)) return `var(--kx-breakpoint-${value})`;
-  return undefined;
+  return resolveSizeCss(value, key.toLowerCase().endsWith("h") ? "height" : "width");
 }
 
 export function resolveBoxStyles(rawProps: BoxProps<"div">) {
