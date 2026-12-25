@@ -231,7 +231,7 @@ describe("Button", () => {
         Primary
       </Button>,
     );
-    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("");
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#ffffff");
 
     background = "rgb(250, 204, 21)";
     rerender(

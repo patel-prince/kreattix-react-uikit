@@ -192,7 +192,7 @@ export function Button(rawProps: ButtonProps) {
     ripple: true,
   });
 
-  const { theme, components } = useTheme();
+  const { theme, colors, components } = useTheme();
   const effectiveColor = danger ? "danger" : color;
   const hasExplicitRadius =
     rawProps.radius !== undefined || components?.Button?.defaultProps?.radius !== undefined;
@@ -218,22 +218,23 @@ export function Button(rawProps: ButtonProps) {
   // Solid buttons with textColor="auto" pick a readable foreground from the final
   // background color, so light theme colors such as warning keep contrast.
   const solidNeedsContrast = variant === "solid" && effectiveColor !== "neutral";
-  const [darkText, setDarkText] = useState(false);
+  const [darkText, setDarkText] = useState<boolean | null>(null);
 
   useIsomorphicLayoutEffect(() => {
     if (!solidNeedsContrast || textColor !== "auto") {
-      setDarkText(false);
+      setDarkText(null);
       return;
     }
     const element = rootRef.current;
     if (!element) return;
     const background = window.getComputedStyle(element).backgroundColor;
     const luminance = relativeLuminance(background);
-    setDarkText(luminance !== null && needsDarkForeground(luminance));
+    setDarkText(luminance === null ? null : needsDarkForeground(luminance));
   }, [
     solidNeedsContrast,
     effectiveColor,
     theme,
+    colors,
     components,
     className,
     classNames?.root,
@@ -317,7 +318,7 @@ export function Button(rawProps: ButtonProps) {
         ? "#ffffff"
         : "#000000"
       : null;
-  const inlineOn = forcedOn ?? (textColor === "auto" && darkText ? "#000000" : null);
+  const inlineOn = forcedOn ?? (solidNeedsContrast && textColor === "auto" && darkText !== null ? (darkText ? "#000000" : "#ffffff") : null);
 
   const mergedStyle: CSSProperties | undefined =
     inlineOn || partStyles?.root || (style && typeof style !== "function")

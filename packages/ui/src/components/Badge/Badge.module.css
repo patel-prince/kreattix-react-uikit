@@ -31,7 +31,7 @@
 
 .variant-solid {
   background-color: var(--kx-badge-color);
-  color: var(--kx-surface);
+  color: #000000;
 }
 
 .variant-solid.color-neutral {
@@ -50,19 +50,19 @@
 
 .variant-soft {
   background-color: color-mix(in srgb, var(--kx-badge-color) 14%, var(--kx-bg));
-  color: color-mix(in oklch, var(--kx-badge-color) 65%, var(--kx-text));
+  color: color-mix(in oklch, var(--kx-badge-color) 40%, var(--kx-text));
 }
 
 .variant-outline {
   background-color: transparent;
   border-color: color-mix(in srgb, var(--kx-badge-color) 45%, transparent);
-  color: color-mix(in oklch, var(--kx-badge-color) 65%, var(--kx-text));
+  color: color-mix(in oklch, var(--kx-badge-color) 40%, var(--kx-text));
 }
 
 .variant-subtle {
   background-color: color-mix(in srgb, var(--kx-badge-color) 12%, var(--kx-bg));
   border-color: color-mix(in srgb, var(--kx-badge-color) 35%, transparent);
-  color: color-mix(in oklch, var(--kx-badge-color) 65%, var(--kx-text));
+  color: color-mix(in oklch, var(--kx-badge-color) 40%, var(--kx-text));
 }
 
 .variant-dot {

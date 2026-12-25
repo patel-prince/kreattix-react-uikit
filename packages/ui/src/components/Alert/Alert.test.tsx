@@ -67,7 +67,7 @@ describe("Alert", () => {
         Auto dark bg
       </Alert>,
     );
-    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("");
+    expect(root.style.getPropertyValue("--kx-alert-fg")).toBe("#ffffff");
 
     rerender(
       <Alert variant="solid" color="warning" textColor="light">

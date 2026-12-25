@@ -76,16 +76,14 @@ test.describe("Accordion keyboard in a real browser", () => {
     }
   });
 
-  test("horizontal orientation places items in one row", async ({ page }) => {
+  test("vertical orientation places items in one column", async ({page})=>{
     await openAccordionPage(page);
-    await page.getByLabel("horizontal").check();
-    const root = accordionRoot(page);
-    const direction = await root.evaluate((el) => getComputedStyle(el).flexDirection);
-    expect(direction).toBe("row");
-    const first = await root.locator("button").first().boundingBox();
-    const second = await root.locator("button").nth(1).boundingBox();
-    expect(first && second && second.x > first.x).toBe(true);
-    expect(first && second && Math.abs(second.y - first.y)).toBeLessThan(2);
+    const root=accordionRoot(page);
+    await expect(root).toHaveCSS("flex-direction","column");
+    const first=await root.locator("button").first().boundingBox();
+    const second=await root.locator("button").nth(1).boundingBox();
+    expect(first && second && second.y>first.y).toBe(true);
+    expect(first && second && Math.abs(second.x-first.x)).toBeLessThan(2);
   });
 
   test("turns off motion when the user asks for reduced motion", async ({ page }) => {

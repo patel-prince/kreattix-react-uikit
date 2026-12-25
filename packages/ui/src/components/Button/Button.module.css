@@ -1,7 +1,7 @@
 .button {
   --kx-btn-accent: var(--kx-primary);
   --kx-btn-on: var(--kx-surface);
-  --kx-btn-text: var(--kx-btn-accent);
+  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 30%, var(--kx-text));
   --kx-btn-border: var(--kx-btn-text);
   --kx-btn-hover: color-mix(in oklch, var(--kx-btn-accent) var(--kx-hover-pct), var(--kx-hover-mix));
   --kx-btn-tint: color-mix(in oklch, var(--kx-btn-accent) 12%, transparent);
