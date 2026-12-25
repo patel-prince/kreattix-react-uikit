@@ -43,7 +43,13 @@ const COLORS: BoxColor[] = [
   "danger",
   "info",
   "inverse",
+  "primary-text",
+  "success-text",
+  "warning-text",
+  "danger-text",
+  "info-text",
 ];
+const RAW_STATUS_COLORS: readonly BoxColor[] = ["primary", "success", "warning", "danger", "info"];
 const RADII: BoxRadius[] = ["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"];
 const SHADOWS: BoxShadow[] = ["none", "sm", "md", "lg"];
 const DISPLAYS: BoxDisplay[] = [
@@ -92,7 +98,7 @@ function SpacingGallery({ kind }: { kind: "padding" | "margin" }) {
   return (
     <Stack gap={3}>
       <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
-        {kind === "padding" ? "Padding Â· 9 props" : "Margin Â· 9 props"}
+        {kind === "padding" ? "Padding - 9 props" : "Margin - 9 props"}
       </h3>
       <div
         style={{
@@ -137,6 +143,24 @@ function SpacingGallery({ kind }: { kind: "padding" | "margin" }) {
     </Stack>
   );
 }
+
+const appearanceGrid = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))",
+  gap: 12,
+} as const;
+const appearanceLabel = { fontSize: 13, fontWeight: 600 } as const;
+const radiusLabels: Record<BoxRadius, string> = {
+  none: "0px",
+  xs: "4px",
+  sm: "6px",
+  md: "8px",
+  lg: "12px",
+  xl: "16px",
+  "2xl": "24px",
+  "3xl": "32px",
+  full: "Fully rounded",
+};
 
 const controlStyle = {
   padding: "6px 8px",
@@ -697,49 +721,232 @@ export function BoxPage() {
         </Stack>
       </section>
 
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
-          Surfaces, text, radius, and shadow
-        </h2>
+      <section data-kx-box-surfaces="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Appearance</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>bg</code>, <code>color</code>, <code>radius</code> and <code>shadow</code> with
-          theme tokens. Solid semantic backgrounds pair with a contrasting foreground; subtle
-          backgrounds use theme text. Explicit <code>color</code> overrides the automatic
-          foreground. Omit both props for transparent background and inherited text.
+          Style the background, foreground, corners and elevation using theme tokens. Leave props
+          unset for a transparent background, inherited text, square corners and no shadow.
         </p>
-        <Flex gap={4} wrap="wrap" align="center" p={3} data-kx-box-surfaces="">
-          {BGS.map((item) => (
-            <Box key={item} bg={item} p={4} radius="md" border style={{ minWidth: 120 }}>
-              bg {item}
+        <Stack gap={5}>
+          <Stack gap={3}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Background (bg) - {BGS.length} values
+            </h3>
+            <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
+              Solid semantic surfaces automatically choose a foreground. Subtle surfaces use the
+              theme text color. Transparent reveals the surface behind the Box.
             </Box>
-          ))}
-          {COLORS.map((c) => (
-            <Box
-              key={c}
-              color={c}
-              style={c === "inverse" ? { backgroundColor: "#111827" } : undefined}
-              p={2}
-              radius="md"
-            >
-              color {c}
+            <div style={appearanceGrid}>
+              {BGS.map((value) => (
+                <Box key={value} p={3} border radius="md" data-appearance-bg={value}>
+                  <Box as="code" display="block" mb={2} style={appearanceLabel}>
+                    bg="{value}"
+                  </Box>
+                  <Box bg="surface-subtle" border radius="xs" p={1}>
+                    <Box bg={value} radius="xs" p={3} textAlign="center" data-appearance-sample="">
+                      Sample text
+                    </Box>
+                  </Box>
+                </Box>
+              ))}
+            </div>
+            <ExampleCode
+              code={BGS.map(
+                (value) =>
+                  `<Box bg="${value}" radius="xs" p={3} textAlign="center">Sample text</Box>`,
+              ).join("\n")}
+            />
+          </Stack>
+
+          <Stack gap={3}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Text color (color) - {COLORS.length} values
+            </h3>
+            <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
+              Raw color values use the exact theme token and require a suitable background. The
+              -text variants are intended for readable labels on body surfaces. Inverse uses the
+              current theme's body color on the opposite surface.
             </Box>
-          ))}
-        </Flex>
-        <Flex gap={4} wrap="wrap" align="center" p={3}>
-          {RADII.map((r) => (
-            <Box key={r} radius={r} border p={3}>
-              radius {r}
+            <div style={appearanceGrid}>
+              {COLORS.map((value) => (
+                <Box key={value} p={3} border radius="md" data-appearance-color={value}>
+                  <Box as="code" display="block" mb={2} style={appearanceLabel}>
+                    color="{value}"
+                  </Box>
+                  <Box
+                    color={value}
+                    bg={
+                      value === "inverse" || RAW_STATUS_COLORS.includes(value) ? undefined : "body"
+                    }
+                    border
+                    radius="xs"
+                    p={3}
+                    textAlign="center"
+                    style={
+                      value === "inverse"
+                        ? { backgroundColor: "var(--kx-text)" }
+                        : RAW_STATUS_COLORS.includes(value)
+                          ? { backgroundColor: "#000" }
+                          : undefined
+                    }
+                    data-appearance-sample=""
+                  >
+                    Sample text
+                  </Box>
+                </Box>
+              ))}
+            </div>
+            <ExampleCode
+              code={COLORS.map((value) =>
+                value === "inverse"
+                  ? '<Box color="inverse" border radius="xs" p={3} textAlign="center" style={{ backgroundColor: "var(--kx-text)" }}>Sample text</Box>'
+                  : RAW_STATUS_COLORS.includes(value)
+                    ? `<Box color="${value}" border radius="xs" p={3} textAlign="center" style={{ backgroundColor: "#000" }}>Sample text</Box>`
+                    : `<Box color="${value}" bg="body" border radius="xs" p={3} textAlign="center">Sample text</Box>`,
+              ).join("\n")}
+            />
+          </Stack>
+
+          <Stack gap={3}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Border radius (radius) - {RADII.length} values
+            </h3>
+            <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
+              Choose square corners, a design token, or fully rounded corners. Pixel equivalents
+              assume a 16px root font size.
             </Box>
-          ))}
-          {SHADOWS.map((s) => (
-            <Box key={s} shadow={s} bg="body" radius="md" p={3}>
-              shadow {s}
+            <div style={appearanceGrid}>
+              {RADII.map((value) => (
+                <Box key={value} p={3} border radius="md" data-appearance-radius={value}>
+                  <Box as="code" display="block" style={appearanceLabel}>
+                    radius="{value}"
+                  </Box>
+                  <Box as="span" display="block" color="muted" mb={2} style={{ fontSize: 12 }}>
+                    {radiusLabels[value]}
+                  </Box>
+                  <Box
+                    radius={value}
+                    bg="primary-subtle"
+                    border
+                    borderColor="primary"
+                    h={100}
+                    p={3}
+                    display="flex"
+                    style={{ alignItems: "center", justifyContent: "center" }}
+                    data-appearance-sample=""
+                  >
+                    Corners
+                  </Box>
+                </Box>
+              ))}
+            </div>
+            <ExampleCode
+              code={RADII.map(
+                (value) =>
+                  `<Box radius="${value}" bg="primary-subtle" border borderColor="primary" h={100} p={3} display="flex" style={{ alignItems: "center", justifyContent: "center" }}>Corners</Box>`,
+              ).join("\n")}
+            />
+          </Stack>
+
+          <Stack gap={3}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Shadow (shadow) - {SHADOWS.length} values
+            </h3>
+            <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
+              Elevation uses the shared shadow scale, with stronger shadows in dark mode. Compare
+              the same surface and shape at every level.
             </Box>
-          ))}
-        </Flex>
-        <ExampleCode
-          code={`<Box bg="surface" color="muted" radius="md" shadow="sm" p={4}>\n  Surface box\n</Box>\n<Box bg="primary" radius="md" p={4}>\n  Primary box\n</Box>`}
-        />
+            <div style={appearanceGrid}>
+              {SHADOWS.map((value) => (
+                <Box key={value} p={3} border radius="md" data-appearance-shadow={value}>
+                  <Box as="code" display="block" mb={2} style={appearanceLabel}>
+                    shadow="{value}"
+                  </Box>
+                  <Box bg="surface-subtle" radius="xs" p={4}>
+                    <Box
+                      shadow={value}
+                      bg="surface"
+                      border
+                      radius="md"
+                      p={3}
+                      textAlign="center"
+                      data-appearance-sample=""
+                    >
+                      Elevation
+                    </Box>
+                  </Box>
+                </Box>
+              ))}
+            </div>
+            <ExampleCode
+              code={SHADOWS.map(
+                (value) =>
+                  `<Box shadow="${value}" bg="surface" border radius="md" p={3} textAlign="center">Elevation</Box>`,
+              ).join("\n")}
+            />
+          </Stack>
+
+          <Box border radius="md" p={4}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>Combining appearance</h3>
+            <Box as="p" color="muted" mt={1} mb={3} style={{ fontSize: 13 }}>
+              Combine appearance tokens to build status panels, informative surfaces and elevated
+              cards.
+            </Box>
+            <div style={appearanceGrid}>
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2} style={appearanceLabel}>
+                  Status panel
+                </Box>
+                <Box bg="success-subtle" color="text" radius="lg" p={3}>
+                  <strong>Saved successfully</strong>
+                  <Box as="p" color="muted" mt={1} mb={0}>
+                    Your changes are up to date.
+                  </Box>
+                </Box>
+              </Box>
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2} style={appearanceLabel}>
+                  Elevated card
+                </Box>
+                <Box bg="surface" color="text" radius="xl" shadow="md" border p={3}>
+                  <strong>Account overview</strong>
+                  <Box as="p" color="muted" mt={1} mb={0}>
+                    Review your latest activity.
+                  </Box>
+                </Box>
+              </Box>
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2} style={appearanceLabel}>
+                  Solid surface
+                </Box>
+                <Box bg="primary" radius="full" p={3} textAlign="center">
+                  <strong>Featured update</strong>
+                </Box>
+              </Box>
+            </div>
+            <ExampleCode
+              code={`<Box bg="success-subtle" color="text" radius="lg" p={3}>\n  <strong>Saved successfully</strong>\n  <Box as="p" color="muted" mt={1} mb={0}>Your changes are up to date.</Box>\n</Box>\n\n<Box bg="surface" color="text" radius="xl" shadow="md" border p={3}>\n  <strong>Account overview</strong>\n  <Box as="p" color="muted" mt={1} mb={0}>Review your latest activity.</Box>\n</Box>\n\n<Box bg="primary" radius="full" p={3} textAlign="center">\n  <strong>Featured update</strong>\n</Box>`}
+            />
+          </Box>
+
+          <Box border radius="md" p={4}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>Default appearance</h3>
+            <Box as="p" color="muted" mt={1} mb={3} style={{ fontSize: 13 }}>
+              With no appearance props, Box keeps the parent's foreground and lets its background
+              show through.
+            </Box>
+            <Box bg="surface-subtle" color="muted" p={3} radius="md">
+              <Box p={3} data-testid="box-default-appearance">
+                Inherited text, transparent background
+              </Box>
+            </Box>
+            <ExampleCode
+              code={
+                '<Box bg="surface-subtle" color="muted" p={3} radius="md">\n  <Box p={3}>Inherited text, transparent background</Box>\n</Box>'
+              }
+            />
+          </Box>
+        </Stack>
       </section>
 
       <section>
@@ -1006,86 +1213,70 @@ export function BoxPage() {
             </thead>
             <tbody>
               {[
-                ["children", "ReactNode", "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â"],
+                ["children", "ReactNode", "None"],
                 ["as", "ElementType", "'div'"],
                 ["asChild", "boolean", "false"],
                 [
                   "p / px / py / pt / pr / pb / pl / ps / pe",
                   "BoxPadding | { xs, sm, md, lg, xl }",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
                 [
                   "m / mx / my / mt / mr / mb / ml / ms / me",
                   "BoxSpace | { xs, sm, md, lg, xl }",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
                 [
                   "bg",
                   "BoxBg (body, surface, surface-subtle, primary, primary-subtle, transparent, semantic solid/subtle)",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
                 [
                   "color",
-                  "'text' | 'muted' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'inverse'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "BoxColor (text, muted, inverse, semantic colors, semantic -text variants)",
+                  "None",
                 ],
                 [
                   "radius",
                   "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
-                ["shadow", "'none' | 'sm' | 'md' | 'lg'", "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â"],
+                ["shadow", "'none' | 'sm' | 'md' | 'lg'", "None"],
                 ["border", "boolean", "false"],
                 ["borderTop / borderRight / borderBottom / borderLeft", "boolean", "false"],
                 ["borderStart / borderEnd", "boolean", "false"],
                 [
                   "borderColor",
                   "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'text' | 'transparent'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
                 ["borderStyle", "'solid' | 'dashed' | 'dotted' | 'none'", "'solid'"],
                 ["borderWidth", "'thin' | 'medium' | 'thick'", "'thin'"],
                 [
                   "display",
                   "BoxDisplay | { xs, sm, md, lg, xl } (includes inline and inline-grid)",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
                 [
                   "w / h / minW / maxW / minH / maxH",
                   "BoxSizeValue | { xs, sm, md, lg, xl }",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
                 [
                   "overflow / overflowX / overflowY",
                   "'auto' | 'hidden' | 'scroll' | 'visible'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
-                [
-                  "position",
-                  "'static' | 'relative' | 'absolute' | 'fixed' | 'sticky'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
-                ],
-                [
-                  "top / right / bottom / left",
-                  "0 | 'auto'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
-                ],
-                ["inset", "0", "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â"],
-                [
-                  "zIndex",
-                  "0 | 10 | 20 | 30 | 40 | 50 | auto | dropdown | modal | toast",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
-                ],
+                ["position", "'static' | 'relative' | 'absolute' | 'fixed' | 'sticky'", "None"],
+                ["top / right / bottom / left", "0 | 'auto'", "None"],
+                ["inset", "0", "None"],
+                ["zIndex", "0 | 10 | 20 | 30 | 40 | 50 | auto | dropdown | modal | toast", "None"],
                 [
                   "cursor",
                   "'default' | 'pointer' | 'text' | 'move' | 'grab' | 'not-allowed' | 'wait'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                  "None",
                 ],
-                [
-                  "textAlign",
-                  "'start' | 'center' | 'end' | 'justify'",
-                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
-                ],
+                ["textAlign", "'start' | 'center' | 'end' | 'justify'", "None"],
                 ["visuallyHidden", "boolean", "false"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>

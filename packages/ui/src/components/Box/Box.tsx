@@ -29,7 +29,8 @@ export type BoxColor =
   | "warning"
   | "danger"
   | "info"
-  | "inverse";
+  | "inverse"
+  | `${"primary" | BoxSemanticBg}-text`;
 export type BoxRadius = "none" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
 export type BoxShadow = "none" | "sm" | "md" | "lg";
 export type BoxDisplay =

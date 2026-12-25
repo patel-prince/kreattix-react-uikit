@@ -133,8 +133,8 @@
   background-color: var(--kx-table-bg);
 }
 .bg-surface-alt {
-  --kx-table-bg: var(--kx-surface-alt);
-  --kx-table-hover: color-mix(in srgb, var(--kx-text) 6%, var(--kx-surface-alt));
+  --kx-table-bg: var(--kx-surface-subtle);
+  --kx-table-hover: color-mix(in srgb, var(--kx-text) 6%, var(--kx-surface-subtle));
   background-color: var(--kx-table-bg);
 }
 .bg-transparent {

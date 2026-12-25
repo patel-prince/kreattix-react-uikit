@@ -355,10 +355,10 @@
      ========================================================= */
   --kx-bg: #ffffff;
   --kx-surface: var(--kx-slate-50);
-  --kx-surface-alt: var(--kx-slate-100);
+  --kx-surface-subtle: var(--kx-slate-100);
   --kx-surface-hover: var(--kx-slate-100);
   --kx-text: var(--kx-slate-900);
-  --kx-text-muted: var(--kx-slate-500);
+  --kx-text-muted: var(--kx-slate-600);
   --kx-border: var(--kx-slate-200);
 
   --kx-primary: var(--kx-indigo-500);
@@ -422,10 +422,31 @@
   --kx-ease-default: ease-in-out;
 }
 
+/* Semantic foregrounds follow the active theme and custom status colors. */
+:root,
+[data-theme] {
+  --kx-primary-text: color-mix(in oklch, var(--kx-primary) 65%, var(--kx-text));
+  --kx-success-text: color-mix(in oklch, var(--kx-success) 65%, var(--kx-text));
+  --kx-warning-text: color-mix(in oklch, var(--kx-warning) 65%, var(--kx-text));
+  --kx-danger-text: color-mix(in oklch, var(--kx-danger) 65%, var(--kx-text));
+  --kx-info-text: color-mix(in oklch, var(--kx-info) 65%, var(--kx-text));
+}
+
+/* Reset Box-specific dark elevation when a light theme is nested. */
+[data-theme="light"] {
+  --kx-box-shadow-sm: initial;
+  --kx-box-shadow-md: initial;
+  --kx-box-shadow-lg: initial;
+}
+
 [data-theme="dark"] {
+  /* Box elevation needs stronger shadows against dark surfaces. */
+  --kx-box-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.55);
+  --kx-box-shadow-md: 0 4px 8px -1px rgb(0 0 0 / 0.7);
+  --kx-box-shadow-lg: 0 10px 18px -3px rgb(0 0 0 / 0.85);
   --kx-bg: var(--kx-slate-950);
   --kx-surface: var(--kx-slate-900);
-  --kx-surface-alt: var(--kx-slate-800);
+  --kx-surface-subtle: var(--kx-slate-800);
   --kx-surface-hover: var(--kx-slate-800);
   --kx-text: var(--kx-slate-50);
   --kx-text-muted: var(--kx-slate-400);

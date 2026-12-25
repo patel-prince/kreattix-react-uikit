@@ -49,10 +49,88 @@ test.describe("Box in a real browser", () => {
     await openBoxPage(page);
     await loadAxe(page);
     expect(await runAxe(page, "[data-kx-box-surfaces]", { contrastOnly: true })).toEqual([]);
+    const inverse = page.locator('[data-appearance-color="inverse"] [data-appearance-sample]');
+    const text = page.locator('[data-appearance-color="text"] [data-appearance-sample]');
+    const inversePair = () =>
+      inverse.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { color: style.color, background: style.backgroundColor };
+      });
+    const checkPair = async () => {
+      const pair = await inversePair();
+      expect(pair.color).toBe(
+        await text.evaluate((element) => getComputedStyle(element).backgroundColor),
+      );
+      expect(pair.background).toBe(
+        await text.evaluate((element) => getComputedStyle(element).color),
+      );
+      return pair;
+    };
+    const shadowValues = () =>
+      page
+        .locator("[data-appearance-shadow] [data-appearance-sample]")
+        .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).boxShadow));
+    const lightShadows = await shadowValues();
+    expect(new Set(lightShadows).size).toBe(4);
+    expect(lightShadows[0]).toBe("none");
+    const light = await checkPair();
     await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
     // Wait for the docs theme background fade to finish before checking contrast.
     await page.waitForTimeout(200);
+    const darkShadows = await shadowValues();
+    expect(new Set(darkShadows).size).toBe(4);
+    expect(darkShadows[0]).toBe("none");
+    for (let i = 1; i < darkShadows.length; i++) expect(darkShadows[i]).not.toBe(lightShadows[i]);
+    const dark = await checkPair();
+    expect(dark.color).not.toBe(light.color);
+    expect(dark.background).not.toBe(light.background);
     expect(await runAxe(page, "[data-kx-box-surfaces]", { contrastOnly: true })).toEqual([]);
+  });
+
+  test("documents every appearance token and renders the actual styles", async ({ page }) => {
+    await openBoxPage(page);
+    for (const [attribute, count] of [
+      ["bg", 14],
+      ["color", 13],
+      ["radius", 9],
+      ["shadow", 4],
+    ] as const) {
+      await expect(page.locator(`[data-appearance-${attribute}]`)).toHaveCount(count);
+    }
+    const sample = (prop: string, value: string) =>
+      page.locator(`[data-appearance-${prop}="${value}"] [data-appearance-sample]`);
+    for (const value of ["primary", "success", "warning", "danger", "info", "muted"]) {
+      const expected = await sample("color", value).evaluate((element, token) => {
+        const probe = document.createElement("span");
+        probe.style.color = `var(--kx-${token === "muted" ? "text-muted" : token})`;
+        element.appendChild(probe);
+        const color = getComputedStyle(probe).color;
+        probe.remove();
+        return color;
+      }, value);
+      await expect(sample("color", value)).toHaveCSS("color", expected);
+    }
+    await expect(sample("bg", "transparent")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(sample("radius", "none")).toHaveCSS("border-radius", "0px");
+    await expect(sample("radius", "xs")).toHaveCSS("border-radius", "4px");
+    await expect(sample("radius", "2xl")).toHaveCSS("border-radius", "24px");
+    await expect(sample("radius", "3xl")).toHaveCSS("border-radius", "32px");
+    await expect(sample("radius", "full")).toHaveCSS("border-radius", "9999px");
+    for (const value of ["2xl", "3xl", "full"]) {
+      await expect(sample("radius", value)).toHaveCSS("height", "100px");
+    }
+    await expect(sample("shadow", "none")).toHaveCSS("box-shadow", "none");
+    await expect(sample("shadow", "lg")).not.toHaveCSS("box-shadow", "none");
+    const defaults = page.getByTestId("box-default-appearance");
+    await expect(defaults).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(defaults).toHaveCSS("border-radius", "0px");
+    await expect(defaults).toHaveCSS("box-shadow", "none");
+    expect(
+      await defaults.evaluate(
+        (element) =>
+          getComputedStyle(element).color === getComputedStyle(element.parentElement!).color,
+      ),
+    ).toBe(true);
   });
 
   test("spacing tokens set padding and margin, including responsive values", async ({ page }) => {

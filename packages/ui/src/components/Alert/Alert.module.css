@@ -34,12 +34,12 @@
 }
 
 .variant-subtle.color-default {
-  background-color: var(--kx-surface-alt);
+  background-color: var(--kx-surface-subtle);
   border-color: var(--kx-border);
 }
 
 .variant-soft.color-default {
-  background-color: var(--kx-surface-alt);
+  background-color: var(--kx-surface-subtle);
 }
 
 .variant-outline.color-default {
