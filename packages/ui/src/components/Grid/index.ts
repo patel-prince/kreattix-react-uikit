@@ -1,6 +1,10 @@
 export { Grid } from "./Grid";
 export type {
   GridAlign,
+  GridContentAlign,
+  GridSelfAlign,
+  GridTrackTemplate,
+  GridLine,
   GridColSpan,
   GridColumns,
   GridColumnsProp,
@@ -16,4 +20,7 @@ export type {
   GridResponsiveGap,
   GridRowSpan,
   GridRows,
+  GridRowsProp,
+  GridResponsiveRows,
+  GridTrackCount,
 } from "./Grid";

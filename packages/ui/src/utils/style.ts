@@ -38,6 +38,36 @@ export function forEachResponsiveValue<T>(
   }
 }
 
+export type ResponsiveStyleState = { classes: string[]; vars: Record<string, string> };
+
+/** Apply only explicitly provided breakpoint values with instance-local CSS variables. */
+export function addResponsiveStyle<T>(
+  state: ResponsiveStyleState,
+  styles: Record<string, string>,
+  namespace: string,
+  key: string,
+  value: ResponsiveValue<T> | undefined,
+  resolve: (value: T) => string | undefined,
+  staticKey: (value: T) => string = String,
+) {
+  const add = (breakpoint: Breakpoint, item: T) => {
+    const resolved = resolve(item);
+    const className = styles[`${key}-responsive-${breakpoint}`];
+    if (resolved === undefined || !className) return;
+    state.classes.push(className);
+    state.vars[`--kx-${namespace}-${key}-${breakpoint}`] = resolved;
+  };
+  if (value === undefined) return;
+  if (isResponsive(value)) {
+    forEachResponsiveValue(value, add);
+    return;
+  }
+  if (resolve(value) === undefined) return;
+  const staticClass = styles[`${key}-${staticKey(value)}`];
+  if (staticClass) state.classes.push(staticClass);
+  else add("xs", value);
+}
+
 export function buildGapVars(
   gap: ResponsiveValue<number | string> | undefined,
 ): Record<string, string | undefined> {
