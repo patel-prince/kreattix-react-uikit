@@ -33,9 +33,9 @@ export function FlexPage() {
     `import { Flex } from "@kreattix/react-ui";`,
     ``,
     `<Flex gap={3} p={4} bg="surface" radius="md" border>`,
-    `  <Flex.Item p={3} bg="primary-alt" radius="md">Fixed</Flex.Item>`,
-    `  <Flex.Item grow p={3} bg="primary-alt" radius="md">grow (fills remaining space)</Flex.Item>`,
-    `  <Flex.Item p={3} bg="primary-alt" radius="md">Fixed</Flex.Item>`,
+    `  <Flex.Item p={3} bg="primary-subtle" radius="md">Fixed</Flex.Item>`,
+    `  <Flex.Item grow p={3} bg="primary-subtle" radius="md">grow (fills remaining space)</Flex.Item>`,
+    `  <Flex.Item p={3} bg="primary-subtle" radius="md">Fixed</Flex.Item>`,
     `</Flex>`,
   ].join("\n");
 
@@ -51,7 +51,7 @@ export function FlexPage() {
   const codeSnippet = [
     `import { Box, Flex } from "@kreattix/react-ui";`,
     ``,
-    `<Flex ${propsList.join(" ")}>\n  <Box p={3} bg="primary-alt" radius="md" border>Item 1</Box>\n  <Box p={4} bg="primary-alt" radius="md" border>Item 2</Box>\n  <Box p={3} bg="primary-alt" radius="md" border>Item 3</Box>\n</Flex>`,
+    `<Flex ${propsList.join(" ")}>\n  <Box p={3} bg="primary-subtle" radius="md" border>Item 1</Box>\n  <Box p={4} bg="primary-subtle" radius="md" border>Item 2</Box>\n  <Box p={3} bg="primary-subtle" radius="md" border>Item 3</Box>\n</Flex>`,
   ].join("\n");
 
   const copyCode = () => {
@@ -86,13 +86,13 @@ export function FlexPage() {
               w="full"
               h="full"
             >
-              <Box p={3} bg="primary-alt" radius="md" border>
+              <Box p={3} bg="primary-subtle" radius="md" border>
                 Item 1
               </Box>
-              <Box p={4} bg="primary-alt" radius="md" border>
+              <Box p={4} bg="primary-subtle" radius="md" border>
                 Item 2
               </Box>
-              <Box p={3} bg="primary-alt" radius="md" border>
+              <Box p={3} bg="primary-subtle" radius="md" border>
                 Item 3
               </Box>
             </Flex>
@@ -276,13 +276,13 @@ export function FlexPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Flex.Item</h2>
         <Flex gap={3} p={4} bg="surface" radius="md" border>
-          <Flex.Item p={3} bg="primary-alt" radius="md">
+          <Flex.Item p={3} bg="primary-subtle" radius="md">
             Fixed
           </Flex.Item>
-          <Flex.Item grow p={3} bg="primary-alt" radius="md">
+          <Flex.Item grow p={3} bg="primary-subtle" radius="md">
             grow (fills remaining space)
           </Flex.Item>
-          <Flex.Item p={3} bg="primary-alt" radius="md">
+          <Flex.Item p={3} bg="primary-subtle" radius="md">
             Fixed
           </Flex.Item>
         </Flex>
@@ -374,13 +374,13 @@ export function FlexPage() {
                 "'row' | 'row-reverse' | 'column' | 'column-reverse' | Responsive",
                 "'row'",
               ],
-              ["align", "'start' | 'center' | 'end' | 'stretch' | 'baseline'", "—"],
-              ["justify", "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'", "—"],
-              ["wrap", "'nowrap' | 'wrap' | 'wrap-reverse'", "—"],
+              ["align", "'start' | 'center' | 'end' | 'stretch' | 'baseline'", "â€”"],
+              ["justify", "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'", "â€”"],
+              ["wrap", "'nowrap' | 'wrap' | 'wrap-reverse'", "â€”"],
               [
                 "gap / rowGap / columnGap",
                 "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | Responsive",
-                "—",
+                "â€”",
               ],
               ["inline", "boolean", "false"],
             ].map(([prop, type, def]) => (
@@ -445,11 +445,11 @@ export function FlexPage() {
           </thead>
           <tbody>
             {[
-              ["grow", "boolean | 0 | 1", "—"],
-              ["shrink", "boolean | 0 | 1", "—"],
-              ["basis", "'auto' | 'full' | 0", "—"],
-              ["alignSelf", "'auto' | 'start' | 'center' | 'end' | 'stretch' | 'baseline'", "—"],
-              ["order", "number", "—"],
+              ["grow", "boolean | 0 | 1", "â€”"],
+              ["shrink", "boolean | 0 | 1", "â€”"],
+              ["basis", "'auto' | 'full' | 0", "â€”"],
+              ["alignSelf", "'auto' | 'start' | 'center' | 'end' | 'stretch' | 'baseline'", "â€”"],
+              ["order", "number", "â€”"],
             ].map(([prop, type, def]) => (
               <tr key={prop}>
                 <td

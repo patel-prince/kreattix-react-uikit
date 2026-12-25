@@ -6,17 +6,34 @@ import {
   type BoxBg,
   type BoxBorderColor,
   type BoxBorderStyle,
+  type BoxBorderWidth,
   type BoxColor,
   type BoxCursor,
   type BoxDisplay,
   type BoxRadius,
+  type BoxPadding,
   type BoxShadow,
   type BoxSpace,
   type BoxTextAlign,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
 
-const BGS: BoxBg[] = ["body", "surface", "surface-alt", "primary", "primary-alt", "transparent"];
+const BGS: BoxBg[] = [
+  "body",
+  "surface",
+  "surface-subtle",
+  "primary",
+  "primary-subtle",
+  "transparent",
+  "success",
+  "success-subtle",
+  "warning",
+  "warning-subtle",
+  "danger",
+  "danger-subtle",
+  "info",
+  "info-subtle",
+];
 const COLORS: BoxColor[] = [
   "text",
   "muted",
@@ -27,21 +44,99 @@ const COLORS: BoxColor[] = [
   "info",
   "inverse",
 ];
-const RADII: BoxRadius[] = ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"];
+const RADII: BoxRadius[] = ["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "full"];
 const SHADOWS: BoxShadow[] = ["none", "sm", "md", "lg"];
-const DISPLAYS: BoxDisplay[] = ["block", "inline-block", "flex", "inline-flex", "grid", "none"];
-const BORDER_COLORS: BoxBorderColor[] = [
-  "primary",
-  "success",
-  "warning",
-  "danger",
-  "info",
-  "text",
+const DISPLAYS: BoxDisplay[] = [
+  "block",
+  "inline",
+  "inline-block",
+  "flex",
+  "inline-flex",
+  "grid",
+  "inline-grid",
+  "none",
 ];
+const BORDER_COLORS: BoxBorderColor[] = ["primary", "success", "warning", "danger", "info", "text"];
 const BORDER_STYLES: BoxBorderStyle[] = ["solid", "dashed", "dotted"];
 const CURSORS: BoxCursor[] = ["default", "pointer", "text", "move", "grab", "not-allowed", "wait"];
 const TEXT_ALIGNS: BoxTextAlign[] = ["start", "center", "end", "justify"];
-const SPACES: BoxSpace[] = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12];
+const SPACES: BoxPadding[] = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12];
+
+const PADDING_DEMOS = [
+  ["p", "All sides"],
+  ["px", "Inline axis"],
+  ["py", "Block axis"],
+  ["pt", "Top"],
+  ["pr", "Right (physical)"],
+  ["pb", "Bottom"],
+  ["pl", "Left (physical)"],
+  ["ps", "Start (logical)"],
+  ["pe", "End (logical)"],
+] as const;
+
+const MARGIN_DEMOS = [
+  ["m", "All sides"],
+  ["mx", "Inline axis"],
+  ["my", "Block axis"],
+  ["mt", "Top"],
+  ["mr", "Right (physical)"],
+  ["mb", "Bottom"],
+  ["ml", "Left (physical)"],
+  ["ms", "Start (logical)"],
+  ["me", "End (logical)"],
+] as const;
+
+function SpacingGallery({ kind }: { kind: "padding" | "margin" }) {
+  const demos = kind === "padding" ? PADDING_DEMOS : MARGIN_DEMOS;
+  const code = demos.map(([prop]) => `<Box ${prop}={3}>Content</Box>`).join("\n");
+  return (
+    <Stack gap={3}>
+      <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+        {kind === "padding" ? "Padding Â· 9 props" : "Margin Â· 9 props"}
+      </h3>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+          gap: 12,
+        }}
+      >
+        {demos.map(([prop, label]) => (
+          <Box key={prop} border radius="md" p={3} data-spacing-prop={prop}>
+            <Box as="code" color="text" display="block" style={{ fontSize: 13, fontWeight: 600 }}>
+              {prop}={"{"}3{"}"}
+            </Box>
+            <Box as="span" color="muted" display="block" style={{ fontSize: 12 }} mb={2}>
+              {label}
+            </Box>
+            {kind === "padding" ? (
+              <Box {...{ [prop]: 3 }} bg="primary-subtle" border radius="xs">
+                <Box bg="body" border radius="xs" p={2} textAlign="center" style={{ fontSize: 12 }}>
+                  Content
+                </Box>
+              </Box>
+            ) : (
+              <Box bg="warning-subtle" border radius="xs" style={{ display: "flow-root" }}>
+                <Box
+                  {...{ [prop]: 3 }}
+                  p={2}
+                  bg="body"
+                  border
+                  radius="xs"
+                  textAlign="center"
+                  style={{ fontSize: 12 }}
+                >
+                  Content
+                </Box>
+              </Box>
+            )}
+          </Box>
+        ))}
+      </div>
+      <ExampleCode code={code} />
+    </Stack>
+  );
+}
 
 const controlStyle = {
   padding: "6px 8px",
@@ -52,7 +147,7 @@ const controlStyle = {
 
 export function BoxPage() {
   const [asTag, setAsTag] = useState<"div" | "section" | "article" | "aside" | "span">("div");
-  const [p, setP] = useState<BoxSpace | "">("");
+  const [p, setP] = useState<BoxPadding | "">("");
   const [m, setM] = useState<BoxSpace | "">("");
   const [bg, setBg] = useState<BoxBg | "">("");
   const [color, setColor] = useState<BoxColor | "">("");
@@ -61,6 +156,7 @@ export function BoxPage() {
   const [border, setBorder] = useState(false);
   const [borderColor, setBorderColor] = useState<BoxBorderColor | "">("");
   const [borderStyle, setBorderStyle] = useState<BoxBorderStyle | "">("");
+  const [borderWidth, setBorderWidth] = useState<BoxBorderWidth | "">("");
   const [display, setDisplay] = useState<BoxDisplay | "">("");
   const [textAlign, setTextAlign] = useState<BoxTextAlign | "">("");
   const [cursor, setCursor] = useState<BoxCursor | "">("");
@@ -68,7 +164,7 @@ export function BoxPage() {
   const propsList = [
     asTag !== "div" ? `as="${asTag}"` : "",
     p !== "" ? `p={${p}}` : "",
-    m !== "" ? `m={${m}}` : "",
+    m !== "" ? (m === "auto" ? 'm="auto"' : `m={${m}}`) : "",
     bg ? `bg="${bg}"` : "",
     color ? `color="${color}"` : "",
     radius ? `radius="${radius}"` : "",
@@ -76,6 +172,7 @@ export function BoxPage() {
     border ? "border" : "",
     borderColor ? `borderColor="${borderColor}"` : "",
     borderStyle ? `borderStyle="${borderStyle}"` : "",
+    borderWidth ? `borderWidth="${borderWidth}"` : "",
     display ? `display="${display}"` : "",
     textAlign ? `textAlign="${textAlign}"` : "",
     cursor ? `cursor="${cursor}"` : "",
@@ -111,6 +208,7 @@ export function BoxPage() {
               border={border}
               borderColor={borderColor || undefined}
               borderStyle={borderStyle || undefined}
+              borderWidth={borderWidth || undefined}
               display={display || undefined}
               textAlign={textAlign || undefined}
               cursor={cursor || undefined}
@@ -140,7 +238,7 @@ export function BoxPage() {
               <select
                 value={p}
                 onChange={(e) =>
-                  setP(e.target.value === "" ? "" : (Number(e.target.value) as BoxSpace))
+                  setP(e.target.value === "" ? "" : (Number(e.target.value) as BoxPadding))
                 }
                 style={controlStyle}
               >
@@ -153,11 +251,17 @@ export function BoxPage() {
               </select>
             </label>
             <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Margin (m)</span>
+              <span style={{ fontWeight: 500 }}>Margin (m; supports auto)</span>
               <select
                 value={m}
                 onChange={(e) =>
-                  setM(e.target.value === "" ? "" : (Number(e.target.value) as BoxSpace))
+                  setM(
+                    e.target.value === ""
+                      ? ""
+                      : e.target.value === "auto"
+                        ? "auto"
+                        : (Number(e.target.value) as BoxSpace),
+                  )
                 }
                 style={controlStyle}
               >
@@ -275,7 +379,11 @@ export function BoxPage() {
               </select>
             </label>
             <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <input type="checkbox" checked={border} onChange={(e) => setBorder(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={border}
+                onChange={(e) => setBorder(e.target.checked)}
+              />
               Border
             </label>
             <label style={{ display: "grid", gap: 4 }}>
@@ -308,6 +416,21 @@ export function BoxPage() {
                 ))}
               </select>
             </label>
+            <label style={{ display: "grid", gap: 4 }}>
+              <span style={{ fontWeight: 500 }}>Border width</span>
+              <select
+                value={borderWidth}
+                onChange={(e) => setBorderWidth(e.target.value as BoxBorderWidth | "")}
+                style={controlStyle}
+              >
+                <option value="">Default (thin)</option>
+                {(["thin", "medium", "thick"] as const).map((value) => (
+                  <option key={value} value={value}>
+                    {value}
+                  </option>
+                ))}
+              </select>
+            </label>
           </Stack>
         </Box>
         <ExampleCode code={code} />
@@ -318,54 +441,286 @@ export function BoxPage() {
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Use <code>p</code>, <code>px</code>, <code>py</code>, <code>pt</code>, <code>pr</code>,{" "}
           <code>pb</code>, <code>pl</code> for padding and the same keys with <code>m</code> for
-          margin. Every spacing prop also takes a responsive object with <code>xs</code>,{" "}
-          <code>sm</code>, <code>md</code>, <code>lg</code> and <code>xl</code> keys.
+          margin. Logical inline start/end use <code>ps</code>, <code>pe</code>, <code>ms</code>,
+          and <code>me</code>. Padding accepts spacing tokens; margin also accepts <code>auto</code>
+          . Every spacing prop takes a responsive object with <code>xs</code>, <code>sm</code>,{" "}
+          <code>md</code>, <code>lg</code> and <code>xl</code> keys. Values carry forward; omitted
+          breakpoints do not override shorthand. Axes override shorthand, physical sides override
+          axes, and logical sides take precedence.
         </p>
-        <Flex gap={3} wrap="wrap" align="center" p={3} data-kx-box-spacing="">
-          <Box p={4} bg="primary-alt" radius="md">
-            p=4
+        <Box border radius="md" p={3} mb={5}>
+          <Box as="h3" style={{ fontSize: 15, fontWeight: 600, marginTop: 0 }}>
+            Spacing token scale
           </Box>
-          <Box p={2} bg="primary-alt" radius="md">
-            p=2
+          <Flex gap={2} wrap="wrap">
+            {SPACES.map((token) => (
+              <Box
+                key={token}
+                bg="surface-subtle"
+                border
+                radius="xs"
+                p={2}
+                style={{ minWidth: 65, textAlign: "center" }}
+              >
+                <strong>{token}</strong>
+                <Box as="span" display="block" color="muted" style={{ fontSize: 12 }}>
+                  {token * 4}px
+                </Box>
+              </Box>
+            ))}
+          </Flex>
+          <Box as="p" color="muted" mt={2} mb={0} style={{ fontSize: 12 }}>
+            Values are 4px increments at a 16px root size (stored in rem). Margin also accepts auto;
+            padding does not.
           </Box>
-          <Box px={4} py={2} bg="primary-alt" radius="md">
-            px=4 py=2
+        </Box>
+        <Stack gap={5} mb={5}>
+          <SpacingGallery kind="padding" />
+          <SpacingGallery kind="margin" />
+        </Stack>
+        <Box border radius="md" p={3} mb={5}>
+          <Box as="h3" style={{ fontSize: 15, fontWeight: 600, margin: "0 0 8px" }}>
+            Responsive breakpoints
           </Box>
-          <Box m={2} p={2} border radius="md">
-            m=2 p=2
+          <Flex gap={2} wrap="wrap">
+            {(
+              [
+                ["xs", "0px"],
+                ["sm", "576px"],
+                ["md", "768px"],
+                ["lg", "1024px"],
+                ["xl", "1280px"],
+              ] as const
+            ).map(([name, width]) => (
+              <Box key={name} bg="surface-subtle" border radius="xs" px={3} py={2}>
+                <strong>{name}</strong>{" "}
+                <Box as="span" color="muted">
+                  {width}+
+                </Box>
+              </Box>
+            ))}
+          </Flex>
+          <Box as="p" color="muted" mt={2} mb={0} style={{ fontSize: 13 }}>
+            Logical start/end are preferred for multilingual UI. Resize to see the responsive
+            examples below.
           </Box>
-          <Box p={{ xs: 2, md: 4, xl: 10 }} bg="primary-alt" radius="md">
-            responsive p
+        </Box>
+
+        <Stack gap={4} data-kx-box-spacing="">
+          <Box border radius="md" p={4}>
+            <Box as="h3" style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Combining spacing
+            </Box>
+            <Box as="p" color="muted" mt={1} mb={3} style={{ fontSize: 13 }}>
+              Start with a shorthand, then override an axis or a side. The highlighted area is
+              padding.
+            </Box>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                gap: 12,
+              }}
+            >
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2}>
+                  p={"{"}4{"}"}
+                </Box>
+                <Box p={4} bg="primary-subtle" radius="xs" data-testid="box-base-padding">
+                  <Box bg="body" border radius="xs" p={1} textAlign="center">
+                    Content
+                  </Box>
+                </Box>
+              </Box>
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2}>
+                  p={"{"}4{"}"} px={"{"}6{"}"} pt={"{"}1{"}"}
+                </Box>
+                <Box
+                  p={4}
+                  px={6}
+                  pt={1}
+                  bg="primary-subtle"
+                  radius="xs"
+                  data-testid="box-combined-static"
+                >
+                  <Box bg="body" border radius="xs" p={1} textAlign="center">
+                    Content
+                  </Box>
+                </Box>
+              </Box>
+            </div>
+            <ExampleCode
+              code={`<Box p={4} bg="primary-subtle" radius="xs">\n  <Box bg="body" border p={1}>Content</Box>\n</Box>\n\n<Box p={4} px={6} pt={1} bg="primary-subtle" radius="xs">\n  <Box bg="body" border p={1}>Content</Box>\n</Box>`}
+            />
           </Box>
-        </Flex>
-        <ExampleCode
-          code={`<Box p={4} bg="primary-alt" radius="md">p=4</Box>\n<Box px={4} py={2} bg="primary-alt" radius="md">px=4 py=2</Box>\n<Box p={{ xs: 2, md: 4, xl: 10 }}>Responsive padding</Box>`}
-        />
+
+          <Box border radius="md" p={4}>
+            <Box as="h3" style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Responsive spacing
+            </Box>
+            <Box as="p" color="muted" mt={1} mb={3} style={{ fontSize: 13 }}>
+              Resize the browser to see the responsive values. The base shorthand stays active until
+              its override begins.
+            </Box>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: 12,
+              }}
+            >
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2}>
+                  p={"{{ xs: 2, md: 4, xl: 10 }}"}
+                </Box>
+                <Box
+                  p={{ xs: 2, md: 4, xl: 10 }}
+                  bg="primary-subtle"
+                  radius="xs"
+                  data-testid="box-responsive-padding"
+                >
+                  <Box bg="body" border radius="xs" p={1} textAlign="center">
+                    Content
+                  </Box>
+                </Box>
+              </Box>
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2}>
+                  p={"{"}4{"}"} px={"{{ md: 2 }}"}
+                </Box>
+                <Box
+                  p={4}
+                  px={{ md: 2 }}
+                  bg="success-subtle"
+                  radius="xs"
+                  data-testid="box-mixed-padding"
+                >
+                  <Box bg="body" border radius="xs" p={1} textAlign="center">
+                    Content
+                  </Box>
+                </Box>
+              </Box>
+              <Box border radius="md" p={3}>
+                <Box as="code" display="block" mb={2}>
+                  p={"{"}4{"}"} pt={"{{ sm: 1 }}"}
+                </Box>
+                <Box p={4} pt={{ sm: 1 }} bg="info-subtle" radius="xs" data-testid="box-mixed-side">
+                  <Box bg="body" border radius="xs" p={1} textAlign="center">
+                    Content
+                  </Box>
+                </Box>
+              </Box>
+            </div>
+            <ExampleCode
+              code={`<Box p={{ xs: 2, md: 4, xl: 10 }} bg="primary-subtle">Content</Box>\n<Box p={4} px={{ md: 2 }} bg="success-subtle">Content</Box>\n<Box p={4} pt={{ sm: 1 }} bg="info-subtle">Content</Box>`}
+            />
+          </Box>
+
+          <Box border radius="md" p={4}>
+            <Box as="h3" style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Logical spacing: LTR and RTL
+            </Box>
+            <Box as="p" color="muted" mt={1} mb={3} style={{ fontSize: 13 }}>
+              The same logical props flip automatically. Amber is the space outside the Box; purple
+              is its padding.
+            </Box>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                gap: 12,
+              }}
+            >
+              {(["ltr", "rtl"] as const).map((direction) => (
+                <Box key={direction} border radius="md" p={3}>
+                  <Box as="strong" display="block" mb={2}>
+                    {direction.toUpperCase()}
+                  </Box>
+                  <Box
+                    bg="warning-subtle"
+                    border
+                    radius="xs"
+                    style={{ display: "flow-root" }}
+                    dir={direction}
+                  >
+                    <Box
+                      dir={direction}
+                      p={1}
+                      ps={4}
+                      pe={2}
+                      ms={3}
+                      me={1}
+                      border
+                      radius="xs"
+                      bg="primary-subtle"
+                      data-testid={direction === "rtl" ? "box-logical-spacing" : "box-logical-ltr"}
+                    >
+                      <Box bg="body" border radius="xs" p={1} textAlign="center">
+                        Content
+                      </Box>
+                    </Box>
+                  </Box>
+                </Box>
+              ))}
+            </div>
+            <ExampleCode
+              code={`<Box dir="ltr" p={1} ps={4} pe={2} ms={3} me={1} bg="primary-subtle">Content</Box>\n<Box dir="rtl" p={1} ps={4} pe={2} ms={3} me={1} bg="primary-subtle">Content</Box>`}
+            />
+          </Box>
+
+          <Box border radius="md" p={4}>
+            <Box as="h3" style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
+              Center with auto margin
+            </Box>
+            <Box as="p" color="muted" mt={1} mb={3} style={{ fontSize: 13 }}>
+              A constrained Box centers itself when its inline margins are auto.
+            </Box>
+            <Box bg="warning-subtle" border radius="xs" w="full" maxW={400} p={2}>
+              <Box
+                mx="auto"
+                maxW={200}
+                bg="body"
+                border
+                radius="xs"
+                p={2}
+                textAlign="center"
+                data-testid="box-auto-margin"
+              >
+                Centered content
+              </Box>
+            </Box>
+            <ExampleCode
+              code={`<Box w="full" maxW={400} bg="warning-subtle" p={2}>\n  <Box mx="auto" maxW={200} bg="body" p={2}>Centered content</Box>\n</Box>`}
+            />
+          </Box>
+        </Stack>
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Surfaces, text, radius, and shadow</h2>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Surfaces, text, radius, and shadow
+        </h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>bg</code>, <code>color</code>, <code>radius</code> and <code>shadow</code> with
-          theme tokens. <code>bg="primary"</code> uses the inverse text color, and color tokens
-          keep contrast in light and dark mode.
+          theme tokens. Solid semantic backgrounds pair with a contrasting foreground; subtle
+          backgrounds use theme text. Explicit <code>color</code> overrides the automatic
+          foreground. Omit both props for transparent background and inherited text.
         </p>
         <Flex gap={4} wrap="wrap" align="center" p={3} data-kx-box-surfaces="">
           {BGS.map((item) => (
-            <Box
-              key={item}
-              bg={item}
-              color={item === "primary" ? "inverse" : undefined}
-              p={4}
-              radius="md"
-              border
-              style={{ minWidth: 120 }}
-            >
+            <Box key={item} bg={item} p={4} radius="md" border style={{ minWidth: 120 }}>
               bg {item}
             </Box>
           ))}
           {COLORS.map((c) => (
-            <Box key={c} color={c} bg={c === "inverse" ? "primary" : undefined} p={2} radius="md">
+            <Box
+              key={c}
+              color={c}
+              style={c === "inverse" ? { backgroundColor: "#111827" } : undefined}
+              p={2}
+              radius="md"
+            >
               color {c}
             </Box>
           ))}
@@ -383,7 +738,7 @@ export function BoxPage() {
           ))}
         </Flex>
         <ExampleCode
-          code={`<Box bg="surface" color="muted" radius="md" shadow="sm" p={4}>\n  Surface box\n</Box>\n<Box bg="primary" color="inverse" radius="md" p={4}>\n  Primary box\n</Box>`}
+          code={`<Box bg="surface" color="muted" radius="md" shadow="sm" p={4}>\n  Surface box\n</Box>\n<Box bg="primary" radius="md" p={4}>\n  Primary box\n</Box>`}
         />
       </section>
 
@@ -391,8 +746,8 @@ export function BoxPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Borders</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Use <code>border</code> or one side at a time. Set <code>borderColor</code> and{" "}
-          <code>borderStyle</code> on every side. <code>borderStart</code> and{" "}
-          <code>borderEnd</code> flip side in RTL.
+          <code>borderStyle</code> and <code>borderWidth</code> (thin, medium, thick) on enabled
+          sides. <code>borderStart</code> and <code>borderEnd</code> flip side in RTL.
         </p>
         <Flex gap={4} wrap="wrap" align="center" p={3} data-kx-box-borders="">
           <Box border p={3} radius="md">
@@ -406,6 +761,19 @@ export function BoxPage() {
           </Box>
           <Box border borderColor="danger" borderStyle="dotted" p={3} radius="md">
             Dotted border
+          </Box>
+          <Box
+            border
+            borderWidth="medium"
+            borderColor="info"
+            p={3}
+            radius="xs"
+            data-testid="box-medium-border"
+          >
+            Medium border
+          </Box>
+          <Box borderTop borderWidth="thick" p={3} radius="xs" data-testid="box-thick-border">
+            Thick top border
           </Box>
           <Box borderTop borderBottom p={3} radius="md">
             Top and bottom
@@ -430,13 +798,14 @@ export function BoxPage() {
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>w</code>, <code>h</code>, <code>minW</code>, <code>maxW</code>,{" "}
           <code>minH</code> and <code>maxH</code> with pixel tokens, breakpoint sizes, or{" "}
-          <code>full</code>, <code>auto</code> and <code>screen</code>.
+          <code>full</code>, <code>auto</code> and <code>screen</code>. All six support responsive
+          objects; <code>display</code> also supports responsive values.
         </p>
         <Flex gap={4} wrap="wrap" align="end" p={3} data-kx-box-sizes="">
           <Box
             w={100}
             h={48}
-            bg="primary-alt"
+            bg="primary-subtle"
             radius="md"
             display="flex"
             style={{ alignItems: "center", justifyContent: "center" }}
@@ -452,26 +821,40 @@ export function BoxPage() {
           <Box w={200} h={64} border radius="md" p={2} overflowY="auto" tabIndex={0}>
             Scroll area with a long line of text that needs more space than the fixed height.
           </Box>
+          <div style={{ flexShrink: 0 }}>
+            <Box
+              w={{ xs: 100, md: 200 }}
+              h={{ xs: 48, md: 64 }}
+              display={{ xs: "block", md: "inline-grid" }}
+              bg="info-subtle"
+              radius="xs"
+              data-testid="box-responsive-layout"
+            >
+              Responsive layout
+            </Box>
+          </div>
           <Box w="full" maxW={200} border radius="md" p={2}>
             w=full maxW=200
           </Box>
         </Flex>
         <ExampleCode
-          code={`<Box w={120} h={48} bg="primary-alt" radius="md">Fixed</Box>\n<Box maxW={160} overflow="hidden" p={2}>Clipped text</Box>\n<Box w="full" maxW={240} p={2}>Full width with a max</Box>`}
+          code={`<Box w={120} h={48} bg="primary-subtle" radius="md">Fixed</Box>\n<Box maxW={160} overflow="hidden" p={2}>Clipped text</Box>\n<Box w="full" maxW={240} p={2}>Full width with a max</Box>`}
         />
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Display, alignment, and cursor</h2>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Display, alignment, and cursor
+        </h2>
         <Stack gap={3} p={3} data-kx-box-display="">
           <Box border radius="md" p={3}>
-            <Box display="inline-block" p={2} bg="primary-alt" radius="md">
+            <Box display="inline-block" p={2} bg="primary-subtle" radius="md">
               inline-block
             </Box>{" "}
-            <Box display="inline-block" p={2} bg="primary-alt" radius="md">
+            <Box display="inline-block" p={2} bg="primary-subtle" radius="md">
               inline-block
             </Box>{" "}
-            <Box display="inline-flex" p={2} bg="primary-alt" radius="md">
+            <Box display="inline-flex" p={2} bg="primary-subtle" radius="md">
               inline-flex
             </Box>
           </Box>
@@ -510,15 +893,19 @@ export function BoxPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Position and inset</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>position</code> with <code>top</code>, <code>right</code>, <code>bottom</code>{" "}
-          and <code>left</code> (<code>0</code> or <code>auto</code>), <code>inset={"{"}0{"}"}</code>,
-          and <code>zIndex</code>.
+          and <code>left</code> (<code>0</code> or <code>auto</code>),{" "}
+          <code>
+            inset={"{"}0{"}"}
+          </code>
+          , and <code>zIndex</code> with numeric values or named <code>dropdown</code>,{" "}
+          <code>modal</code>, <code>toast</code> tokens.
         </p>
         <Flex gap={4} wrap="wrap" p={3} data-kx-box-position="">
           <Box position="relative" w={200} h={100} border radius="md" overflow="hidden">
-            <Box position="absolute" top={0} left={0} p={2} bg="primary-alt" radius="sm">
+            <Box position="absolute" top={0} left={0} p={2} bg="primary-subtle" radius="sm">
               top / left
             </Box>
-            <Box position="absolute" bottom={0} right={0} p={2} bg="primary-alt" radius="sm">
+            <Box position="absolute" bottom={0} right={0} p={2} bg="primary-subtle" radius="sm">
               bottom / right
             </Box>
           </Box>
@@ -528,13 +915,23 @@ export function BoxPage() {
               inset={0}
               zIndex={10}
               p={2}
-              bg="primary-alt"
+              bg="primary-subtle"
               radius="sm"
               display="flex"
               style={{ alignItems: "center", justifyContent: "center" }}
             >
               inset 0 + zIndex 10
             </Box>
+          </Box>
+          <Box
+            position="relative"
+            zIndex="modal"
+            p={2}
+            border
+            radius="xs"
+            data-testid="box-named-z"
+          >
+            zIndex modal
           </Box>
         </Flex>
         <ExampleCode
@@ -546,36 +943,38 @@ export function BoxPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Polymorphic element</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>as</code> to change the element. Use <code>asChild</code> to move the Box
-          classes and styles onto a single child element. Box merges the child classes, styles,
-          and ref.
+          classes and styles onto a single non-Fragment child element. Box merges child classes,
+          styles, and refs. Child event handlers run first; calling preventDefault prevents the
+          corresponding Box handler. A Fragment, multiple children or non-element content falls back
+          to the Box wrapper.
         </p>
         <Stack gap={3} p={3} border radius="md" data-kx-box-as="">
-          <Box as="section" p={2} bg="primary-alt" radius="md">
+          <Box as="section" p={2} bg="primary-subtle" radius="md">
             as="section"
           </Box>
-          <Box as="article" p={2} bg="primary-alt" radius="md">
+          <Box as="article" p={2} bg="primary-subtle" radius="md">
             as="article"
           </Box>
-          <Box as="aside" p={2} bg="primary-alt" radius="md">
+          <Box as="aside" p={2} bg="primary-subtle" radius="md">
             as="aside"
           </Box>
-          <Box as="span" p={2} bg="primary-alt" radius="md">
+          <Box as="span" p={2} bg="primary-subtle" radius="md">
             as="span"
           </Box>
-          <Box asChild p={3} bg="primary-alt" radius="md">
+          <Box asChild p={3} bg="primary-subtle" radius="md">
             <a href="#box">asChild link</a>
           </Box>
         </Stack>
         <ExampleCode
-          code={`<Box as="section" p={4}>Section content</Box>\n<Box asChild p={2} bg="primary-alt" radius="md">\n  <a href="/home">Home link</a>\n</Box>`}
+          code={`<Box as="section" p={4}>Section content</Box>\n<Box asChild p={2} bg="primary-subtle" radius="md">\n  <a href="/home">Home link</a>\n</Box>`}
         />
       </section>
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Visually hidden</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Set <code>visuallyHidden</code> to hide content on screen but keep it for screen
-          readers. The text stays in the page and in the accessibility tree.
+          Set <code>visuallyHidden</code> to hide content on screen but keep it for screen readers.
+          The text stays in the page and in the accessibility tree.
         </p>
         <Flex gap={2} align="center" p={3} border radius="md" data-kx-box-a11y="">
           <Box as="span">Visible text</Box>
@@ -607,53 +1006,86 @@ export function BoxPage() {
             </thead>
             <tbody>
               {[
-                ["children", "ReactNode", "—"],
+                ["children", "ReactNode", "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â"],
                 ["as", "ElementType", "'div'"],
                 ["asChild", "boolean", "false"],
-                ["p / px / py / pt / pr / pb / pl", "BoxSpace | { xs, sm, md, lg, xl }", "—"],
-                ["m / mx / my / mt / mr / mb / ml", "BoxSpace | { xs, sm, md, lg, xl }", "—"],
+                [
+                  "p / px / py / pt / pr / pb / pl / ps / pe",
+                  "BoxPadding | { xs, sm, md, lg, xl }",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
+                [
+                  "m / mx / my / mt / mr / mb / ml / ms / me",
+                  "BoxSpace | { xs, sm, md, lg, xl }",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
                 [
                   "bg",
-                  "'body' | 'surface' | 'surface-alt' | 'primary' | 'primary-alt' | 'transparent'",
-                  "—",
+                  "BoxBg (body, surface, surface-subtle, primary, primary-subtle, transparent, semantic solid/subtle)",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
                 ],
                 [
                   "color",
                   "'text' | 'muted' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | 'inverse'",
-                  "—",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
                 ],
-                ["radius", "'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'", "—"],
-                ["shadow", "'none' | 'sm' | 'md' | 'lg'", "—"],
+                [
+                  "radius",
+                  "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | 'full'",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
+                ["shadow", "'none' | 'sm' | 'md' | 'lg'", "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â"],
                 ["border", "boolean", "false"],
                 ["borderTop / borderRight / borderBottom / borderLeft", "boolean", "false"],
                 ["borderStart / borderEnd", "boolean", "false"],
                 [
                   "borderColor",
                   "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'text' | 'transparent'",
-                  "—",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
                 ],
                 ["borderStyle", "'solid' | 'dashed' | 'dotted' | 'none'", "'solid'"],
+                ["borderWidth", "'thin' | 'medium' | 'thick'", "'thin'"],
                 [
                   "display",
-                  "'block' | 'inline-block' | 'flex' | 'inline-flex' | 'grid' | 'none'",
-                  "—",
+                  "BoxDisplay | { xs, sm, md, lg, xl } (includes inline and inline-grid)",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
                 ],
                 [
                   "w / h / minW / maxW / minH / maxH",
-                  "'screen' | 'full' | 'auto' | 'xs'..'2xl' | 0 | 8..80 | 100..1000",
-                  "—",
+                  "BoxSizeValue | { xs, sm, md, lg, xl }",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
                 ],
-                ["overflow / overflowX / overflowY", "'auto' | 'hidden' | 'scroll' | 'visible'", "—"],
-                ["position", "'static' | 'relative' | 'absolute' | 'fixed' | 'sticky'", "—"],
-                ["top / right / bottom / left", "0 | 'auto'", "—"],
-                ["inset", "0", "—"],
-                ["zIndex", "0 | 10 | 20 | 30 | 40 | 50 | 'auto'", "—"],
+                [
+                  "overflow / overflowX / overflowY",
+                  "'auto' | 'hidden' | 'scroll' | 'visible'",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
+                [
+                  "position",
+                  "'static' | 'relative' | 'absolute' | 'fixed' | 'sticky'",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
+                [
+                  "top / right / bottom / left",
+                  "0 | 'auto'",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
+                ["inset", "0", "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â"],
+                [
+                  "zIndex",
+                  "0 | 10 | 20 | 30 | 40 | 50 | auto | dropdown | modal | toast",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
                 [
                   "cursor",
                   "'default' | 'pointer' | 'text' | 'move' | 'grab' | 'not-allowed' | 'wait'",
-                  "—",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
                 ],
-                ["textAlign", "'start' | 'center' | 'end' | 'justify'", "—"],
+                [
+                  "textAlign",
+                  "'start' | 'center' | 'end' | 'justify'",
+                  "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â",
+                ],
                 ["visuallyHidden", "boolean", "false"],
               ].map(([prop, type, def]) => (
                 <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>

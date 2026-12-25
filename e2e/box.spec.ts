@@ -6,11 +6,7 @@ async function loadAxe(page: Page) {
   await page.addScriptTag({ content: axe.source });
 }
 
-async function runAxe(
-  page: Page,
-  selector: string,
-  options?: { contrastOnly?: boolean },
-) {
+async function runAxe(page: Page, selector: string, options?: { contrastOnly?: boolean }) {
   return page.evaluate(
     async ({ selector, contrastOnly }) => {
       const element = document.querySelector(selector);
@@ -62,12 +58,15 @@ test.describe("Box in a real browser", () => {
   test("spacing tokens set padding and margin, including responsive values", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await openBoxPage(page);
-    const spacing = page.locator("[data-kx-box-spacing]");
-    const p4 = spacing.locator("> [data-kx-box]").filter({ hasText: /^p=4$/ });
+    const p4 = page.getByTestId("box-base-padding");
     await expect(p4).toHaveCSS("padding-top", "16px");
     await expect(p4).toHaveCSS("padding-left", "16px");
+    const combined = page.getByTestId("box-combined-static");
+    await expect(combined).toHaveCSS("padding-left", "24px");
+    await expect(combined).toHaveCSS("padding-top", "4px");
+    await expect(combined).toHaveCSS("padding-bottom", "16px");
 
-    const responsive = spacing.locator("> [data-kx-box]").filter({ hasText: "responsive p" });
+    const responsive = page.getByTestId("box-responsive-padding");
     await expect(responsive).toHaveCSS("padding-left", "40px");
     await expect(responsive).toHaveCSS("padding-top", "40px");
   });
@@ -160,7 +159,7 @@ test.describe("Box in a real browser", () => {
     await expect(link).toHaveAttribute("data-kx-box");
     await expect(link).toHaveText("asChild link");
     const classNames = await link.getAttribute("class");
-    expect(classNames).toContain("bg-primary-alt");
+    expect(classNames).toContain("bg-primary-subtle");
   });
 
   test("visuallyHidden keeps text for screen readers but hides it on screen", async ({ page }) => {
@@ -174,5 +173,81 @@ test.describe("Box in a real browser", () => {
     expect(box?.height).toBeLessThanOrEqual(1);
     const overflow = await hidden.evaluate((el) => getComputedStyle(el).overflow);
     expect(overflow).toBe("hidden");
+  });
+
+  test("mixed responsive spacing preserves shorthand below a supplied breakpoint", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 550, height: 900 });
+    await openBoxPage(page);
+    const mixed = page.getByTestId("box-mixed-padding");
+    const side = page.getByTestId("box-mixed-side");
+    await expect(mixed).toHaveCSS("padding-left", "16px");
+    await expect(side).toHaveCSS("padding-top", "16px");
+    await page.setViewportSize({ width: 1000, height: 900 });
+    await expect(mixed).toHaveCSS("padding-left", "8px");
+    await expect(mixed).toHaveCSS("padding-top", "16px");
+    await expect(side).toHaveCSS("padding-top", "4px");
+    await expect(side).toHaveCSS("padding-left", "16px");
+  });
+
+  test("logical spacing, responsive sizing, named z-index and border widths apply", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 550, height: 900 });
+    await openBoxPage(page);
+    const logical = page.getByTestId("box-logical-spacing");
+    await expect(logical).toHaveCSS("padding-right", "16px");
+    await expect(logical).toHaveCSS("padding-left", "8px");
+    await expect(logical).toHaveCSS("margin-right", "12px");
+    await expect(logical).toHaveCSS("margin-left", "4px");
+    await expect(logical).toHaveCSS("border-radius", "4px");
+    const layout = page.getByTestId("box-responsive-layout");
+    await expect(layout).toHaveCSS("display", "block");
+    await expect(layout).toHaveCSS("width", "100px");
+    await expect(layout).toHaveCSS("height", "48px");
+    await page.setViewportSize({ width: 1100, height: 900 });
+    await expect(layout).toHaveCSS("display", "inline-grid");
+    await expect(layout).toHaveCSS("width", "200px");
+    await expect(layout).toHaveCSS("height", "64px");
+    await expect(page.getByTestId("box-named-z")).toHaveCSS("z-index", "100");
+    await expect(page.getByTestId("box-medium-border")).toHaveCSS("border-top-width", "2px");
+    await expect(page.getByTestId("box-thick-border")).toHaveCSS("border-top-width", "4px");
+    await expect(page.getByTestId("box-thick-border")).toHaveCSS("border-bottom-width", "0px");
+  });
+
+  test("documents all 18 spacing props and demonstrates auto margin", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openBoxPage(page);
+    await expect(page.locator("[data-spacing-prop]")).toHaveCount(18);
+    for (const prop of [
+      "p",
+      "px",
+      "py",
+      "pt",
+      "pr",
+      "pb",
+      "pl",
+      "ps",
+      "pe",
+      "m",
+      "mx",
+      "my",
+      "mt",
+      "mr",
+      "mb",
+      "ml",
+      "ms",
+      "me",
+    ]) {
+      await expect(page.locator(`[data-spacing-prop="${prop}"]`)).toHaveCount(1);
+    }
+    const centered = page.getByTestId("box-auto-margin");
+    const margins = await centered.evaluate((element) => {
+      const css = getComputedStyle(element);
+      return [parseFloat(css.marginLeft), parseFloat(css.marginRight)];
+    });
+    expect(margins[0]).toBeGreaterThan(0);
+    expect(margins[0]).toBe(margins[1]);
   });
 });

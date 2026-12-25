@@ -1,15 +1,26 @@
 import clsx from "clsx";
-import { cloneElement, isValidElement } from "react";
-import type { ComponentProps, CSSProperties, ElementType, ReactNode, Ref } from "react";
+import { cloneElement, Fragment, isValidElement, useMemo } from "react";
+import type { ComponentPropsWithRef, CSSProperties, ElementType, ReactNode, Ref } from "react";
 import { useComponentProps } from "../ThemeProvider";
 import type { Breakpoint, ResponsiveValue } from "../../types/common";
 import { isResponsive, omitUndefined } from "../../utils/style";
 import styles from "./Box.module.css";
 
-export type BoxSpace = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | "auto";
+export type BoxPadding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12;
+export type BoxPaddingProp = ResponsiveValue<BoxPadding>;
+export type BoxSpace = BoxPadding | "auto";
 export type BoxResponsiveSpace = Partial<Record<Breakpoint, BoxSpace>>;
 export type BoxSpaceProp = ResponsiveValue<BoxSpace>;
-export type BoxBg = "body" | "surface" | "surface-alt" | "primary" | "primary-alt" | "transparent";
+export type BoxSemanticBg = "success" | "warning" | "danger" | "info";
+export type BoxBg =
+  | "body"
+  | "surface"
+  | "surface-subtle"
+  | "primary"
+  | "primary-subtle"
+  | "transparent"
+  | BoxSemanticBg
+  | `${BoxSemanticBg}-subtle`;
 export type BoxColor =
   | "text"
   | "muted"
@@ -19,13 +30,22 @@ export type BoxColor =
   | "danger"
   | "info"
   | "inverse";
-export type BoxRadius = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
+export type BoxRadius = "none" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
 export type BoxShadow = "none" | "sm" | "md" | "lg";
-export type BoxDisplay = "block" | "inline-block" | "flex" | "inline-flex" | "grid" | "none";
+export type BoxDisplay =
+  | "block"
+  | "inline"
+  | "inline-block"
+  | "flex"
+  | "inline-flex"
+  | "grid"
+  | "inline-grid"
+  | "none";
 export type BoxOverflow = "auto" | "hidden" | "scroll" | "visible";
 export type BoxPosition = "static" | "relative" | "absolute" | "fixed" | "sticky";
 export type BoxInset = 0 | "auto";
-export type BoxZIndex = 0 | 10 | 20 | 30 | 40 | 50 | "auto";
+export type BoxZIndex = 0 | 10 | 20 | 30 | 40 | 50 | "auto" | "dropdown" | "modal" | "toast";
+export type BoxBorderWidth = "thin" | "medium" | "thick";
 export type BoxBorderColor =
   | "primary"
   | "success"
@@ -72,13 +92,15 @@ export type BoxSizeValue =
 export interface BoxOwnProps<T extends ElementType = "div"> {
   as?: T;
   asChild?: boolean;
-  p?: BoxSpaceProp;
-  px?: BoxSpaceProp;
-  py?: BoxSpaceProp;
-  pt?: BoxSpaceProp;
-  pr?: BoxSpaceProp;
-  pb?: BoxSpaceProp;
-  pl?: BoxSpaceProp;
+  p?: BoxPaddingProp;
+  px?: BoxPaddingProp;
+  py?: BoxPaddingProp;
+  pt?: BoxPaddingProp;
+  pr?: BoxPaddingProp;
+  pb?: BoxPaddingProp;
+  pl?: BoxPaddingProp;
+  ps?: BoxPaddingProp;
+  pe?: BoxPaddingProp;
   m?: BoxSpaceProp;
   mx?: BoxSpaceProp;
   my?: BoxSpaceProp;
@@ -86,6 +108,8 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   mr?: BoxSpaceProp;
   mb?: BoxSpaceProp;
   ml?: BoxSpaceProp;
+  ms?: BoxSpaceProp;
+  me?: BoxSpaceProp;
   bg?: BoxBg;
   color?: BoxColor;
   radius?: BoxRadius;
@@ -101,6 +125,7 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   borderEnd?: boolean;
   borderColor?: BoxBorderColor;
   borderStyle?: BoxBorderStyle;
+  borderWidth?: BoxBorderWidth;
   position?: BoxPosition;
   top?: BoxInset;
   right?: BoxInset;
@@ -108,16 +133,16 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
   left?: BoxInset;
   inset?: 0;
   zIndex?: BoxZIndex;
-  display?: BoxDisplay;
+  display?: ResponsiveValue<BoxDisplay>;
   overflow?: BoxOverflow;
   overflowX?: BoxOverflow;
   overflowY?: BoxOverflow;
-  w?: BoxSizeValue;
-  h?: BoxSizeValue;
-  minW?: BoxSizeValue;
-  maxW?: BoxSizeValue;
-  minH?: BoxSizeValue;
-  maxH?: BoxSizeValue;
+  w?: ResponsiveValue<BoxSizeValue>;
+  h?: ResponsiveValue<BoxSizeValue>;
+  minW?: ResponsiveValue<BoxSizeValue>;
+  maxW?: ResponsiveValue<BoxSizeValue>;
+  minH?: ResponsiveValue<BoxSizeValue>;
+  maxH?: ResponsiveValue<BoxSizeValue>;
   cursor?: BoxCursor;
   textAlign?: BoxTextAlign;
   /** Hide the content for sighted users but keep it for screen readers. */
@@ -126,7 +151,7 @@ export interface BoxOwnProps<T extends ElementType = "div"> {
 }
 
 export type BoxProps<T extends ElementType = "div"> = BoxOwnProps<T> &
-  Omit<ComponentProps<T>, keyof BoxOwnProps<T>>;
+  Omit<ComponentPropsWithRef<T>, keyof BoxOwnProps<T>>;
 
 function resolveSpace(value?: BoxSpace): string | undefined {
   if (value === undefined) return undefined;
@@ -143,6 +168,8 @@ const SPACE_KEYS = [
   "pr",
   "pb",
   "pl",
+  "ps",
+  "pe",
   "m",
   "mx",
   "my",
@@ -150,43 +177,103 @@ const SPACE_KEYS = [
   "mr",
   "mb",
   "ml",
+  "ms",
+  "me",
 ] as const;
 
-type BoxSpaceKey = (typeof SPACE_KEYS)[number];
+const BREAKPOINTS: Breakpoint[] = ["xs", "sm", "md", "lg", "xl"];
+const LAYOUT_KEYS = ["display", "w", "h", "minW", "maxW", "minH", "maxH"] as const;
+const SIZE_VALUES = { xs: 480, sm: 540, md: 768, lg: 1024, xl: 1280, "2xl": 1440 } as const;
 
-function getResponsiveVars(
-  prefix: BoxSpaceKey,
-  value?: BoxSpaceProp,
-): Record<string, string | undefined> {
-  if (!isResponsive(value)) return {};
-  return {
-    [`--kx-${prefix}-xs`]: resolveSpace(value.xs),
-    [`--kx-${prefix}-sm`]: resolveSpace(value.sm),
-    [`--kx-${prefix}-md`]: resolveSpace(value.md),
-    [`--kx-${prefix}-lg`]: resolveSpace(value.lg),
-    [`--kx-${prefix}-xl`]: resolveSpace(value.xl),
-  };
+function addResponsiveClasses<T>(
+  key: string,
+  value: Partial<Record<Breakpoint, T>>,
+  resolve: (value: T) => string | undefined,
+  classes: string[],
+  vars: Record<string, string | undefined>,
+) {
+  for (const bp of BREAKPOINTS) {
+    const item = value[bp];
+    if (item === undefined) continue;
+    const resolved = resolve(item);
+    if (resolved === undefined) continue;
+    classes.push(styles[`${key}-responsive-${bp}`]);
+    vars[`--kx-${key}-${bp}`] = resolved;
+  }
+}
+
+function resolveLayoutValue(key: (typeof LAYOUT_KEYS)[number], value: BoxDisplay | BoxSizeValue) {
+  if (key === "display") return String(value);
+  if (typeof value === "number") return `${value}px`;
+  if (value === "full") return "100%";
+  if (value === "screen") return key.toLowerCase().endsWith("h") ? "100vh" : "100vw";
+  if (value === "auto") return value;
+  if (value in SIZE_VALUES) return `${SIZE_VALUES[value as keyof typeof SIZE_VALUES]}px`;
+  return undefined;
 }
 
 interface BoxChildProps {
   className?: string;
   style?: CSSProperties;
   ref?: Ref<unknown>;
+  [key: string]: unknown;
 }
 
 function mergeRefs<T>(...refs: Array<Ref<T> | undefined>) {
   return (node: T | null) => {
-    for (const ref of refs) {
+    const cleanups = refs.map((ref) => {
       if (typeof ref === "function") {
-        ref(node);
-      } else if (ref && typeof ref === "object") {
-        (ref as { current: T | null }).current = node;
+        const cleanup = ref(node);
+        return typeof cleanup === "function" ? cleanup : () => ref(null);
       }
+      if (ref) {
+        ref.current = node;
+        return () => {
+          ref.current = null;
+        };
+      }
+      return undefined;
+    });
+
+    if (node !== null) {
+      return () => {
+        for (const cleanup of cleanups) cleanup?.();
+      };
     }
   };
 }
 
-export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
+/** Child events run first; a prevented default cancels the Box handler. */
+function mergeChildEvents(childProps: BoxChildProps, parentProps: Record<string, unknown>) {
+  const result = { ...parentProps };
+  for (const [key, parent] of Object.entries(parentProps)) {
+    const child = childProps[key];
+    if (!/^on[A-Z]/.test(key) || typeof child !== "function" || typeof parent !== "function")
+      continue;
+    result[key] = (...args: unknown[]) => {
+      child(...args);
+      const event = args[0];
+      if (
+        !event ||
+        typeof event !== "object" ||
+        !("defaultPrevented" in event) ||
+        !event.defaultPrevented
+      ) {
+        parent(...args);
+      }
+    };
+  }
+  return result;
+}
+
+type BoxAsChildProps<T extends ElementType> = Omit<BoxProps<T>, "asChild" | "ref"> & {
+  asChild: true;
+  ref?: Ref<unknown>;
+};
+
+export function Box<T extends ElementType = "div">(props: BoxAsChildProps<T>): ReactNode;
+export function Box<T extends ElementType = "div">(props: BoxProps<T>): ReactNode;
+export function Box<T extends ElementType = "div">(rawProps: BoxProps<T> | BoxAsChildProps<T>) {
   const {
     as,
     asChild,
@@ -197,6 +284,8 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     pr,
     pb,
     pl,
+    ps,
+    pe,
     m,
     mx,
     my,
@@ -204,6 +293,8 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     mr,
     mb,
     ml,
+    ms,
+    me,
     bg,
     color,
     radius,
@@ -217,6 +308,7 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     borderEnd,
     borderColor,
     borderStyle,
+    borderWidth,
     position,
     top,
     right,
@@ -246,7 +338,7 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
 
   const Component = (as ?? "div") as ElementType;
 
-  const spaceEntries = { p, px, py, pt, pr, pb, pl, m, mx, my, mt, mr, mb, ml };
+  const spaceEntries = { p, px, py, pt, pr, pb, pl, ps, pe, m, mx, my, mt, mr, mb, ml, ms, me };
   const spaceClasses: string[] = [];
   let respVars: Record<string, string | undefined> | undefined;
 
@@ -254,11 +346,29 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     const val = spaceEntries[key];
     if (val === undefined) continue;
     if (isResponsive(val)) {
-      spaceClasses.push(styles[`${key}-responsive`]);
       respVars ??= {};
-      Object.assign(respVars, getResponsiveVars(key, val));
+      addResponsiveClasses(key, val, resolveSpace, spaceClasses, respVars);
     } else {
       spaceClasses.push(styles[`${key}-${val}`]);
+    }
+  }
+
+  const layoutEntries = { display, w, h, minW, maxW, minH, maxH };
+  const layoutClasses: string[] = [];
+  for (const key of LAYOUT_KEYS) {
+    const value = layoutEntries[key];
+    if (value === undefined) continue;
+    if (isResponsive(value)) {
+      respVars ??= {};
+      addResponsiveClasses<BoxDisplay | BoxSizeValue>(
+        key,
+        value,
+        (v) => resolveLayoutValue(key, v),
+        layoutClasses,
+        respVars,
+      );
+    } else {
+      layoutClasses.push(styles[`${key}-${value}`]);
     }
   }
 
@@ -267,7 +377,6 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     color && styles[`color-${color}`],
     radius && styles[`radius-${radius}`],
     shadow && styles[`shadow-${shadow}`],
-    display && styles[`display-${display}`],
     overflow && styles[`overflow-${overflow}`],
     overflowX && styles[`overflowX-${overflowX}`],
     overflowY && styles[`overflowY-${overflowY}`],
@@ -280,6 +389,7 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     borderEnd && styles.borderEnd,
     borderColor && styles[`borderColor-${borderColor}`],
     borderStyle && styles[`borderStyle-${borderStyle}`],
+    borderWidth && styles[`borderWidth-${borderWidth}`],
     position && styles[`position-${position}`],
     top !== undefined && styles[`top-${top}`],
     right !== undefined && styles[`right-${right}`],
@@ -287,16 +397,11 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     left !== undefined && styles[`left-${left}`],
     inset !== undefined && styles[`inset-${inset}`],
     zIndex !== undefined && styles[`z-${zIndex}`],
-    w !== undefined && styles[`w-${w}`],
-    h !== undefined && styles[`h-${h}`],
-    minW !== undefined && styles[`minW-${minW}`],
-    maxW !== undefined && styles[`maxW-${maxW}`],
-    minH !== undefined && styles[`minH-${minH}`],
-    maxH !== undefined && styles[`maxH-${maxH}`],
     cursor && styles[`cursor-${cursor}`],
     textAlign && styles[`textAlign-${textAlign}`],
     visuallyHidden && styles.visuallyHidden,
     spaceClasses,
+    layoutClasses,
     className,
   );
 
@@ -304,18 +409,22 @@ export function Box<T extends ElementType = "div">(rawProps: BoxProps<T>) {
     ? { ...omitUndefined(respVars), ...style }
     : style;
 
-  if (asChild && isValidElement<BoxChildProps>(children)) {
-    const childProps = children.props;
-    const mergedRef =
-      ref || childProps.ref
-        ? mergeRefs(childProps.ref, ref as Ref<unknown> | undefined)
-        : undefined;
+  const child =
+    asChild && isValidElement<BoxChildProps>(children) && children.type !== Fragment
+      ? children
+      : undefined;
+  const childRef = child?.props.ref;
+  const mergedRef = useMemo(
+    () => (childRef || ref ? mergeRefs(childRef, ref as Ref<unknown> | undefined) : undefined),
+    [childRef, ref],
+  );
+
+  if (child) {
+    const childProps = child.props;
     const mergedStyle =
-      computedStyle || childProps.style
-        ? { ...computedStyle, ...childProps.style }
-        : undefined;
-    return cloneElement(children, {
-      ...props,
+      computedStyle || childProps.style ? { ...computedStyle, ...childProps.style } : undefined;
+    return cloneElement(child, {
+      ...mergeChildEvents(childProps, props),
       ...(mergedRef ? { ref: mergedRef } : null),
       className: clsx(classes, childProps.className) || undefined,
       style: mergedStyle,

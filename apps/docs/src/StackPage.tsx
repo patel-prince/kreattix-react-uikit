@@ -38,7 +38,7 @@ export function StackPage() {
   if (withDivider) propsList.push('divider={<Box border bg="surface" />}');
 
   const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Box, Stack } from "@kreattix/react-ui";\n\n<Stack${propsStr}>\n  <Box p={3} bg="primary-alt" radius="md">Item 1</Box>\n  <Box p={3} bg="primary-alt" radius="md">Item 2</Box>\n  <Box p={3} bg="primary-alt" radius="md">Item 3</Box>\n</Stack>`;
+  const code = `import { Box, Stack } from "@kreattix/react-ui";\n\n<Stack${propsStr}>\n  <Box p={3} bg="primary-subtle" radius="md">Item 1</Box>\n  <Box p={3} bg="primary-subtle" radius="md">Item 2</Box>\n  <Box p={3} bg="primary-subtle" radius="md">Item 3</Box>\n</Stack>`;
 
   const dividerNode = withDivider ? (
     <Box
@@ -75,13 +75,13 @@ export function StackPage() {
               divider={dividerNode}
               w="full"
             >
-              <Box p={3} bg="primary-alt" radius="md" border>
+              <Box p={3} bg="primary-subtle" radius="md" border>
                 Item 1
               </Box>
-              <Box p={4} bg="primary-alt" radius="md" border>
+              <Box p={4} bg="primary-subtle" radius="md" border>
                 Item 2
               </Box>
-              <Box p={3} bg="primary-alt" radius="md" border>
+              <Box p={3} bg="primary-subtle" radius="md" border>
                 Item 3
               </Box>
             </Stack>
@@ -290,11 +290,11 @@ export function StackPage() {
               {[
                 ["direction", "'vertical' | 'horizontal'", "'vertical'"],
                 ["gap", "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | Responsive", "3"],
-                ["align", "'start' | 'center' | 'end' | 'stretch' | 'baseline'", "—"],
-                ["justify", "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'", "—"],
-                ["wrap", "'nowrap' | 'wrap' | 'wrap-reverse'", "—"],
+                ["align", "'start' | 'center' | 'end' | 'stretch' | 'baseline'", "â€”"],
+                ["justify", "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'", "â€”"],
+                ["wrap", "'nowrap' | 'wrap' | 'wrap-reverse'", "â€”"],
                 ["inline", "boolean", "false"],
-                ["divider", "ReactNode", "—"],
+                ["divider", "ReactNode", "â€”"],
               ].map(([prop, type, def]) => (
                 <tr key={prop}>
                   <td
