@@ -4,8 +4,36 @@ import { describe, expect, it } from "vitest";
 import { Heading } from "../components/Heading";
 import { Text } from "../components/Text";
 import { ThemeProvider } from "../components/ThemeProvider";
+import { TypographyBase } from "./TypographyBase";
 
 describe("shared typography rendering", () => {
+  it("uses configured default weight unless explicitly overridden", () => {
+    const defaults = { size: "md", weight: "bold", className: "" } as const;
+    render(
+      <>
+        <TypographyBase as="p" typographyDefaults={defaults}>
+          Configured default
+        </TypographyBase>
+        <TypographyBase as="p" typographyDefaults={defaults} weight="medium">
+          Static override
+        </TypographyBase>
+        <TypographyBase as="p" typographyDefaults={defaults} weight={{ md: "medium" }}>
+          Responsive override
+        </TypographyBase>
+        <TypographyBase as="p" typographyDefaults={{ size: "md", className: "" }}>
+          Inherited weight
+        </TypographyBase>
+      </>,
+    );
+    expect(screen.getByText("Configured default").className).toContain("weight-bold");
+    expect(screen.getByText("Static override").className).toContain("weight-medium");
+    expect(screen.getByText("Static override").className).not.toContain("weight-bold");
+    const responsive = screen.getByText("Responsive override");
+    expect(responsive.className).toContain("weight-bold");
+    expect(responsive.style.getPropertyValue("--kx-typography-weight-md")).toBe("500");
+    expect(screen.getByText("Inherited weight").className).not.toContain("weight-");
+  });
+
   it("keeps nested responsive styles local and preserves native heading semantics", () => {
     render(
       <Heading level={3} size={{ xs: "lg", md: "4xl" }} lineClamp={{ md: 3 }}>

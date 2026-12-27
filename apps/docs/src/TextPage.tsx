@@ -44,7 +44,7 @@ const PROPS: readonly PropRow[] = [
   ["as", "ElementType", "p", "Choose a semantic element such as span, strong or p."],
   [
     "color",
-    "BoxColor (responsive)",
+    "BoxColor",
     "Inherit",
     "Inherited Box color tokens. Use readable text variants on matching backgrounds.",
   ],

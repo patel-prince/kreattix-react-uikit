@@ -98,7 +98,7 @@ export function TypographyBase({
     (value) =>
       typographySizes[value] && "calc(" + typographySizes[value] + " * var(--kx-scale, 1))",
   );
-  add(state, "weight", weight, (value) => typographyWeights[value]);
+  add(state, "weight", weight ?? typographyDefaults.weight, (value) => typographyWeights[value]);
   add(state, "align", align, String);
   add(state, "family", family, (value) => "var(--kx-font-" + value + ")");
   add(state, "transform", transform, String);

@@ -139,7 +139,7 @@ const PROPS: readonly PropRow[] = [
   ],
   [
     "color",
-    "BoxColor (responsive)",
+    "BoxColor",
     "Inherit",
     "Uses shared Box color tokens; choose a readable foreground and background.",
   ],
