@@ -15,6 +15,7 @@ type Field = {
   options?: readonly Scalar[];
   numeric?: boolean;
   text?: boolean;
+  placeholder?: string;
   responsive?: boolean;
 };
 export type PlaygroundGroup = { label: string; item?: boolean; fields: readonly Field[] };
@@ -79,7 +80,7 @@ export function LayoutPlayground({
   description,
   formatCode,
 }: {
-  name: "Grid" | "Flex" | "Stack" | "Container" | "Row";
+  name: "Grid" | "Flex" | "Stack" | "Container" | "Row" | "Divider";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
@@ -89,6 +90,9 @@ export function LayoutPlayground({
   formatCode?: (rootAttrs: string, itemAttrs: string) => string;
 }) {
   const key = name.toLowerCase();
+  const hasResponsiveFields = groups.some((group) =>
+    group.fields.some((field) => field.responsive !== false),
+  );
   const [root, setRoot] = useState<PlaygroundState>(defaults);
   const [item, setItem] = useState<PlaygroundState>(itemDefaults);
   const [group, setGroup] = useState(groups[0].label);
@@ -158,22 +162,24 @@ export function LayoutPlayground({
             >
               Reset
             </button>
-            <label className={styles.muted}>
-              Breakpoint{" "}
-              <select
-                aria-label={name + " breakpoint"}
-                className={styles.button}
-                value={mode}
-                onChange={(event) => setMode(event.target.value as Mode)}
-              >
-                <option value="static">Static</option>
-                {BREAKPOINTS.map((bp) => (
-                  <option key={bp} value={bp}>
-                    {bp}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {hasResponsiveFields && (
+              <label className={styles.muted}>
+                Breakpoint{" "}
+                <select
+                  aria-label={name + " breakpoint"}
+                  className={styles.button}
+                  value={mode}
+                  onChange={(event) => setMode(event.target.value as Mode)}
+                >
+                  <option value="static">Static</option>
+                  {BREAKPOINTS.map((bp) => (
+                    <option key={bp} value={bp}>
+                      {bp}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
           </div>
           <div className={styles.actions}>
             <button
@@ -249,7 +255,7 @@ export function LayoutPlayground({
                         aria-label={field.key}
                         type="text"
                         value={value === undefined ? "" : String(value)}
-                        placeholder="CSS track list"
+                        placeholder={field.placeholder ?? "CSS track list"}
                         onChange={(event) => selectField(field, event.target.value)}
                       />
                     ) : field.numeric ? (
