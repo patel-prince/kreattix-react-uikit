@@ -1,27 +1,31 @@
-import clsx from "clsx";
 import type { ElementType } from "react";
 import { Box, type BoxProps } from "../Box";
 import { useComponentProps } from "../ThemeProvider";
-import styles from "./Text.module.css";
+import type { ResponsiveValue } from "../../types/common";
+import { resolveTextStyles } from "./Text.styles";
 
 export type TextSize = "xs" | "sm" | "md" | "lg" | "xl";
 export type TextWeight = "normal" | "medium" | "semibold" | "bold";
-export type TextAlign = "left" | "center" | "right" | "justify";
+export type TextAlign = "left" | "center" | "right" | "justify" | "start" | "end";
 export type TextFamily = "sans" | "mono";
 export type TextTransform = "uppercase" | "lowercase" | "capitalize" | "none";
-export type TextLineClamp = 1 | 2 | 3 | 4 | 5 | 6;
+export type TextLineClamp = 1 | 2 | 3 | 4 | 5 | 6 | "none";
+export type TextLineHeight = "tight" | "normal" | "relaxed";
+export type TextLetterSpacing = "tight" | "normal" | "wide";
 
 export interface TextOwnProps {
-  size?: TextSize;
-  weight?: TextWeight;
-  align?: TextAlign;
-  family?: TextFamily;
-  transform?: TextTransform;
+  size?: ResponsiveValue<TextSize>;
+  weight?: ResponsiveValue<TextWeight>;
+  align?: ResponsiveValue<TextAlign>;
+  family?: ResponsiveValue<TextFamily>;
+  transform?: ResponsiveValue<TextTransform>;
+  lineHeight?: ResponsiveValue<TextLineHeight>;
+  letterSpacing?: ResponsiveValue<TextLetterSpacing>;
   italic?: boolean;
   underline?: boolean;
   strikethrough?: boolean;
   truncate?: boolean;
-  lineClamp?: TextLineClamp;
+  lineClamp?: ResponsiveValue<TextLineClamp>;
 }
 
 export type TextProps<T extends ElementType = "p"> = TextOwnProps &
@@ -35,35 +39,36 @@ function TextRoot<T extends ElementType = "p">(rawProps: TextProps<T>) {
     align,
     family,
     transform,
+    lineHeight,
+    letterSpacing,
     italic,
     underline,
     strikethrough,
     truncate,
     lineClamp,
     className,
+    style,
     ...props
-  } = useComponentProps("Text", rawProps as TextProps<"p">, {
-    size: "md",
-  });
-
-  const classes = clsx(
-    styles.text,
-    size && styles[`size-${size}`],
-    weight && styles[`weight-${weight}`],
-    align && styles[`align-${align}`],
-    family && styles[`family-${family}`],
-    transform && styles[`transform-${transform}`],
-    italic && styles.italic,
-    underline && styles.underline,
-    strikethrough && styles.strikethrough,
-    truncate && styles.truncate,
-    lineClamp !== undefined && `${styles.lineClamp} ${styles[`clamp-${lineClamp}`]}`,
+  } = useComponentProps("Text", rawProps as TextProps<"p">, { size: "md" });
+  const resolved = resolveTextStyles(
+    {
+      size,
+      weight,
+      align,
+      family,
+      transform,
+      lineHeight,
+      letterSpacing,
+      italic,
+      underline,
+      strikethrough,
+      truncate,
+      lineClamp,
+    },
     className,
+    style,
   );
-
-  return (
-    <Box as={(as ?? "p") as ElementType} className={classes} {...(props as BoxProps<"div">)} />
-  );
+  return <Box as={(as ?? "p") as ElementType} {...(props as BoxProps<"div">)} {...resolved} />;
 }
 
 export const Text = TextRoot as <T extends ElementType = "p">(
