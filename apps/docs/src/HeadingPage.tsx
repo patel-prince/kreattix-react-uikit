@@ -1,408 +1,507 @@
-import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
+import type { ElementType } from "react";
 import {
   Box,
-  Button,
-  Flex,
   Heading,
+  Text,
   Stack,
   type BoxColor,
   type HeadingAlign,
   type HeadingLevel,
   type HeadingLineClamp,
+  type HeadingProps,
   type HeadingSize,
   type HeadingWeight,
+  type HeadingFamily,
+  type HeadingTransform,
+  type HeadingLineHeight,
+  type HeadingLetterSpacing,
 } from "@kreattix/react-ui";
+import { DemoCard, appearanceGrid } from "./components/DemoCard";
+import { ExampleCode } from "./components/ExampleCode";
+import {
+  LayoutPlayground,
+  jsxProps,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
-const LEVELS: HeadingLevel[] = [1, 2, 3, 4, 5, 6];
-const SIZES: HeadingSize[] = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
-const WEIGHTS: HeadingWeight[] = ["thin", "regular", "medium", "semibold", "bold", "extrabold"];
-const ALIGNS: HeadingAlign[] = ["left", "center", "right"];
-const COLORS: BoxColor[] = ["text", "muted", "primary", "success", "warning", "danger", "info"];
-const CLAMPS: HeadingLineClamp[] = [1, 2, 3];
-
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
+const LEVELS: readonly HeadingLevel[] = [1, 2, 3, 4, 5, 6];
+const SIZES: readonly HeadingSize[] = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"];
+const WEIGHTS: readonly HeadingWeight[] = [
+  "thin",
+  "regular",
+  "medium",
+  "semibold",
+  "bold",
+  "extrabold",
+];
+const ALIGNS: readonly HeadingAlign[] = ["left", "center", "right", "start", "end"];
+const CLAMPS: readonly HeadingLineClamp[] = [1, 2, 3, 4, 5, 6, "none"];
+const LINE_HEIGHTS: readonly HeadingLineHeight[] = ["tight", "normal", "relaxed"];
+const LETTER_SPACINGS: readonly HeadingLetterSpacing[] = ["tight", "normal", "wide"];
+const FAMILIES: readonly HeadingFamily[] = ["sans", "mono"];
+const TRANSFORMS: readonly HeadingTransform[] = ["none", "uppercase", "lowercase", "capitalize"];
+const COLORS: readonly BoxColor[] = [
+  "text",
+  "muted",
+  "primary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+  "inverse",
+  "primary-text",
+  "success-text",
+  "warning-text",
+  "danger-text",
+  "info-text",
+];
+const LONG =
+  "Build accessible and responsive interfaces with a consistent design system and reusable components.";
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Typography",
+    fields: [
+      { key: "content", text: true, responsive: false },
+      { key: "level", options: LEVELS, responsive: false },
+      { key: "size", options: SIZES },
+      { key: "weight", options: WEIGHTS },
+      { key: "align", options: ALIGNS },
+      { key: "family", options: FAMILIES },
+      { key: "transform", options: TRANSFORMS },
+      { key: "lineHeight", options: LINE_HEIGHTS },
+      { key: "letterSpacing", options: LETTER_SPACINGS },
+    ],
+  },
+  { label: "Appearance", fields: [{ key: "color", options: COLORS, responsive: false }] },
+  {
+    label: "Overflow",
+    fields: [
+      { key: "truncate", options: [true, false], responsive: false },
+      { key: "lineClamp", options: CLAMPS },
+      { key: "as", options: ["h1", "h2", "h3", "h4", "h5", "h6", "p", "span"], responsive: false },
+    ],
+  },
+];
+const DEFAULTS: PlaygroundState = { content: "Enterprise React UI Kit" };
+const PROPS: readonly PropRow[] = [
+  ["level", "1 | 2 | 3 | 4 | 5 | 6", "2", "Semantic heading level and default visual size."],
+  [
+    "size",
+    "ResponsiveValue<xs | sm | md | lg | xl | 2xl | 3xl | 4xl>",
+    "Mapped from level",
+    "Override visual size independently of semantic level.",
+  ],
+  [
+    "weight",
+    "ResponsiveValue<thin | regular | medium | semibold | bold | extrabold>",
+    "semibold",
+    "Font weight.",
+  ],
+  [
+    "align",
+    "ResponsiveValue<left | center | right | start | end>",
+    "Inherit",
+    "Logical start/end adapt to writing direction.",
+  ],
+  [
+    "lineHeight",
+    "ResponsiveValue<tight | normal | relaxed>",
+    "tight (1.25)",
+    "Unitless line height (1.25, 1.5 or 1.75).",
+  ],
+  [
+    "letterSpacing",
+    "ResponsiveValue<tight | normal | wide>",
+    "-0.015em",
+    "Set letter spacing (-0.025em, 0em or 0.05em); unset preserves the heading default.",
+  ],
+  ["family", "ResponsiveValue<sans | mono>", "Inherit", "Theme font family."],
+  [
+    "transform",
+    "ResponsiveValue<uppercase | lowercase | capitalize | none>",
+    "Inherit",
+    "Visual text transformation without changing content.",
+  ],
+  ["truncate", "boolean", "false", "Single-line ellipsis within a constrained width."],
+  [
+    "lineClamp",
+    "ResponsiveValue<1 | 2 | 3 | 4 | 5 | 6 | none>",
+    "Unset",
+    "Limit visible lines; takes precedence over truncate. none resets clipping.",
+  ],
+  [
+    "as",
+    "ElementType",
+    "h${level}",
+    "Override the rendered semantic element independently of level.",
+  ],
+  [
+    "color",
+    "BoxColor (responsive)",
+    "Inherit",
+    "Uses shared Box color tokens; choose a readable foreground and background.",
+  ],
+];
+type Sample = {
+  id: string;
+  label: string;
+  attrs: string;
+  props: HeadingProps<ElementType>;
+  content?: string;
+};
+function Examples({
+  title,
+  samples,
+  description,
+  columns,
+}: {
+  title: string;
+  samples: readonly Sample[];
+  description?: string;
+  columns?: number;
+}) {
   return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
+    <section>
+      <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>{title}</h2>
+      <Stack gap={3}>
+        {description && (
+          <Box as="p" color="muted" m={0} style={{ fontSize: 13 }}>
+            {description}
+          </Box>
+        )}
+        <div
+          style={
+            columns
+              ? {
+                  ...appearanceGrid,
+                  gridTemplateColumns: "repeat(" + columns + ", minmax(0, 1fr))",
+                }
+              : appearanceGrid
+          }
         >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
-      )}
-    </Box>
+          {samples.map(({ id, label, props, content }) => (
+            <DemoCard key={id} label={label}>
+              <Box
+                minW={0}
+                radius="xs"
+                p={1}
+                style={
+                  props.color === "inverse" ? { backgroundColor: "var(--kx-text)" } : undefined
+                }
+              >
+                <Heading {...props} data-heading-sample={id}>
+                  {content ?? "Heading preview"}
+                </Heading>
+              </Box>
+            </DemoCard>
+          ))}
+        </div>
+        <ExampleCode
+          code={samples
+            .map(
+              ({ attrs, content }) =>
+                "<Heading" +
+                (attrs ? " " + attrs : "") +
+                ">" +
+                (content ?? "Heading preview") +
+                "</Heading>",
+            )
+            .join("\n")}
+        />
+      </Stack>
+    </section>
   );
 }
 
+function HeadingPlayground() {
+  return (
+    <LayoutPlayground
+      name="Heading"
+      groups={GROUPS}
+      defaults={DEFAULTS}
+      labels={[]}
+      description="Try semantic levels, visual typography, appearance and overflow. Copy the exact JSX."
+      renderPreview={({ content, ...props }) => (
+        <Box
+          w="full"
+          minW={0}
+          radius="xs"
+          p={2}
+          style={props.color === "inverse" ? { backgroundColor: "var(--kx-text)" } : undefined}
+        >
+          <Heading {...(props as HeadingProps)} data-testid="heading-playground-preview">
+            {String(content ?? "")}
+          </Heading>
+        </Box>
+      )}
+      formatCode={(_attrs, _item, { content, ...props }) => {
+        const attrs = jsxProps(props);
+        return (
+          'import { Heading } from "@kreattix/react-ui";\n\n<Heading' +
+          (attrs ? " " + attrs : "") +
+          ">{" +
+          JSON.stringify(String(content ?? "")) +
+          "}</Heading>"
+        );
+      }}
+    />
+  );
+}
 export function HeadingPage() {
-  const [content, setContent] = useState("Enterprise React UI Kit");
-  const [level, setLevel] = useState<HeadingLevel | "">("");
-  const [size, setSize] = useState<HeadingSize | "">("");
-  const [weight, setWeight] = useState<HeadingWeight | "">("");
-  const [align, setAlign] = useState<HeadingAlign | "">("");
-  const [color, setColor] = useState<BoxColor | "">("");
-  const [lineClamp, setLineClamp] = useState<HeadingLineClamp | "">("");
-  const [truncate, setTruncate] = useState(false);
-  const [showCode, setShowCode] = useState(false);
-
-  const propsList: string[] = [];
-  if (level) propsList.push(`level={${level}}`);
-  if (size) propsList.push(`size="${size}"`);
-  if (weight) propsList.push(`weight="${weight}"`);
-  if (align) propsList.push(`align="${align}"`);
-  if (color) propsList.push(`color="${color}"`);
-  if (lineClamp) propsList.push(`lineClamp={${lineClamp}}`);
-  if (truncate) propsList.push("truncate");
-
-  const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Heading } from "@kreattix/react-ui";\n\n<Heading${propsStr}>\n  ${content}\n</Heading>`;
-
   return (
     <Stack gap={8}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
-        >
-          <Flex p={6} bg="surface" align="center" justify="center" overflow="auto" minW={0}>
-            <Heading
-              level={level || undefined}
-              size={size || undefined}
-              weight={weight || undefined}
-              align={align || undefined}
-              color={color || undefined}
-              lineClamp={lineClamp || undefined}
-              truncate={truncate}
-              w="full"
-            >
-              {content}
-            </Heading>
-          </Flex>
-
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
+      <HeadingPlayground />
+      <Examples
+        title="Levels"
+        description="Choose levels for document structure; use size to change visual emphasis independently."
+        samples={LEVELS.map((level) => ({
+          id: "level-" + level,
+          label: "h" + level,
+          attrs: "level={" + level + "}",
+          props: { level },
+          content: "Heading " + level,
+        }))}
+      />
+      <Examples
+        title="Sizes"
+        samples={SIZES.map((size) => ({
+          id: "size-" + size,
+          label: size,
+          attrs: 'size="' + size + '"',
+          props: { size },
+          content: "Heading",
+        }))}
+      />
+      <Examples
+        title="Weights"
+        samples={WEIGHTS.map((weight) => ({
+          id: "weight-" + weight,
+          label: weight,
+          attrs: 'weight="' + weight + '"',
+          props: { weight },
+        }))}
+      />
+      <Examples
+        title="Alignment"
+        samples={ALIGNS.map((align) => ({
+          id: "align-" + align,
+          label: align,
+          attrs: 'align="' + align + '"',
+          props: { align },
+        }))}
+      />
+      <Examples
+        title="Logical alignment (LTR and RTL)"
+        columns={2}
+        description="Start/end follow writing direction, while left/right remain physical."
+        samples={[
+          {
+            id: "ltr-start",
+            label: "LTR start",
+            attrs: 'dir="ltr" align="start"',
+            props: { dir: "ltr", align: "start" },
+          },
+          {
+            id: "ltr-end",
+            label: "LTR end",
+            attrs: 'dir="ltr" align="end"',
+            props: { dir: "ltr", align: "end" },
+          },
+          {
+            id: "rtl-start",
+            label: "RTL start",
+            attrs: 'dir="rtl" align="start"',
+            props: { dir: "rtl", align: "start" },
+          },
+          {
+            id: "rtl-end",
+            label: "RTL end",
+            attrs: 'dir="rtl" align="end"',
+            props: { dir: "rtl", align: "end" },
+          },
+        ]}
+      />
+      <Examples
+        title="Line height"
+        samples={LINE_HEIGHTS.map((lineHeight) => ({
+          id: "lineHeight-" + lineHeight,
+          label: lineHeight,
+          attrs: 'lineHeight="' + lineHeight + '"',
+          props: { lineHeight },
+          content: LONG,
+        }))}
+      />
+      <Examples
+        title="Letter spacing"
+        samples={LETTER_SPACINGS.map((letterSpacing) => ({
+          id: "letterSpacing-" + letterSpacing,
+          label: letterSpacing,
+          attrs: 'letterSpacing="' + letterSpacing + '"',
+          props: { letterSpacing },
+        }))}
+      />
+      <Examples
+        title="Font family and transform"
+        samples={[
+          ...FAMILIES.map((family) => ({
+            id: "family-" + family,
+            label: family,
+            attrs: 'family="' + family + '"',
+            props: { family },
+          })),
+          ...TRANSFORMS.map((transform) => ({
+            id: "transform-" + transform,
+            label: transform,
+            attrs: 'transform="' + transform + '"',
+            props: { transform },
+            content: "Heading Typography",
+          })),
+        ]}
+      />
+      <Examples
+        title="Responsive typography"
+        description="Visual typography changes at breakpoints; semantic heading level remains fixed."
+        samples={[
+          {
+            id: "responsive-size",
+            label: "Size, weight and alignment",
+            attrs:
+              'level={3} size={{ xs: "sm", md: "4xl" }} weight={{ xs: "regular", md: "bold" }} align={{ xs: "start", md: "center" }}',
+            props: {
+              level: 3,
+              size: { xs: "sm", md: "4xl" },
+              weight: { xs: "regular", md: "bold" },
+              align: { xs: "start", md: "center" },
+            },
+          },
+          {
+            id: "responsive-default",
+            label: "Level defaults until md",
+            attrs: 'level={1} size={{ md: "4xl" }} weight={{ md: "bold" }}',
+            props: { level: 1, size: { md: "4xl" }, weight: { md: "bold" } },
+          },
+          {
+            id: "responsive-spacing",
+            label: "Line height and letter spacing",
+            attrs:
+              'lineHeight={{ xs: "tight", md: "relaxed" }} letterSpacing={{ xs: "tight", md: "wide" }}',
+            props: {
+              lineHeight: { xs: "tight", md: "relaxed" },
+              letterSpacing: { xs: "tight", md: "wide" },
+            },
+            content: LONG,
+          },
+          {
+            id: "responsive-family",
+            label: "Font family and transform",
+            attrs:
+              'family={{ xs: "sans", md: "mono" }} transform={{ xs: "none", md: "uppercase" }}',
+            props: {
+              family: { xs: "sans", md: "mono" },
+              transform: { xs: "none", md: "uppercase" },
+            },
+          },
+          {
+            id: "responsive-clamp",
+            label: "Two lines, then four, then none",
+            attrs: 'lineClamp={{ xs: 2, md: 4, xl: "none" }}',
+            props: { lineClamp: { xs: 2, md: 4, xl: "none" } },
+            content: LONG,
+          },
+          {
+            id: "responsive-truncate",
+            label: "Truncate until md",
+            attrs: 'truncate lineClamp={{ md: 3, xl: "none" }}',
+            props: { truncate: true, lineClamp: { md: 3, xl: "none" } },
+            content: LONG,
+          },
+        ]}
+      />
+      <Examples
+        title="Colors"
+        description="Colors use the Box tokens. Custom colors are not mixed; choose the background and check contrast."
+        samples={COLORS.map((color) => ({
+          id: "color-" + color,
+          label: color,
+          attrs: 'color="' + color + '"',
+          props: { color },
+        }))}
+      />
+      <Examples
+        title="Truncate and line clamp"
+        description="Constrain the heading width to see ellipsis. lineClamp overrides truncate when both are specified."
+        samples={[
+          {
+            id: "truncate",
+            label: "Single-line ellipsis",
+            attrs: "truncate",
+            props: { truncate: true },
+            content: LONG,
+          },
+          ...CLAMPS.map((lineClamp) => ({
+            id: "clamp-" + lineClamp,
+            label: lineClamp === "none" ? "No clamp" : lineClamp + " line(s)",
+            attrs: lineClamp === "none" ? 'lineClamp="none"' : "lineClamp={" + lineClamp + "}",
+            props: { lineClamp },
+            content: LONG,
+          })),
+          {
+            id: "precedence",
+            label: "Line clamp wins",
+            attrs: "truncate lineClamp={2}",
+            props: { truncate: true, lineClamp: 2 },
+            content: LONG,
+          },
+        ]}
+      />
+      <Examples
+        title="Semantic elements"
+        samples={[
+          {
+            id: "semantic-size",
+            label: "h3 styled as 4xl",
+            attrs: 'level={3} size="4xl"',
+            props: { level: 3, size: "4xl" },
+          },
+          {
+            id: "semantic-as",
+            label: "Override element",
+            attrs: 'level={2} as="h4"',
+            props: { level: 2, as: "h4" },
+          },
+          {
+            id: "span",
+            label: "Span with ellipsis",
+            attrs: 'as="span" truncate',
+            props: { as: "span", truncate: true },
+            content: LONG,
+          },
+        ]}
+      />
+      <DemoCard
+        label="Nested typography"
+        description="An inline Text inside a Heading can retain its own responsive size."
+      >
+        <Heading level={3} size={{ xs: "lg", md: "4xl" }} data-heading-sample="nested-heading">
+          Main title{" "}
+          <Text
+            as="span"
+            size={{ md: "sm" }}
+            weight="normal"
+            color="muted"
+            data-heading-sample="nested-text"
           >
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Content</span>
-              <input
-                type="text"
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              />
-            </label>
-
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Level</span>
-              <select
-                value={level}
-                onChange={(e) =>
-                  setLevel(e.target.value ? (Number(e.target.value) as HeadingLevel) : "")
-                }
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              >
-                <option value="">None (default: h2)</option>
-                {LEVELS.map((l) => (
-                  <option key={l} value={l}>
-                    h{l}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {(
-              [
-                ["Size", size, setSize, SIZES],
-                ["Weight", weight, setWeight, WEIGHTS],
-                ["Align", align, setAlign, ALIGNS],
-                ["Color", color, setColor, COLORS],
-              ] as const
-            ).map(([labelText, val, setter, opts]) => (
-              <label key={labelText} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span>{labelText}</span>
-                <select
-                  value={val}
-                  onChange={(e) => (setter as (v: string) => void)(e.target.value)}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: "var(--kx-radius-md)",
-                    border: "1px solid var(--kx-border)",
-                    backgroundColor: "var(--kx-bg)",
-                    color: "var(--kx-text)",
-                  }}
-                >
-                  <option value="">None (default)</option>
-                  {opts.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Line Clamp</span>
-              <select
-                value={lineClamp}
-                onChange={(e) =>
-                  setLineClamp(e.target.value ? (Number(e.target.value) as HeadingLineClamp) : "")
-                }
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              >
-                <option value="">None (default)</option>
-                {CLAMPS.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <input
-                type="checkbox"
-                checked={truncate}
-                onChange={(e) => setTruncate(e.target.checked)}
-              />
-              truncate
-            </label>
-          </Flex>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Levels</h2>
-        <Stack gap={2}>
-          {LEVELS.map((l) => (
-            <Heading key={l} level={l}>
-              Heading h{l}
-            </Heading>
-          ))}
-        </Stack>
-        <ExampleCode
-          code={LEVELS.map((l) => `<Heading level={${l}}>Heading h${l}</Heading>`).join("\n")}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes</h2>
-        <Stack gap={2}>
-          {SIZES.map((s) => (
-            <Heading key={s} size={s}>
-              size=&quot;{s}&quot;
-            </Heading>
-          ))}
-        </Stack>
-        <ExampleCode
-          code={SIZES.map((s) => `<Heading size="${s}">size="${s}"</Heading>`).join("\n")}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Weights &amp; Colors</h2>
-        <Stack gap={3}>
-          <Flex gap={4} wrap="wrap" align="baseline">
-            {WEIGHTS.map((w) => (
-              <Heading key={w} level={4} weight={w}>
-                {w}
-              </Heading>
-            ))}
-          </Flex>
-          <Flex gap={4} wrap="wrap" align="baseline">
-            {COLORS.map((c) => (
-              <Heading key={c} level={4} color={c}>
-                {c}
-              </Heading>
-            ))}
-          </Flex>
-        </Stack>
-        <ExampleCode
-          code={`${WEIGHTS.map((w) => `<Heading level={4} weight="${w}">${w}</Heading>`).join("\n")}\n\n${COLORS.map((c) => `<Heading level={4} color="${c}">${c}</Heading>`).join("\n")}`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
-          Truncate &amp; Line Clamp
-        </h2>
-        <Stack gap={3} maxW={300}>
-          <Heading level={4} truncate>
-            This is a very long heading that truncates with an ellipsis
-          </Heading>
-          <Heading level={4} lineClamp={2}>
-            This heading wraps across two lines and clamps cleanly with an ellipsis at the end of
-            line two
-          </Heading>
-        </Stack>
-        <ExampleCode
-          code={`<Heading truncate>Long heading...</Heading>\n<Heading lineClamp={2}>Two-line clamped heading...</Heading>`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["level", "1 | 2 | 3 | 4 | 5 | 6", "2"],
-                [
-                  "size",
-                  "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'",
-                  "Mapped from level",
-                ],
-                [
-                  "weight",
-                  "'thin' | 'regular' | 'medium' | 'semibold' | 'bold' | 'extrabold'",
-                  "'bold'",
-                ],
-                ["align", "'left' | 'center' | 'right'", "—"],
-                [
-                  "color",
-                  "'text' | 'muted' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
-                  "—",
-                ],
-                ["truncate", "boolean", "false"],
-                ["lineClamp", "1 | 2 | 3", "—"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
-      </section>
+            Supporting text
+          </Text>
+        </Heading>
+      </DemoCard>
+      <PropsTable
+        title="Heading Props"
+        rows={PROPS}
+        description="Heading inherits Box props, including spacing, sizing, style, as and asChild. Responsive props accept a scalar or xs/sm/md/lg/xl map. Semantic levels remain static and should follow your document hierarchy. Truncation is visual only."
+      />
     </Stack>
   );
 }

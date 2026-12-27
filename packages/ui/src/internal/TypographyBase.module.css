@@ -1,0 +1,323 @@
+:where(.typography) {
+  margin: 0;
+}
+
+.size-xs {
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+}
+.size-sm {
+  font-size: calc(0.875rem * var(--kx-scale, 1));
+}
+.size-md {
+  font-size: calc(1rem * var(--kx-scale, 1));
+}
+.size-lg {
+  font-size: calc(1.125rem * var(--kx-scale, 1));
+}
+.size-xl {
+  font-size: calc(1.25rem * var(--kx-scale, 1));
+}
+.size-2xl {
+  font-size: calc(1.5rem * var(--kx-scale, 1));
+}
+.size-3xl {
+  font-size: calc(1.875rem * var(--kx-scale, 1));
+}
+.size-4xl {
+  font-size: calc(2.25rem * var(--kx-scale, 1));
+}
+
+.weight-normal {
+  font-weight: 400;
+}
+
+.weight-medium {
+  font-weight: 500;
+}
+.weight-semibold {
+  font-weight: 600;
+}
+.weight-bold {
+  font-weight: 700;
+}
+.weight-extrabold {
+  font-weight: 800;
+}
+
+.align-justify {
+  text-align: justify;
+}
+
+.align-left {
+  text-align: left;
+}
+.align-center {
+  text-align: center;
+}
+.align-right {
+  text-align: right;
+}
+
+.italic {
+  font-style: italic;
+}
+.underline {
+  text-decoration-line: underline;
+}
+.strikethrough {
+  text-decoration-line: line-through;
+}
+
+.underline.strikethrough {
+  text-decoration-line: underline line-through;
+}
+
+:where(.truncate) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.lineClamp) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clamp-1 {
+  -webkit-line-clamp: 1;
+}
+.clamp-2 {
+  -webkit-line-clamp: 2;
+}
+.clamp-3 {
+  -webkit-line-clamp: 3;
+}
+
+.weight-thin {
+  font-weight: 300;
+}
+.weight-regular {
+  font-weight: 400;
+}
+
+.family-sans {
+  font-family: var(--kx-font-sans);
+}
+.family-mono {
+  font-family: var(--kx-font-mono);
+}
+
+.transform-uppercase {
+  text-transform: uppercase;
+}
+.transform-lowercase {
+  text-transform: lowercase;
+}
+.transform-capitalize {
+  text-transform: capitalize;
+}
+.transform-none {
+  text-transform: none;
+}
+
+.clamp-4 {
+  -webkit-line-clamp: 4;
+}
+.clamp-5 {
+  -webkit-line-clamp: 5;
+}
+.clamp-6 {
+  -webkit-line-clamp: 6;
+}
+
+.align-start {
+  text-align: start;
+}
+.align-end {
+  text-align: end;
+}
+.lineHeight-tight {
+  line-height: 1.25;
+}
+.lineHeight-normal {
+  line-height: 1.5;
+}
+.lineHeight-relaxed {
+  line-height: 1.75;
+}
+.letterSpacing-tight {
+  letter-spacing: -0.025em;
+}
+.letterSpacing-normal {
+  letter-spacing: 0em;
+}
+.letterSpacing-wide {
+  letter-spacing: 0.05em;
+}
+.clamp-none {
+  display: block;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-line-clamp: none;
+}
+.size-responsive-xs {
+  font-size: var(--kx-typography-size-xs);
+}
+.weight-responsive-xs {
+  font-weight: var(--kx-typography-weight-xs);
+}
+.align-responsive-xs {
+  text-align: var(--kx-typography-align-xs);
+}
+.family-responsive-xs {
+  font-family: var(--kx-typography-family-xs);
+}
+.transform-responsive-xs {
+  text-transform: var(--kx-typography-transform-xs);
+}
+.lineHeight-responsive-xs {
+  line-height: var(--kx-typography-lineHeight-xs);
+}
+.letterSpacing-responsive-xs {
+  letter-spacing: var(--kx-typography-letterSpacing-xs);
+}
+.clamp-responsive-xs {
+  display: var(--kx-typography-clamp-display-xs);
+  overflow: var(--kx-typography-clamp-overflow-xs);
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--kx-typography-clamp-xs);
+}
+
+@media (min-width: 576px) {
+  .size-responsive-sm {
+    font-size: var(--kx-typography-size-sm);
+  }
+  .weight-responsive-sm {
+    font-weight: var(--kx-typography-weight-sm);
+  }
+  .align-responsive-sm {
+    text-align: var(--kx-typography-align-sm);
+  }
+  .family-responsive-sm {
+    font-family: var(--kx-typography-family-sm);
+  }
+  .transform-responsive-sm {
+    text-transform: var(--kx-typography-transform-sm);
+  }
+  .lineHeight-responsive-sm {
+    line-height: var(--kx-typography-lineHeight-sm);
+  }
+  .letterSpacing-responsive-sm {
+    letter-spacing: var(--kx-typography-letterSpacing-sm);
+  }
+  .clamp-responsive-sm {
+    display: var(--kx-typography-clamp-display-sm);
+    overflow: var(--kx-typography-clamp-overflow-sm);
+    white-space: normal;
+    text-overflow: clip;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--kx-typography-clamp-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .size-responsive-md {
+    font-size: var(--kx-typography-size-md);
+  }
+  .weight-responsive-md {
+    font-weight: var(--kx-typography-weight-md);
+  }
+  .align-responsive-md {
+    text-align: var(--kx-typography-align-md);
+  }
+  .family-responsive-md {
+    font-family: var(--kx-typography-family-md);
+  }
+  .transform-responsive-md {
+    text-transform: var(--kx-typography-transform-md);
+  }
+  .lineHeight-responsive-md {
+    line-height: var(--kx-typography-lineHeight-md);
+  }
+  .letterSpacing-responsive-md {
+    letter-spacing: var(--kx-typography-letterSpacing-md);
+  }
+  .clamp-responsive-md {
+    display: var(--kx-typography-clamp-display-md);
+    overflow: var(--kx-typography-clamp-overflow-md);
+    white-space: normal;
+    text-overflow: clip;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--kx-typography-clamp-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .size-responsive-lg {
+    font-size: var(--kx-typography-size-lg);
+  }
+  .weight-responsive-lg {
+    font-weight: var(--kx-typography-weight-lg);
+  }
+  .align-responsive-lg {
+    text-align: var(--kx-typography-align-lg);
+  }
+  .family-responsive-lg {
+    font-family: var(--kx-typography-family-lg);
+  }
+  .transform-responsive-lg {
+    text-transform: var(--kx-typography-transform-lg);
+  }
+  .lineHeight-responsive-lg {
+    line-height: var(--kx-typography-lineHeight-lg);
+  }
+  .letterSpacing-responsive-lg {
+    letter-spacing: var(--kx-typography-letterSpacing-lg);
+  }
+  .clamp-responsive-lg {
+    display: var(--kx-typography-clamp-display-lg);
+    overflow: var(--kx-typography-clamp-overflow-lg);
+    white-space: normal;
+    text-overflow: clip;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--kx-typography-clamp-lg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .size-responsive-xl {
+    font-size: var(--kx-typography-size-xl);
+  }
+  .weight-responsive-xl {
+    font-weight: var(--kx-typography-weight-xl);
+  }
+  .align-responsive-xl {
+    text-align: var(--kx-typography-align-xl);
+  }
+  .family-responsive-xl {
+    font-family: var(--kx-typography-family-xl);
+  }
+  .transform-responsive-xl {
+    text-transform: var(--kx-typography-transform-xl);
+  }
+  .lineHeight-responsive-xl {
+    line-height: var(--kx-typography-lineHeight-xl);
+  }
+  .letterSpacing-responsive-xl {
+    letter-spacing: var(--kx-typography-letterSpacing-xl);
+  }
+  .clamp-responsive-xl {
+    display: var(--kx-typography-clamp-display-xl);
+    overflow: var(--kx-typography-clamp-overflow-xl);
+    white-space: normal;
+    text-overflow: clip;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--kx-typography-clamp-xl);
+  }
+}
