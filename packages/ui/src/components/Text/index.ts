@@ -3,6 +3,8 @@ export type {
   TextAlign,
   TextFamily,
   TextLineClamp,
+  TextLineHeight,
+  TextLetterSpacing,
   TextOwnProps,
   TextProps,
   TextSize,

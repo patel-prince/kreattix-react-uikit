@@ -49,7 +49,7 @@ function updateValue(
   }
   return next;
 }
-function jsxProps(state: PlaygroundState) {
+export function jsxProps(state: PlaygroundState) {
   return Object.entries(state)
     .map(([key, value]) => {
       if (typeof value === "string")
@@ -80,14 +80,14 @@ export function LayoutPlayground({
   description,
   formatCode,
 }: {
-  name: "Grid" | "Flex" | "Stack" | "Container" | "Row" | "Divider";
+  name: "Grid" | "Flex" | "Stack" | "Container" | "Row" | "Divider" | "Text";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
   labels: readonly string[];
   renderPreview: (root: PlaygroundState, item: PlaygroundState) => ReactNode;
   description?: string;
-  formatCode?: (rootAttrs: string, itemAttrs: string) => string;
+  formatCode?: (rootAttrs: string, itemAttrs: string, root: PlaygroundState) => string;
 }) {
   const key = name.toLowerCase();
   const hasResponsiveFields = groups.some((group) =>
@@ -105,7 +105,7 @@ export function LayoutPlayground({
   const itemAttrs = jsxProps(item),
     rootAttrs = jsxProps(root);
   const code =
-    formatCode?.(rootAttrs, itemAttrs) ??
+    formatCode?.(rootAttrs, itemAttrs, root) ??
     [
       `import { ${hasItems ? name : "Box, " + name} } from "@kreattix/react-ui";`,
       "",
