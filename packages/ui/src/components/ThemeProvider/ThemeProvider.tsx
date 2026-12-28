@@ -27,6 +27,7 @@ import type { GridOwnProps } from "../Grid";
 import type { RowOwnProps } from "../Row";
 import type { ColOwnProps } from "../Col";
 import type { HeadingOwnProps } from "../Heading";
+import type { DisplayOwnProps } from "../Display";
 import type { InputOwnProps } from "../Input";
 import type { LabelOwnProps } from "../Label";
 import type { MenuContentProps } from "../Menu";
@@ -138,6 +139,7 @@ export interface ThemeComponents {
   };
   Row?: { defaultProps?: Partial<RowOwnProps> };
   Col?: { defaultProps?: Partial<ColOwnProps> };
+  Display?: { defaultProps?: Partial<DisplayOwnProps> };
   Heading?: {
     defaultProps?: Partial<HeadingOwnProps>;
   };

@@ -27,6 +27,19 @@
   font-size: calc(2.25rem * var(--kx-scale, 1));
 }
 
+.size-5xl {
+  font-size: calc(3rem * var(--kx-scale, 1));
+}
+.size-6xl {
+  font-size: calc(3.75rem * var(--kx-scale, 1));
+}
+.size-7xl {
+  font-size: calc(4.5rem * var(--kx-scale, 1));
+}
+.size-8xl {
+  font-size: calc(6rem * var(--kx-scale, 1));
+}
+
 .weight-normal {
   font-weight: 400;
 }
