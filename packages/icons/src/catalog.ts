@@ -19,14 +19,14 @@ export const iconCatalog = [
         "export": "Tick",
         "style": "outline",
         "shape": "rounded",
-        "source": "tick.svg",
+        "source": "tick/tick.svg",
         "status": "pilot"
       },
       {
         "export": "TickSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "tick-sharp.svg",
+        "source": "tick/tick-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -72,42 +72,42 @@ export const iconCatalog = [
         "export": "CircleCheck",
         "style": "outline",
         "shape": "rounded",
-        "source": "circle-check.svg",
+        "source": "circle-check/circle-check.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "circle-check-sharp.svg",
+        "source": "circle-check/circle-check-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "circle-check-filled.svg",
+        "source": "circle-check/circle-check-filled.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "circle-check-filled-sharp.svg",
+        "source": "circle-check/circle-check-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "circle-check-duotone.svg",
+        "source": "circle-check/circle-check-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "circle-check-duotone-sharp.svg",
+        "source": "circle-check/circle-check-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -132,42 +132,42 @@ export const iconCatalog = [
         "export": "CircleX",
         "style": "outline",
         "shape": "rounded",
-        "source": "circle-x.svg",
+        "source": "circle-x/circle-x.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "circle-x-sharp.svg",
+        "source": "circle-x/circle-x-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "circle-x-filled.svg",
+        "source": "circle-x/circle-x-filled.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "circle-x-filled-sharp.svg",
+        "source": "circle-x/circle-x-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "circle-x-duotone.svg",
+        "source": "circle-x/circle-x-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "circle-x-duotone-sharp.svg",
+        "source": "circle-x/circle-x-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -192,42 +192,42 @@ export const iconCatalog = [
         "export": "TriangleAlert",
         "style": "outline",
         "shape": "rounded",
-        "source": "triangle-alert.svg",
+        "source": "triangle-alert/triangle-alert.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "triangle-alert-sharp.svg",
+        "source": "triangle-alert/triangle-alert-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "triangle-alert-filled.svg",
+        "source": "triangle-alert/triangle-alert-filled.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "triangle-alert-filled-sharp.svg",
+        "source": "triangle-alert/triangle-alert-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "triangle-alert-duotone.svg",
+        "source": "triangle-alert/triangle-alert-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "triangle-alert-duotone-sharp.svg",
+        "source": "triangle-alert/triangle-alert-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -252,42 +252,42 @@ export const iconCatalog = [
         "export": "CircleInfo",
         "style": "outline",
         "shape": "rounded",
-        "source": "circle-info.svg",
+        "source": "circle-info/circle-info.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "circle-info-sharp.svg",
+        "source": "circle-info/circle-info-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "circle-info-filled.svg",
+        "source": "circle-info/circle-info-filled.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "circle-info-filled-sharp.svg",
+        "source": "circle-info/circle-info-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "circle-info-duotone.svg",
+        "source": "circle-info/circle-info-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "circle-info-duotone-sharp.svg",
+        "source": "circle-info/circle-info-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -312,14 +312,14 @@ export const iconCatalog = [
         "export": "Close",
         "style": "outline",
         "shape": "rounded",
-        "source": "close.svg",
+        "source": "close/close.svg",
         "status": "pilot"
       },
       {
         "export": "CloseSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "close-sharp.svg",
+        "source": "close/close-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -365,14 +365,14 @@ export const iconCatalog = [
         "export": "ChevronDown",
         "style": "outline",
         "shape": "rounded",
-        "source": "chevron-down.svg",
+        "source": "chevron-down/chevron-down.svg",
         "status": "pilot"
       },
       {
         "export": "ChevronDownSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "chevron-down-sharp.svg",
+        "source": "chevron-down/chevron-down-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -418,14 +418,14 @@ export const iconCatalog = [
         "export": "ChevronRight",
         "style": "outline",
         "shape": "rounded",
-        "source": "chevron-right.svg",
+        "source": "chevron-right/chevron-right.svg",
         "status": "pilot"
       },
       {
         "export": "ChevronRightSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "chevron-right-sharp.svg",
+        "source": "chevron-right/chevron-right-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -471,14 +471,14 @@ export const iconCatalog = [
         "export": "ArrowLeft",
         "style": "outline",
         "shape": "rounded",
-        "source": "arrow-left.svg",
+        "source": "arrow-left/arrow-left.svg",
         "status": "pilot"
       },
       {
         "export": "ArrowLeftSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "arrow-left-sharp.svg",
+        "source": "arrow-left/arrow-left-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -524,42 +524,42 @@ export const iconCatalog = [
         "export": "Search",
         "style": "outline",
         "shape": "rounded",
-        "source": "search.svg",
+        "source": "search/search.svg",
         "status": "pilot"
       },
       {
         "export": "SearchSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "search-sharp.svg",
+        "source": "search/search-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "SearchFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "search-filled.svg",
+        "source": "search/search-filled.svg",
         "status": "pilot"
       },
       {
         "export": "SearchFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "search-filled-sharp.svg",
+        "source": "search/search-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "SearchDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "search-duotone.svg",
+        "source": "search/search-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "SearchDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "search-duotone-sharp.svg",
+        "source": "search/search-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -584,42 +584,42 @@ export const iconCatalog = [
         "export": "Mail",
         "style": "outline",
         "shape": "rounded",
-        "source": "mail.svg",
+        "source": "mail/mail.svg",
         "status": "pilot"
       },
       {
         "export": "MailSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "mail-sharp.svg",
+        "source": "mail/mail-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "MailFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "mail-filled.svg",
+        "source": "mail/mail-filled.svg",
         "status": "pilot"
       },
       {
         "export": "MailFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "mail-filled-sharp.svg",
+        "source": "mail/mail-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "MailDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "mail-duotone.svg",
+        "source": "mail/mail-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "MailDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "mail-duotone-sharp.svg",
+        "source": "mail/mail-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -644,45 +644,605 @@ export const iconCatalog = [
         "export": "Document",
         "style": "outline",
         "shape": "rounded",
-        "source": "document.svg",
+        "source": "document/document.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "document-sharp.svg",
+        "source": "document/document-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "document-filled.svg",
+        "source": "document/document-filled.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "document-filled-sharp.svg",
+        "source": "document/document-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "document-duotone.svg",
+        "source": "document/document-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "document-duotone-sharp.svg",
+        "source": "document/document-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "plus",
+    "name": "Plus",
+    "category": "actions",
+    "tags": [
+      "add",
+      "create",
+      "new",
+      "positive"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Plus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "plus/plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "plus/plus-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "minus",
+    "name": "Minus",
+    "category": "actions",
+    "tags": [
+      "subtract",
+      "remove",
+      "decrease"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Minus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "minus/minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "minus/minus-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "edit",
+    "name": "Edit",
+    "category": "actions",
+    "tags": [
+      "pencil",
+      "modify",
+      "rename"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Edit",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "edit/edit.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "edit/edit-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "edit/edit-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "edit/edit-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "edit/edit-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "edit/edit-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "delete",
+    "name": "Delete",
+    "category": "actions",
+    "tags": [
+      "trash",
+      "remove",
+      "discard"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Delete",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "delete/delete.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "delete/delete-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "delete/delete-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "delete/delete-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "delete/delete-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "delete/delete-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "copy",
+    "name": "Copy",
+    "category": "actions",
+    "tags": [
+      "duplicate",
+      "clipboard",
+      "clone"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Copy",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "copy/copy.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "copy/copy-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "copy/copy-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "copy/copy-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "copy/copy-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "copy/copy-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "save",
+    "name": "Save",
+    "category": "actions",
+    "tags": [
+      "disk",
+      "store",
+      "persist"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Save",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "save/save.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "save/save-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "save/save-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "save/save-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "save/save-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "save/save-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "download",
+    "name": "Download",
+    "category": "actions",
+    "tags": [
+      "export",
+      "receive",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Download",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "download/download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "download/download-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "upload",
+    "name": "Upload",
+    "category": "actions",
+    "tags": [
+      "import",
+      "send",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Upload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "upload/upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "upload/upload-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "undo",
+    "name": "Undo",
+    "category": "actions",
+    "tags": [
+      "revert",
+      "previous",
+      "back"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Undo",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "undo/undo.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UndoSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "undo/undo-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "refresh",
+    "name": "Refresh",
+    "category": "actions",
+    "tags": [
+      "reload",
+      "sync",
+      "update",
+      "retry"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Refresh",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "refresh/refresh.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RefreshSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "refresh/refresh-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
   }
 ] as const;

@@ -840,12 +840,27 @@ export function IconGuidelinesPage() {
             </thead>
             <tbody>
               {[
-                ["CircleCheck", "Outline", "Rounded", "circle-check.svg"],
-                ["CircleCheckSharp", "Outline", "Sharp", "circle-check-sharp.svg"],
-                ["CircleCheckFilled", "Filled", "Rounded", "circle-check-filled.svg"],
-                ["CircleCheckFilledSharp", "Filled", "Sharp", "circle-check-filled-sharp.svg"],
-                ["CircleCheckDuotone", "Duotone", "Rounded", "circle-check-duotone.svg"],
-                ["CircleCheckDuotoneSharp", "Duotone", "Sharp", "circle-check-duotone-sharp.svg"],
+                ["CircleCheck", "Outline", "Rounded", "circle-check/circle-check.svg"],
+                ["CircleCheckSharp", "Outline", "Sharp", "circle-check/circle-check-sharp.svg"],
+                ["CircleCheckFilled", "Filled", "Rounded", "circle-check/circle-check-filled.svg"],
+                [
+                  "CircleCheckFilledSharp",
+                  "Filled",
+                  "Sharp",
+                  "circle-check/circle-check-filled-sharp.svg",
+                ],
+                [
+                  "CircleCheckDuotone",
+                  "Duotone",
+                  "Rounded",
+                  "circle-check/circle-check-duotone.svg",
+                ],
+                [
+                  "CircleCheckDuotoneSharp",
+                  "Duotone",
+                  "Sharp",
+                  "circle-check/circle-check-duotone-sharp.svg",
+                ],
               ].map(([name, paint, geometry, file]) => (
                 <tr key={name}>
                   <td>
@@ -1227,7 +1242,7 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {
-                "packages/icons/\n  svg/                          # original, canonical geometry\n    circle-check.svg\n    circle-check-sharp.svg\n    circle-check-filled.svg\n    circle-check-filled-sharp.svg\n    circle-check-duotone.svg\n    circle-check-duotone-sharp.svg\n  catalog.json                 # one record for each concept\n  src/internal/IconBase.tsx     # size, color, ref, safe ARIA\n  src/generated/               # one module per available export\n  src/index.ts                 # generated named exports\n  scripts/                     # validate and generate\n  tests/                       # geometry, contract and visual fixtures"
+                "packages/icons/\n  svg/                          # original, canonical geometry\n    circle-check/\n      circle-check.svg\n      circle-check-sharp.svg\n      circle-check-filled.svg\n      circle-check-filled-sharp.svg\n      circle-check-duotone.svg\n      circle-check-duotone-sharp.svg\n  catalog.json                 # one record for each concept\n  src/internal/IconBase.tsx     # size, color, ref, safe ARIA\n  src/generated/               # one module per available export\n  src/index.ts                 # generated named exports\n  scripts/                     # validate and generate\n  tests/                       # geometry, contract and visual fixtures"
               }
             </code>
           </pre>
@@ -1313,7 +1328,7 @@ export function IconGuidelinesPage() {
           {[
             [
               "Names and filenames",
-              "Use descriptive kebab-case source filenames and PascalCase exports. Omit default Outline and Rounded; append Filled or Duotone before Sharp. Keep each independently authored export under one concept; search aliases are metadata, not duplicate SVGs.",
+              "Group each concept’s SVGs and generated React variants in its own kebab-case folder. Use descriptive kebab-case source filenames and PascalCase public exports. Omit default Outline and Rounded; append Filled or Duotone before Sharp. Keep each independently authored export under one concept; search aliases are metadata, not duplicate SVGs.",
             ],
             [
               "Catalog metadata",

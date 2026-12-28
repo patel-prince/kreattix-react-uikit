@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 import axe from "axe-core";
+import { iconCatalog } from "../packages/icons/src/catalog";
+const conceptCount = iconCatalog.length;
+const variantCount = iconCatalog.reduce((count, item) => count + item.variants.length, 0);
 import { waitForVisualSettled } from "./settle-visuals";
 
 test("catalog route, filters, named exports and preview props", async ({ page }) => {
@@ -10,12 +13,37 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   const main = page.locator("[data-kx-icons-catalog]");
   await expect(main.getByRole("heading", { name: "Icons", exact: true })).toBeVisible();
   await expect(page.getByRole("navigation")).toHaveCount(0);
-  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(conceptCount);
+  const groupIds = [...new Set(iconCatalog.map((item) => item.category))].sort();
+  await expect(main.locator("[data-icon-category]")).toHaveCount(groupIds.length);
+  expect(
+    await main
+      .locator("[data-icon-category]")
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-icon-category"))),
+  ).toEqual(groupIds);
+  for (const category of groupIds) {
+    const names = iconCatalog.filter((item) => item.category === category).map((item) => item.name);
+    const group = main.locator('[data-icon-category="' + category + '"]');
+    expect(
+      await group
+        .locator("[data-icon-export]")
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-icon-export"))),
+    ).toEqual(names);
+  }
   const firstRow = await main.locator("[data-icon-export]").evaluateAll((cards) => {
     const top = cards[0].getBoundingClientRect().top;
     return cards.filter((card) => Math.abs(card.getBoundingClientRect().top - top) < 1).length;
   });
   expect(firstRow).toBeGreaterThanOrEqual(7);
+  const searchBox = main.getByRole("searchbox", { name: "Search icons" });
+  await searchBox.fill("add");
+  await expect(main.locator("[data-icon-category]")).toHaveCount(1);
+  await expect(
+    main.locator('[data-icon-category="actions"] [data-icon-export="Plus"]'),
+  ).toBeVisible();
+  await searchBox.fill("zzzz-no-match");
+  await expect(main.locator("[data-icon-category]")).toHaveCount(0);
+  await searchBox.clear();
   const otherCard = main.locator('[data-icon-export="Mail"]');
   await expect(otherCard).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(otherCard.locator("svg")).toHaveAttribute("stroke-width", "1.5");
@@ -42,6 +70,8 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   await main.getByRole("button", { name: "Reset", exact: true }).click();
   await main.getByRole("searchbox", { name: "Search icons" }).fill("mail");
   await expect(main.locator("[data-icon-export]")).toHaveCount(1);
+  await expect(main.locator("[data-icon-category]")).toHaveCount(1);
+  await expect(main.locator('[data-icon-category="communication"]')).toBeVisible();
   await expect(main.getByLabel("Style", { exact: true })).toHaveValue("outline");
   await expect(main.getByLabel("Geometry", { exact: true })).toHaveValue("rounded");
   const variants = main.getByRole("group", { name: "Concept variants" });
@@ -84,9 +114,9 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   await main.getByRole("slider", { name: /Size/ }).press("ArrowRight");
   await expect(svg).toHaveAttribute("width", "25");
   await main.getByRole("button", { name: "Reset", exact: true }).click();
-  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(conceptCount);
   await page.reload();
-  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(conceptCount);
   await page
     .getByRole("banner")
     .getByRole("button", { name: "Icon Guidelines", exact: true })
@@ -94,10 +124,10 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   await expect(page).toHaveURL(/\/icon-guidelines$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/icons$/);
-  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(conceptCount);
 });
 
-test("all 52 pilot icons obey painted safe bounds and supported stroke widths", async ({
+test("all registered icons obey painted safe bounds and supported stroke widths", async ({
   page,
 }) => {
   test.setTimeout(120000);
@@ -105,7 +135,7 @@ test("all 52 pilot icons obey painted safe bounds and supported stroke widths", 
   await page.getByLabel("Style", { exact: true }).selectOption("all");
   await page.getByLabel("Geometry", { exact: true }).selectOption("all");
   const cards = page.locator("[data-icon-export]");
-  await expect(cards).toHaveCount(52);
+  await expect(cards).toHaveCount(variantCount);
   const failures = await cards.evaluateAll(async (nodes) => {
     const errors: string[] = [];
     const canvas = document.createElement("canvas");
@@ -179,6 +209,21 @@ test("all 52 pilot icons obey painted safe bounds and supported stroke widths", 
               if (count >= 3) components++;
             }
             if (components !== 1) errors.push(name + " disconnected handle at width " + width);
+          }
+          if (width === 1.5 && /^(Plus|Minus|Refresh)(Sharp)?$/.test(name)) {
+            // These concepts have intentionally rotationally symmetric masters.
+            const centerError = Math.max(Math.abs(minX + maxX - 279), Math.abs(minY + maxY - 279));
+            let delta = 0,
+              union = 0;
+            for (let i = 3; i < data.length; i += 4) {
+              const other = data[data.length - i + 2];
+              if (data[i] || other) {
+                delta += Math.abs(data[i] - other);
+                union++;
+              }
+            }
+            if (centerError > 2 || delta / union > 12)
+              errors.push(name + " rotational centering mismatch");
           }
           if (width === 1.5) {
             // Canonical circle, horizontal and vertical centerlines retain their exact default painted sizes.

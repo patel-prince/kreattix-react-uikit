@@ -6,12 +6,26 @@ import * as Icons from "./index";
 import { iconCatalog } from "./catalog";
 
 describe("Kreattix pilot icons", () => {
-  it("exports the registered 52 named icons and keeps metadata separate", () => {
+  it("exports the registered named icons and keeps metadata separate", () => {
     const names = iconCatalog.flatMap((concept) =>
       concept.variants.map((variant) => variant.export),
     );
-    expect(iconCatalog).toHaveLength(12);
-    expect(names).toHaveLength(52);
+    expect(iconCatalog.map((item) => item.name)).toEqual(
+      expect.arrayContaining([
+        "Plus",
+        "Minus",
+        "Edit",
+        "Delete",
+        "Copy",
+        "Save",
+        "Download",
+        "Upload",
+        "Undo",
+        "Refresh",
+      ]),
+    );
+    expect(iconCatalog.find((item) => item.id === "plus")?.tags).toContain("add");
+    expect(names).not.toContain("Add");
     expect(Object.keys(Icons).sort()).toEqual([...names].sort());
     expect(iconCatalog.find((concept) => concept.id === "tick")?.unavailable).toHaveLength(4);
   });
@@ -126,8 +140,16 @@ describe("Kreattix pilot icons", () => {
           })}
       </div>,
     );
-    expect((html.match(/viewBox="0 0 24 24"/g) || []).length).toBe(52);
+    expect((html.match(/viewBox="0 0 24 24"/g) || []).length).toBe(
+      iconCatalog.reduce((count, item) => count + item.variants.length, 0),
+    );
     expect(html).toContain("M20 12H4M10 6L4 12 10 18");
-    expect((html.match(/stroke-width="1\.5"/g) || []).length).toBe(38);
+    expect((html.match(/stroke-width="1\.5"/g) || []).length).toBe(
+      iconCatalog.reduce(
+        (count, item) =>
+          count + item.variants.filter((variant) => variant.style !== "filled").length,
+        0,
+      ),
+    );
   });
 });
