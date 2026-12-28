@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuRotateCcw } from "react-icons/lu";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router";
 import {
   Button,
   ButtonGroup,
@@ -43,6 +44,7 @@ import { TextareaPage } from "./TextareaPage";
 import { ToastPage } from "./ToastPage";
 import { TooltipPage } from "./TooltipPage";
 import { TextPage } from "./TextPage";
+import { IconGuidelinesPage } from "./IconGuidelinesPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -72,44 +74,53 @@ const RAINBOW_SCALES = [
 
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const;
 
+const DOCS_PAGES = [
+  { key: "accordion", label: "Accordion", component: AccordionPage },
+  { key: "alert", label: "Alert", component: AlertPage },
+  { key: "avatar", label: "Avatar", component: AvatarPage },
+  { key: "badge", label: "Badge", component: BadgePage },
+  { key: "box", label: "Box", component: BoxPage },
+  { key: "button", label: "Button", component: ButtonPage },
+  { key: "button-group", label: "ButtonGroup", component: ButtonGroupPage },
+  { key: "card", label: "Card", component: CardPage },
+  { key: "checkbox", label: "Checkbox", component: CheckboxPage },
+  { key: "colors", label: "Colors", component: null },
+  { key: "container", label: "Container", component: ContainerPage },
+  { key: "display", label: "Display", component: DisplayPage },
+  { key: "divider", label: "Divider", component: DividerPage },
+  { key: "drawer", label: "Drawer", component: DrawerPage },
+  { key: "flex", label: "Flex", component: FlexPage },
+  { key: "form", label: "Form", component: FormPage },
+  { key: "grid", label: "Grid", component: GridPage },
+  { key: "heading", label: "Heading", component: HeadingPage },
+  { key: "icon-button", label: "IconButton", component: IconButtonPage },
+  { key: "input", label: "Input", component: InputPage },
+  { key: "label", label: "Label", component: LabelPage },
+  { key: "menu", label: "Menu", component: MenuPage },
+  { key: "modal", label: "Modal", component: ModalPage },
+  { key: "progress", label: "Progress", component: ProgressPage },
+  { key: "row", label: "Row & Col", component: RowPage },
+  { key: "select", label: "Select", component: SelectPage },
+  { key: "spinner", label: "Spinner", component: SpinnerPage },
+  { key: "stack", label: "Stack", component: StackPage },
+  { key: "switch", label: "Switch", component: SwitchPage },
+  { key: "table", label: "Table", component: TablePage },
+  { key: "tabs", label: "Tabs", component: TabsPage },
+  { key: "text", label: "Text", component: TextPage },
+  { key: "textarea", label: "Textarea", component: TextareaPage },
+  { key: "toast", label: "Toast", component: ToastPage },
+  { key: "tooltip", label: "Tooltip", component: TooltipPage },
+] as const;
+
 export default function App() {
-  const [page, setPage] = useState<
-    | "button"
-    | "icon-button"
-    | "button-group"
-    | "box"
-    | "flex"
-    | "stack"
-    | "grid"
-    | "row"
-    | "container"
-    | "divider"
-    | "display"
-    | "drawer"
-    | "text"
-    | "heading"
-    | "input"
-    | "label"
-    | "menu"
-    | "modal"
-    | "progress"
-    | "textarea"
-    | "toast"
-    | "tooltip"
-    | "select"
-    | "checkbox"
-    | "switch"
-    | "table"
-    | "tabs"
-    | "form"
-    | "spinner"
-    | "accordion"
-    | "alert"
-    | "avatar"
-    | "badge"
-    | "card"
-    | "colors"
-  >("button");
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const page = pathname.replace(/^\/|\/$/g, "").toLowerCase() || "button";
+  const isGuidelines = page === "icon-guidelines";
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
@@ -206,10 +217,10 @@ export default function App() {
         Button: {
           radius: btnRadiusOverride || undefined,
           fontWeight: btnWeightOverride || undefined,
-        defaultProps: { textColor: "auto" },
-          },
-          IconButton: { defaultProps: { textColor: "auto" } },
-          Alert: { defaultProps: { textColor: "auto" } },
+          defaultProps: { textColor: "auto" },
+        },
+        IconButton: { defaultProps: { textColor: "auto" } },
+        Alert: { defaultProps: { textColor: "auto" } },
       }}
       radius={{
         sm: `${Math.round(globalRadius * 0.66)}px`,
@@ -257,7 +268,7 @@ export default function App() {
               v{VERSION} · Enterprise React UI Kit & Design System
             </p>
           </div>
-          <Flex align="center" gap={3}>
+          <Flex align="center" wrap="wrap" gap={2}>
             {copied && (
               <span style={{ fontSize: 12, color: "var(--kx-success)", fontWeight: 600 }}>
                 Copied var({copied})
@@ -273,6 +284,16 @@ export default function App() {
             </Button>
             <Button
               size="sm"
+              variant={isGuidelines ? "solid" : "outline"}
+              color={isGuidelines ? "primary" : "neutral"}
+              aria-current={isGuidelines ? "page" : undefined}
+              onClick={() => navigate("/icon-guidelines")}
+            >
+              Icon Guidelines
+            </Button>
+
+            <Button
+              size="sm"
               variant="outline"
               color="neutral"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
@@ -283,68 +304,32 @@ export default function App() {
         </Flex>
 
         <Flex gap={6} align="start">
-          <Stack
-            as="nav"
-            gap={1}
-            p={3}
-            border
-            radius="lg"
-            bg="surface"
-            position="sticky"
-            style={{ width: 200, flexShrink: 0, top: 88 }}
-          >
-            {(
-              [
-                ["accordion", "Accordion"],
-                ["alert", "Alert"],
-                ["avatar", "Avatar"],
-                ["badge", "Badge"],
-                ["box", "Box"],
-                ["button", "Button"],
-                ["button-group", "ButtonGroup"],
-                ["card", "Card"],
-                ["checkbox", "Checkbox"],
-                ["colors", "Colors"],
-                ["container", "Container"],
-                ["display", "Display"],
-                ["divider", "Divider"],
-                ["drawer", "Drawer"],
-                ["flex", "Flex"],
-                ["form", "Form"],
-                ["grid", "Grid"],
-                ["heading", "Heading"],
-                ["icon-button", "IconButton"],
-                ["input", "Input"],
-                ["label", "Label"],
-                ["menu", "Menu"],
-                ["modal", "Modal"],
-                ["progress", "Progress"],
-                ["row", "Row & Col"],
-                ["select", "Select"],
-                ["spinner", "Spinner"],
-                ["stack", "Stack"],
-                ["switch", "Switch"],
-                ["table", "Table"],
-                ["tabs", "Tabs"],
-                ["text", "Text"],
-                ["textarea", "Textarea"],
-                ["toast", "Toast"],
-                ["tooltip", "Tooltip"],
-              ] as const
-            ).map(([key, label]) => (
-              <Button
-                key={key}
-                size="sm"
-                fullWidth
-                variant={page === key ? "solid" : "ghost"}
-                color={page === key ? "primary" : "neutral"}
-                onClick={() => setPage(key)}
-                style={{ justifyContent: "flex-start" }}
-              >
-                {label}
-              </Button>
-            ))}
-          </Stack>
+          {!isGuidelines && (
+            <Stack
+              as="nav"
+              gap={1}
+              p={3}
+              border
+              radius="lg"
+              bg="surface"
+              style={{ width: 200, flexShrink: 0 }}
+            >
+              {DOCS_PAGES.map(({ key, label }) => (
+                <Button
+                  key={key}
+                  size="sm"
+                  fullWidth
+                  variant={page === key ? "solid" : "ghost"}
+                  color={page === key ? "primary" : "neutral"}
+                  aria-current={page === key ? "page" : undefined}
+                  onClick={() => navigate("/" + key)}
+                  style={{ justifyContent: "flex-start" }}
+                >
+                  {label}
+                </Button>
+              ))}
+            </Stack>
+          )}
 
           <Flex.Item grow minW={0}>
             {showSettings && (
@@ -705,91 +690,38 @@ export default function App() {
               </Flex>
             )}
 
-            {page === "button" ? (
-              <ButtonPage />
-            ) : page === "icon-button" ? (
-              <IconButtonPage />
-            ) : page === "button-group" ? (
-              <ButtonGroupPage />
-            ) : page === "box" ? (
-              <BoxPage />
-            ) : page === "flex" ? (
-              <FlexPage />
-            ) : page === "stack" ? (
-              <StackPage />
-            ) : page === "grid" ? (
-              <GridPage />
-            ) : page === "row" ? (
-              <RowPage />
-            ) : page === "container" ? (
-              <ContainerPage />
-            ) : page === "divider" ? (
-              <DividerPage />
-            ) : page === "drawer" ? (
-              <DrawerPage />
-            ) : page === "text" ? (
-              <TextPage />
-            ) : page === "display" ? (
-              <DisplayPage />
-            ) : page === "heading" ? (
-              <HeadingPage />
-            ) : page === "input" ? (
-              <InputPage />
-            ) : page === "label" ? (
-              <LabelPage />
-            ) : page === "menu" ? (
-              <MenuPage />
-            ) : page === "modal" ? (
-              <ModalPage />
-            ) : page === "progress" ? (
-              <ProgressPage />
-            ) : page === "textarea" ? (
-              <TextareaPage />
-            ) : page === "toast" ? (
-              <ToastPage />
-            ) : page === "tooltip" ? (
-              <TooltipPage />
-            ) : page === "select" ? (
-              <SelectPage />
-            ) : page === "checkbox" ? (
-              <CheckboxPage />
-            ) : page === "switch" ? (
-              <SwitchPage />
-            ) : page === "table" ? (
-              <TablePage />
-            ) : page === "tabs" ? (
-              <TabsPage />
-            ) : page === "form" ? (
-              <FormPage />
-            ) : page === "spinner" ? (
-              <SpinnerPage />
-            ) : page === "accordion" ? (
-              <AccordionPage />
-            ) : page === "alert" ? (
-              <AlertPage />
-            ) : page === "avatar" ? (
-              <AvatarPage />
-            ) : page === "badge" ? (
-              <BadgePage />
-            ) : page === "card" ? (
-              <CardPage />
-            ) : (
-              <>
-                <section style={{ marginBottom: 40 }}>
-                  <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
-                    Gray Scales (5)
-                  </h2>
-                  {GRAY_SCALES.map(renderScale)}
-                </section>
+            <Routes>
+              <Route path="/" element={<ButtonPage />} />
+              <Route path="/icon-guidelines" element={<IconGuidelinesPage />} />
+              {DOCS_PAGES.map(({ key, component: Component }) => (
+                <Route
+                  key={key}
+                  path={"/" + key}
+                  element={
+                    Component ? (
+                      <Component />
+                    ) : (
+                      <>
+                        <section style={{ marginBottom: 40 }}>
+                          <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
+                            Gray Scales (5)
+                          </h2>
+                          {GRAY_SCALES.map(renderScale)}
+                        </section>
 
-                <section>
-                  <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
-                    Rainbow Scales ({RAINBOW_SCALES.length})
-                  </h2>
-                  {RAINBOW_SCALES.map(renderScale)}
-                </section>
-              </>
-            )}
+                        <section>
+                          <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
+                            Rainbow Scales ({RAINBOW_SCALES.length})
+                          </h2>
+                          {RAINBOW_SCALES.map(renderScale)}
+                        </section>
+                      </>
+                    )
+                  }
+                />
+              ))}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
           </Flex.Item>
         </Flex>
       </div>

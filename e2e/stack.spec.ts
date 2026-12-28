@@ -82,6 +82,7 @@ test("Stack documentation and playground pass accessibility in both themes", asy
       "[data-kx-stack-dividers]",
       'table[aria-label="Stack Props"]',
     ]) {
+      await page.locator(selector).waitFor({ state: "attached" });
       const result = await page.evaluate(async (selector) => {
         const node = document.querySelector(selector);
         if (!node) throw Error("Missing " + selector);

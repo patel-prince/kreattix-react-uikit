@@ -143,6 +143,7 @@ test("Flex examples and props tables are accessible in both themes", async ({ pa
       'table[aria-label="Flex Props"]',
       'table[aria-label="Flex.Item Props"]',
     ]) {
+      await page.locator(selector).waitFor({ state: "attached" });
       const violations = await page.evaluate(async (selector) => {
         const node = document.querySelector(selector);
         if (!node) throw new Error("Missing example: " + selector);

@@ -152,6 +152,7 @@ test("Grid examples, playground and props tables pass accessibility in both them
       'table[aria-label="Grid Props"]',
       'table[aria-label="Grid.Item Props"]',
     ]) {
+      await page.locator(selector).waitFor({ state: "attached" });
       const violations = await page.evaluate(async (selector) => {
         const node = document.querySelector(selector);
         if (!node) throw Error("Missing " + selector);
