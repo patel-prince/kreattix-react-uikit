@@ -89,7 +89,8 @@ export function LayoutPlayground({
     | "Divider"
     | "Text"
     | "Heading"
-    | "Display";
+    | "Display"
+    | "Label";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
