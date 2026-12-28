@@ -455,7 +455,7 @@ export function IconGuidelinesPage() {
           />
           <Pair
             title="11 / Stroke alignment"
-            rule="Keep strokes centered on the authored path. At the 24-unit master size, orthogonal centerlines normally land on whole-number coordinates."
+            rule="Keep strokes centered on the authored path. For an arc joined to a V arrowhead, the arc tangent must meet the tip along the arrowhead’s bisector (90° to the circle’s radius). A vertical arrow joins at the left or right cardinal point; a horizontal arrow joins at the top or bottom cardinal point. Prefer whole-number centerlines for orthogonal strokes."
             good={
               <Preview>
                 <path d="M5 5v14h14" />

@@ -1192,14 +1192,220 @@ export const iconCatalog = [
     ]
   },
   {
+    "id": "rotate",
+    "name": "Rotate",
+    "category": "actions",
+    "tags": [
+      "rotate",
+      "clockwise",
+      "reload",
+      "single arrow"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix circular arc; 90-degree radius/tangent relationship and symmetric 45-degree arrowhead arms.",
+    "variants": [
+      {
+        "export": "Rotate",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rotate/rotate.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "rotate-inverse",
+    "name": "RotateInverse",
+    "category": "actions",
+    "tags": [
+      "rotate",
+      "counterclockwise",
+      "reverse",
+      "single arrow"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Mirrored original Kreattix Rotate geometry; counterclockwise direction.",
+    "variants": [
+      {
+        "export": "RotateInverse",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rotate-inverse/rotate-inverse.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
     "id": "refresh",
     "name": "Refresh",
     "category": "actions",
     "tags": [
+      "refresh",
       "reload",
       "sync",
-      "update",
-      "retry"
+      "two arrows"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix two-arc design derived from Rotate using 180-degree symmetry.",
+    "variants": [
+      {
+        "export": "Refresh",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "refresh/refresh.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "redo",
+    "name": "Redo",
+    "category": "actions",
+    "tags": [
+      "repeat",
+      "forward",
+      "restore"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Redo",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "redo/redo.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "cut",
+    "name": "Cut",
+    "category": "actions",
+    "tags": [
+      "scissors",
+      "clipboard",
+      "remove"
     ],
     "core": true,
     "rtl": "never",
@@ -1208,21 +1414,276 @@ export const iconCatalog = [
     "provenance": "Original Kreattix action geometry",
     "variants": [
       {
-        "export": "Refresh",
+        "export": "Cut",
         "style": "outline",
         "shape": "rounded",
-        "source": "refresh/refresh.svg",
-        "status": "pilot"
-      },
-      {
-        "export": "RefreshSharp",
-        "style": "outline",
-        "shape": "sharp",
-        "source": "refresh/refresh-sharp.svg",
+        "source": "cut/cut.svg",
         "status": "pilot"
       }
     ],
     "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "paste",
+    "name": "Paste",
+    "category": "actions",
+    "tags": [
+      "clipboard",
+      "insert",
+      "copy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Paste",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paste/paste.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Pending separate authored style review."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Pending separate authored style review."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Pending separate authored style review."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Pending separate authored style review."
+      }
+    ]
+  },
+  {
+    "id": "print",
+    "name": "Print",
+    "category": "actions",
+    "tags": [
+      "printer",
+      "document",
+      "paper"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Print",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "print/print.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Pending separate authored style review."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Pending separate authored style review."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Pending separate authored style review."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Pending separate authored style review."
+      }
+    ]
+  },
+  {
+    "id": "share",
+    "name": "Share",
+    "category": "actions",
+    "tags": [
+      "send",
+      "network",
+      "connections"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Share",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "share/share.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "zoom-in",
+    "name": "ZoomIn",
+    "category": "actions",
+    "tags": [
+      "magnify",
+      "enlarge",
+      "search",
+      "plus"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "ZoomIn",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "zoom-in/zoom-in.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "zoom-out",
+    "name": "ZoomOut",
+    "category": "actions",
+    "tags": [
+      "magnify",
+      "reduce",
+      "search",
+      "minus"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "ZoomOut",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "zoom-out/zoom-out.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "Pending visual approval of the initial outline geometry."
+      },
       {
         "style": "filled",
         "shape": "rounded",

@@ -22,6 +22,15 @@ describe("Kreattix pilot icons", () => {
         "Upload",
         "Undo",
         "Refresh",
+        "Rotate",
+        "RotateInverse",
+        "Redo",
+        "Cut",
+        "Paste",
+        "Print",
+        "Share",
+        "ZoomIn",
+        "ZoomOut",
       ]),
     );
     expect(iconCatalog.find((item) => item.id === "plus")?.tags).toContain("add");
