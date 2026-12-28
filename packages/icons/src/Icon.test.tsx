@@ -31,6 +31,13 @@ describe("Kreattix pilot icons", () => {
         "Share",
         "ZoomIn",
         "ZoomOut",
+        "Link",
+        "Unlink",
+        "Lock",
+        "Unlock",
+        "Eye",
+        "EyeOff",
+        "Filter",
       ]),
     );
     expect(iconCatalog.find((item) => item.id === "plus")?.tags).toContain("add");

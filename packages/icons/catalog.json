@@ -1765,5 +1765,411 @@
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "category": "actions",
+    "tags": [
+      "chain",
+      "connect",
+      "url"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Link",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "link/link.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LinkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "link/link-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "unlink",
+    "name": "Unlink",
+    "category": "actions",
+    "tags": [
+      "chain",
+      "disconnect",
+      "remove link"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Unlink",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unlink/unlink.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlinkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unlink/unlink-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "lock",
+    "name": "Lock",
+    "category": "actions",
+    "tags": [
+      "secure",
+      "padlock",
+      "privacy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Lock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "lock/lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "lock/lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "lock/lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "lock/lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "lock/lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "lock/lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "unlock",
+    "name": "Unlock",
+    "category": "actions",
+    "tags": [
+      "open",
+      "padlock",
+      "access"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Unlock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unlock/unlock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unlock/unlock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "unlock/unlock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "unlock/unlock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "unlock/unlock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "unlock/unlock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "eye",
+    "name": "Eye",
+    "category": "actions",
+    "tags": [
+      "view",
+      "visible",
+      "show"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Eye",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "eye/eye.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "eye/eye-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "eye/eye-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "eye/eye-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "eye/eye-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "eye/eye-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "eye-off",
+    "name": "EyeOff",
+    "category": "actions",
+    "tags": [
+      "hide",
+      "hidden",
+      "visibility off"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "EyeOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "eye-off/eye-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "eye-off/eye-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "eye-off/eye-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "eye-off/eye-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "eye-off/eye-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "eye-off/eye-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "filter",
+    "name": "Filter",
+    "category": "actions",
+    "tags": [
+      "funnel",
+      "refine",
+      "criteria"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Filter",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "filter/filter.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "filter/filter-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "filter/filter-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "filter/filter-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "filter/filter-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "filter/filter-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
   }
 ]
