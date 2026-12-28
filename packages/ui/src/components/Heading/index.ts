@@ -7,4 +7,8 @@ export type {
   HeadingProps,
   HeadingSize,
   HeadingWeight,
+  HeadingFamily,
+  HeadingTransform,
+  HeadingLineHeight,
+  HeadingLetterSpacing,
 } from "./Heading";

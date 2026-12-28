@@ -55,10 +55,10 @@ describe("Text", () => {
     const el = screen.getByText("Responsive");
     expect(el.className).toContain("size-md");
     expect(el.className).toContain("size-responsive-md");
-    expect(el.style.getPropertyValue("--kx-text-size-md")).toContain("1.25rem");
-    expect(el.style.getPropertyValue("--kx-text-align-lg")).toBe("end");
-    expect(el.style.getPropertyValue("--kx-text-clamp-xl")).toBe("none");
-    expect(el.style.getPropertyValue("--kx-text-clamp-overflow-xl")).toBe("visible");
+    expect(el.style.getPropertyValue("--kx-typography-size-md")).toContain("1.25rem");
+    expect(el.style.getPropertyValue("--kx-typography-align-lg")).toBe("end");
+    expect(el.style.getPropertyValue("--kx-typography-clamp-xl")).toBe("none");
+    expect(el.style.getPropertyValue("--kx-typography-clamp-overflow-xl")).toBe("visible");
     expect(el.className).toContain("letterSpacing-wide");
   });
 
