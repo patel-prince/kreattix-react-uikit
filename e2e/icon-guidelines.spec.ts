@@ -19,7 +19,7 @@ test("Icon Guidelines is a header route, with normal sidebar scrolling and brows
   );
   const header = page.getByRole("banner");
   const names = await header.getByRole("button").allTextContents();
-  expect(names).toEqual(["Theme Settings", "Icon Guidelines", "Dark Mode"]);
+  expect(names).toEqual(["Theme Settings", "Icons", "Icon Guidelines", "Dark Mode"]);
   await header.getByRole("button", { name: "Icon Guidelines" }).click();
   await expect(page).toHaveURL(/\/icon-guidelines$/);
   await expect(page.getByRole("heading", { name: "Icon Guidelines", exact: true })).toBeVisible();
@@ -53,6 +53,14 @@ test("Icon Guidelines contains grid rules, twenty-one visual pairs and fits mobi
   ).toBeVisible();
   await expect(main.getByRole("heading", { name: "Duotone", exact: true })).toBeVisible();
   await expect(main.locator("[data-stroke-width-example] svg")).toHaveCount(5);
+  await expect(main.getByText("1.5 (default)", { exact: true })).toBeVisible();
+  const strokeRow = main
+    .getByRole("table", { name: "Icon props contract" })
+    .getByRole("row")
+    .filter({ hasText: "strokeWidth" });
+  await expect(strokeRow.getByRole("cell", { name: "1.5", exact: true })).toBeVisible();
+  await expect(main.getByText("19.5 x 15.5 painted", { exact: true })).toBeVisible();
+  await expect(main.getByText("15.5 x 19.5 painted", { exact: true })).toBeVisible();
   await expect(
     main.getByRole("table", { name: "Icon naming conventions" }).getByRole("row"),
   ).toHaveCount(7);

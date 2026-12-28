@@ -1,0 +1,133 @@
+import { createRef } from "react";
+import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import * as Icons from "./index";
+import { iconCatalog } from "./catalog";
+
+describe("Kreattix pilot icons", () => {
+  it("exports the registered 52 named icons and keeps metadata separate", () => {
+    const names = iconCatalog.flatMap((concept) =>
+      concept.variants.map((variant) => variant.export),
+    );
+    expect(iconCatalog).toHaveLength(12);
+    expect(names).toHaveLength(52);
+    expect(Object.keys(Icons).sort()).toEqual([...names].sort());
+    expect(iconCatalog.find((concept) => concept.id === "tick")?.unavailable).toHaveLength(4);
+  });
+
+  it("uses the default square rounded outline and inherits color", () => {
+    const { container } = render(
+      <span style={{ color: "red" }}>
+        <Icons.Tick />
+      </span>,
+    );
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("viewBox", "0 0 24 24");
+    expect(svg).toHaveAttribute("width", "24");
+    expect(svg).toHaveAttribute("height", "24");
+    expect(svg).toHaveAttribute("stroke", "currentColor");
+    expect(svg).not.toHaveAttribute("color");
+    expect(svg).toHaveAttribute("stroke-width", "1.5");
+    expect(svg).toHaveAttribute("stroke-linecap", "round");
+    expect(svg).toHaveAttribute("stroke-linejoin", "round");
+    expect(svg).toHaveAttribute("aria-hidden", "true");
+    expect(svg).toHaveAttribute("focusable", "false");
+  });
+
+  it("forwards explicit size, color, strokeWidth, className, style and native ref", () => {
+    const ref = createRef<SVGSVGElement>();
+    render(
+      <Icons.TickSharp
+        size="1em"
+        color="tomato"
+        strokeWidth={2}
+        title="Confirmed"
+        className="test-icon"
+        style={{ margin: 4 }}
+        ref={ref}
+        data-testid="glyph"
+      />,
+    );
+    const svg = screen.getByRole("img", { name: "Confirmed" });
+    expect(ref.current).toBe(svg);
+    expect(svg).toHaveAttribute("width", "1em");
+    expect(svg).toHaveAttribute("height", "1em");
+    expect(svg).toHaveAttribute("color", "tomato");
+    expect(svg).toHaveAttribute("stroke-width", "2");
+    expect(svg).toHaveAttribute("stroke-linecap", "butt");
+    expect(svg).toHaveAttribute("stroke-linejoin", "miter");
+    expect(svg).toHaveAttribute("stroke-miterlimit", "2");
+    expect(svg).toHaveClass("test-icon");
+    expect(svg).toHaveStyle({ margin: "4px" });
+  });
+
+  it("has true transparent Filled cutouts and no stroke width", () => {
+    const { container } = render(<Icons.CircleCheckFilled color="blue" size={20} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("fill", "currentColor");
+    expect(svg).toHaveAttribute("stroke", "none");
+    expect(svg).not.toHaveAttribute("stroke-width");
+    expect(svg.querySelector("path")).toHaveAttribute("fill-rule", "evenodd");
+  });
+
+  it("uses one same-color Duotone layer at 16%, full-strength stroke, and no secondary color", () => {
+    const { container } = render(<Icons.MailDuotoneSharp color="red" strokeWidth={3} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("color", "red");
+    expect(svg).toHaveAttribute("stroke", "currentColor");
+    expect(svg).toHaveAttribute("stroke-opacity", "1");
+    expect(svg).toHaveAttribute("stroke-width", "3");
+    const regions = svg.querySelectorAll('[fill-opacity="0.16"]');
+    expect(regions).toHaveLength(1);
+    expect(regions[0]).toHaveAttribute("fill", "currentColor");
+  });
+
+  it("uses unique title IDs and prioritizes explicit ARIA labels", () => {
+    const { container } = render(
+      <>
+        <Icons.Search title="Find" />
+        <Icons.Search title="Find" />
+        <Icons.Mail title="Unused title" aria-label="Email" />
+        <span id="alt-label">Confirm</span>
+        <Icons.Tick aria-labelledby="alt-label" aria-label="Ignored" />
+      </>,
+    );
+    const named = screen.getAllByRole("img", { name: "Find" });
+    expect(named[0].getAttribute("aria-labelledby")).not.toBe(
+      named[1].getAttribute("aria-labelledby"),
+    );
+    expect(screen.getByRole("img", { name: "Email" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Confirm" })).toHaveAttribute(
+      "aria-labelledby",
+      "alt-label",
+    );
+    expect(container.querySelectorAll("title")).toHaveLength(3);
+  });
+
+  it("uses default stroke and size when invalid values are supplied", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { container } = render(<Icons.Tick size={-4} strokeWidth={12} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("width", "24");
+    expect(svg).toHaveAttribute("stroke-width", "1.5");
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it("server renders each named icon and preserves physical direction in RTL", () => {
+    const html = renderToString(
+      <div dir="rtl">
+        {iconCatalog
+          .flatMap((c) => c.variants.map((v) => v.export))
+          .map((name) => {
+            const Component = Icons[name];
+            return <Component key={name} />;
+          })}
+      </div>,
+    );
+    expect((html.match(/viewBox="0 0 24 24"/g) || []).length).toBe(52);
+    expect(html).toContain("M20 12H4M10 6L4 12 10 18");
+    expect((html.match(/stroke-width="1\.5"/g) || []).length).toBe(38);
+  });
+});

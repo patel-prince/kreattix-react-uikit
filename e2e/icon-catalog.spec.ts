@@ -1,0 +1,239 @@
+import { expect, test } from "@playwright/test";
+import axe from "axe-core";
+import { waitForVisualSettled } from "./settle-visuals";
+
+test("catalog route, filters, named exports and preview props", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("button", { name: "Icons", exact: true }).click();
+  await expect(page).toHaveURL(/\/icons$/);
+  const main = page.locator("[data-kx-icons-catalog]");
+  await expect(main.getByRole("heading", { name: "Icons", exact: true })).toBeVisible();
+  await expect(page.getByRole("navigation")).toHaveCount(0);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  const firstRow = await main.locator("[data-icon-export]").evaluateAll((cards) => {
+    const top = cards[0].getBoundingClientRect().top;
+    return cards.filter((card) => Math.abs(card.getBoundingClientRect().top - top) < 1).length;
+  });
+  expect(firstRow).toBeGreaterThanOrEqual(7);
+  const otherCard = main.locator('[data-icon-export="Mail"]');
+  await expect(otherCard).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(otherCard.locator("svg")).toHaveAttribute("stroke-width", "1.5");
+  await expect(main.getByTestId("icon-jsx")).not.toContainText("strokeWidth=");
+  await expect(otherCard.getByText("Mail", { exact: true })).toHaveCSS("font-weight", "400");
+  const iconGap = await otherCard.evaluate((card) => {
+    const icon = card.querySelector("svg")!.getBoundingClientRect();
+    const name = card.querySelector("span:nth-child(2)")!.getBoundingClientRect();
+    return Math.round(name.top - icon.bottom);
+  });
+  expect(iconGap).toBe(8);
+  await expect(otherCard).toHaveCSS("padding-top", "16px");
+  await expect(otherCard).toHaveCSS("padding-bottom", "16px");
+  await main.getByRole("slider", { name: /Size/ }).focus();
+  await main.getByRole("slider", { name: /Size/ }).press("End");
+  await expect(otherCard.locator("svg")).toHaveAttribute("width", "64");
+  expect(
+    await otherCard.evaluate((card) => {
+      const icon = card.querySelector("svg")!.getBoundingClientRect();
+      const name = card.querySelector("span:nth-child(2)")!.getBoundingClientRect();
+      return Math.round(name.top - icon.bottom);
+    }),
+  ).toBe(8);
+  await main.getByRole("button", { name: "Reset", exact: true }).click();
+  await main.getByRole("searchbox", { name: "Search icons" }).fill("mail");
+  await expect(main.locator("[data-icon-export]")).toHaveCount(1);
+  await expect(main.getByLabel("Style", { exact: true })).toHaveValue("outline");
+  await expect(main.getByLabel("Geometry", { exact: true })).toHaveValue("rounded");
+  const variants = main.getByRole("group", { name: "Concept variants" });
+  await expect(variants.getByRole("button")).toHaveCount(6);
+  const variantLayout = await variants.getByRole("button").evaluateAll((buttons) => {
+    const rects = buttons.map((button) => button.getBoundingClientRect());
+    const group = buttons[0].parentElement!.getBoundingClientRect();
+    return {
+      equal: rects.every((rect) => Math.abs(rect.width - rects[0].width) < 1),
+      rows: new Set(rects.map((rect) => Math.round(rect.top))).size,
+      fillsWidth:
+        Math.abs(rects[0].left - group.left) < 1 && Math.abs(rects[1].right - group.right) < 1,
+    };
+  });
+  expect(variantLayout).toEqual({ equal: true, rows: 6, fillsWidth: true });
+  await variants.getByRole("button", { name: "MailFilledSharp", exact: true }).click();
+  await expect(main.getByTestId("icon-jsx")).toContainText("MailFilledSharp");
+  await expect(main.locator('[data-icon-export="Mail"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(main.getByRole("searchbox")).toHaveValue("mail");
+  await expect(main.getByLabel("Style", { exact: true })).toHaveValue("outline");
+  await expect(main.getByLabel("Geometry", { exact: true })).toHaveValue("rounded");
+  await main.getByLabel("Style", { exact: true }).selectOption("duotone");
+  await main.getByLabel("Geometry", { exact: true }).selectOption("sharp");
+  const card = main.locator('[data-icon-export="MailDuotoneSharp"]');
+  await expect(card).toBeVisible();
+  await expect(main.locator("[data-icon-export]")).toHaveCount(1);
+  await main.getByLabel("Stroke width", { exact: true }).selectOption("3");
+  await main.getByLabel("Color", { exact: true }).selectOption("danger");
+  const svg = card.locator("svg");
+  await expect(svg).toHaveAttribute("stroke-width", "3");
+  const paint = await svg.locator('[fill-opacity="0.16"]').evaluate((el) => {
+    const css = getComputedStyle(el);
+    return { fill: css.fill, stroke: css.stroke, opacity: css.fillOpacity };
+  });
+  expect(paint.fill).toBe(paint.stroke);
+  expect(Number(paint.opacity)).toBeCloseTo(0.16);
+  await expect(main.getByTestId("icon-jsx")).toContainText("MailDuotoneSharp");
+  await expect(main.getByTestId("icon-jsx")).toContainText("strokeWidth={3}");
+  await main.getByRole("slider", { name: /Size/ }).focus();
+  await main.getByRole("slider", { name: /Size/ }).press("ArrowRight");
+  await expect(svg).toHaveAttribute("width", "25");
+  await main.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  await page.reload();
+  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: "Icon Guidelines", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/icon-guidelines$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/icons$/);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(12);
+});
+
+test("all 52 pilot icons obey painted safe bounds and supported stroke widths", async ({
+  page,
+}) => {
+  test.setTimeout(120000);
+  await page.goto("/icons");
+  await page.getByLabel("Style", { exact: true }).selectOption("all");
+  await page.getByLabel("Geometry", { exact: true }).selectOption("all");
+  const cards = page.locator("[data-icon-export]");
+  await expect(cards).toHaveCount(52);
+  const failures = await cards.evaluateAll(async (nodes) => {
+    const errors: string[] = [];
+    const canvas = document.createElement("canvas");
+    canvas.width = 280;
+    canvas.height = 280;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+    for (const card of nodes) {
+      const source = card.querySelector("svg")!;
+      const filled = card.getAttribute("data-icon-paint") === "filled";
+      const name = card.getAttribute("data-icon-export")!;
+      for (const width of filled ? [2] : [1, 1.5, 2, 2.5, 3]) {
+        const clone = source.cloneNode(true) as SVGSVGElement;
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        // Expanded viewBox catches overflow instead of masking strokes at canvas edges.
+        clone.setAttribute("viewBox", "-2 -2 28 28");
+        clone.setAttribute("width", "280");
+        clone.setAttribute("height", "280");
+        clone.setAttribute("color", "#000000");
+        if (!filled) clone.setAttribute("stroke-width", String(width));
+        const blob = new Blob([new XMLSerializer().serializeToString(clone)], {
+          type: "image/svg+xml",
+        });
+        const url = URL.createObjectURL(blob);
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          ctx.clearRect(0, 0, 280, 280);
+          ctx.drawImage(img, 0, 0);
+          const { data } = ctx.getImageData(0, 0, 280, 280);
+          let minX = 280,
+            minY = 280,
+            maxX = -1,
+            maxY = -1;
+          for (let y = 0; y < 280; y++)
+            for (let x = 0; x < 280; x++)
+              if (data[(y * 280 + x) * 4 + 3] >= 16) {
+                minX = Math.min(minX, x);
+                minY = Math.min(minY, y);
+                maxX = Math.max(maxX, x);
+                maxY = Math.max(maxY, y);
+              }
+          const low = width <= 2 ? 39 : 19,
+            high = width <= 2 ? 240 : 260;
+          if (name.startsWith("Search") && !filled) {
+            // At 50% alpha, the Search handle and rim must form one connected shape;
+            // the 16% Duotone tint must not mask a disconnected stroke.
+            const seen = new Uint8Array(280 * 280);
+            let components = 0;
+            for (let idx = 0; idx < seen.length; idx++) {
+              if (seen[idx] || data[idx * 4 + 3] < 128) continue;
+              const stack = [idx];
+              seen[idx] = 1;
+              let count = 0;
+              while (stack.length) {
+                const pixel = stack.pop()!;
+                count++;
+                const x = pixel % 280;
+                const y = Math.floor(pixel / 280);
+                for (let dy = -1; dy <= 1; dy++) {
+                  for (let dx = -1; dx <= 1; dx++) {
+                    if (x + dx < 0 || x + dx >= 280 || y + dy < 0 || y + dy >= 280) continue;
+                    const next = (y + dy) * 280 + x + dx;
+                    if (!seen[next] && data[next * 4 + 3] >= 128) {
+                      seen[next] = 1;
+                      stack.push(next);
+                    }
+                  }
+                }
+              }
+              if (count >= 3) components++;
+            }
+            if (components !== 1) errors.push(name + " disconnected handle at width " + width);
+          }
+          if (width === 1.5) {
+            // Canonical circle, horizontal and vertical centerlines retain their exact default painted sizes.
+            const keyline = name.startsWith("Circle")
+              ? [42, 42, 237, 237]
+              : name.startsWith("Mail")
+                ? [42, 62, 237, 217]
+                : name.startsWith("Document")
+                  ? [62, 42, 217, 237]
+                  : null;
+            if (
+              keyline &&
+              [minX, minY, maxX, maxY].some((value, i) => Math.abs(value - keyline[i]) > 1)
+            )
+              errors.push(
+                name + " default keyline mismatch: " + [minX, minY, maxX, maxY].join(","),
+              );
+          }
+          if (maxX < 0 || minX < low || minY < low || maxX > high || maxY > high)
+            errors.push(
+              name +
+                " width " +
+                width +
+                " painted " +
+                [minX, minY, maxX, maxY].join(",") +
+                " expected " +
+                low +
+                ".." +
+                high,
+            );
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+    }
+    return errors;
+  });
+  expect(failures).toEqual([]);
+});
+
+test("catalog is accessible in both themes and fits mobile viewport", async ({ page }) => {
+  await page.goto("/icons");
+  await page.addScriptTag({ content: axe.source });
+  for (const theme of ["light", "dark"]) {
+    if (theme === "dark")
+      await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await waitForVisualSettled(page, "[data-kx-icons-catalog]");
+    const violations = await page.evaluate(async () => {
+      const result = await (window as unknown as { axe: typeof axe }).axe.run(
+        document.querySelector("[data-kx-icons-catalog]")!,
+      );
+      return result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }));
+    });
+    expect(violations).toEqual([]);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
