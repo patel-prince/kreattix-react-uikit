@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { Link } from "react-router";
+import { iconCatalog } from "@kreattix/icons/catalog";
 import styles from "./IconGuidelinesPage.module.css";
 
 const GRID_LINES = Array.from({ length: 23 }, (_, i) => {
@@ -12,7 +13,7 @@ function Preview({
   grid = true,
   width = 112,
   height = width,
-  strokeWidth = 2,
+  strokeWidth = 1.5,
   strokeLinecap = "round",
   strokeLinejoin = "round",
   fill = "none",
@@ -74,7 +75,7 @@ function Preview({
 const SEARCH = (
   <>
     <circle cx="10" cy="10" r="6" />
-    <path d="m15 15 6 6" />
+    <path d="m14.5 14.5 6 6" />
   </>
 );
 const CHECK = <path d="m5 12 4 4 10-10" />;
@@ -198,7 +199,7 @@ export function IconGuidelinesPage() {
             {[
               ["Canvas", "24 × 24"],
               ["Safe area", "x/y 2–22"],
-              ["Stroke", "2 units"],
+              ["Stroke", "1.5 units (default)"],
               ["Cap & join", "Round (default)"],
               ["Default style", "Outline"],
               ["Color", "currentColor"],
@@ -210,9 +211,9 @@ export function IconGuidelinesPage() {
             ))}
           </dl>
           <p className={styles.note}>
-            For a 2-unit stroke, horizontal and vertical boundary centerlines are normally at 3 and
-            21. Use integer or half-unit points where needed for optical balance; inspect at actual
-            size.
+            At the 1.5-unit default, horizontal and vertical boundary centerlines are normally at 3
+            and 21. Use integer or half-unit points where needed for optical balance; inspect at
+            actual size.
           </p>
         </div>
       </section>
@@ -230,7 +231,7 @@ export function IconGuidelinesPage() {
           {[
             {
               name: "Square",
-              dimensions: "18 x 18 painted",
+              dimensions: "17.5 x 17.5 painted",
               geometry: (
                 <Preview>
                   <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -240,13 +241,13 @@ export function IconGuidelinesPage() {
             },
             {
               name: "Circle",
-              dimensions: "20-unit diameter",
+              dimensions: "19.5-unit painted diameter",
               geometry: <Preview>{CIRCLE}</Preview>,
               path: "center (12, 12), centerline radius 9",
             },
             {
               name: "Horizontal",
-              dimensions: "20 x 16 painted",
+              dimensions: "19.5 x 15.5 painted",
               geometry: (
                 <Preview>
                   <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -256,7 +257,7 @@ export function IconGuidelinesPage() {
             },
             {
               name: "Vertical",
-              dimensions: "16 x 20 painted",
+              dimensions: "15.5 x 19.5 painted",
               geometry: (
                 <Preview>
                   <rect x="5" y="3" width="14" height="18" rx="2" />
@@ -279,7 +280,7 @@ export function IconGuidelinesPage() {
           <article>
             <h4>Rounded master</h4>
             <p>
-              At 24 units: centered 2-unit stroke, round caps/joins, main 2-unit corner radii and
+              At 24 units: centered 1.5-unit stroke, round caps/joins, main 2-unit corner radii and
               small 1-unit radii when geometry permits. Keep at least 2 units of clear space between
               independent painted shapes. Prefer whole-coordinate orthogonal centerlines; optical
               corrections must be intentional.
@@ -296,7 +297,7 @@ export function IconGuidelinesPage() {
           <article>
             <h4>Rendering overrides</h4>
             <p>
-              The 2-unit authored master is fixed. For strokeWidth 1-3, allow use of the outer
+              The 1.5-unit authored master is fixed. For strokeWidth 1-3, allow use of the outer
               padding but never cross the full 24-unit canvas or close important gaps. Check 1, 1.5,
               2, 2.5 and 3 at 16/20/24/32 CSS pixels before promising support.
             </p>
@@ -339,10 +340,10 @@ export function IconGuidelinesPage() {
           />
           <Pair
             title="03 / Stroke weight"
-            rule="The canonical stroked master uses one consistent 2-unit stroke; render-time overrides are separate."
+            rule="The canonical stroked master uses one consistent 1.5-unit stroke; render-time overrides are separate."
             good={<Preview>{SEARCH}</Preview>}
             bad={<Preview strokeWidth={3.5}>{SEARCH}</Preview>}
-            doText="Use the same 2-unit weight across icons."
+            doText="Use the same 1.5-unit weight across icons."
             dontText="Switch to an oversized or inconsistent weight."
           />
           <Pair
@@ -418,7 +419,7 @@ export function IconGuidelinesPage() {
           />
           <Pair
             title="09 / Horizontal keyline"
-            rule="For wide subjects such as mail, center a landscape silhouette on the square canvas. A typical 2-unit stroke uses an 18 x 14 centerline rectangle (20 x 16 painted)."
+            rule="For wide subjects such as mail, center a landscape silhouette on the square canvas. The 1.5-unit default uses an 18 x 14 centerline rectangle (19.5 x 15.5 painted)."
             good={
               <Preview>
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -431,12 +432,12 @@ export function IconGuidelinesPage() {
                 <path d="M4 5l8 9 8-9" />
               </Preview>
             }
-            doText="Mail: 18 x 14 centerline keyline, 2-unit horizontal and 4-unit vertical painted margins."
+            doText="Mail: 18 x 14 centerline keyline, 2.25-unit horizontal and 4.25-unit vertical painted margins."
             dontText="Force a naturally wide symbol into a square, making it unnecessarily tall."
           />
           <Pair
             title="10 / Vertical keyline"
-            rule="For a portrait subject such as a document, center the tall silhouette. A typical 14 x 18 centerline rectangle becomes 16 x 20 painted."
+            rule="For a portrait subject such as a document, center the tall silhouette. A typical 14 x 18 centerline rectangle becomes 15.5 x 19.5 painted."
             good={
               <Preview>
                 <rect x="5" y="3" width="14" height="18" rx="2" />
@@ -449,12 +450,12 @@ export function IconGuidelinesPage() {
                 <path d="M7 8h10M7 12h10M7 16h6" />
               </Preview>
             }
-            doText="Document: 14 x 18 centerline keyline, 4-unit horizontal and 2-unit vertical painted margins."
+            doText="Document: 14 x 18 centerline keyline, 4.25-unit horizontal and 2.25-unit vertical painted margins."
             dontText="Broaden a portrait symbol just to fill the entire safe area."
           />
           <Pair
             title="11 / Stroke alignment"
-            rule="Keep strokes centered on the authored path. At the 24-unit master size, orthogonal 2-unit stroke centerlines normally land on whole-number coordinates."
+            rule="Keep strokes centered on the authored path. At the 24-unit master size, orthogonal centerlines normally land on whole-number coordinates."
             good={
               <Preview>
                 <path d="M5 5v14h14" />
@@ -465,7 +466,7 @@ export function IconGuidelinesPage() {
                 <path d="M5.4 5.4v14h14" />
               </Preview>
             }
-            doText="Snap horizontal and vertical geometry to whole units; both painted edges align."
+            doText="Use consistent whole-unit horizontal and vertical centerlines; inspect antialiasing at actual size."
             dontText="Leave arbitrary fractional offsets which produce blurry edges at master size."
           />
           <Pair
@@ -497,7 +498,7 @@ export function IconGuidelinesPage() {
                 <path d="M5 6h14M5 8.5h14M5 11h10M5 13.5h14M5 16h14" />
               </Preview>
             }
-            doText="With 2-unit strokes, a 4-unit centerline gap leaves 2 units of clear space."
+            doText="At the 1.5-unit default, a 4-unit centerline gap leaves 2.5 units of clear space."
             dontText="Pack strokes so tightly that they merge at small sizes."
           />
           <Pair
@@ -557,7 +558,7 @@ export function IconGuidelinesPage() {
             </div>
             <h4>Outline</h4>
             <ul>
-              <li>Open contours and a 2-unit centered master stroke.</li>
+              <li>Open contours and a 1.5-unit centered master stroke.</li>
               <li>Round caps and joins, consistent radii and clear interior gaps.</li>
               <li>Allow a validated strokeWidth override at use time.</li>
             </ul>
@@ -781,7 +782,7 @@ export function IconGuidelinesPage() {
         </div>
 
         <div className={styles.sourceExample}>
-          <h4>Planned style and color API</h4>
+          <h4>Style and color API</h4>
           <pre>
             <code>
               {
@@ -790,7 +791,7 @@ export function IconGuidelinesPage() {
             </code>
           </pre>
           <p className={styles.muted}>
-            These API examples are planned, not yet available. The consumer supplies one color.
+            These pilot API examples use actual named exports. The consumer supplies one color.
             Duotone uses the same exact base color for stroke and translucent fill, never a second
             color. The standard 16% fill adapts to the surrounding background; keep the
             full-strength foreground readable.
@@ -812,8 +813,9 @@ export function IconGuidelinesPage() {
           <article>
             <h4>Rounded geometry (default)</h4>
             <p>
-              Use rounded outer and negative-space corners, 2-unit centered strokes with round caps
-              and joins for Outline and Duotone, and corresponding solid silhouettes for Filled.
+              Use rounded outer and negative-space corners, 1.5-unit centered strokes with round
+              caps and joins for Outline and Duotone, and corresponding solid silhouettes for
+              Filled.
             </p>
           </article>
           <article>
@@ -838,12 +840,12 @@ export function IconGuidelinesPage() {
             </thead>
             <tbody>
               {[
-                ["Tick", "Outline", "Rounded", "tick.svg"],
-                ["TickSharp", "Outline", "Sharp", "tick-sharp.svg"],
-                ["TickFilled", "Filled", "Rounded", "tick-filled.svg"],
-                ["TickFilledSharp", "Filled", "Sharp", "tick-filled-sharp.svg"],
-                ["TickDuotone", "Duotone", "Rounded", "tick-duotone.svg"],
-                ["TickDuotoneSharp", "Duotone", "Sharp", "tick-duotone-sharp.svg"],
+                ["CircleCheck", "Outline", "Rounded", "circle-check.svg"],
+                ["CircleCheckSharp", "Outline", "Sharp", "circle-check-sharp.svg"],
+                ["CircleCheckFilled", "Filled", "Rounded", "circle-check-filled.svg"],
+                ["CircleCheckFilledSharp", "Filled", "Sharp", "circle-check-filled-sharp.svg"],
+                ["CircleCheckDuotone", "Duotone", "Rounded", "circle-check-duotone.svg"],
+                ["CircleCheckDuotoneSharp", "Duotone", "Sharp", "circle-check-duotone-sharp.svg"],
               ].map(([name, paint, geometry, file]) => (
                 <tr key={name}>
                   <td>
@@ -860,8 +862,8 @@ export function IconGuidelinesPage() {
           </table>
         </div>
         <p className={styles.muted}>
-          For an actual concept with a square silhouette, the corresponding six visual variants look
-          like this. These are illustrative guidelines, not exported icons yet.
+          For an illustrative concept with a square silhouette, the corresponding six visual
+          variants look like this. These SquareCheck diagrams are illustrations, not pilot exports.
         </p>
         <div className={styles.familyGrid} data-named-variant-examples>
           {[
@@ -913,11 +915,11 @@ export function IconGuidelinesPage() {
           ))}
         </div>
         <div className={styles.sourceExample}>
-          <h4>Planned usage</h4>
+          <h4>Usage</h4>
           <pre>
             <code>
               {
-                'import { Tick, TickSharp, TickFilled, TickDuotoneSharp } from "@kreattix/icons";\n\n<Tick size={24} />            // Rounded outline\n<TickSharp size={20} />       // Sharp outline\n<TickFilled color="red" />    // Rounded filled\n<TickDuotoneSharp size={32} /> // Sharp duotone'
+                'import { Tick, TickSharp, CircleCheckFilled, CircleCheckDuotoneSharp } from "@kreattix/icons";\n\n<Tick size={24} />            // Rounded outline\n<TickSharp size={20} />       // Sharp outline\n<CircleCheckFilled color="red" />    // Rounded filled\n<CircleCheckDuotoneSharp size={32} /> // Sharp duotone'
               }
             </code>
           </pre>
@@ -936,8 +938,8 @@ export function IconGuidelinesPage() {
           Public Icon component contract
         </h3>
         <p className={styles.muted}>
-          Planned TypeScript API for each named export. Geometry and style are determined by the
-          name; the shared renderer handles safe, consistent presentation and accessibility.
+          TypeScript API for each named export. Geometry and style are determined by the name; the
+          shared renderer handles safe, consistent presentation and accessibility.
         </p>
         <div className={styles.namingTable}>
           <table aria-label="Icon props contract">
@@ -967,8 +969,8 @@ export function IconGuidelinesPage() {
                 [
                   "strokeWidth",
                   "number (1-3)",
-                  "2",
-                  "Outline and stroked Duotone only. Filled does not expose this prop. CSS size scales the master stroke; invalid widths fall back to 2 with a development warning.",
+                  "1.5",
+                  "Outline and stroked Duotone only. Filled does not expose this prop. CSS size scales the master stroke; invalid widths fall back to 1.5 with a development warning.",
                 ],
                 [
                   "title / aria-label / aria-labelledby",
@@ -1013,7 +1015,7 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {
-                'import { Tick, TickFilled, TickDuotoneSharp } from "@kreattix/icons";\n\n<Tick />                       // 24px, inherited color, 2-unit stroke\n<Tick size="1em" />             // follow surrounding text size\n<Tick color="tomato" strokeWidth={1.5} />\n<TickFilled size={20} />        // no strokeWidth\n<TickDuotoneSharp color="var(--kx-primary)" />\n// No runtime variant, shape or secondaryColor props.'
+                'import { Tick, CircleCheckFilled, CircleCheckDuotoneSharp } from "@kreattix/icons";\n\n<Tick />                       // 24px, inherited color, 1.5-unit stroke\n<Tick size="1em" />             // follow surrounding text size\n<Tick color="tomato" strokeWidth={2} />\n<CircleCheckFilled size={20} />        // no strokeWidth\n<CircleCheckDuotoneSharp color="var(--kx-primary)" />\n// No runtime variant, shape or secondaryColor props.'
               }
             </code>
           </pre>
@@ -1025,11 +1027,11 @@ export function IconGuidelinesPage() {
           Stroke width customization
         </h3>
         <p className={styles.muted}>
-          The canonical design master is always 2 units, but the planned strokeWidth prop allows a
+          The canonical design master uses a 1.5-unit default stroke, but strokeWidth allows a
           different visual weight for a specific UI. This is a render-time override for Outline and
           stroked Duotone only; Filled has no strokeWidth. Use numeric widths between 1 and 3,
           including fractional steps. Verify every supported weight and small size; do not crop the
-          artwork or lose recognition. The safe-area rule applies to the canonical 2-unit master;
+          artwork or lose recognition. The safe-area rule applies to the canonical 1.5-unit master;
           thicker overrides may use the padding but must stay inside the 24-unit canvas.
         </p>
         <div className={styles.sizeRow} data-stroke-width-example>
@@ -1041,7 +1043,7 @@ export function IconGuidelinesPage() {
               </Preview>
               <span>
                 {width}
-                {width === 2 ? " (default)" : ""}
+                {width === 1.5 ? " (default)" : ""}
               </span>
             </div>
           ))}
@@ -1050,14 +1052,14 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {
-                "<CircleCheck size={24} strokeWidth={1.5} />\n<CircleCheck size={32} strokeWidth={3} />"
+                "<CircleCheck size={24} strokeWidth={2} />\n<CircleCheck size={32} strokeWidth={3} />"
               }
             </code>
           </pre>
           <p className={styles.muted}>
             Stroke scales with the SVG viewBox by default. Do not change canonical source paths to
-            satisfy an individual override. Invalid or non-finite widths fall back to the default 2
-            with a development warning.
+            satisfy an individual override. Invalid or non-finite widths fall back to the default
+            1.5 with a development warning.
           </p>
         </div>
       </section>
@@ -1167,8 +1169,8 @@ export function IconGuidelinesPage() {
             </code>
           </pre>
           <p className={styles.muted}>
-            Examples use the planned named exports. Buttons supply their own accessible names; the
-            SVG remains decorative by default.
+            Examples use named exports. Buttons supply their own accessible names; the SVG remains
+            decorative by default.
           </p>
         </div>
       </section>
@@ -1185,7 +1187,7 @@ export function IconGuidelinesPage() {
             ],
             [
               "2. Construct the master",
-              "Use the 24-unit frame, appropriate keyline and consistent corners. Outline masters use a centered 2-unit stroke; Filled and Duotone follow their own style rules. Check both the complete painted bounds and the empty space.",
+              "Use the 24-unit frame, appropriate keyline and consistent corners. Outline masters use a centered 1.5-unit stroke; Filled and Duotone follow their own style rules. Check both the complete painted bounds and the empty space.",
             ],
             [
               "3. Export clean SVG",
@@ -1211,7 +1213,7 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {
-                '<svg viewBox="0 0 24 24" width="24" height="24"\n  fill="none" stroke="currentColor" stroke-width="2"\n  stroke-linecap="round" stroke-linejoin="round"\n  aria-hidden="true" focusable="false">\n  <!-- Original icon geometry -->\n</svg>'
+                '<svg viewBox="0 0 24 24" width="24" height="24"\n  fill="none" stroke="currentColor" stroke-width="1.5"\n  stroke-linecap="round" stroke-linejoin="round"\n  aria-hidden="true" focusable="false">\n  <!-- Original icon geometry -->\n</svg>'
               }
             </code>
           </pre>
@@ -1225,7 +1227,7 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {
-                "packages/icons/\n  svg/                          # original, canonical geometry\n    tick.svg\n    tick-sharp.svg\n    tick-filled.svg\n    tick-filled-sharp.svg\n    tick-duotone.svg\n    tick-duotone-sharp.svg\n  catalog.json                 # one record for each concept\n  src/internal/IconBase.tsx     # size, color, ref, safe ARIA\n  src/generated/               # one module per available export\n  src/index.ts                 # generated named exports\n  scripts/                     # validate and generate\n  tests/                       # geometry, contract and visual fixtures"
+                "packages/icons/\n  svg/                          # original, canonical geometry\n    circle-check.svg\n    circle-check-sharp.svg\n    circle-check-filled.svg\n    circle-check-filled-sharp.svg\n    circle-check-duotone.svg\n    circle-check-duotone-sharp.svg\n  catalog.json                 # one record for each concept\n  src/internal/IconBase.tsx     # size, color, ref, safe ARIA\n  src/generated/               # one module per available export\n  src/index.ts                 # generated named exports\n  scripts/                     # validate and generate\n  tests/                       # geometry, contract and visual fixtures"
               }
             </code>
           </pre>
@@ -1323,11 +1325,11 @@ export function IconGuidelinesPage() {
             ],
             [
               "Public package",
-              "Plan a separate @kreattix/icons package with typed named exports, small tree-shakeable modules, shared SVG renderer, no external icon runtime dependency, and a documented size/color/stroke contract with separate named styles.",
+              "Use the separate @kreattix/icons package with typed named exports, small tree-shakeable modules, shared SVG renderer, no external icon runtime dependency, and a documented size/color/stroke contract with separate named styles.",
             ],
             [
               "Quality gates",
-              "When the package is implemented, validate SVG viewBox, geometry bounds, single-color Duotone and allowed attributes; check unique names, public exports, TypeScript/ref behavior, SSR, tree-shaking, keyboard usage, both themes, and real-size visual fixtures.",
+              "Validate SVG viewBox, geometry bounds, single-color Duotone and allowed attributes; check unique names, public exports, TypeScript/ref behavior, SSR, tree-shaking, keyboard usage, both themes, and real-size visual fixtures.",
             ],
             [
               "Change policy",
@@ -1345,67 +1347,14 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {JSON.stringify(
-                {
-                  id: "tick",
-                  name: "Tick",
-                  category: "actions",
-                  tags: ["check", "confirm", "done"],
-                  core: true,
-                  rtl: "never",
-                  status: "draft",
-                  designSpec: "1.0-rc.1",
-                  variants: [
-                    {
-                      export: "Tick",
-                      style: "outline",
-                      shape: "rounded",
-                      source: "tick.svg",
-                      status: "planned",
-                    },
-                    {
-                      export: "TickSharp",
-                      style: "outline",
-                      shape: "sharp",
-                      source: "tick-sharp.svg",
-                      status: "planned",
-                    },
-                    {
-                      export: "TickFilled",
-                      style: "filled",
-                      shape: "rounded",
-                      source: "tick-filled.svg",
-                      status: "planned",
-                    },
-                    {
-                      export: "TickFilledSharp",
-                      style: "filled",
-                      shape: "sharp",
-                      source: "tick-filled-sharp.svg",
-                      status: "planned",
-                    },
-                    {
-                      export: "TickDuotone",
-                      style: "duotone",
-                      shape: "rounded",
-                      source: "tick-duotone.svg",
-                      status: "planned",
-                    },
-                    {
-                      export: "TickDuotoneSharp",
-                      style: "duotone",
-                      shape: "sharp",
-                      source: "tick-duotone-sharp.svg",
-                      status: "planned",
-                    },
-                  ],
-                },
+                iconCatalog.find((concept) => concept.id === "circle-check"),
                 null,
                 2,
               )}
             </code>
           </pre>
           <p className={styles.muted}>
-            The record is illustrative, not a shipped icon. Use stable concept IDs and unique
+            This is the actual CircleCheck pilot catalog record. Use stable concept IDs and unique
             export/source names. Record unavailable combinations explicitly, author/source
             provenance and introduced/deprecated versions when published. Generate the public
             exports, docs index and validation inventory from the same catalog; aliases are search
@@ -1419,9 +1368,9 @@ export function IconGuidelinesPage() {
           Quality gates and pilot freeze
         </h3>
         <p className={styles.muted}>
-          These gates are the future icon package's acceptance contract, not tests already
-          implemented or passed. Automated checks prevent routine drift; visual judgment catches
-          issues that numeric rules cannot.
+          These gates define the pilot icon package's acceptance contract. Not every visual judgment
+          can be automated. Automated checks prevent routine drift; visual judgment catches issues
+          that numeric rules cannot.
         </p>
         <div className={styles.namingTable}>
           <table aria-label="Icon quality gates">
@@ -1441,7 +1390,7 @@ export function IconGuidelinesPage() {
                 ],
                 [
                   "Style rules",
-                  "Outline centered stroke 2; Rounded/Sharp consistent; Filled transparent cutouts; Duotone exact same color and fillOpacity 0.16, strokeOpacity 1.",
+                  "Outline centered stroke 1.5; Rounded/Sharp consistent; Filled transparent cutouts; Duotone exact same color and fillOpacity 0.16, strokeOpacity 1.",
                   "Hardcoded colors, mismatched shape or extra translucent overlaps.",
                 ],
                 [
@@ -1485,7 +1434,7 @@ export function IconGuidelinesPage() {
             </p>
           </article>
           <article>
-            <h4>Proposed 12-concept pilot</h4>
+            <h4>12-concept pilot</h4>
             <p>
               Tick, CircleCheck, CircleX, TriangleAlert, CircleInfo, Close, ChevronDown,
               ChevronRight, ArrowLeft, Search, Mail and Document. These cover line work, circles,
@@ -1497,9 +1446,9 @@ export function IconGuidelinesPage() {
           <article>
             <h4>Release gate</h4>
             <p>
-              First approve the spec, then create the initial icon modules and validator. Review a
-              pilot contact sheet alongside the actual controls in the UI Kit. Only after the agreed
-              checks pass should the design baseline be marked 1.0 and the library grow in batches.
+              The initial icon modules and validator are implemented. Review a pilot contact sheet
+              alongside the actual controls in the UI Kit. Only after the agreed checks pass should
+              the design baseline be marked 1.0 and the library grow in batches.
             </p>
           </article>
         </div>
@@ -1512,7 +1461,7 @@ export function IconGuidelinesPage() {
         <ul>
           {[
             "24 × 24 viewBox, painted bounds within the safe area",
-            "Consistent style-specific geometry; Outline masters use a centered 2-unit stroke",
+            "Consistent style-specific geometry; Outline masters use a centered 1.5-unit stroke",
             "Whole-unit orthogonal alignment, controlled radii and sufficient internal gaps",
             "Optically centered, clear at 16/20/24/32px",
             "No hardcoded styling or third-party icon geometry",
@@ -1523,8 +1472,8 @@ export function IconGuidelinesPage() {
           ))}
         </ul>
         <p className={styles.muted}>
-          These are the foundation rules for the planned @kreattix/icons package; the examples on
-          this page are illustrative, not exported icons.
+          These are the foundation rules for @kreattix/icons. Construction diagrams illustrate the
+          rules; the Icons catalog shows the actual pilot exports.
         </p>
       </section>
     </main>

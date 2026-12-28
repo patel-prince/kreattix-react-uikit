@@ -45,6 +45,7 @@ import { ToastPage } from "./ToastPage";
 import { TooltipPage } from "./TooltipPage";
 import { TextPage } from "./TextPage";
 import { IconGuidelinesPage } from "./IconGuidelinesPage";
+import { IconsPage } from "./IconsPage";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -117,6 +118,7 @@ export default function App() {
   const navigate = useNavigate();
   const page = pathname.replace(/^\/|\/$/g, "").toLowerCase() || "button";
   const isGuidelines = page === "icon-guidelines";
+  const isIcons = page === "icons";
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -284,6 +286,15 @@ export default function App() {
             </Button>
             <Button
               size="sm"
+              variant={isIcons ? "solid" : "outline"}
+              color={isIcons ? "primary" : "neutral"}
+              aria-current={isIcons ? "page" : undefined}
+              onClick={() => navigate("/icons")}
+            >
+              Icons
+            </Button>
+            <Button
+              size="sm"
               variant={isGuidelines ? "solid" : "outline"}
               color={isGuidelines ? "primary" : "neutral"}
               aria-current={isGuidelines ? "page" : undefined}
@@ -304,7 +315,7 @@ export default function App() {
         </Flex>
 
         <Flex gap={6} align="start">
-          {!isGuidelines && (
+          {!isGuidelines && !isIcons && (
             <Stack
               as="nav"
               gap={1}
@@ -693,6 +704,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<ButtonPage />} />
               <Route path="/icon-guidelines" element={<IconGuidelinesPage />} />
+              <Route path="/icons" element={<IconsPage />} />
               {DOCS_PAGES.map(({ key, component: Component }) => (
                 <Route
                   key={key}

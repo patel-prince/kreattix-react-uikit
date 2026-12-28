@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@kreattix/icons": "workspace:*",
     "@kreattix/react-ui": "workspace:*",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.0.0",
