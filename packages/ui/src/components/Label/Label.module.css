@@ -1,28 +1,18 @@
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(4px * var(--kx-scale, 1));
-  font-weight: 500;
-  color: var(--kx-text);
+:where(.label) {
+  display: inline-block;
   cursor: pointer;
   line-height: 1.4;
 }
 
-.size-sm {
-  font-size: calc(0.75rem * var(--kx-scale, 1));
-}
-.size-md {
-  font-size: calc(0.875rem * var(--kx-scale, 1));
-}
-.size-lg {
-  font-size: calc(1rem * var(--kx-scale, 1));
-}
-
 .required {
   color: var(--kx-danger);
+  margin-inline-start: calc(4px * var(--kx-scale, 1));
+}
+
+.optional {
+  color: var(--kx-text-muted);
 }
 
 .disabled {
-  opacity: 0.55;
   cursor: not-allowed;
 }

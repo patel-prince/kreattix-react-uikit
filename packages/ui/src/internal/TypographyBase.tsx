@@ -48,9 +48,9 @@ interface TypographyDefaults {
   className: string;
 }
 
-type TypographyBaseProps = TypographyStyleProps &
-  Omit<BoxProps<"div">, keyof TypographyStyleProps | "as"> & {
-    as: ElementType;
+type TypographyBaseProps<T extends ElementType> = TypographyStyleProps &
+  Omit<BoxProps<T>, keyof TypographyStyleProps | "as"> & {
+    as: T;
     typographyDefaults: TypographyDefaults;
   };
 
@@ -64,7 +64,7 @@ function add<T>(
 }
 
 /** Internal renderer: public typography components own their semantic element and defaults. */
-export function TypographyBase({
+export function TypographyBase<T extends ElementType = "div">({
   as,
   typographyDefaults,
   size,
@@ -82,7 +82,7 @@ export function TypographyBase({
   className,
   style,
   ...props
-}: TypographyBaseProps) {
+}: TypographyBaseProps<T>) {
   const state: ResponsiveStyleState = {
     classes: [styles.typography, typographyDefaults.className],
     vars: {},
@@ -108,7 +108,7 @@ export function TypographyBase({
   return (
     <Box
       as={as}
-      {...props}
+      {...(props as BoxProps<T>)}
       className={clsx(
         state.classes,
         italic && styles.italic,
