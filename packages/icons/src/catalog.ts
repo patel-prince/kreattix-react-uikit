@@ -1213,14 +1213,16 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "rotate/rotate.svg",
         "status": "pilot"
+      },
+      {
+        "export": "RotateSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rotate/rotate-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
-      {
-        "style": "outline",
-        "shape": "sharp",
-        "reason": "Pending approval of the initial outline geometry."
-      },
       {
         "style": "filled",
         "shape": "rounded",
@@ -1265,14 +1267,16 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "rotate-inverse/rotate-inverse.svg",
         "status": "pilot"
+      },
+      {
+        "export": "RotateInverseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rotate-inverse/rotate-inverse-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
-      {
-        "style": "outline",
-        "shape": "sharp",
-        "reason": "Pending approval of the initial outline geometry."
-      },
       {
         "style": "filled",
         "shape": "rounded",
@@ -1317,14 +1321,16 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "refresh/refresh.svg",
         "status": "pilot"
+      },
+      {
+        "export": "RefreshSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "refresh/refresh-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
-      {
-        "style": "outline",
-        "shape": "sharp",
-        "reason": "Pending approval of the initial outline geometry."
-      },
       {
         "style": "filled",
         "shape": "rounded",
@@ -1368,14 +1374,16 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "redo/redo.svg",
         "status": "pilot"
+      },
+      {
+        "export": "RedoSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "redo/redo-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
-      {
-        "style": "outline",
-        "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
-      },
       {
         "style": "filled",
         "shape": "rounded",
@@ -1419,35 +1427,44 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "cut/cut.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
+      },
       {
+        "export": "CutSharp",
         "style": "outline",
         "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
+        "source": "cut/cut-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "CutFilled",
         "style": "filled",
         "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "cut/cut-filled.svg",
+        "status": "pilot"
       },
       {
+        "export": "CutFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "cut/cut-filled-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "CutDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "cut/cut-duotone.svg",
+        "status": "pilot"
       },
       {
+        "export": "CutDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "cut/cut-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "paste",
@@ -1470,35 +1487,44 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "paste/paste.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
+      },
       {
+        "export": "PasteSharp",
         "style": "outline",
         "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
+        "source": "paste/paste-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "PasteFilled",
         "style": "filled",
         "shape": "rounded",
-        "reason": "Pending separate authored style review."
+        "source": "paste/paste-filled.svg",
+        "status": "pilot"
       },
       {
+        "export": "PasteFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "reason": "Pending separate authored style review."
+        "source": "paste/paste-filled-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "PasteDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "reason": "Pending separate authored style review."
+        "source": "paste/paste-duotone.svg",
+        "status": "pilot"
       },
       {
+        "export": "PasteDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "Pending separate authored style review."
+        "source": "paste/paste-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "print",
@@ -1521,35 +1547,44 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "print/print.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
+      },
       {
+        "export": "PrintSharp",
         "style": "outline",
         "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
+        "source": "print/print-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "PrintFilled",
         "style": "filled",
         "shape": "rounded",
-        "reason": "Pending separate authored style review."
+        "source": "print/print-filled.svg",
+        "status": "pilot"
       },
       {
+        "export": "PrintFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "reason": "Pending separate authored style review."
+        "source": "print/print-filled-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "PrintDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "reason": "Pending separate authored style review."
+        "source": "print/print-duotone.svg",
+        "status": "pilot"
       },
       {
+        "export": "PrintDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "Pending separate authored style review."
+        "source": "print/print-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "share",
@@ -1572,33 +1607,41 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "share/share.svg",
         "status": "pilot"
+      },
+      {
+        "export": "ShareSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "share/share-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "share/share-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "share/share-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "share/share-duotone-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
       {
-        "style": "outline",
-        "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
-      },
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
-      },
-      {
         "style": "filled",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
-      },
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
-      },
-      {
-        "style": "duotone",
-        "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "reason": "Circular nodes and hidden connector ends produce identical filled silhouettes; avoid duplicate geometry."
       }
     ]
   },
@@ -1624,35 +1667,44 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "zoom-in/zoom-in.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
+      },
       {
+        "export": "ZoomInSharp",
         "style": "outline",
         "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
+        "source": "zoom-in/zoom-in-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomInFilled",
         "style": "filled",
         "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-in/zoom-in-filled.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomInFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-in/zoom-in-filled-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomInDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-in/zoom-in-duotone.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomInDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-in/zoom-in-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "zoom-out",
@@ -1676,34 +1728,43 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "zoom-out/zoom-out.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
+      },
       {
+        "export": "ZoomOutSharp",
         "style": "outline",
         "shape": "sharp",
-        "reason": "Pending visual approval of the initial outline geometry."
+        "source": "zoom-out/zoom-out-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomOutFilled",
         "style": "filled",
         "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-out/zoom-out-filled.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomOutFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-out/zoom-out-filled-sharp.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomOutDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-out/zoom-out-duotone.svg",
+        "status": "pilot"
       },
       {
+        "export": "ZoomOutDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+        "source": "zoom-out/zoom-out-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   }
 ] as const;
