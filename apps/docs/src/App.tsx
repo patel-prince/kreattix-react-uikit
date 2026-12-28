@@ -20,6 +20,7 @@ import { CardPage } from "./CardPage";
 import { CheckboxPage } from "./CheckboxPage";
 import { ContainerPage } from "./ContainerPage";
 import { DividerPage } from "./DividerPage";
+import { DisplayPage } from "./DisplayPage";
 import { DrawerPage } from "./DrawerPage";
 import { FlexPage } from "./FlexPage";
 import { FormPage } from "./FormPage";
@@ -83,6 +84,7 @@ export default function App() {
     | "row"
     | "container"
     | "divider"
+    | "display"
     | "drawer"
     | "text"
     | "heading"
@@ -304,6 +306,7 @@ export default function App() {
                 ["checkbox", "Checkbox"],
                 ["colors", "Colors"],
                 ["container", "Container"],
+                ["display", "Display"],
                 ["divider", "Divider"],
                 ["drawer", "Drawer"],
                 ["flex", "Flex"],
@@ -726,6 +729,8 @@ export default function App() {
               <DrawerPage />
             ) : page === "text" ? (
               <TextPage />
+            ) : page === "display" ? (
+              <DisplayPage />
             ) : page === "heading" ? (
               <HeadingPage />
             ) : page === "input" ? (

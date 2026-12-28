@@ -80,7 +80,16 @@ export function LayoutPlayground({
   description,
   formatCode,
 }: {
-  name: "Grid" | "Flex" | "Stack" | "Container" | "Row" | "Divider" | "Text" | "Heading";
+  name:
+    | "Grid"
+    | "Flex"
+    | "Stack"
+    | "Container"
+    | "Row"
+    | "Divider"
+    | "Text"
+    | "Heading"
+    | "Display";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
