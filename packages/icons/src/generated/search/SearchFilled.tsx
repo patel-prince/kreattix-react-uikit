@@ -4,7 +4,8 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function SearchFilled(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="rounded">
-      <path fillRule={"evenodd"} d={"M10 2A8 8 0 0 1 16.3 14.9L21.5 20.1Q22.2 20.8 21.5 21.5Q20.8 22 20.1 21.5L14.9 16.3A8 8 0 1 1 10 2ZM10 5.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9Z"} />
+      <path fillRule={"evenodd"} d={"M16.75 10A6.75 6.75 0 1 0 3.25 10A6.75 6.75 0 1 0 16.75 10ZM14.5 10A4.5 4.5 0 1 0 5.5 10A4.5 4.5 0 1 0 14.5 10Z"} />
+      <path d={"M13.96967 15.03033L19.96967 21.03033A0.75 0.75 0 0 0 21.03033 19.96967L15.03033 13.96967A0.75 0.75 0 0 0 13.96967 15.03033Z"} />
     </IconBase>
   );
 }

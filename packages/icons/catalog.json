@@ -2171,5 +2171,790 @@
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "sort-ascending",
+    "name": "SortAscending",
+    "category": "actions",
+    "tags": [
+      "sort",
+      "ascending",
+      "order"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "SortAscending",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sort-ascending/sort-ascending.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SortAscendingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sort-ascending/sort-ascending-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "sort-descending",
+    "name": "SortDescending",
+    "category": "actions",
+    "tags": [
+      "sort",
+      "descending",
+      "order"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "SortDescending",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sort-descending/sort-descending.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SortDescendingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sort-descending/sort-descending-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "pin",
+    "name": "Pin",
+    "category": "actions",
+    "tags": [
+      "pin",
+      "thumbtack",
+      "fix"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Pin",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pin/pin.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pin/pin-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "pin/pin-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "pin/pin-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pin/pin-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "pin/pin-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "unpin",
+    "name": "Unpin",
+    "category": "actions",
+    "tags": [
+      "unpin",
+      "detach",
+      "release"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Unpin",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unpin/unpin.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unpin/unpin-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "unpin/unpin-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "unpin/unpin-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "unpin/unpin-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "unpin/unpin-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bookmark",
+    "name": "Bookmark",
+    "category": "actions",
+    "tags": [
+      "bookmark",
+      "save",
+      "favorite"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Bookmark",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bookmark/bookmark.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bookmark/bookmark-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bookmark/bookmark-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bookmark/bookmark-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bookmark/bookmark-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bookmark/bookmark-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bookmark-off",
+    "name": "BookmarkOff",
+    "category": "actions",
+    "tags": [
+      "remove bookmark",
+      "unsave",
+      "favorite off"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "BookmarkOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bookmark-off/bookmark-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bookmark-off/bookmark-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bookmark-off/bookmark-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bookmark-off/bookmark-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bookmark-off/bookmark-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bookmark-off/bookmark-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "expand",
+    "name": "Expand",
+    "category": "actions",
+    "tags": [
+      "maximize",
+      "fullscreen",
+      "expand"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Expand",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "expand/expand.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ExpandSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "expand/expand-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "collapse",
+    "name": "Collapse",
+    "category": "actions",
+    "tags": [
+      "minimize",
+      "exit fullscreen",
+      "collapse"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Collapse",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "collapse/collapse.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CollapseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "collapse/collapse-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "move",
+    "name": "Move",
+    "category": "actions",
+    "tags": [
+      "drag",
+      "move",
+      "pan"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Move",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "move/move.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "move/move-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "crop",
+    "name": "Crop",
+    "category": "actions",
+    "tags": [
+      "trim",
+      "crop",
+      "resize"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Crop",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "crop/crop.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CropSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "crop/crop-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "eraser",
+    "name": "Eraser",
+    "category": "actions",
+    "tags": [
+      "erase",
+      "clear",
+      "remove"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Eraser",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "eraser/eraser.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "eraser/eraser-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "eraser/eraser-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "eraser/eraser-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "eraser/eraser-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "eraser/eraser-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "external-link",
+    "name": "ExternalLink",
+    "category": "actions",
+    "tags": [
+      "open external",
+      "new window",
+      "navigate"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "ExternalLink",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "external-link/external-link.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ExternalLinkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "external-link/external-link-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "select-all",
+    "name": "SelectAll",
+    "category": "actions",
+    "tags": [
+      "select all",
+      "selection",
+      "multiple"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "SelectAll",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "select-all/select-all.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectAllSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "select-all/select-all-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "sliders",
+    "name": "Sliders",
+    "category": "actions",
+    "tags": [
+      "adjust",
+      "controls",
+      "tune",
+      "settings"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Sliders",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sliders/sliders.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sliders/sliders-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "sliders/sliders-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "sliders/sliders-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "sliders/sliders-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "sliders/sliders-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
   }
 ]
