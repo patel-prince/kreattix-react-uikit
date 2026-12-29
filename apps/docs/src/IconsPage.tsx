@@ -4,12 +4,31 @@ import * as Icons from "@kreattix/icons";
 import { iconCatalog } from "@kreattix/icons/catalog";
 import styles from "./IconsPage.module.css";
 
-type Variant = (typeof iconCatalog)[number]["variants"][number];
-type Concept = (typeof iconCatalog)[number];
-const entries = iconCatalog.flatMap((concept) =>
+// Widen the generated literal catalog at the UI boundary. The public package keeps exact exports.
+type Variant = {
+  readonly export: keyof typeof Icons;
+  readonly style: "outline" | "filled" | "duotone";
+  readonly shape: "rounded" | "sharp";
+  readonly source: string;
+};
+type Concept = {
+  readonly id: string;
+  readonly name: string;
+  readonly category: string;
+  readonly tags: readonly string[];
+  readonly variants: readonly Variant[];
+  readonly unavailable: readonly {
+    readonly style: Variant["style"];
+    readonly shape: Variant["shape"];
+    readonly reason: string;
+  }[];
+};
+type CatalogEntry = { concept: Concept; variant: Variant };
+const catalog: readonly Concept[] = iconCatalog;
+const entries: CatalogEntry[] = catalog.flatMap((concept) =>
   concept.variants.map((variant) => ({ concept, variant })),
 );
-const categories = [...new Set(iconCatalog.map((concept) => concept.category))].sort();
+const categories = [...new Set(catalog.map((concept) => concept.category))].sort();
 const widths = [1, 1.5, 2, 2.5, 3];
 const themeColors = [
   "inherit",
@@ -151,7 +170,7 @@ export function IconsPage() {
       </header>
       <div className={styles.metrics}>
         <div>
-          <strong>{iconCatalog.length}</strong>
+          <strong>{catalog.length}</strong>
           <span>Icon concepts</span>
         </div>
         <div>
@@ -303,7 +322,7 @@ export function IconsPage() {
             <span aria-live="polite">
               {paint === "all" || shape === "all"
                 ? `${filtered.length} of ${entries.length} variants`
-                : `${filtered.length} of ${iconCatalog.length} icons`}
+                : `${filtered.length} of ${catalog.length} icons`}
             </span>
           </div>
           {filtered.length === 0 ? (

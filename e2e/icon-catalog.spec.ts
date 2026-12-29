@@ -6,6 +6,7 @@ const variantCount = iconCatalog.reduce((count, item) => count + item.variants.l
 import { waitForVisualSettled } from "./settle-visuals";
 
 test("catalog route, filters, named exports and preview props", async ({ page }) => {
+  test.setTimeout(90000);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.getByRole("banner").getByRole("button", { name: "Icons", exact: true }).click();
@@ -37,7 +38,8 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   expect(firstRow).toBeGreaterThanOrEqual(7);
   const searchBox = main.getByRole("searchbox", { name: "Search icons" });
   await searchBox.fill("add");
-  await expect(main.locator("[data-icon-category]")).toHaveCount(2);
+  await expect(main.locator("[data-icon-category]")).toHaveCount(3);
+  await expect(main.locator('[data-icon-category="communication"] [data-icon-export="AtSign"]')).toBeVisible();
   await expect(
     main.locator('[data-icon-category="actions"] [data-icon-export="Plus"]'),
   ).toBeVisible();
@@ -132,7 +134,7 @@ test("catalog route, filters, named exports and preview props", async ({ page })
 test("all registered icons obey painted safe bounds and supported stroke widths", async ({
   page,
 }) => {
-  test.setTimeout(120000);
+  test.setTimeout(300000);
   await page.goto("/icons");
   await page.getByLabel("Style", { exact: true }).selectOption("all");
   await page.getByLabel("Geometry", { exact: true }).selectOption("all");
