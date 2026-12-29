@@ -4,8 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function UnpinSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <path d={"M10 3.5H16.5V7H15L15.5 11L18 13.5M13 15.5H5.5V14L8.5 11L9 9.5"} />
-      <path d={"M12 15.5V20.5"} />
+      <path d={"M10 3.5H16.5V7H15L15.5 11L18 13.75M12 20.5V16.25L11.25 15.5H5.5V14L7.5 11.75"} />
       <path d={"M4 4L20 20"} />
     </IconBase>
   );

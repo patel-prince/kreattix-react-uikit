@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function TriangleAlertFilled(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="rounded">
-      <path fillRule={"evenodd"} d={"M12 2Q13.2 2 14 3.4L21.6 18.2Q22 20 20 20H4Q2 20 2.4 18.2L10 3.4Q10.8 2 12 2ZM11 9Q11 8 12 8Q13 8 13 9V13Q13 14 12 14Q11 14 11 13Z M12 16a1 1 0 1 0 0 2a1 1 0 0 0 0-2Z"} />
+      <path fillRule={"evenodd"} d={"M12 2.25Q13.0 2.25 14.0 3.75L20.9 17.8Q22 19.75 19.6 19.75H4.4Q2 19.75 3.1 17.8L10 3.75Q11 2.25 12 2.25ZM11.25 8.25A.75 .75 0 0 1 12.75 8.25V12A.75 .75 0 0 1 11.25 12ZM12 14.75a1 1 0 1 0 0 2a1 1 0 0 0 0-2Z"} />
     </IconBase>
   );
 }

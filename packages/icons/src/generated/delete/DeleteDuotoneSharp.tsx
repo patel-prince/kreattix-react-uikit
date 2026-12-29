@@ -4,8 +4,8 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function DeleteDuotoneSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="sharp">
-      <rect x={"6"} y={"9"} width={"12"} height={"11"} rx={"0"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <path d={"M4 5H20M10 5V3H14V5M10 12V17M14 12V17"} />
+      <rect x={"6"} y={"9.5"} width={"12"} height={"10.5"} rx={"0"} fill={"currentColor"} fillOpacity={"0.16"} />
+      <path d={"M4 5H20M10 5V3H14V5M10.25 12.25V17.25M13.75 12.25V17.25"} />
     </IconBase>
   );
 }

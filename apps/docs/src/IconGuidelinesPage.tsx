@@ -281,7 +281,7 @@ export function IconGuidelinesPage() {
             <h4>Rounded master</h4>
             <p>
               At 24 units: centered 1.5-unit stroke, round caps/joins, main 2-unit corner radii and
-              small 1-unit radii when geometry permits. Keep at least 2 units of clear space between
+              small 1-unit radii when geometry permits. Use the painted gap scale of 1.5, 2, and 3 units between
               independent painted shapes. Prefer whole-coordinate orthogonal centerlines; optical
               corrections must be intentional.
             </p>
@@ -487,10 +487,10 @@ export function IconGuidelinesPage() {
           />
           <Pair
             title="13 / Interior spacing"
-            rule="Leave at least 2 units of visible air between separate stroked parts, except intentional connections or intersections."
+            rule="Use the 1.5-unit compact, 2-unit default, and 3-unit spacious scale for intentional gaps at the 1.5-unit default stroke. Prefer 2 units; use compact or spacious when needed for recognition. Keep equivalent gaps optically consistent across variants. Existing balanced artwork, structural openings, and intentional connections may retain their geometry after visual review."
             good={
               <Preview>
-                <path d="M5 6h14M5 10h14M5 14h10M5 18h14" />
+                <path d="M5 6h14M5 9h14M5 12.5h10M5 17h14" />
               </Preview>
             }
             bad={
@@ -498,8 +498,8 @@ export function IconGuidelinesPage() {
                 <path d="M5 6h14M5 8.5h14M5 11h10M5 13.5h14M5 16h14" />
               </Preview>
             }
-            doText="At the 1.5-unit default, a 4-unit centerline gap leaves 2.5 units of clear space."
-            dontText="Pack strokes so tightly that they merge at small sizes."
+            doText="Compact 1.5, default 2, spacious 3: centerline gaps of 3, 3.5, and 4.5 units, respectively, leave these exact painted gaps. Measure the shortest designed edge-to-edge gap, not every incidental curved distance."
+            dontText="Avoid arbitrary tight gaps that visually merge unrelated parts. Do not force a balanced silhouette or an intentional connection apart; check legibility at 16 pixels and all supported stroke overrides."
           />
           <Pair
             title="14 / Optical weight"

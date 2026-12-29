@@ -4,9 +4,9 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function TriangleAlertSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <path d={"M12 4L20 19H4Z"} />
-      <path d={"M12 8v4"} />
-      <rect x={"11"} y={"15"} width={"2"} height={"2"} fill={"currentColor"} stroke={"none"} />
+      <path d={"M12 3L20 19H4Z"} />
+      <path d={"M12 9.5V12.75"} />
+      <rect x={"11"} y={"14.75"} width={"2"} height={"2"} fill={"currentColor"} stroke={"none"} />
     </IconBase>
   );
 }

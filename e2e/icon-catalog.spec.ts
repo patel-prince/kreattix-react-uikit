@@ -225,6 +225,65 @@ test("all registered icons obey painted safe bounds and supported stroke widths"
             if (centerError > 2 || delta / union > 12)
               errors.push(name + " rotational centering mismatch");
           }
+          if ((width === 1.5 && !filled && /^(TriangleAlert|Delete|Unpin|BookmarkOff)(Duotone)?(Sharp)?$/.test(name)) || (filled && /^EraserFilled(Sharp)?$/.test(name))) {
+            // Measure the air between independent, full-strength painted components.
+            // 16% Duotone tint is deliberately excluded and connected strokes stay exempt.
+            // At 10px per unit, allow 0.2 units of raster tolerance around authored 1.5/2/3.
+            const labels = new Int16Array(280 * 280);
+            const components: Array<{ count: number; edge: number[] }> = [];
+            for (let i = 0; i < labels.length; i++) {
+              if (labels[i] || data[i * 4 + 3] < 128) continue;
+              const label = components.length + 1;
+              labels[i] = label;
+              const stack = [i];
+              const edge: number[] = [];
+              let count = 0;
+              while (stack.length) {
+                const point = stack.pop()!;
+                const x = point % 280, y = Math.floor(point / 280);
+                count++;
+                let boundary = false;
+                for (let dy = -1; dy <= 1; dy++) {
+                  for (let dx = -1; dx <= 1; dx++) {
+                    if (!dx && !dy) continue;
+                    const nx = x + dx, ny = y + dy;
+                    if (nx < 0 || nx >= 280 || ny < 0 || ny >= 280) {
+                      boundary = true;
+                      continue;
+                    }
+                    const next = ny * 280 + nx;
+                    if (data[next * 4 + 3] < 128) boundary = true;
+                    else if (!labels[next]) {
+                      labels[next] = label;
+                      stack.push(next);
+                    }
+                  }
+                }
+                if (boundary) edge.push(point);
+              }
+              components.push({ count, edge });
+            }
+            const separate = components.filter((component) => component.count >= 3);
+            let minDistanceSquared = Infinity;
+            for (let i = 0; i < separate.length; i++) {
+              for (let j = i + 1; j < separate.length; j++) {
+                for (const a of separate[i].edge) for (const b of separate[j].edge) {
+                  const dx = a % 280 - b % 280;
+                  const dy = Math.floor(a / 280) - Math.floor(b / 280);
+                  const distance = dx * dx + dy * dy;
+                  if (distance < minDistanceSquared) minDistanceSquared = distance;
+                }
+              }
+            }
+            const nearestGap = (Math.sqrt(minDistanceSquared) - 1) / 10;
+            if (nearestGap < 1.3)
+              errors.push(name + " compact painted gap below 1.5 units: " + nearestGap.toFixed(2));
+            if (filled && separate.length !== 1)
+              errors.push(name + " eraser baseline must form an intentional join");
+            const targetGap = /^Delete(Duotone)?(Sharp)?$/.test(name) ? 2 : filled ? null : 1.5;
+            if (targetGap !== null && Math.abs(nearestGap - targetGap) > 0.2)
+              errors.push(name + " painted gap " + nearestGap.toFixed(2) + " expected " + targetGap);
+          }
           if (width === 1.5) {
             // Canonical circle, horizontal and vertical centerlines retain their exact default painted sizes.
             const keyline = name.startsWith("Circle")

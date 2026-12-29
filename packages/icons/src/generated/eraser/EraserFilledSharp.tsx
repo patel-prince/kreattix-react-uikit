@@ -5,7 +5,7 @@ export function EraserFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
       <path d={"M2.45 15L14.5 2.95L22.05 10.5L11.8 20.75H8.2ZM8.4 9.05L14.9 15.55L15.95 14.5L9.45 8Z"} fillRule={"evenodd"} />
-      <path d={"M13.5 19.25H20.5V20.75H13.5Z"} />
+      <path d={"M11.25 19.25H20.5V20.75H11.25Z"} />
     </IconBase>
   );
 }

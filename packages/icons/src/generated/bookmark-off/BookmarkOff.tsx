@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function BookmarkOff(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M9.5 3.5H16Q18 3.5 18 5.5V13.5M6 9.5V19.5Q6 20.5 7 19.9L12 16.5L13.5 17.5"} />
+      <path d={"M9.5 3.5H16Q18 3.5 18 5.5V13.75M6 10.25V19.5Q6 20.5 7 19.9L12 16.5L13.25 17.5"} />
       <path d={"M4 4L20 20"} />
     </IconBase>
   );

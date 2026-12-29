@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function DeleteFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <path fillRule={"evenodd"} d={"M5 8H19V21H5ZM9 11H11V18H9Z M13 11H15V18H13Z M4 4H9V3H15V4H20V6H4Z"} />
+      <path fillRule={"evenodd"} d={"M5.25 8.75H18.75V20.75H5.25ZM9.5 12.25H11V17.25H9.5ZM13 12.25H14.5V17.25H13ZM4 4.25H9.25V2.25H14.75V4.25H20V5.75H4Z"} />
     </IconBase>
   );
 }
