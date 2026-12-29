@@ -4,10 +4,10 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function UserLockDuotoneSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="sharp">
-      <circle cx={"8"} cy={"6.75"} r={"3"} />
-      <path d={"M3.5 20V18.5A5.5 5.5 0 0 1 9 13H10.5A5 5 0 0 1 15.5 18V20Z"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <rect x={"14.5"} y={"8"} width={"6"} height={"4.5"} />
-      <path d={"M15.75 8V6.5A1.75 1.75 0 0 1 19.25 6.5V8"} />
+      <circle cx={"8.5"} cy={"6.75"} r={"3"} />
+      <path d={"M3.5 20V17.5A4.5 4.5 0 0 1 8 13H9A4.5 4.5 0 0 1 13.5 17.5V20Z"} fill={"currentColor"} fillOpacity={"0.16"} />
+      <rect x={"14.5"} y={"7.5"} width={"6"} height={"4.5"} />
+      <path d={"M15.75 7.5V6A1.75 1.75 0 0 1 19.25 6V7.5"} />
     </IconBase>
   );
 }

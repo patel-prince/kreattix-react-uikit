@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function MailFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <path fillRule={"evenodd"} d={"M2 4H22V20H2ZM4 6L5.2 4.8 12 10.2 18.8 4.8 20 6.4 12 13Z"} />
+      <path fillRule={"evenodd"} d={"M2.25 4.25H21.75V19.75H2.25ZM3.55 7.6L12 13.938L20.45 7.6L19.55 6.4L12 12.063L4.45 6.4Z"} />
     </IconBase>
   );
 }

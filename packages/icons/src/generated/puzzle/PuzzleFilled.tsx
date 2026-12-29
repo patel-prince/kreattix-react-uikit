@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function PuzzleFilled(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="rounded">
-      <path d={"M4 7.25H8.25V6A3.25 3.25 0 0 1 14.75 6V7.25H19Q19.75 7.25 19.75 8V13Q19.75 13.75 19 13.75H17A1.75 1.75 0 0 0 17 17.25H19Q19.75 17.25 19.75 18V20Q19.75 20.75 19 20.75H4Q3.25 20.75 3.25 20V15Q3.25 14.25 4 14.25H6A1.75 1.75 0 0 0 6 10.75H4Q3.25 10.75 3.25 10V8Q3.25 7.25 4 7.25Z"} />
+      <path d={"M4 7.25H8.75V7A3.25 3.25 0 0 1 15.25 7V7.25H20Q20.75 7.25 20.75 8V11Q20.75 11.75 20 11.75H18.75A1.75 1.75 0 0 0 18.75 15.25H20Q20.75 15.25 20.75 16V19.5Q20.75 20.25 20 20.25H4Q3.25 20.25 3.25 19.5V16Q3.25 15.25 4 15.25H5.25A1.75 1.75 0 0 0 5.25 11.75H4Q3.25 11.75 3.25 11V8Q3.25 7.25 4 7.25Z"} />
     </IconBase>
   );
 }

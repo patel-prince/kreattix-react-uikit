@@ -5,7 +5,7 @@ export function VolumeOffDuotone(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="rounded">
       <path d={"M4 9H7L12 5V19L7 15H4Z"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <path d={"M16 9L21 15M16 15L21 9"} />
+      <path d={"M16 9.5L21 14.5M16 14.5L21 9.5"} />
     </IconBase>
   );
 }

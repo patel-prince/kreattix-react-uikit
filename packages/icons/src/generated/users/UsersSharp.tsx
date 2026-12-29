@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function UsersSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <circle cx={"9"} cy={"7"} r={"3"} />
+      <circle cx={"9.5"} cy={"7"} r={"3"} />
       <path d={"M3.5 20V18.5A5.5 5.5 0 0 1 9 13H10A5.5 5.5 0 0 1 15.5 18.5V20ZM16 4A3 3 0 0 1 16 10M17.5 13.5A5 5 0 0 1 20.5 18V20"} />
     </IconBase>
   );

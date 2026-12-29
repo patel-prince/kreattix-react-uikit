@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function MicOff(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M3.5 3.5L20.5 20.5M9 6A3 3 0 0 1 15 6V10.5M9 12Q9 15 12 15M5 11V12A7 7 0 0 0 15.5 18.1M19 11V12Q19 13.5 18.5 14.5M12 19V21M8 21H16"} />
+      <path d={"M3.5 3.5L20.5 20.5M9.6 4.2A3 3 0 0 1 15 6V10.5M9 13.5Q9 15 10.5 15M5 11V12A7 7 0 0 0 14 18.5M19 11V12Q19 13.5 18.75 14.25M12 19V21M8 21H16"} />
     </IconBase>
   );
 }

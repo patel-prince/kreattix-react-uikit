@@ -4,8 +4,8 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function LaptopDuotoneSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="sharp">
-      <rect x={"5.5"} y={"4"} width={"13"} height={"11"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <path d={"M3.5 15H20.5L19 20H5Z"} />
+      <rect x={"4.5"} y={"5.5"} width={"15"} height={"10"} fill={"currentColor"} fillOpacity={"0.16"} />
+      <path d={"M3.75 15.5H20.25L19.25 18.5H4.75Z"} />
     </IconBase>
   );
 }

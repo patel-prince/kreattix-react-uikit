@@ -5,7 +5,7 @@ export function VolumeOffFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
       <path d={"M3.25 8.25H6.7L12.75 4.4V19.6L6.7 15.75H3.25Z"} />
-      <path d={"M15.4 9.5L16.6 8.5L18.5 10.8L20.4 8.5L21.6 9.5L19.5 12L21.6 14.5L20.4 15.5L18.5 13.2L16.6 15.5L15.4 14.5L17.5 12Z"} />
+      <path d={"M15.47 10.03L16.53 8.97L18.5 10.94L20.47 8.97L21.53 10.03L19.56 12L21.53 13.97L20.47 15.03L18.5 13.06L16.53 15.03L15.47 13.97L17.44 12Z"} />
     </IconBase>
   );
 }

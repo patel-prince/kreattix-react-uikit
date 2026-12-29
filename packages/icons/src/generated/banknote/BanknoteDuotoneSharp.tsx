@@ -5,8 +5,9 @@ export function BanknoteDuotoneSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="sharp">
       <rect x={"3.5"} y={"6"} width={"17"} height={"12"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <circle cx={"12"} cy={"12"} r={"3"} />
-      <path d={"M6.5 12H7M17 12H17.5"} />
+      <circle cx={"12"} cy={"12"} r={"2.75"} />
+      <rect x={"5.75"} y={"11.25"} width={"1.5"} height={"1.5"} fill={"currentColor"} stroke={"none"} />
+      <rect x={"16.75"} y={"11.25"} width={"1.5"} height={"1.5"} fill={"currentColor"} stroke={"none"} />
     </IconBase>
   );
 }

@@ -4,8 +4,8 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function PasskeySharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <circle cx={"7.5"} cy={"7"} r={"3"} />
-      <path d={"M3.5 20V18A5 5 0 0 1 8.5 13H10A4.5 4.5 0 0 1 14.5 17.5V20Z"} />
+      <circle cx={"8.5"} cy={"7"} r={"3"} />
+      <path d={"M3.5 20V17.5A4.5 4.5 0 0 1 8 13H9A4.5 4.5 0 0 1 13.5 17.5V20Z"} />
       <circle cx={"18"} cy={"7"} r={"2.75"} />
       <path d={"M18 9.75V14M18 12H20.5"} />
     </IconBase>

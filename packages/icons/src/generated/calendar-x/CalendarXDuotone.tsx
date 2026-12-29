@@ -7,7 +7,7 @@ export function CalendarXDuotone(props: IconProps) {
       <path d={"M6 6H18Q20 6 20 8V10.5H4V8Q4 6 6 6Z"} fill={"currentColor"} fillOpacity={"0.16"} stroke={"none"} />
       <rect x={"4"} y={"6"} width={"16"} height={"14"} rx={"2"} />
       <path d={"M8 4V8M16 4V8M4 10.5H20"} />
-      <path d={"M9.5 13.5L14.5 17.5M9.5 17.5L14.5 13.5"} />
+      <path d={"M10 13.5L14 17.5M10 17.5L14 13.5"} />
     </IconBase>
   );
 }

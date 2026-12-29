@@ -6,7 +6,7 @@ export function CalendarMinus(props: IconProps) {
     <IconBase {...props} paint="outline" geometry="rounded">
       <rect x={"4"} y={"6"} width={"16"} height={"14"} rx={"2"} />
       <path d={"M8 4V8M16 4V8M4 10.5H20"} />
-      <path d={"M9.5 15.5H14.5"} />
+      <path d={"M10 15.5H14"} />
     </IconBase>
   );
 }

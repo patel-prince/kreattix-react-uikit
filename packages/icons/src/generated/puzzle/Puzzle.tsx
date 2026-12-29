@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function Puzzle(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M4 8H9V6A2.5 2.5 0 0 1 14 6V8H19V13H17A2.5 2.5 0 0 0 17 18H19V20H4V15H6A2.5 2.5 0 0 0 6 10H4Z"} />
+      <path d={"M4 8H9.5V7A2.5 2.5 0 0 1 14.5 7V8H20V11H18.75A2.5 2.5 0 0 0 18.75 16H20V19.5H4V16H5.25A2.5 2.5 0 0 0 5.25 11H4Z"} />
     </IconBase>
   );
 }

@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function TextColor(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M5 16L10.5 4L16 16M7.5 11H13.5M4 20H20"} />
+      <path d={"M6.5 16L12 4L17.5 16M9 11H15M4 20H20"} />
     </IconBase>
   );
 }

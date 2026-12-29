@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function LaptopSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <path d={"M5.5 15V4H18.5V15M3.5 15H20.5L19 20H5Z"} />
+      <path d={"M4.5 15.5V5.5H19.5V15.5M3.75 15.5H20.25L19.25 18.5H4.75Z"} />
     </IconBase>
   );
 }

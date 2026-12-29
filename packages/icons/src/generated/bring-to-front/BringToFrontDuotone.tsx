@@ -6,7 +6,7 @@ export function BringToFrontDuotone(props: IconProps) {
     <IconBase {...props} paint="duotone" geometry="rounded">
       <rect x={"3.5"} y={"4.5"} width={"8.5"} height={"8.5"} rx={"2"} fill={"currentColor"} fillOpacity={"0.16"} />
       <path d={"M6.5 15.5V18Q6.5 20 8.5 20H13Q15 20 15 18V10Q15 8 14.5 8"} />
-      <path d={"M19 16V7M17 9L19 7 21 9"} />
+      <path d={"M19.5 16V7M18 8.5L19.5 7 21 8.5"} />
     </IconBase>
   );
 }

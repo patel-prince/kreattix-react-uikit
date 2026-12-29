@@ -150,6 +150,42 @@ test("all registered icons obey painted safe bounds and supported stroke widths"
       const source = card.querySelector("svg")!;
       const filled = card.getAttribute("data-icon-paint") === "filled";
       const name = card.getAttribute("data-icon-export")!;
+      if (/^(UserPlus|UserMinus|UserCheck|UserX|UserSettings|UserLock|UserSearch|Users|Passkey)(Duotone|Filled)?(Sharp)?$/.test(name)) {
+        // The person's head/torso share a local axis; accessories make the overall icon asymmetric.
+        const head = source.querySelector("circle");
+        const torso = source.querySelector("path");
+        const pathData = torso?.getAttribute("d") ?? "";
+        const end = pathData.indexOf("Z");
+        if (head && torso && end >= 0) {
+          const isolated = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          isolated.setAttribute("d", pathData.slice(0, end + 1));
+          isolated.setAttribute("visibility", "hidden");
+          source.appendChild(isolated);
+          try {
+            const bounds = isolated.getBBox();
+            const headX = Number(head.getAttribute("cx"));
+            if (!head.hasAttribute("cx") || !Number.isFinite(headX) ||
+                !Number.isFinite(bounds.x + bounds.width) ||
+                Math.abs(bounds.x + bounds.width / 2 - headX) > 0.1)
+              errors.push(name + " head/torso axes do not match");
+          } finally {
+            isolated.remove();
+          }
+        } else errors.push(name + " missing avatar geometry");
+      }
+      if (!filled && /^Timer(Duotone)?(Sharp)?$/.test(name)) {
+        const face = source.querySelector("circle");
+        const faceX = Number(face?.getAttribute("cx"));
+        const faceY = Number(face?.getAttribute("cy"));
+        const hand = source.querySelector("path")?.getAttribute("d") ?? "";
+        const match = hand.match(/^M\s*([\d.]+)\s+([\d.]+)\s*V\s*([\d.]+)/);
+        const pivotX = Number(match?.[1]);
+        const pivotY = Number(match?.[3]);
+        if (!face?.hasAttribute("cx") || !face.hasAttribute("cy") ||
+            ![faceX, faceY, pivotX, pivotY].every(Number.isFinite) ||
+            Math.abs(faceX - pivotX) > 0.01 || Math.abs(faceY - pivotY) > 0.01)
+          errors.push(name + " hand pivot is not centered on clock face");
+      }
       for (const width of filled ? [2] : [1, 1.5, 2, 2.5, 3]) {
         const clone = source.cloneNode(true) as SVGSVGElement;
         clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -214,20 +250,33 @@ test("all registered icons obey painted safe bounds and supported stroke widths"
             }
             if (components !== 1) errors.push(name + " disconnected handle at width " + width);
           }
-          if (width === 1.5 && /^(Plus|Minus|Refresh)(Sharp)?$/.test(name)) {
-            // These concepts have intentionally rotationally symmetric masters.
-            const centerError = Math.max(Math.abs(minX + maxX - 279), Math.abs(minY + maxY - 279));
-            let delta = 0,
-              union = 0;
-            for (let i = 3; i < data.length; i += 4) {
-              const other = data[data.length - i + 2];
-              if (data[i] || other) {
-                delta += Math.abs(data[i] - other);
-                union++;
+          if (width === 1.5 || filled) {
+            // Only explicitly symmetric concepts are tested; optical/asymmetric
+            // content is not forced onto a global axis.
+            const rotational = /^(Close|Plus|Minus|Refresh|CircleX|CirclePlus|CircleMinus|GridView|Pause|Stop|Code|DollarSign|Strikethrough|Asterisk|Expand|Collapse|Move|Crop|Film|Menu|MoreHorizontal|MoreVertical|ArrowLeftRight|ArrowUpDown|DragHandle|Locate|Globe|Sun|Settings|Discount|Banknote)(Duotone|Filled)?(Sharp)?$/.test(name);
+            const verticalAxis = /^(TextColor|TextSize|Underline|CircleInfo|CircleAlert|Mail|TriangleAlert|Lock|Eye|Pin|Bookmark|Home|User|UserCircle|Camera|Mic|Headphones|Monitor|Smartphone|Tablet|Laptop|Wifi|Shield|ShieldAlert|ShieldLock|ShieldX|ScanFace|MapPin|Car|Bus|Train|Plane|Calendar|CalendarPlus|CalendarMinus|CalendarX|Lightbulb|Power|Puzzle|Bug|Plug)(Duotone|Filled)?(Sharp)?$/.test(name);
+            const horizontalAxis = /^(ArrowLeft|ArrowRight|ChevronLeft|ChevronRight|Cut|Share|VideoCall|FirstPage|LastPage|Play|SkipNext|SkipPrevious|Volume|VolumeOff|VolumeLow|PlayCircle)(Duotone|Filled)?(Sharp)?$/.test(name);
+            if (rotational || verticalAxis || horizontalAxis) {
+              const flipX = rotational || verticalAxis;
+              const flipY = rotational || horizontalAxis;
+              const centerError = Math.max(
+                flipX ? Math.abs(minX + maxX - 279) : 0,
+                flipY ? Math.abs(minY + maxY - 279) : 0,
+              );
+              let delta = 0, union = 0;
+              for (let y = 0; y < 280; y++) {
+                for (let x = 0; x < 280; x++) {
+                  const alpha = data[(y * 280 + x) * 4 + 3];
+                  const other = data[((flipY ? 279 - y : y) * 280 + (flipX ? 279 - x : x)) * 4 + 3];
+                  if (alpha || other) {
+                    delta += Math.abs(alpha - other);
+                    union++;
+                  }
+                }
               }
+              if (centerError > 2 || delta / union > 12)
+                errors.push(name + " intended symmetry or centering mismatch");
             }
-            if (centerError > 2 || delta / union > 12)
-              errors.push(name + " rotational centering mismatch");
           }
           if ((width === 1.5 && !filled && /^(TriangleAlert|Delete|Unpin|BookmarkOff)(Duotone)?(Sharp)?$/.test(name)) || (filled && /^EraserFilled(Sharp)?$/.test(name))) {
             // Measure the air between independent, full-strength painted components.
@@ -288,11 +337,11 @@ test("all registered icons obey painted safe bounds and supported stroke widths"
             if (targetGap !== null && Math.abs(nearestGap - targetGap) > 0.2)
               errors.push(name + " painted gap " + nearestGap.toFixed(2) + " expected " + targetGap);
           }
-          if (width === 1.5) {
+          if (width === 1.5 || filled) {
             // Canonical circle, horizontal and vertical centerlines retain their exact default painted sizes.
             const keyline = name.startsWith("Circle")
               ? [42, 42, 237, 237]
-              : /^Mail(?:Duotone(?:Sharp)?|Sharp)?$/.test(name)
+              : /^Mail(Duotone|Filled)?(Sharp)?$/.test(name)
                 ? [42, 62, 237, 217]
                 : name.startsWith("Document")
                   ? [62, 42, 217, 237]

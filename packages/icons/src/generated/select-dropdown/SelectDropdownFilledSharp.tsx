@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function SelectDropdownFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <path d={"M2.75 6.25H21.25V17.75H2.75ZM6.75 11.25L10.75 11.25L10.75 12.75L6.75 12.75L6.75 11.25ZM14.53033 10.46967L16.25 12.18934L17.96967 10.46967L19.03033 11.53033L16.25 14.31066L13.46967 11.53033L14.53033 10.46967Z"} fillRule={"evenodd"} />
+      <path d={"M2.75 6.25H21.25V17.75H2.75ZM6.75 11.25H10.5V12.75H6.75ZM12.97 11.53L14.03 10.47L15.5 11.94L16.97 10.47L18.03 11.53L15.5 14.06Z"} fillRule={"evenodd"} />
     </IconBase>
   );
 }

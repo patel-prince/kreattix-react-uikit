@@ -4,9 +4,8 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function TrashRestore(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M6 7H18L17 18Q16.8 20 15 20H9Q7.2 20 7 18Z"} />
-      <path d={"M4 7H20M9 7V4H15V7"} />
-      <path d={"M12 16V10.5M9.5 13L12 10.5 14.5 13"} />
+      <rect x={"6"} y={"9.5"} width={"12"} height={"10.5"} rx={"2"} />
+      <path d={"M4 5H20M10 5V3H14V5M12 17V12.5M9.5 15L12 12.5 14.5 15"} />
     </IconBase>
   );
 }

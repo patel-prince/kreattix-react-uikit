@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function CalendarMinusFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <path d={"M3.25 5.25H20.75V20.75H3.25ZM5 9.75H19V11.25H5ZM9.5 14.75H14.5V16.25H9.5Z"} fillRule={"evenodd"} />
+      <path d={"M3.25 5.25H20.75V20.75H3.25ZM5 9.75H19V11.25H5ZM10 14.75H14V16.25H10Z"} fillRule={"evenodd"} />
       <path d={"M7.25 4H8.75V8H7.25ZM15.25 4H16.75V8H15.25Z"} />
     </IconBase>
   );

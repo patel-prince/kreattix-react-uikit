@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function TimerFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <path d={"M4.25 13.5A7.75 7.75 0 1 0 19.75 13.5A7.75 7.75 0 1 0 4.25 13.5ZM11.25 10H12.75V13.55L15.16 14.84L14.44 16.16L11.25 14.45Z"} fillRule={"evenodd"} />
+      <path d={"M4.25 13.5A7.75 7.75 0 1 0 19.75 13.5A7.75 7.75 0 1 0 4.25 13.5ZM11.25 10L11.25 13.949L14.446 15.661L15.154 14.339L12.75 13.051L12.75 10Z"} fillRule={"evenodd"} />
       <path d={"M9 2.75H15V4.25H9ZM11.25 3.5H12.75V7H11.25ZM17.47 5.47L18.97 3.97L20.03 5.03L18.53 6.53Z"} />
     </IconBase>
   );

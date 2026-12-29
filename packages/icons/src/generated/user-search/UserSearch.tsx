@@ -4,8 +4,8 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function UserSearch(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <circle cx={"8"} cy={"6.75"} r={"3"} />
-      <path d={"M3.5 20V18.5A5.5 5.5 0 0 1 9 13H10.5A5 5 0 0 1 15.5 18V20Z"} />
+      <circle cx={"8.5"} cy={"6.75"} r={"3"} />
+      <path d={"M3.5 20V17.5A4.5 4.5 0 0 1 8 13H9A4.5 4.5 0 0 1 13.5 17.5V20Z"} />
       <circle cx={"17.5"} cy={"7"} r={"2.75"} />
       <path d={"M19.45 8.95L21 10.5"} />
     </IconBase>

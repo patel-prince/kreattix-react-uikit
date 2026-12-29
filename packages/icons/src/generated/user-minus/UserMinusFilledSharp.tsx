@@ -4,8 +4,8 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function UserMinusFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <circle cx={"8"} cy={"6.75"} r={"3.75"} />
-      <path d={"M2.75 20.75V18.5A6.25 6.25 0 0 1 9 12.25H10.5A5.75 5.75 0 0 1 16.25 18V20.75Z"} />
+      <circle cx={"8.5"} cy={"6.75"} r={"3.75"} />
+      <path d={"M2.75 20.75V17.5A5.25 5.25 0 0 1 8 12.25H9A5.25 5.25 0 0 1 14.25 17.5V20.75Z"} />
       <path d={"M15 7.25H21V8.75H15Z"} />
     </IconBase>
   );

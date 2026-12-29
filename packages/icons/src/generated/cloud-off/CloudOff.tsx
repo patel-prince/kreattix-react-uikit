@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function CloudOff(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M3.5 3.5L20.5 20.5M9.75 5.25Q11 4.5 12.5 4.5C15 4.5 17.1 6.2 17.5 9C19.5 9.2 20.5 11.2 20.5 13.75Q20.5 15 19.8 16M6.2 10.2C4.4 11 3.5 12.5 3.5 14.5C3.5 16.7 5 18.5 7.5 18.5H14.5"} />
+      <path d={"M3.5 3.5L20.5 20.5M10.5 6.4Q11.4 6 12.5 6C15 6 16.75 7.6 17.3 10C19.4 10.3 20.5 11.7 20.5 13.8Q20.5 14.7 20.1 15.4M6.2 10.2C4.6 10.9 3.5 12 3.5 13.8C3.5 15.8 5 17.5 7.5 17.5H13.5"} />
     </IconBase>
   );
 }

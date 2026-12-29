@@ -4,10 +4,10 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function UserLockFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <circle cx={"8"} cy={"6.75"} r={"3.75"} />
-      <path d={"M2.75 20.75V18.5A6.25 6.25 0 0 1 9 12.25H10.5A5.75 5.75 0 0 1 16.25 18V20.75Z"} />
-      <rect x={"13.75"} y={"7.25"} width={"7.5"} height={"6"} />
-      <path d={"M15 7.25V6.5A2.5 2.5 0 0 1 20 6.5V7.25H18.5V6.5A1 1 0 0 0 16.5 6.5V7.25Z"} />
+      <circle cx={"8.5"} cy={"6.75"} r={"3.75"} />
+      <path d={"M2.75 20.75V17.5A5.25 5.25 0 0 1 8 12.25H9A5.25 5.25 0 0 1 14.25 17.5V20.75Z"} />
+      <rect x={"13.75"} y={"6.75"} width={"7.5"} height={"6"} />
+      <path d={"M15 6.75V6A2.5 2.5 0 0 1 20 6V6.75H18.5V6A1 1 0 0 0 16.5 6V6.75Z"} />
     </IconBase>
   );
 }

@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function CloudSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <path d={"M7.5 18.5C5 18.5 3.5 16.7 3.5 14.5C3.5 12 5.25 10.2 7.1 10C7.5 6.5 9.7 4.5 12.5 4.5C15 4.5 17.1 6.2 17.5 9C19.5 9.2 20.5 11.2 20.5 13.75C20.5 16.4 18.5 18.5 16 18.5Z"} />
+      <path d={"M7.5 17.5C5 17.5 3.5 15.8 3.5 13.8C3.5 11.6 5.1 10 7.3 9.9C8.15 7.3 10 6 12.5 6C15 6 16.75 7.6 17.3 10C19.4 10.3 20.5 11.7 20.5 13.8C20.5 15.8 18.9 17.5 16.5 17.5Z"} />
     </IconBase>
   );
 }

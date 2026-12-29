@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function LaptopFilledSharp(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="sharp">
-      <path d={"M4.75 3.25H19.25V14.25H21.25L19.55 20.75H4.45L2.75 14.25H4.75ZM6.25 4.75H17.75V14.25H6.25Z"} fillRule={"evenodd"} />
+      <path d={"M3.75 4.75H20.25V14.75H21.75L20.25 19.25H3.75L2.25 14.75H3.75ZM5.25 6.25H18.75V14.75H5.25Z"} fillRule={"evenodd"} />
     </IconBase>
   );
 }

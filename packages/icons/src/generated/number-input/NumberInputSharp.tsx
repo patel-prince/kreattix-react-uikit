@@ -5,7 +5,7 @@ export function NumberInputSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
       <rect x={"3.5"} y={"6"} width={"17"} height={"12"} />
-      <path d={"M7 10L9 9V15M7 15H11M14.5 10.5L16.5 8.5L18.5 10.5M14.5 13.5L16.5 15.5L18.5 13.5"} />
+      <path d={"M7 10L9 9V15M7 15H11M14.5 10.5L16 9L17.5 10.5M14.5 13.5L16 15L17.5 13.5"} />
     </IconBase>
   );
 }

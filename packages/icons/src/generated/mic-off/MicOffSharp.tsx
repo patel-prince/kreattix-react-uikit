@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function MicOffSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="sharp">
-      <path d={"M3.5 3.5L20.5 20.5M9 6V3.5H15V10.5M9 12V14.5H12M5 11V12A7 7 0 0 0 15.5 18.1M19 11V12Q19 13.5 18.5 14.5M12 19V21M8 21H16"} />
+      <path d={"M3.5 3.5L20.5 20.5M9 4.5V3.5H15V10.5M9 13.5V14.5H10M5 11V12A7 7 0 0 0 14 18.5M19 11V12Q19 13.5 18.75 14.25M12 19V21M8 21H16"} />
     </IconBase>
   );
 }

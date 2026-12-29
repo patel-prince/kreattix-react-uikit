@@ -4,8 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function TrashRestoreFilled(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="rounded">
-      <path d={"M5.25 7.75H18.75L17.75 18Q17.55 20.75 15 20.75H9Q6.45 20.75 6.25 18ZM11.25 16A.75 .75 0 0 0 12.75 16V12.3L13.97 13.53A.75 .75 0 0 0 15.03 12.47L12 9.44L8.97 12.47A.75 .75 0 0 0 10.03 13.53L11.25 12.3Z"} fillRule={"evenodd"} />
-      <path d={"M4 6.25H8.25V3.25H15.75V6.25H20A.75 .75 0 0 1 20 7.75H4A.75 .75 0 0 1 4 6.25ZM9.75 4.75V6.25H14.25V4.75Z"} fillRule={"evenodd"} />
+      <path fillRule={"evenodd"} d={"M8 8.75H16Q18.75 8.75 18.75 11.5V18Q18.75 20.75 16 20.75H8Q5.25 20.75 5.25 18V11.5Q5.25 8.75 8 8.75ZM11.25 17A.75 .75 0 0 0 12.75 17V14.3L13.97 15.53A.75 .75 0 0 0 15.03 14.47L12 11.44L8.97 14.47A.75 .75 0 0 0 10.03 15.53L11.25 14.3ZM4 4.25H9.25V3Q9.25 2.25 10 2.25H14Q14.75 2.25 14.75 3V4.25H20A.75 .75 0 0 1 20 5.75H4A.75 .75 0 0 1 4 4.25Z"} />
     </IconBase>
   );
 }

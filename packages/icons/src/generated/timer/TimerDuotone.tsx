@@ -5,7 +5,7 @@ export function TimerDuotone(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="rounded">
       <circle cx={"12"} cy={"13.5"} r={"7"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <path d={"M12 10V14L14.8 15.5"} />
+      <path d={"M12 10V13.5L14.8 15"} />
       <path d={"M9 3.5H15M12 3.5V6.5M18 6L19.5 4.5"} />
     </IconBase>
   );

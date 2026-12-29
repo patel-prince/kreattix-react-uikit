@@ -1400,13 +1400,13 @@ export function IconGuidelinesPage() {
               {[
                 [
                   "SVG geometry",
-                  "viewBox 0 0 24 24, measured painted bounds inside x/y 2-22 at master size, all widths inside canvas.",
-                  "Wrong dimensions, clipped strokes or accidental overlaps.",
+                  "viewBox 0 0 24 24; painted bounds inside x/y 2-22 at master size, all widths inside canvas; measure internal part axes and intentional symmetry.",
+                  "Wrong dimensions, misaligned internal marks, clipped strokes or accidental overlaps.",
                 ],
                 [
                   "Style rules",
                   "Outline centered stroke 1.5; Rounded/Sharp consistent; Filled transparent cutouts; Duotone exact same color and fillOpacity 0.16, strokeOpacity 1.",
-                  "Hardcoded colors, mismatched shape or extra translucent overlaps.",
+                  "Hardcoded colors, mismatched painted footprint or inner-mark size, or extra translucent overlaps.",
                 ],
                 [
                   "Names and metadata",
@@ -1416,7 +1416,7 @@ export function IconGuidelinesPage() {
                 [
                   "Visual regression",
                   "Contact sheet at 16, 20, 24, 32px, light/dark, widths 1/1.5/2/2.5/3 for stroked variants. Compare six siblings and reference icons.",
-                  "Unreviewed visual drift, closed counters, inconsistent weight or clipping.",
+                  "Unreviewed visual drift, stretched silhouettes, closed counters, inconsistent weight or clipping.",
                 ],
                 [
                   "Accessibility and RTL",
@@ -1476,9 +1476,9 @@ export function IconGuidelinesPage() {
         <ul>
           {[
             "24 × 24 viewBox, painted bounds within the safe area",
-            "Consistent style-specific geometry; Outline masters use a centered 1.5-unit stroke",
-            "Whole-unit orthogonal alignment, controlled radii and sufficient internal gaps",
-            "Optically centered, clear at 16/20/24/32px",
+            "Consistent style-specific geometry and matched painted footprint and marks across variants; Outline masters use a centered 1.5-unit stroke",
+            "Orthogonal alignment, controlled radii and sufficient internal gaps; preserve meaningful asymmetric geometry",
+            "Optically centered, with natural proportions at 16/20/24/32px; shared internal axes and intended mirror/rotation symmetry verified where applicable",
             "No hardcoded styling or third-party icon geometry",
             "Correct semantic name, accessibility and RTL behavior; no variant-specific meaning drift",
             "Verified light/dark, actual component usage, and consumer override",
@@ -1488,7 +1488,7 @@ export function IconGuidelinesPage() {
         </ul>
         <p className={styles.muted}>
           These are the foundation rules for @kreattix/icons. Construction diagrams illustrate the
-          rules; the Icons catalog shows the actual pilot exports.
+          rules; the Icons catalog shows the currently available exports.
         </p>
       </section>
     </main>

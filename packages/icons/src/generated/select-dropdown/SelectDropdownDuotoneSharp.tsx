@@ -5,7 +5,7 @@ export function SelectDropdownDuotoneSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="sharp">
       <rect x={"3.5"} y={"7"} width={"17"} height={"10"} fill={"currentColor"} fillOpacity={"0.16"} />
-      <path d={"M6.75 12H10.75M14 11L16.25 13.25L18.5 11"} />
+      <path d={"M6.75 12H10.5M13.5 11L15.5 13L17.5 11"} />
     </IconBase>
   );
 }

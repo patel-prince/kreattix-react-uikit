@@ -4,7 +4,7 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function Code(props: IconProps) {
   return (
     <IconBase {...props} paint="outline" geometry="rounded">
-      <path d={"M8 6L3.5 12 8 18M16 6L20.5 12 16 18M14 4L10 20"} />
+      <path d={"M8 8L3.5 12 8 16M16 8L20.5 12 16 16M14 5.5L10 18.5"} />
     </IconBase>
   );
 }

@@ -4,10 +4,10 @@ import { IconBase, type IconProps } from "../../internal/IconBase";
 export function UserSettingsDuotoneSharp(props: IconProps) {
   return (
     <IconBase {...props} paint="duotone" geometry="sharp">
-      <circle cx={"8"} cy={"6.75"} r={"3"} />
-      <path d={"M3.5 20V18.5A5.5 5.5 0 0 1 9 13H10.5A5 5 0 0 1 15.5 18V20Z"} fill={"currentColor"} fillOpacity={"0.16"} />
+      <circle cx={"8.5"} cy={"6.75"} r={"3"} />
+      <path d={"M3.5 20V17.5A4.5 4.5 0 0 1 8 13H9A4.5 4.5 0 0 1 13.5 17.5V20Z"} fill={"currentColor"} fillOpacity={"0.16"} />
       <path d={"M16.175 5.205L16.77 4.953L16.87 4.261L18.13 4.261L18.23 4.953L18.825 5.205L19.341 5.594L19.991 5.335L20.62 6.426L20.071 6.859L20.15 7.5L20.071 8.141L20.62 8.574L19.991 9.665L19.341 9.406L18.825 9.795L18.23 10.047L18.13 10.739L16.87 10.739L16.77 10.047L16.175 9.795L15.659 9.406L15.009 9.665L14.38 8.574L14.929 8.141L14.85 7.5L14.929 6.859L14.38 6.426L15.009 5.335L15.659 5.594Z"} />
-      <circle cx={"17.5"} cy={"7.5"} r={"0.9"} />
+      <rect x={"16.75"} y={"6.75"} width={"1.5"} height={"1.5"} fill={"currentColor"} stroke={"none"} />
     </IconBase>
   );
 }

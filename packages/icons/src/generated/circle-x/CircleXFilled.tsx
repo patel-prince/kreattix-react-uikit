@@ -4,7 +4,7 @@ import { IconBase, type FilledIconProps } from "../../internal/IconBase";
 export function CircleXFilled(props: FilledIconProps) {
   return (
     <IconBase {...props} paint="filled" geometry="rounded">
-      <path fillRule={"evenodd"} d={"M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2ZM8.2 7Q7.5 6.3 6.8 7Q6.1 7.7 6.8 8.4L10.5 12 6.8 15.6Q6.1 16.3 6.8 17Q7.5 17.7 8.2 17L12 13.4 15.8 17Q16.5 17.7 17.2 17Q17.9 16.3 17.2 15.6L13.5 12 17.2 8.4Q17.9 7.7 17.2 7Q16.5 6.3 15.8 7L12 10.6Z"} />
+      <path fillRule={"evenodd"} d={"M12 2.25A9.75 9.75 0 1 0 12 21.75A9.75 9.75 0 0 0 12 2.25ZM7.97 9.03A.75 .75 0 0 1 9.03 7.97L12 10.94L14.97 7.97A.75 .75 0 0 1 16.03 9.03L13.06 12L16.03 14.97A.75 .75 0 0 1 14.97 16.03L12 13.06L9.03 16.03A.75 .75 0 0 1 7.97 14.97L10.94 12Z"} />
     </IconBase>
   );
 }
