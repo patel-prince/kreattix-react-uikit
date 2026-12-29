@@ -37,10 +37,12 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   expect(firstRow).toBeGreaterThanOrEqual(7);
   const searchBox = main.getByRole("searchbox", { name: "Search icons" });
   await searchBox.fill("add");
-  await expect(main.locator("[data-icon-category]")).toHaveCount(1);
+  await expect(main.locator("[data-icon-category]")).toHaveCount(2);
   await expect(
     main.locator('[data-icon-category="actions"] [data-icon-export="Plus"]'),
   ).toBeVisible();
+  await expect(main.locator('[data-icon-category="files"] [data-icon-export="FolderPlus"]')).toBeVisible();
+  await expect(main.locator('[data-icon-category="files"] [data-icon-export="FilePlus"]')).toBeVisible();
   await searchBox.fill("zzzz-no-match");
   await expect(main.locator("[data-icon-category]")).toHaveCount(0);
   await searchBox.clear();
@@ -69,7 +71,7 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   ).toBe(8);
   await main.getByRole("button", { name: "Reset", exact: true }).click();
   await main.getByRole("searchbox", { name: "Search icons" }).fill("mail");
-  await expect(main.locator("[data-icon-export]")).toHaveCount(1);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(3);
   await expect(main.locator("[data-icon-category]")).toHaveCount(1);
   await expect(main.locator('[data-icon-category="communication"]')).toBeVisible();
   await expect(main.getByLabel("Style", { exact: true })).toHaveValue("outline");
@@ -97,7 +99,7 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   await main.getByLabel("Geometry", { exact: true }).selectOption("sharp");
   const card = main.locator('[data-icon-export="MailDuotoneSharp"]');
   await expect(card).toBeVisible();
-  await expect(main.locator("[data-icon-export]")).toHaveCount(1);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(3);
   await main.getByLabel("Stroke width", { exact: true }).selectOption("3");
   await main.getByLabel("Color", { exact: true }).selectOption("danger");
   const svg = card.locator("svg");
@@ -288,7 +290,7 @@ test("all registered icons obey painted safe bounds and supported stroke widths"
             // Canonical circle, horizontal and vertical centerlines retain their exact default painted sizes.
             const keyline = name.startsWith("Circle")
               ? [42, 42, 237, 237]
-              : name.startsWith("Mail")
+              : /^Mail(?:Duotone(?:Sharp)?|Sharp)?$/.test(name)
                 ? [42, 62, 237, 217]
                 : name.startsWith("Document")
                   ? [62, 42, 217, 237]
