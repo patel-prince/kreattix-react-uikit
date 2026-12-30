@@ -18106,5 +18106,618 @@ export const iconCatalog = [
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "phone-off",
+    "name": "PhoneOff",
+    "category": "communication",
+    "tags": [
+      "call",
+      "telephone",
+      "mute",
+      "hang up",
+      "disabled"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "PhoneOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "phone-off/phone-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "phone-off/phone-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "phone-off/phone-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "phone-off/phone-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "phone-off/phone-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "phone-off/phone-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "voicemail",
+    "name": "Voicemail",
+    "category": "communication",
+    "tags": [
+      "voice message",
+      "recording",
+      "telephone",
+      "audio"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Voicemail",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "voicemail/voicemail.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "voicemail/voicemail-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "voicemail/voicemail-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "voicemail/voicemail-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "voicemail/voicemail-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "voicemail/voicemail-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "screen-share",
+    "name": "ScreenShare",
+    "category": "communication",
+    "tags": [
+      "screen",
+      "monitor",
+      "presentation",
+      "cast",
+      "share display"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ScreenShare",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "screen-share/screen-share.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "screen-share/screen-share-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "screen-share/screen-share-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "screen-share/screen-share-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "screen-share/screen-share-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "screen-share/screen-share-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "screen-share-off",
+    "name": "ScreenShareOff",
+    "category": "communication",
+    "tags": [
+      "screen",
+      "monitor",
+      "presentation",
+      "cast disabled",
+      "sharing off"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ScreenShareOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "screen-share-off/screen-share-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "screen-share-off/screen-share-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "screen-share-off/screen-share-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "screen-share-off/screen-share-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "screen-share-off/screen-share-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "screen-share-off/screen-share-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-search",
+    "name": "FileSearch",
+    "category": "files",
+    "tags": [
+      "document",
+      "find",
+      "lookup",
+      "search file"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-search/file-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-search/file-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-search/file-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-search/file-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-search/file-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-search/file-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-search",
+    "name": "FolderSearch",
+    "category": "files",
+    "tags": [
+      "directory",
+      "find",
+      "lookup",
+      "search folder"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-search/folder-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-search/folder-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-search/folder-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-search/folder-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-search/folder-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-search/folder-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-lock",
+    "name": "FileLock",
+    "category": "files",
+    "tags": [
+      "document",
+      "protected",
+      "secure",
+      "private"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileLock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-lock/file-lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-lock/file-lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-lock/file-lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-lock/file-lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-lock/file-lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-lock/file-lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-edit",
+    "name": "FileEdit",
+    "category": "files",
+    "tags": [
+      "document",
+      "modify",
+      "pencil",
+      "write"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileEdit",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-edit/file-edit.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-edit/file-edit-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-edit/file-edit-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-edit/file-edit-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-edit/file-edit-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-edit/file-edit-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-download",
+    "name": "FolderDownload",
+    "category": "files",
+    "tags": [
+      "directory",
+      "download",
+      "save files",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderDownload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-download/folder-download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-download/folder-download-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-download/folder-download-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-download/folder-download-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-download/folder-download-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-download/folder-download-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-upload",
+    "name": "FolderUpload",
+    "category": "files",
+    "tags": [
+      "directory",
+      "upload",
+      "send files",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderUpload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-upload/folder-upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-upload/folder-upload-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-upload/folder-upload-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-upload/folder-upload-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-upload/folder-upload-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-upload/folder-upload-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
   }
 ] as const;

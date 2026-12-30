@@ -73,7 +73,12 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   ).toBe(8);
   await main.getByRole("button", { name: "Reset", exact: true }).click();
   await main.getByRole("searchbox", { name: "Search icons" }).fill("mail");
-  await expect(main.locator("[data-icon-export]")).toHaveCount(3);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(4);
+  expect(
+    await main.locator("[data-icon-export]").evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("data-icon-export")),
+    ),
+  ).toEqual(["Mail", "MailOpen", "MailUnread", "Voicemail"]);
   await expect(main.locator("[data-icon-category]")).toHaveCount(1);
   await expect(main.locator('[data-icon-category="communication"]')).toBeVisible();
   await expect(main.getByLabel("Style", { exact: true })).toHaveValue("outline");
@@ -101,7 +106,17 @@ test("catalog route, filters, named exports and preview props", async ({ page })
   await main.getByLabel("Geometry", { exact: true }).selectOption("sharp");
   const card = main.locator('[data-icon-export="MailDuotoneSharp"]');
   await expect(card).toBeVisible();
-  await expect(main.locator("[data-icon-export]")).toHaveCount(3);
+  await expect(main.locator("[data-icon-export]")).toHaveCount(4);
+  expect(
+    await main.locator("[data-icon-export]").evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("data-icon-export")),
+    ),
+  ).toEqual([
+    "MailDuotoneSharp",
+    "MailOpenDuotoneSharp",
+    "MailUnreadDuotoneSharp",
+    "VoicemailDuotoneSharp",
+  ]);
   await main.getByLabel("Stroke width", { exact: true }).selectOption("3");
   await main.getByLabel("Color", { exact: true }).selectOption("danger");
   const svg = card.locator("svg");
