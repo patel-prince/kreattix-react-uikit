@@ -25,7 +25,7 @@ import {
 import { ExampleCode } from "./components/ExampleCode";
 
 const VARIANTS: ButtonVariant[] = ["solid", "outline", "ghost", "soft", "dashed", "link"];
-const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
+const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral", "inverse"];
 const SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
 const SHAPES: ButtonShape[] = ["default", "round"];
@@ -529,7 +529,7 @@ export function ButtonGroupPage() {
                 ],
                 [
                   "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'inverse'",
                   "—",
                 ],
                 ["size", "'sm' | 'md' | 'lg'", "—"],

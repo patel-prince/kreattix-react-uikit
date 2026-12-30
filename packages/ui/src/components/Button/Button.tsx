@@ -36,6 +36,7 @@ export type ButtonColor =
   | "danger"
   | "info"
   | "neutral"
+  | "inverse"
   | ButtonPresetColor;
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonTextColor = "default" | "auto" | "light" | "dark";
@@ -53,6 +54,7 @@ export interface ButtonLoadingConfig {
 
 export interface ButtonOwnProps {
   variant?: ButtonVariant;
+  /** Selected accent. Inverse means black in light theme and white in dark theme. */
   color?: ButtonColor;
   size?: ButtonSize;
   /** Solid foreground: default follows theme (white in light, black in dark); auto adapts contrast. */
@@ -348,12 +350,19 @@ export function Button(rawProps: ButtonProps) {
 
   const resolveStyle = (state: BaseButton.State): CSSProperties | undefined => {
     const userStyle = typeof style === "function" ? style(state) : style;
-    if (!userStyle && !partStyles?.root && !inlineOn && !inlineHover) return undefined;
+    const inverse = effectiveColor === "inverse";
+    if (!userStyle && !partStyles?.root && !inlineOn && !inlineHover && !inverse) return undefined;
     return {
       ...userStyle,
       ...partStyles?.root,
       ...(inlineOn ? { "--kx-btn-on": inlineOn } : null),
       ...(inlineHover ? { "--kx-btn-on-hover": inlineHover } : null),
+      ...(inverse
+        ? {
+            "--kx-btn-inverse-accent": theme === "dark" ? "#ffffff" : "#000000",
+            "--kx-btn-inverse-on": theme === "dark" ? "#000000" : "#ffffff",
+          }
+        : null),
     } as CSSProperties;
   };
   const mergedStyle =

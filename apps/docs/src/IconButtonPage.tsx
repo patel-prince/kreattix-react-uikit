@@ -23,7 +23,7 @@ import {
 } from "@kreattix/react-ui";
 
 const VARIANTS: ButtonVariant[] = ["solid", "outline", "ghost"];
-const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
+const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral", "inverse"];
 const SIZES: ButtonSize[] = ["sm", "md", "lg"];
 const RADII: ButtonRadius[] = ["none", "sm", "md", "lg", "full"];
 
@@ -445,7 +445,7 @@ export function IconButtonPage() {
               ["variant", "'solid' | 'outline' | 'ghost'", "'solid'"],
               [
                 "color",
-                "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+                "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'inverse'",
                 "'primary'",
               ],
               ["size", "'sm' | 'md' | 'lg'", "'md'"],

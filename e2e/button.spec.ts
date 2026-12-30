@@ -92,7 +92,7 @@ test.describe("Button in a real browser", () => {
     await openButtonPage(page);
     const variants = page.locator("[data-kx-button-variants]");
     const buttons = variants.locator("button");
-    await expect(buttons).toHaveCount(36);
+    await expect(buttons).toHaveCount(42);
 
     const solidWarning = buttons.filter({ hasText: /^warning$/ }).first();
     await expect(solidWarning).toHaveClass(/variant-solid/);
@@ -226,6 +226,42 @@ test.describe("Button in a real browser", () => {
     await expect(softGold).toHaveCount(1);
   });
 
+  test("Inverse is the seventh semantic color in every existing paint row", async ({ page }) => {
+    await openButtonPage(page);
+    const rows = page.locator("[data-kx-button-variants] [data-kx-button-variant-row]");
+    await expect(rows).toHaveCount(6);
+    expect(
+      await rows.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("data-kx-button-variant-row")),
+      ),
+    ).toEqual(["solid", "outline", "ghost", "soft", "dashed", "link"]);
+    const variants = ["solid", "outline", "ghost", "soft", "dashed", "link"];
+    const verify = async (accent: string, opposite: string) => {
+      for (const variant of variants) {
+        const row = page.locator('[data-kx-button-variant-row="' + variant + '"]');
+        await expect(row.locator("button")).toHaveCount(7);
+        const inverse = row.getByRole("button", { name: "inverse", exact: true });
+        await expect(inverse).toHaveCSS("color", variant === "solid" ? opposite : accent);
+        if (variant === "solid") await expect(inverse).toHaveCSS("background-color", accent);
+        else if (variant === "outline" || variant === "dashed")
+          await expect(inverse).toHaveCSS("border-top-color", accent);
+      }
+    };
+    await verify("rgb(0, 0, 0)", "rgb(255, 255, 255)");
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await verify("rgb(255, 255, 255)", "rgb(0, 0, 0)");
+    const playground = page.locator("[data-kx-button-playground]");
+    const preview = playground.getByTestId("button-playground-preview");
+    await playground.getByLabel("color", { exact: true }).selectOption("inverse");
+    await playground.getByLabel("variant", { exact: true }).selectOption("outline");
+    await expect(preview).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(preview).toHaveCSS("border-top-color", "rgb(255, 255, 255)");
+    await playground.getByRole("button", { name: "Show Code", exact: true }).click();
+    const generated = playground.getByTestId("button-playground-code");
+    await expect(generated).toContainText('color="inverse"');
+    await expect(generated).toContainText('variant="outline"');
+  });
+
   test("Non-solid variants use exact selected accent and preserve their paint structures", async ({
     page,
   }) => {
@@ -233,7 +269,7 @@ test.describe("Button in a real browser", () => {
     const options = page.locator(
       "[data-kx-button-variants] button:not([class*=variant-solid]), [data-kx-button-presets] button:not([class*=variant-solid])",
     );
-    await expect(options).toHaveCount(72);
+    await expect(options).toHaveCount(77);
     const verify = async () => {
       const result = await options.evaluateAll((nodes) => {
         const ctx = document

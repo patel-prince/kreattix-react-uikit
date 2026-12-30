@@ -69,6 +69,42 @@ describe("Button", () => {
     expect(screen.getByRole("button", { name: "Delete" }).className).toContain("color-danger");
   });
 
+  it("applies inverse as a semantic accent to all six existing variants", () => {
+    const variants = ["solid", "outline", "ghost", "soft", "dashed", "link"] as const;
+    const samples = (prefix: string) =>
+      variants.map((variant) => (
+        <Button key={variant} variant={variant} color="inverse">
+          {prefix + variant}
+        </Button>
+      ));
+    const { rerender } = render(
+      <ThemeProvider theme="light">
+        {samples("Outer ")}
+        <ThemeProvider theme="dark">{samples("Nested ")}</ThemeProvider>
+      </ThemeProvider>,
+    );
+    const check = (prefix: string, accent: string, on: string) => {
+      for (const variant of variants) {
+        const button = screen.getByRole("button", { name: prefix + variant });
+        expect(button.className).toContain("color-inverse");
+        expect(button.className).toContain("variant-" + variant);
+        expect(button.style.getPropertyValue("--kx-btn-inverse-accent")).toBe(accent);
+        expect(button.style.getPropertyValue("--kx-btn-inverse-on")).toBe(on);
+        expect(button.style.getPropertyValue("--kx-btn-on")).toBe(variant === "solid" ? on : "");
+      }
+    };
+    check("Outer ", "#000000", "#ffffff");
+    check("Nested ", "#ffffff", "#000000");
+    rerender(
+      <ThemeProvider theme="dark">
+        {samples("Outer ")}
+        <ThemeProvider theme="light">{samples("Nested ")}</ThemeProvider>
+      </ThemeProvider>,
+    );
+    check("Outer ", "#ffffff", "#000000");
+    check("Nested ", "#000000", "#ffffff");
+  });
+
   it("applies round and circle shapes", () => {
     const { rerender } = render(<Button shape="round">Round</Button>);
     expect(screen.getByRole("button", { name: "Round" }).className).toContain("shape-round");

@@ -65,6 +65,12 @@
   --kx-btn-accent: var(--kx-info);
 }
 
+.color-inverse {
+  --kx-btn-accent: var(--kx-btn-inverse-accent, #000000);
+  --kx-btn-on: var(--kx-btn-inverse-on, #ffffff);
+  --kx-btn-on-hover: var(--kx-btn-inverse-on, #ffffff);
+}
+
 /* Preset colors */
 .color-red {
   --kx-btn-accent: var(--kx-red-500);
@@ -233,6 +239,10 @@
 .variant-solid:active:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   background-color: var(--kx-btn-hover);
   color: var(--kx-btn-on-hover);
+}
+.variant-solid.color-inverse:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
+  /* Monochrome accent already matches its hover mix; provide feedback without changing paint. */
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, currentColor 22%, transparent);
 }
 .button:active:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   box-shadow: inset 0 0 0 2px color-mix(in oklch, currentColor 28%, transparent);

@@ -37,7 +37,15 @@ import {
 import { PropsTable, type PropRow } from "./components/PropsTable";
 
 const VARIANTS: ButtonVariant[] = ["solid", "outline", "ghost", "soft", "dashed", "link"];
-const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
+const COLORS: ButtonColor[] = [
+  "primary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+  "neutral",
+  "inverse",
+];
 const PRESET_COLORS: ButtonColor[] = [
   "red",
   "volcano",
@@ -100,9 +108,9 @@ const PROPS: readonly PropRow[] = [
   ],
   [
     "color",
-    "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 21 preset colors",
+    "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'inverse' | 21 preset colors",
     "'primary'",
-    "Semantic or palette accent.",
+    "Semantic or palette accent. Inverse is black (light theme) or white (dark theme), available for every variant.",
   ],
   ["danger", "boolean", "false", "Shortcut for danger color."],
   ["size", "'sm' | 'md' | 'lg'", "'md'", "Minimum control height: 32/38/44px at default scale."],
@@ -378,10 +386,10 @@ export function ButtonPage() {
           This gallery displays the actual library default: solid foreground is white in light mode
           and black in dark mode, without modifying the selected 500 accent. For readable Solid
           contrast on every palette, choose textColor="auto" (examples below). All non-solid
-          variants use the exact selected accent for text and inherited icons, including neutral;
-          Outline and Dashed also use that exact border color. Transparent or tinted backgrounds
-          keep their existing design. Bright accents may have low contrast on light surfaces; choose
-          a sufficiently contrasting accent. Non-solid variants ignore textColor.
+          variants use the exact selected accent for text and inherited icons, including neutral and
+          inverse; Outline and Dashed also use that exact border color. Transparent or tinted
+          backgrounds keep their existing design. Bright accents may have low contrast on light
+          surfaces; choose a sufficiently contrasting accent. Non-solid variants ignore textColor.
         </p>
         <Stack gap={3} data-kx-button-variants="">
           {VARIANTS.map((v) => (
@@ -414,7 +422,7 @@ export function ButtonPage() {
           </Flex>
         </DemoCard>
         <ExampleCode
-          code={`<Button>Default solid</Button>\n<Button color="warning" textColor="auto">Readable warning</Button>\n<Button variant="soft" color="primary">Soft</Button>\n<Button variant="dashed" color="success">Dashed</Button>\n<Button variant="link" color="info">Link</Button>`}
+          code={`<Button>Default solid</Button>\n<Button color="inverse">Inverse solid</Button>\n<Button variant="outline" color="inverse">Inverse outline</Button>\n<Button color="warning" textColor="auto">Readable warning</Button>\n<Button variant="soft" color="primary">Soft</Button>\n<Button variant="dashed" color="success">Dashed</Button>\n<Button variant="link" color="info">Link</Button>`}
         />
       </section>
 

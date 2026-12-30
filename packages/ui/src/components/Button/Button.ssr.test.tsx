@@ -64,4 +64,18 @@ describe("Button server render", () => {
     expect(dark).toContain("--kx-btn-on:#000000");
     expect(dark).toContain("--kx-btn-on-hover:#000000");
   });
+  it("server renders inverse semantic accent in light and dark theme", () => {
+    const light = renderToString(<Button color="inverse">Inverse</Button>);
+    expect(light).toContain("--kx-btn-inverse-accent:#000000");
+    expect(light).toContain("--kx-btn-on:#ffffff");
+    const dark = renderToString(
+      <ThemeProvider theme="dark">
+        <Button color="inverse" variant="outline">
+          Inverse outline
+        </Button>
+      </ThemeProvider>,
+    );
+    expect(dark).toContain("--kx-btn-inverse-accent:#ffffff");
+    expect(dark).toContain("--kx-btn-inverse-on:#000000");
+  });
 });
