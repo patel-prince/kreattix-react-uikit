@@ -19466,5 +19466,564 @@ export const iconCatalog = [
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "rewind",
+    "name": "Rewind",
+    "category": "media",
+    "tags": [
+      "seek backward",
+      "playback",
+      "previous",
+      "reverse"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Rewind",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rewind/rewind.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rewind/rewind-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "rewind/rewind-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "rewind/rewind-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "rewind/rewind-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "rewind/rewind-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shuffle",
+    "name": "Shuffle",
+    "category": "media",
+    "tags": [
+      "random",
+      "playback",
+      "cross arrows"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Shuffle",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shuffle/shuffle.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShuffleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shuffle/shuffle-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "repeat",
+    "name": "Repeat",
+    "category": "media",
+    "tags": [
+      "loop",
+      "repeat playback",
+      "cycle"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Repeat",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "repeat/repeat.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RepeatSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "repeat/repeat-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "captions",
+    "name": "Captions",
+    "category": "media",
+    "tags": [
+      "closed captions",
+      "cc",
+      "subtitles",
+      "accessibility"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Captions",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "captions/captions.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "captions/captions-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "captions/captions-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "captions/captions-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "captions/captions-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "captions/captions-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "audio-waveform",
+    "name": "AudioWaveform",
+    "category": "media",
+    "tags": [
+      "sound",
+      "audio",
+      "waves",
+      "voice"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "AudioWaveform",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "audio-waveform/audio-waveform.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AudioWaveformSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "audio-waveform/audio-waveform-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "picture-in-picture",
+    "name": "PictureInPicture",
+    "category": "media",
+    "tags": [
+      "pip",
+      "floating video",
+      "window",
+      "overlay"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "PictureInPicture",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "picture-in-picture/picture-in-picture.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "picture-in-picture/picture-in-picture-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "picture-in-picture/picture-in-picture-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "picture-in-picture/picture-in-picture-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "picture-in-picture/picture-in-picture-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "picture-in-picture/picture-in-picture-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "list-bulleted",
+    "name": "ListBulleted",
+    "category": "editing",
+    "tags": [
+      "format list",
+      "bullet list",
+      "unordered",
+      "text"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "ListBulleted",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "list-bulleted/list-bulleted.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ListBulletedSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "list-bulleted/list-bulleted-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "text-wrap",
+    "name": "TextWrap",
+    "category": "editing",
+    "tags": [
+      "wrap lines",
+      "word wrap",
+      "text flow",
+      "format"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "TextWrap",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "text-wrap/text-wrap.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextWrapSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "text-wrap/text-wrap-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "letter-spacing",
+    "name": "LetterSpacing",
+    "category": "editing",
+    "tags": [
+      "tracking",
+      "character spacing",
+      "typography",
+      "format"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "LetterSpacing",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "letter-spacing/letter-spacing.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LetterSpacingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "letter-spacing/letter-spacing-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "line-height",
+    "name": "LineHeight",
+    "category": "editing",
+    "tags": [
+      "leading",
+      "line spacing",
+      "typography",
+      "format"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "LineHeight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "line-height/line-height.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LineHeightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "line-height/line-height-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
   }
 ] as const;
