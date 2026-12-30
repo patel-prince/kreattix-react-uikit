@@ -20621,5 +20621,605 @@ export const iconCatalog = [
         "reason": "The glyph has no distinct supporting tint region."
       }
     ]
+  },
+  {
+    "id": "bar-chart-horizontal",
+    "name": "BarChartHorizontal",
+    "category": "charts",
+    "tags": [
+      "horizontal bars",
+      "analytics",
+      "statistics",
+      "comparison"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "BarChartHorizontal",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bar-chart-horizontal/bar-chart-horizontal.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "gauge",
+    "name": "Gauge",
+    "category": "charts",
+    "tags": [
+      "meter",
+      "speed",
+      "performance",
+      "dial"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "Gauge",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "gauge/gauge.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "gauge/gauge-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "gauge/gauge-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "gauge/gauge-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "gauge/gauge-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "gauge/gauge-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "radar-chart",
+    "name": "RadarChart",
+    "category": "charts",
+    "tags": [
+      "spider chart",
+      "analytics",
+      "multi axis",
+      "comparison"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "RadarChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "radar-chart/radar-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "radar-chart/radar-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "radar-chart/radar-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "radar-chart/radar-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "radar-chart/radar-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "radar-chart/radar-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "funnel-chart",
+    "name": "FunnelChart",
+    "category": "charts",
+    "tags": [
+      "conversion",
+      "analytics",
+      "stages",
+      "funnel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "FunnelChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "funnel-chart/funnel-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "funnel-chart/funnel-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "funnel-chart/funnel-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "funnel-chart/funnel-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "funnel-chart/funnel-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "funnel-chart/funnel-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "scan",
+    "name": "Scan",
+    "category": "security",
+    "tags": [
+      "scanner",
+      "capture",
+      "code scan",
+      "frame"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "Scan",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "scan/scan.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScanSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "scan/scan-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open scan-frame linework has no distinct filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open scan-frame linework has no distinct filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open scan-frame linework has no supporting tint area."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open scan-frame linework has no supporting tint area."
+      }
+    ]
+  },
+  {
+    "id": "security-camera",
+    "name": "SecurityCamera",
+    "category": "security",
+    "tags": [
+      "cctv",
+      "surveillance",
+      "camera",
+      "monitor"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "SecurityCamera",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "security-camera/security-camera.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "security-camera/security-camera-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "security-camera/security-camera-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "security-camera/security-camera-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "security-camera/security-camera-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "security-camera/security-camera-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bike",
+    "name": "Bike",
+    "category": "maps",
+    "tags": [
+      "bicycle",
+      "cycling",
+      "transport",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Bike",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bike/bike.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BikeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bike/bike-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BikeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bike/bike-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BikeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bike/bike-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "A bicycle frame and wheel-ring geometry is inherently line-based; this filled treatment would duplicate its Outline silhouette without meaningful solid regions."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "A bicycle frame and wheel-ring geometry is inherently line-based; this filled treatment would duplicate its Outline silhouette without meaningful solid regions."
+      }
+    ]
+  },
+  {
+    "id": "ship",
+    "name": "Ship",
+    "category": "maps",
+    "tags": [
+      "boat",
+      "cruise",
+      "ferry",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Ship",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "ship/ship.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "ship/ship-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "ship/ship-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "ship/ship-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "ship/ship-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "ship/ship-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "fuel",
+    "name": "Fuel",
+    "category": "maps",
+    "tags": [
+      "gas station",
+      "petrol",
+      "pump",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Fuel",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "fuel/fuel.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "fuel/fuel-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "fuel/fuel-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "fuel/fuel-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "fuel/fuel-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "fuel/fuel-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "parking",
+    "name": "Parking",
+    "category": "maps",
+    "tags": [
+      "parking lot",
+      "car park",
+      "transport",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Parking",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "parking/parking.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "parking/parking-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "parking/parking-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "parking/parking-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "parking/parking-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "parking/parking-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
   }
 ] as const;
