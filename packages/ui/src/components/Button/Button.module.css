@@ -2,7 +2,7 @@
   --kx-btn-accent: var(--kx-primary);
   --kx-btn-on: #000000;
   --kx-btn-on-hover: #000000;
-  --kx-btn-text: color-mix(in oklch, var(--kx-btn-accent) 30%, var(--kx-text));
+  --kx-btn-text: var(--kx-btn-accent);
   --kx-btn-border: var(--kx-btn-text);
   --kx-btn-hover: color-mix(in oklch, var(--kx-btn-accent) var(--kx-btn-theme-hover-pct, var(--kx-hover-pct)), var(--kx-btn-theme-hover-mix, var(--kx-hover-mix)));
   --kx-btn-tint: color-mix(in oklch, var(--kx-btn-accent) 12%, transparent);
@@ -134,8 +134,6 @@
   --kx-btn-accent: var(--kx-text-muted);
   --kx-btn-on: var(--kx-bg);
   --kx-btn-on-hover: var(--kx-bg);
-  --kx-btn-text: var(--kx-text);
-  --kx-btn-border: var(--kx-border);
   --kx-btn-hover: var(--kx-text-muted);
   --kx-btn-tint: var(--kx-surface-hover);
   --kx-btn-tint-hover: color-mix(in oklch, var(--kx-text) 12%, transparent);

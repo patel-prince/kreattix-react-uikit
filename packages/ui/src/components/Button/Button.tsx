@@ -1,24 +1,12 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import clsx from "clsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type {
-  ComponentPropsWithRef,
-  CSSProperties,
-  MouseEvent,
-  ReactNode,
-  Ref,
-} from "react";
+import type { ComponentPropsWithRef, CSSProperties, MouseEvent, ReactNode, Ref } from "react";
 import { useComponentProps, useTheme } from "../ThemeProvider";
 import { needsDarkForeground, relativeLuminance } from "../../utils/color";
 import styles from "./Button.module.css";
 
-export type ButtonVariant =
-  | "solid"
-  | "outline"
-  | "ghost"
-  | "soft"
-  | "dashed"
-  | "link";
+export type ButtonVariant = "solid" | "outline" | "ghost" | "soft" | "dashed" | "link";
 export type ButtonPresetColor =
   | "red"
   | "volcano"
@@ -54,13 +42,7 @@ export type ButtonTextColor = "default" | "auto" | "light" | "dark";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonShape = "default" | "round" | "circle";
 export type ButtonIconPosition = "start" | "end";
-export type ButtonPart =
-  | "root"
-  | "icon"
-  | "spinner"
-  | "loadingIcon"
-  | "loadingText"
-  | "ripple";
+export type ButtonPart = "root" | "icon" | "spinner" | "loadingIcon" | "loadingText" | "ripple";
 
 export interface ButtonLoadingConfig {
   /** Show the loading state after this many milliseconds. The button is disabled at once. */
@@ -73,7 +55,7 @@ export interface ButtonOwnProps {
   variant?: ButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
-  /** Text color on solid buttons. Default and auto pick the color with the best contrast. */
+  /** Solid foreground: default follows theme (white in light, black in dark); auto adapts contrast. */
   textColor?: ButtonTextColor;
   radius?: ButtonRadius;
   shape?: ButtonShape;
@@ -221,17 +203,19 @@ export function Button(rawProps: ButtonProps) {
             cleanup();
           };
         }
-      }
-      else if (ref) (ref as { current: HTMLElement | null }).current = node;
+      } else if (ref) (ref as { current: HTMLElement | null }).current = node;
     },
     [ref],
   );
 
   // Compute both surface states once per relevant prop/theme change, not on every hover.
   // CSS provides a deterministic built-in palette fallback for SSR and first paint.
-  const solidNeedsContrast = variant === "solid" && effectiveColor !== "neutral";
-  const adaptiveText = textColor === "auto" || textColor === "default";
-  const [foregrounds, setForegrounds] = useState<{ rest: string | null; hover: string | null } | null>(null);
+  const solidNeedsContrast = variant === "solid";
+  const adaptiveText = textColor === "auto";
+  const [foregrounds, setForegrounds] = useState<{
+    rest: string | null;
+    hover: string | null;
+  } | null>(null);
 
   useIsomorphicLayoutEffect(() => {
     if (!solidNeedsContrast || !adaptiveText) {
@@ -254,11 +238,17 @@ export function Button(rawProps: ButtonProps) {
     probe.style.backgroundColor = inlineBackground || "var(--kx-btn-accent)";
     const tokenRest = window.getComputedStyle(probe).backgroundColor;
     // A hovered element can already have the hover background during a prop/theme change.
-    const rest = choose(element.matches(":hover, :active") ? tokenRest : window.getComputedStyle(element).backgroundColor);
+    const rest = choose(
+      element.matches(":hover, :active")
+        ? tokenRest
+        : window.getComputedStyle(element).backgroundColor,
+    );
     probe.style.backgroundColor = inlineBackground || "var(--kx-btn-hover)";
     const hover = choose(window.getComputedStyle(probe).backgroundColor);
     probe.remove();
-    setForegrounds((previous) => previous?.rest === rest && previous.hover === hover ? previous : { rest, hover });
+    setForegrounds((previous) =>
+      previous?.rest === rest && previous.hover === hover ? previous : { rest, hover },
+    );
   }, [
     solidNeedsContrast,
     adaptiveText,
@@ -344,11 +334,12 @@ export function Button(rawProps: ButtonProps) {
   );
   const resolveClassName = (state: BaseButton.State) =>
     clsx(baseClasses, typeof className === "function" ? className(state) : className);
-  const classes = typeof className === "function" ? resolveClassName : resolveClassName({ disabled: isDisabled });
+  const classes =
+    typeof className === "function" ? resolveClassName : resolveClassName({ disabled: isDisabled });
 
   const forcedOn =
-    variant === "solid" && (textColor === "light" || textColor === "dark")
-      ? textColor === "light"
+    variant === "solid" && !adaptiveText
+      ? textColor === "light" || (textColor === "default" && theme === "light")
         ? "#ffffff"
         : "#000000"
       : null;
@@ -365,7 +356,8 @@ export function Button(rawProps: ButtonProps) {
       ...(inlineHover ? { "--kx-btn-on-hover": inlineHover } : null),
     } as CSSProperties;
   };
-  const mergedStyle = typeof style === "function" ? resolveStyle : resolveStyle({ disabled: isDisabled });
+  const mergedStyle =
+    typeof style === "function" ? resolveStyle : resolveStyle({ disabled: isDisabled });
 
   const renderIcon = (position: ButtonIconPosition) =>
     !showSpinner && icon && iconPosition === position ? (
@@ -435,7 +427,13 @@ export function Button(rawProps: ButtonProps) {
         referrerPolicy={referrerPolicy}
         ref={setsRef as Ref<HTMLAnchorElement>}
         aria-disabled={isDisabled || undefined}
-        tabIndex={isDisabled ? (focusableWhenDisabled ? (anchorProps.tabIndex ?? 0) : -1) : anchorProps.tabIndex}
+        tabIndex={
+          isDisabled
+            ? focusableWhenDisabled
+              ? (anchorProps.tabIndex ?? 0)
+              : -1
+            : anchorProps.tabIndex
+        }
         onAuxClick={(event) => {
           if (isDisabled) {
             event.preventDefault();

@@ -235,7 +235,11 @@ export default function App() {
         Button: {
           radius: btnRadiusOverride || undefined,
           fontWeight: btnWeightOverride || undefined,
+          // Keep documentation navigation and accessibility-oriented demos readable.
+          // ButtonPage explicitly previews the package default independently of this override.
+          defaultProps: { textColor: "auto" },
         },
+        IconButton: { defaultProps: { textColor: "auto" } },
         Alert: { defaultProps: { textColor: "auto" } },
       }}
       radius={{

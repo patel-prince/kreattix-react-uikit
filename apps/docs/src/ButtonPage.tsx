@@ -110,7 +110,7 @@ const PROPS: readonly PropRow[] = [
     "textColor",
     "'default' | 'auto' | 'light' | 'dark'",
     "'default'",
-    "Adaptive by default or auto; light/dark force foreground for solid.",
+    "Default is white in light mode, black in dark mode; auto adapts contrast; light/dark force white/black.",
   ],
   [
     "radius",
@@ -337,13 +337,14 @@ function ButtonPlayground() {
       groups={GROUPS}
       defaults={DEFAULTS}
       labels={[]}
-      description="Explore button appearance, size, icons, loading, disabled state and native link behavior. Copy the exact JSX. Circle previews use an accessible icon-only label; width and loading text controls apply to non-circular buttons. Clicks on preview links do not navigate."
+      description="Explore button appearance, size, icons, loading, disabled state and native link behavior. Copy the exact JSX. Unset textColor previews the library default (white in light, black in dark); select auto for contrast. Circle previews use an accessible icon-only label; width and loading text controls apply to non-circular buttons. Clicks on preview links do not navigate."
       renderPreview={(state) => {
         const { buttonProps, children } = playgroundProps(state);
         return (
           <Flex w="full" align="center" justify="center" style={{ minHeight: "100%" }}>
             <Button
               {...buttonProps}
+              textColor={buttonProps.textColor ?? "default"}
               onClick={(event) => event.preventDefault()}
               onAuxClick={(event) => event.preventDefault()}
               data-testid="button-playground-preview"
@@ -374,15 +375,24 @@ export function ButtonPage() {
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants & Colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Solid preserves the selected accent background and adapts its black or white foreground.
-          Outline, ghost, soft, dashed and link use the same semantic and preset colors.
+          This gallery displays the actual library default: solid foreground is white in light mode
+          and black in dark mode, without modifying the selected 500 accent. For readable Solid
+          contrast on every palette, choose textColor="auto" (examples below). All non-solid
+          variants use the exact selected accent for text and inherited icons, including neutral;
+          Outline and Dashed also use that exact border color. Transparent or tinted backgrounds
+          keep their existing design. Bright accents may have low contrast on light surfaces; choose
+          a sufficiently contrasting accent. Non-solid variants ignore textColor.
         </p>
         <Stack gap={3} data-kx-button-variants="">
           {VARIANTS.map((v) => (
-            <DemoCard key={v} label={v}>
+            <DemoCard
+              key={v}
+              label={v === "solid" ? "solid (default)" : v}
+              data-kx-button-variant-row={v}
+            >
               <Flex gap={3} wrap="wrap" align="center">
                 {COLORS.map((c) => (
-                  <Button key={c} variant={v} color={c}>
+                  <Button key={c} variant={v} color={c} textColor="default">
                     {c}
                   </Button>
                 ))}
@@ -390,19 +400,35 @@ export function ButtonPage() {
             </DemoCard>
           ))}
         </Stack>
+        <DemoCard
+          label="solid (auto contrast)"
+          description="Opt-in adaptive foreground; recommended for accessibility."
+          data-kx-button-auto-semantic=""
+        >
+          <Flex gap={3} wrap="wrap" align="center">
+            {COLORS.map((color) => (
+              <Button key={color} color={color} textColor="auto">
+                {color}
+              </Button>
+            ))}
+          </Flex>
+        </DemoCard>
         <ExampleCode
-          code={`<Button variant="soft" color="primary">Soft</Button>\n<Button variant="dashed" color="success">Dashed</Button>\n<Button variant="link" color="info">Link</Button>`}
+          code={`<Button>Default solid</Button>\n<Button color="warning" textColor="auto">Readable warning</Button>\n<Button variant="soft" color="primary">Soft</Button>\n<Button variant="dashed" color="success">Dashed</Button>\n<Button variant="link" color="info">Link</Button>`}
         />
       </section>
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          <code>textColor</code> sets the text color on solid buttons. <code>default</code>{" "}
-          (default) and <code>auto</code> choose black or white for readable contrast on the actual
-          solid background, including hover and pressed states. <code>light</code> forces white text
-          and <code>dark</code> forces black text. Other variants ignore this prop. A forced color
-          can have lower contrast, so check it with your colors.
+          <code>textColor</code> sets the text color on solid buttons. <code>default</code> (also
+          used when omitted) fixes white text in light theme and black in dark theme, including
+          hover and pressed states. Only <code>auto</code> adapts black or white to the actual
+          background. <code>light</code> forces white and <code>dark</code> forces black. Other
+          variants ignore this prop. Fixed modes may not satisfy WCAG AA on many bright colors; use
+          auto when contrast is required. Documentation navigation and general interaction examples
+          opt into auto for legibility, while the default gallery and playground show the real
+          library default.
         </p>
         <DemoCard label="Foreground contrast" data-kx-button-text-color="">
           <Flex gap={3} align="center" wrap="wrap">
@@ -432,15 +458,20 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Preset colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>color</code> to any of the {PRESET_COLORS.length} palette colors. Preset colors
-          work with every variant. The library automatically chooses a readable solid foreground by
-          default.
+          work with every variant. The default gallery uses theme-fixed solid foreground and exact
+          accent for non-solid variants. Choose auto for Solid readable contrast; select a
+          contrasting accent for other variants.
         </p>
         <Stack gap={3} data-kx-button-presets="">
           {(["solid", "outline", "soft"] as ButtonVariant[]).map((v) => (
-            <DemoCard key={v} label={v}>
+            <DemoCard
+              key={v}
+              label={v === "solid" ? "solid (default)" : v}
+              data-kx-button-preset-row={v}
+            >
               <Flex gap={3} wrap="wrap" align="center" style={{ flex: 1, minWidth: 0 }}>
                 {PRESET_COLORS.map((c) => (
-                  <Button key={c} variant={v} color={c}>
+                  <Button key={c} variant={v} color={c} textColor="default">
                     {c}
                   </Button>
                 ))}
@@ -448,8 +479,21 @@ export function ButtonPage() {
             </DemoCard>
           ))}
         </Stack>
+        <DemoCard
+          label="solid (auto contrast)"
+          description="All 21 presets with adaptive contrast."
+          data-kx-button-auto-presets=""
+        >
+          <Flex gap={3} wrap="wrap" align="center">
+            {PRESET_COLORS.map((color) => (
+              <Button key={color} color={color} textColor="auto">
+                {color}
+              </Button>
+            ))}
+          </Flex>
+        </DemoCard>
         <ExampleCode
-          code={`<Button color="blue">Blue</Button>\n<Button variant="soft" color="purple">Purple</Button>\n<Button variant="outline" color="gold">Gold</Button>`}
+          code={`<Button color="blue">Blue</Button>\n<Button color="blue" textColor="auto">Readable blue</Button>\n<Button variant="soft" color="purple">Purple</Button>\n<Button variant="outline" color="gold">Gold</Button>`}
         />
       </section>
 

@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Button } from "./Button";
+import { ThemeProvider } from "../ThemeProvider";
 
 describe("Button server render", () => {
   it("renders a button with variant and color classes", () => {
@@ -17,11 +18,7 @@ describe("Button server render", () => {
   });
 
   it("renders a forced text color on solid buttons", () => {
-    const html = renderToString(
-      <Button textColor="light">
-        Save
-      </Button>,
-    );
+    const html = renderToString(<Button textColor="light">Save</Button>);
     expect(html).toContain("--kx-btn-on:#ffffff");
   });
 
@@ -31,7 +28,7 @@ describe("Button server render", () => {
         Save
       </Button>,
     );
-    expect(html).toContain("aria-busy=\"true\"");
+    expect(html).toContain('aria-busy="true"');
     expect(html).toContain("disabled");
     expect(html).toContain("Saving");
   });
@@ -43,14 +40,28 @@ describe("Button server render", () => {
       </Button>,
     );
     expect(html).toContain("<a");
-    expect(html).toContain("href=\"/docs\"");
-    expect(html).toContain("rel=\"noopener noreferrer\"");
+    expect(html).toContain('href="/docs"');
+    expect(html).toContain('rel="noopener noreferrer"');
     expect(html).toContain("Docs");
   });
   it("renders a disabled link without a navigable destination on the server", () => {
-    const html = renderToString(<Button href="/docs" loading>Docs</Button>);
+    const html = renderToString(
+      <Button href="/docs" loading>
+        Docs
+      </Button>,
+    );
     expect(html).toContain('role="link"');
     expect(html).toContain('aria-disabled="true"');
     expect(html).not.toContain("href=");
+  });
+  it("renders the theme-fixed default foreground before hydration", () => {
+    expect(renderToString(<Button>Default</Button>)).toContain("--kx-btn-on:#ffffff");
+    const dark = renderToString(
+      <ThemeProvider theme="dark">
+        <Button textColor="default">Default</Button>
+      </ThemeProvider>,
+    );
+    expect(dark).toContain("--kx-btn-on:#000000");
+    expect(dark).toContain("--kx-btn-on-hover:#000000");
   });
 });

@@ -27,30 +27,65 @@ async function runAxe(page: Page, selector: string, options?: { contrastOnly?: b
   );
 }
 
+// Solid auto remains the accessible option. The user intentionally chose theme-fixed solid
+// and exact selected accents for all non-solid styles, so audit those samples honestly.
+const accessibleSemantic = ["[data-kx-button-auto-semantic]"];
+const accessiblePresets = ["[data-kx-button-auto-presets]"];
+const exactColorExamples = [
+  "[data-kx-button-variants]",
+  "[data-kx-button-presets]",
+  "[data-kx-button-extras]",
+  "[data-kx-button-loading]",
+  "[data-kx-button-links]",
+];
+
 test.describe("Button in a real browser", () => {
-  test("has no axe accessibility violations", async ({ page }) => {
+  test("audits accessible modes and documents fixed-color contrast limitations", async ({
+    page,
+  }) => {
+    test.setTimeout(90000);
     await openButtonPage(page);
     await loadAxe(page);
     for (const selector of [
-      "[data-kx-button-variants]",
-      "[data-kx-button-presets]",
-      "[data-kx-button-extras]",
+      ...accessibleSemantic,
+      ...accessiblePresets,
       "[data-kx-button-sizes]",
-      "[data-kx-button-loading]",
-      "[data-kx-button-links]",
     ]) {
       expect(await runAxe(page, selector)).toEqual([]);
+    }
+    // Fixed-color examples intentionally expose the contrast tradeoff: preserve full axe inspection and allow only that documented rule.
+    for (const selector of exactColorExamples) {
+      const violations = await runAxe(page, selector);
+      expect(violations.filter((violation) => violation.id !== "color-contrast")).toEqual([]);
+      for (const violation of violations.filter((item) => item.id === "color-contrast")) {
+        for (const target of violation.nodes) {
+          const deliberate = await page
+            .locator(target)
+            .first()
+            .evaluate((element) => {
+              const button = element.closest("[data-kx-button]");
+              if (!button) return false;
+              return (
+                !button.className.includes("variant-solid") ||
+                Boolean(button.closest("[data-kx-button-variants], [data-kx-button-presets]"))
+              );
+            });
+          expect(deliberate, "Unexpected contrast violation: " + target).toBe(true);
+        }
+      }
     }
   });
 
   test("variants and colors keep contrast in light and dark mode", async ({ page }) => {
     await openButtonPage(page);
     await loadAxe(page);
-    expect(await runAxe(page, "[data-kx-button-variants]", { contrastOnly: true })).toEqual([]);
+    for (const selector of accessibleSemantic)
+      expect(await runAxe(page, selector, { contrastOnly: true })).toEqual([]);
     await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
     // Wait for the docs theme background fade to finish before checking contrast.
     await page.waitForTimeout(200);
-    expect(await runAxe(page, "[data-kx-button-variants]", { contrastOnly: true })).toEqual([]);
+    for (const selector of accessibleSemantic)
+      expect(await runAxe(page, selector, { contrastOnly: true })).toEqual([]);
   });
 
   test("renders every variant and color with matching styles", async ({ page }) => {
@@ -62,15 +97,24 @@ test.describe("Button in a real browser", () => {
     const solidWarning = buttons.filter({ hasText: /^warning$/ }).first();
     await expect(solidWarning).toHaveClass(/variant-solid/);
     await expect(solidWarning).toHaveClass(/color-warning/);
-    // Canonical solid defaults adapt to the actual palette background.
-    await expect(solidWarning).toHaveCSS("color", "rgb(0, 0, 0)");
+    // The user-selected default is fixed white in light theme, even on bright accent colors.
+    await expect(solidWarning).toHaveCSS("color", "rgb(255, 255, 255)");
 
     const solidSuccess = buttons.filter({ hasText: /^success$/ }).first();
     await expect(solidSuccess).toHaveClass(/variant-solid/);
     await expect(solidSuccess).toHaveClass(/color-success/);
-    await expect(solidSuccess).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(solidSuccess).toHaveCSS("color", "rgb(255, 255, 255)");
 
-    for (const solid of [solidSuccess, solidWarning]) {
+    const auto = page.locator("[data-kx-button-auto-semantic]");
+    const autoSuccess = auto.getByRole("button", { name: "success", exact: true });
+    const autoWarning = auto.getByRole("button", { name: "warning", exact: true });
+    await expect(autoSuccess).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(autoWarning).toHaveCSS("color", "rgb(0, 0, 0)");
+    for (const [solid, accessible] of [
+      [solidWarning, false],
+      [autoSuccess, true],
+      [autoWarning, true],
+    ] as const) {
       const ratio = await solid.evaluate((el) => {
         const style = getComputedStyle(el);
         const canvas = document.createElement("canvas");
@@ -92,7 +136,8 @@ test.describe("Button in a real browser", () => {
         const bg = lum(parse(style.backgroundColor));
         return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
       });
-      expect(ratio).toBeGreaterThanOrEqual(4.5);
+      if (accessible) expect(ratio).toBeGreaterThanOrEqual(4.5);
+      else expect(ratio).toBeLessThan(4.5); // Intentional fixed white contrast limitation.
     }
 
     const outlinePrimary = variants.locator(
@@ -116,6 +161,7 @@ test.describe("Button in a real browser", () => {
   test("textColor forces light or dark text on solid buttons", async ({ page }) => {
     await openButtonPage(page);
     const section = page.locator("[data-kx-button-text-color]");
+    await expect(section.locator("[data-demo=default]")).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(section.locator("[data-demo='auto']")).toHaveCSS("color", "rgb(0, 0, 0)");
     await expect(section.locator("[data-demo='light']")).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(section.locator("[data-demo='dark']")).toHaveCSS("color", "rgb(0, 0, 0)");
@@ -123,15 +169,30 @@ test.describe("Button in a real browser", () => {
       .locator("[data-demo='outline']")
       .evaluate((el) => (el as HTMLElement).style.getPropertyValue("--kx-btn-on"));
     expect(inlineOn).toBe("");
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    const fixed = section.locator("[data-demo=default]");
+    await expect(fixed).toHaveCSS("color", "rgb(0, 0, 0)");
+    await fixed.hover();
+    await expect(fixed).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(section.locator("[data-demo=light]")).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(section.locator("[data-demo=dark]")).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(
+      page.locator("[data-kx-button-variants] [data-kx-button-variant-row=solid] button").first(),
+    ).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(
+      page.locator("[data-kx-button-presets] [data-kx-button-preset-row=solid] button").first(),
+    ).toHaveCSS("color", "rgb(0, 0, 0)");
   });
 
   test("preset colors keep contrast in light and dark mode", async ({ page }) => {
     await openButtonPage(page);
     await loadAxe(page);
-    expect(await runAxe(page, "[data-kx-button-presets]", { contrastOnly: true })).toEqual([]);
+    for (const selector of accessiblePresets)
+      expect(await runAxe(page, selector, { contrastOnly: true })).toEqual([]);
     await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
     await page.waitForTimeout(200);
-    expect(await runAxe(page, "[data-kx-button-presets]", { contrastOnly: true })).toEqual([]);
+    for (const selector of accessiblePresets)
+      expect(await runAxe(page, selector, { contrastOnly: true })).toEqual([]);
   });
 
   test("renders every preset color in solid, outline and soft variants", async ({ page }) => {
@@ -155,9 +216,89 @@ test.describe("Button in a real browser", () => {
     });
     expect(bluePaint.real).toEqual(bluePaint.expected);
     const solidYellow = presets.getByRole("button", { name: "yellow", exact: true }).first();
-    await expect(solidYellow).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(solidYellow).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(
+      page
+        .locator("[data-kx-button-auto-presets]")
+        .getByRole("button", { name: "yellow", exact: true }),
+    ).toHaveCSS("color", "rgb(0, 0, 0)");
     const softGold = presets.locator('button[class*="variant-soft"][class*="color-gold"]');
     await expect(softGold).toHaveCount(1);
+  });
+
+  test("Non-solid variants use exact selected accent and preserve their paint structures", async ({
+    page,
+  }) => {
+    await openButtonPage(page);
+    const options = page.locator(
+      "[data-kx-button-variants] button:not([class*=variant-solid]), [data-kx-button-presets] button:not([class*=variant-solid])",
+    );
+    await expect(options).toHaveCount(72);
+    const verify = async () => {
+      const result = await options.evaluateAll((nodes) => {
+        const ctx = document
+          .createElement("canvas")
+          .getContext("2d", { willReadFrequently: true })!;
+        const read = (color: string) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, 1, 1);
+          return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+        };
+        return nodes.map((node) => {
+          const css = getComputedStyle(node);
+          const variant = ["outline", "dashed", "ghost", "soft", "link"].find((v) =>
+            node.className.includes("variant-" + v),
+          );
+          const accent = read(css.getPropertyValue("--kx-btn-accent").trim());
+          return {
+            name: node.textContent,
+            variant,
+            foreground: read(css.color),
+            border: read(css.borderTopColor),
+            accent,
+            background: read(css.backgroundColor),
+            expectedBackground:
+              variant === "soft"
+                ? read(css.getPropertyValue("--kx-btn-tint").trim())
+                : [0, 0, 0, 0],
+            borderStyle: css.borderTopStyle,
+          };
+        });
+      });
+      for (const sample of result) {
+        expect(sample.foreground, sample.name ?? "").toEqual(sample.accent);
+        if (["outline", "dashed"].includes(sample.variant ?? ""))
+          expect(sample.border, sample.name ?? "").toEqual(sample.accent);
+        expect(sample.background, sample.name ?? "").toEqual(sample.expectedBackground);
+        if (sample.variant === "dashed") expect(sample.borderStyle).toBe("dashed");
+      }
+    };
+    await page.mouse.move(0, 0);
+    await verify();
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await page.waitForTimeout(250);
+    await page.mouse.move(0, 0);
+    await verify();
+    const outline = page
+      .locator('[data-kx-button-variant-row="outline"]')
+      .getByRole("button", { name: "warning", exact: true });
+    await outline.hover();
+    await expect
+      .poll(async () =>
+        outline.evaluate((node) => {
+          const css = getComputedStyle(node);
+          const ctx = document.createElement("canvas").getContext("2d")!;
+          const read = (color: string) => {
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, 1, 1);
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data).join(",");
+          };
+          return read(css.backgroundColor) === read(css.getPropertyValue("--kx-btn-tint").trim());
+        }),
+      )
+      .toBe(true);
   });
 
   test("block alias, Chinese spacing, and ripple work", async ({ page }) => {
@@ -284,6 +425,7 @@ test.describe("Button in a real browser", () => {
     await expect(playground.getByRole("group", { name: "Button prop categories" })).toBeVisible();
     await expect(playground.getByLabel("Button breakpoint")).toHaveCount(0);
     await expect(preview).toHaveText("Save Changes");
+    await expect(preview).toHaveCSS("color", "rgb(255, 255, 255)");
     await playground.getByLabel("variant", { exact: true }).selectOption("outline");
     await playground.getByLabel("color", { exact: true }).selectOption("success");
     await expect(preview).toHaveClass(/variant-outline/);
@@ -343,6 +485,8 @@ test.describe("Button in a real browser", () => {
       "Description",
     ]);
     await expect(table.getByRole("row")).toHaveCount(30);
+    await playground.getByRole("button", { name: "Appearance", exact: true }).click();
+    await playground.getByLabel("textColor", { exact: true }).selectOption("auto");
     await loadAxe(page);
     expect(await runAxe(page, "[data-kx-button-playground]")).toEqual([]);
   });

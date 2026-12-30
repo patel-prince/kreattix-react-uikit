@@ -2,6 +2,7 @@ import { createRef } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "./Button";
+import { ThemeProvider } from "../ThemeProvider";
 
 describe("Button", () => {
   afterEach(() => {
@@ -166,19 +167,41 @@ describe("Button", () => {
     expect(disabledLink).not.toHaveAttribute("href");
     expect(disabledLink).toHaveAttribute("aria-disabled", "true");
     expect(disabledLink).toHaveAttribute("tabindex", "-1");
-    expect(fireEvent(disabledLink, new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }))).toBe(false);
+    expect(
+      fireEvent(
+        disabledLink,
+        new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }),
+      ),
+    ).toBe(false);
     fireEvent.click(disabledLink);
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
   it("blocks auxiliary activation of disabled non-native Base UI buttons", () => {
     const onAuxClick = vi.fn();
-    const { rerender } = render(<Button render={<div />} nativeButton={false} disabled focusableWhenDisabled onAuxClick={onAuxClick}>Save</Button>);
+    const { rerender } = render(
+      <Button
+        render={<div />}
+        nativeButton={false}
+        disabled
+        focusableWhenDisabled
+        onAuxClick={onAuxClick}
+      >
+        Save
+      </Button>,
+    );
     const button = screen.getByRole("button");
     fireEvent(button, new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }));
     expect(onAuxClick).not.toHaveBeenCalled();
-    rerender(<Button render={<div />} nativeButton={false} onAuxClick={onAuxClick}>Save</Button>);
-    fireEvent(screen.getByRole("button"), new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }));
+    rerender(
+      <Button render={<div />} nativeButton={false} onAuxClick={onAuxClick}>
+        Save
+      </Button>,
+    );
+    fireEvent(
+      screen.getByRole("button"),
+      new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }),
+    );
     expect(onAuxClick).toHaveBeenCalledTimes(1);
   });
 
@@ -212,7 +235,11 @@ describe("Button", () => {
         loading
         loadingText="Saving"
         loadingIcon={<span data-testid="loader" />}
-        classNames={{ spinner: "part-spinner", loadingIcon: "part-loader", loadingText: "part-text" }}
+        classNames={{
+          spinner: "part-spinner",
+          loadingIcon: "part-loader",
+          loadingText: "part-text",
+        }}
       >
         Save
       </Button>,
@@ -220,7 +247,11 @@ describe("Button", () => {
     expect(screen.getByTestId("loader").parentElement).toHaveClass("part-loader");
     expect(screen.getByText("Saving")).toHaveClass("part-text");
 
-    rerender(<Button loading classNames={{ spinner: "part-spinner" }}>Save</Button>);
+    rerender(
+      <Button loading classNames={{ spinner: "part-spinner" }}>
+        Save
+      </Button>,
+    );
     expect(document.querySelector(".part-spinner")).not.toBeNull();
   });
 
@@ -252,27 +283,86 @@ describe("Button", () => {
         Neutral
       </Button>,
     );
-    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("");
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
     computed.mockRestore();
   });
 
-  it("uses separate default contrast colors for rest and hover after a hovered update", () => {
+  it("uses separate auto contrast colors for rest and hover after a hovered update", () => {
     let rest = "rgb(250, 204, 21)";
     let hover = "rgb(79, 70, 229)";
-    vi.spyOn(window, "getComputedStyle").mockImplementation((element) => ({
-      backgroundColor: (element as HTMLElement).style.backgroundColor.includes("--kx-btn-accent") ? rest : hover,
-    }) as CSSStyleDeclaration);
-    const { rerender } = render(<Button color="warning">Save</Button>);
+    vi.spyOn(window, "getComputedStyle").mockImplementation(
+      (element) =>
+        ({
+          backgroundColor: (element as HTMLElement).style.backgroundColor.includes(
+            "--kx-btn-accent",
+          )
+            ? rest
+            : hover,
+        }) as CSSStyleDeclaration,
+    );
+    const { rerender } = render(
+      <Button color="warning" textColor="auto">
+        Save
+      </Button>,
+    );
     const button = screen.getByRole("button");
     vi.spyOn(button, "matches").mockReturnValue(true);
-    rerender(<Button color="yellow">Save</Button>);
+    rerender(
+      <Button color="yellow" textColor="auto">
+        Save
+      </Button>,
+    );
     expect(button.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
     expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#ffffff");
     rest = "rgb(79, 70, 229)";
     hover = "rgb(250, 204, 21)";
-    rerender(<Button color="indigo">Save</Button>);
+    rerender(
+      <Button color="indigo" textColor="auto">
+        Save
+      </Button>,
+    );
     expect(button.style.getPropertyValue("--kx-btn-on")).toBe("#ffffff");
     expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#000000");
+  });
+
+  it("uses fixed default foreground from the nearest theme and keeps it on hover", () => {
+    const { rerender } = render(
+      <ThemeProvider theme="light">
+        <Button color="warning">Omitted</Button>
+        <Button textColor="default" color="neutral">
+          Explicit
+        </Button>
+        <ThemeProvider theme="dark">
+          <Button textColor="default" color="warning">
+            Nested
+          </Button>
+        </ThemeProvider>
+      </ThemeProvider>,
+    );
+    const check = (label: string, expected: string) => {
+      const button = screen.getByRole("button", { name: label });
+      expect(button.style.getPropertyValue("--kx-btn-on")).toBe(expected);
+      expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe(expected);
+    };
+    check("Omitted", "#ffffff");
+    check("Explicit", "#ffffff");
+    check("Nested", "#000000");
+    rerender(
+      <ThemeProvider theme="dark">
+        <Button color="warning">Omitted</Button>
+        <Button textColor="default" color="neutral">
+          Explicit
+        </Button>
+        <ThemeProvider theme="light">
+          <Button textColor="default" color="warning">
+            Nested
+          </Button>
+        </ThemeProvider>
+      </ThemeProvider>,
+    );
+    check("Omitted", "#000000");
+    check("Explicit", "#000000");
+    check("Nested", "#ffffff");
   });
 
   it("forces light or dark text on solid buttons and ignores it on other variants", () => {
@@ -427,17 +517,31 @@ describe("Button", () => {
 
   it("composes state-based class and style callbacks with part styles", () => {
     const { rerender } = render(
-      <Button className={({ disabled }) => disabled ? "inactive" : "ready"}
+      <Button
+        className={({ disabled }) => (disabled ? "inactive" : "ready")}
         style={({ disabled }) => ({ marginLeft: disabled ? 8 : 4 })}
-        styles={{ root: { marginTop: 3 } }} textColor="dark">Save</Button>,
+        styles={{ root: { marginTop: 3 } }}
+        textColor="dark"
+      >
+        Save
+      </Button>,
     );
     const btn = screen.getByRole("button", { name: "Save" });
     expect(btn).toHaveClass("ready");
     expect(btn).toHaveStyle({ marginLeft: "4px", marginTop: "3px" });
     expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
-    rerender(<Button loading href="/docs" className={({ disabled }) => disabled ? "inactive" : "ready"}
+    rerender(
+      <Button
+        loading
+        href="/docs"
+        className={({ disabled }) => (disabled ? "inactive" : "ready")}
         style={({ disabled }) => ({ marginLeft: disabled ? 8 : 4 })}
-        styles={{ root: { marginTop: 3 } }} textColor="dark">Save</Button>);
+        styles={{ root: { marginTop: 3 } }}
+        textColor="dark"
+      >
+        Save
+      </Button>,
+    );
     const anchor = screen.getByRole("link", { name: "Save" });
     expect(anchor).toHaveClass("inactive");
     expect(anchor).toHaveStyle({ marginLeft: "8px", marginTop: "3px" });
@@ -449,7 +553,11 @@ describe("Button", () => {
     const ref = vi.fn(() => cleanup);
     const { rerender, unmount } = render(<Button ref={ref}>Save</Button>);
     expect(ref).toHaveBeenCalledWith(screen.getByRole("button"));
-    rerender(<Button href="/docs" ref={ref}>Docs</Button>);
+    rerender(
+      <Button href="/docs" ref={ref}>
+        Docs
+      </Button>,
+    );
     expect(cleanup).toHaveBeenCalledTimes(1);
     expect(ref).toHaveBeenLastCalledWith(screen.getByRole("link"));
     unmount();
