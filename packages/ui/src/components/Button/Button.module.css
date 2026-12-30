@@ -216,16 +216,7 @@
   --kx-btn-radius: var(--kx-radius-full);
   padding-inline: 0;
   height: var(--kx-btn-height);
-}
-
-.sm.shape-circle {
-  width: calc(32px * var(--kx-scale, 1));
-}
-.md.shape-circle {
-  width: calc(38px * var(--kx-scale, 1));
-}
-.lg.shape-circle {
-  width: calc(44px * var(--kx-scale, 1));
+  width: var(--kx-btn-height);
 }
 
 /* Variants */
@@ -240,7 +231,7 @@
   background-color: var(--kx-btn-hover);
   color: var(--kx-btn-on-hover);
 }
-.variant-solid.color-inverse:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
+.variant-solid.color-inverse:hover:not(:active):not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
   /* Monochrome accent already matches its hover mix; provide feedback without changing paint. */
   box-shadow: inset 0 0 0 1px color-mix(in oklch, currentColor 22%, transparent);
 }

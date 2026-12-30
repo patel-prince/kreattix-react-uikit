@@ -413,6 +413,44 @@ test.describe("Button in a real browser", () => {
     await verify("rgb(0, 0, 0)");
   });
 
+  test("auto custom CSS colors and known alpha backdrops remain readable; inverse press is distinct", async ({
+    page,
+  }) => {
+    await openButtonPage(page);
+    const samples = page.locator("[data-kx-button-auto-custom]");
+    const cases = [
+      ["Display P3", "rgb(255, 255, 255)"],
+      ["Lab", "rgb(0, 0, 0)"],
+      ["Oklab", "rgb(0, 0, 0)"],
+      ["Light backdrop", "rgb(0, 0, 0)"],
+      ["Dark backdrop", "rgb(255, 255, 255)"],
+      ["Explicit gradient", "rgb(255, 255, 255)"],
+    ] as const;
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      for (const [name, expected] of cases) {
+        const button = samples.getByRole("button", { name, exact: true });
+        await expect(button).toHaveCSS("color", expected);
+        await button.hover();
+        await expect(button).toHaveCSS("color", expected);
+        await page.mouse.down();
+        await expect(button).toHaveCSS("color", expected);
+        await page.mouse.up();
+      }
+      await page.mouse.move(0, 0);
+      const inverse = page
+        .locator("[data-kx-button-variant-row=solid]")
+        .getByRole("button", { name: "inverse", exact: true });
+      await expect(inverse).toHaveCSS("box-shadow", "none");
+      await inverse.hover();
+      expect(await inverse.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("1px");
+      await page.mouse.down();
+      expect(await inverse.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("2px");
+      await page.mouse.up();
+    }
+  });
+
   test("delayed loading disables at once and shows the spinner later", async ({ page }) => {
     await openButtonPage(page);
     const button = page.locator("[data-kx-button-delay]");

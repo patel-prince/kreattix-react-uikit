@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Button } from "./Button";
+import { Button, type ButtonLinkProps, type ButtonProps } from "./Button";
 import { ThemeProvider } from "../ThemeProvider";
 
 describe("Button", () => {
@@ -598,6 +598,84 @@ describe("Button", () => {
     expect(ref).toHaveBeenLastCalledWith(screen.getByRole("link"));
     unmount();
     expect(cleanup).toHaveBeenCalledTimes(2);
+  });
+
+  it("infers native anchor handlers and refs without Base UI methods", () => {
+    const linkRef = createRef<HTMLAnchorElement>();
+    const click = vi.fn();
+    const typedLink: ButtonLinkProps = { href: "/docs", ref: linkRef, ping: "/ping" };
+    const legacy: ButtonProps = {
+      href: "/docs",
+      form: "form-id",
+      formAction: "/submit",
+      formMethod: "post",
+      formTarget: "_blank",
+      formNoValidate: true,
+      name: "legacy",
+      value: "42",
+      type: "submit",
+      render: <span />,
+      nativeButton: false,
+    };
+    const { rerender } = render(
+      <Button
+        {...typedLink}
+        onClick={(event) => {
+          event.preventDefault();
+          click(event.currentTarget.href);
+          expect("preventBaseUIHandler" in event).toBe(false);
+        }}
+      >
+        Docs
+      </Button>,
+    );
+    expect(linkRef.current?.tagName).toBe("A");
+    expect(linkRef.current).toHaveAttribute("ping", "/ping");
+    fireEvent.click(linkRef.current!);
+    expect(click).toHaveBeenCalledWith(expect.stringContaining("/docs"));
+    rerender(<Button {...legacy}>Legacy</Button>);
+    const link = screen.getByRole("link", { name: "Legacy" });
+    expect(link).toHaveAttribute("name", "legacy");
+    for (const attribute of [
+      "form",
+      "formaction",
+      "formmethod",
+      "formtarget",
+      "formnovalidate",
+      "value",
+      "type",
+      "render",
+      "nativebutton",
+    ])
+      expect(link).not.toHaveAttribute(attribute);
+    rerender(<Button onClick={(event) => event.preventBaseUIHandler()}>Native button</Button>);
+    fireEvent.click(screen.getByRole("button"));
+  });
+
+  it("avoids contrast probes for fixed, non-solid and inline auto buttons", () => {
+    const computed = vi
+      .spyOn(window, "getComputedStyle")
+      .mockImplementation(() => ({ backgroundColor: "rgb(250, 204, 21)" }) as CSSStyleDeclaration);
+    const items = (mode: "default" | "auto", variant: "solid" | "outline", inline = false) =>
+      Array.from({ length: 100 }, (_, i) => (
+        <Button
+          key={i}
+          textColor={mode}
+          variant={variant}
+          style={inline ? { backgroundColor: "#facc15" } : undefined}
+        >
+          Sample
+        </Button>
+      ));
+    const { rerender } = render(<>{items("default", "solid")}</>);
+    expect(computed).toHaveBeenCalledTimes(0);
+    rerender(<>{items("auto", "outline")}</>);
+    expect(computed).toHaveBeenCalledTimes(0);
+    rerender(<>{items("auto", "solid", true)}</>);
+    expect(computed).toHaveBeenCalledTimes(100);
+    computed.mockClear();
+    rerender(<>{items("auto", "solid")}</>);
+    expect(computed).toHaveBeenCalledTimes(200);
   });
 
   it("forwards HTML props and ref to the button element", () => {

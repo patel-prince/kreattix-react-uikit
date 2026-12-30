@@ -1,9 +1,9 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import clsx from "clsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ComponentPropsWithRef, CSSProperties, MouseEvent, ReactNode, Ref } from "react";
+import type { ComponentPropsWithRef, CSSProperties, JSX, MouseEvent, ReactNode, Ref } from "react";
 import { useComponentProps, useTheme } from "../ThemeProvider";
-import { needsDarkForeground, relativeLuminance } from "../../utils/color";
+import { resolveAutoForegrounds } from "./buttonContrast";
 import styles from "./Button.module.css";
 
 export type ButtonVariant = "solid" | "outline" | "ghost" | "soft" | "dashed" | "link";
@@ -88,6 +88,31 @@ export interface ButtonOwnProps {
 export type ButtonProps = ButtonOwnProps &
   Omit<ComponentPropsWithRef<typeof BaseButton>, keyof ButtonOwnProps | "color">;
 
+export type ButtonLinkProps = ButtonOwnProps &
+  Omit<
+    ComponentPropsWithRef<"a">,
+    keyof ButtonOwnProps | "color" | "type" | "className" | "style"
+  > &
+  Pick<ButtonProps, "className" | "style" | "disabled" | "focusableWhenDisabled"> & {
+    href: string;
+  };
+
+function connectRef<T extends HTMLElement>(
+  root: { current: HTMLElement | null },
+  ref: Ref<T> | undefined,
+  node: T | null,
+) {
+  root.current = node;
+  if (typeof ref === "function") {
+    const cleanup = ref(node);
+    if (typeof cleanup === "function")
+      return () => {
+        root.current = null;
+        cleanup();
+      };
+  } else if (ref) ref.current = node;
+}
+
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const TWO_CJK_CHARS = /^[\u4e00-\u9fa5]{2}$/;
@@ -128,7 +153,9 @@ function useDelayedLoading(loading: boolean, delay: number) {
   return loading && (delay <= 0 || visible);
 }
 
-export function Button(rawProps: ButtonProps) {
+export function Button(rawProps: ButtonLinkProps): JSX.Element;
+export function Button(rawProps: ButtonProps): JSX.Element;
+export function Button(rawProps: ButtonProps | ButtonLinkProps) {
   const {
     variant,
     color,
@@ -165,7 +192,7 @@ export function Button(rawProps: ButtonProps) {
     focusableWhenDisabled,
     onAuxClick,
     ...props
-  } = useComponentProps("Button", rawProps, {
+  } = useComponentProps("Button", rawProps as ButtonProps, {
     variant: "solid",
     color: "primary",
     size: "md",
@@ -194,20 +221,14 @@ export function Button(rawProps: ButtonProps) {
   const isFullWidth = Boolean(fullWidth || block);
 
   const rootRef = useRef<HTMLElement | null>(null);
-  const setsRef = useCallback(
-    (node: HTMLElement | null) => {
-      rootRef.current = node;
-      if (typeof ref === "function") {
-        const cleanup = ref(node);
-        if (typeof cleanup === "function") {
-          return () => {
-            rootRef.current = null;
-            cleanup();
-          };
-        }
-      } else if (ref) (ref as { current: HTMLElement | null }).current = node;
-    },
+  const buttonRef = useCallback(
+    (node: HTMLElement | null) => connectRef(rootRef, ref, node),
     [ref],
+  );
+  const nativeAnchorRef = (rawProps as ButtonLinkProps).ref;
+  const anchorRef = useCallback(
+    (node: HTMLAnchorElement | null) => connectRef(rootRef, nativeAnchorRef, node),
+    [nativeAnchorRef],
   );
 
   // Compute both surface states once per relevant prop/theme change, not on every hover.
@@ -221,33 +242,12 @@ export function Button(rawProps: ButtonProps) {
 
   useIsomorphicLayoutEffect(() => {
     if (!solidNeedsContrast || !adaptiveText) {
-      setForegrounds(null);
+      setForegrounds((previous) => (previous === null ? previous : null));
       return;
     }
     const element = rootRef.current;
     if (!element) return;
-    const choose = (background: string) => {
-      const luminance = relativeLuminance(background);
-      return luminance === null ? null : needsDarkForeground(luminance) ? "#000000" : "#ffffff";
-    };
-    // Resolve the CSS hover token with the browser rather than attempting to parse color-mix().
-    // The temporary probe is immediately removed and is never exposed to assistive technology.
-    const probe = element.ownerDocument.createElement("span");
-    probe.setAttribute("aria-hidden", "true");
-    probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
-    element.appendChild(probe);
-    const inlineBackground = element.style.backgroundColor;
-    probe.style.backgroundColor = inlineBackground || "var(--kx-btn-accent)";
-    const tokenRest = window.getComputedStyle(probe).backgroundColor;
-    // A hovered element can already have the hover background during a prop/theme change.
-    const rest = choose(
-      element.matches(":hover, :active")
-        ? tokenRest
-        : window.getComputedStyle(element).backgroundColor,
-    );
-    probe.style.backgroundColor = inlineBackground || "var(--kx-btn-hover)";
-    const hover = choose(window.getComputedStyle(probe).backgroundColor);
-    probe.remove();
+    const { rest, hover } = resolveAutoForegrounds(element);
     setForegrounds((previous) =>
       previous?.rest === rest && previous.hover === hover ? previous : { rest, hover },
     );
@@ -260,8 +260,11 @@ export function Button(rawProps: ButtonProps) {
     nativeButton,
     effectiveColor,
     theme,
-    colors,
-    components,
+    colors?.primary,
+    colors?.success,
+    colors?.warning,
+    colors?.danger,
+    colors?.info,
     className,
     classNames?.root,
     partStyles?.root,
@@ -421,7 +424,19 @@ export function Button(rawProps: ButtonProps) {
   };
 
   if (href !== undefined) {
-    const anchorProps = props as unknown as ComponentPropsWithRef<"a">;
+    // Strip button-only attributes for legacy ButtonProps callers; all native anchor attrs remain.
+    const {
+      form: _form,
+      formAction: _formAction,
+      formEncType: _formEncType,
+      formMethod: _formMethod,
+      formNoValidate: _formNoValidate,
+      formTarget: _formTarget,
+      value: _value,
+      ...rest
+    } = props;
+    const anchorProps = rest as unknown as ComponentPropsWithRef<"a">;
+    const { onClick: onAnchorClick, onAuxClick: onAnchorAuxClick } = rawProps as ButtonLinkProps;
     return (
       <a
         {...anchorProps}
@@ -434,7 +449,7 @@ export function Button(rawProps: ButtonProps) {
         rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
         download={download}
         referrerPolicy={referrerPolicy}
-        ref={setsRef as Ref<HTMLAnchorElement>}
+        ref={anchorRef}
         aria-disabled={isDisabled || undefined}
         tabIndex={
           isDisabled
@@ -449,7 +464,7 @@ export function Button(rawProps: ButtonProps) {
             event.stopPropagation();
             return;
           }
-          (onAuxClick as unknown as ComponentPropsWithRef<"a">["onAuxClick"])?.(event);
+          onAnchorAuxClick?.(event);
         }}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
           if (isDisabled) {
@@ -458,9 +473,7 @@ export function Button(rawProps: ButtonProps) {
             return;
           }
           showRipple(event);
-          (onClick as unknown as ((event: MouseEvent<HTMLAnchorElement>) => void) | undefined)?.(
-            event,
-          );
+          onAnchorClick?.(event);
         }}
       >
         {content}
@@ -473,7 +486,7 @@ export function Button(rawProps: ButtonProps) {
     <BaseButton
       {...props}
       {...sharedProps}
-      ref={setsRef}
+      ref={buttonRef}
       render={render}
       nativeButton={nativeButton}
       focusableWhenDisabled={focusableWhenDisabled}

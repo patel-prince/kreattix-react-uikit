@@ -119,7 +119,7 @@ const PROPS: readonly PropRow[] = [
     "textColor",
     "'default' | 'auto' | 'light' | 'dark'",
     "'default'",
-    "Default is white in light mode, black in dark mode; auto adapts contrast; light/dark force white/black.",
+    "Default is white in light mode, black in dark mode; auto adapts on known solid backgrounds; light/dark force white/black.",
   ],
   [
     "radius",
@@ -634,6 +634,46 @@ function ButtonPageContent() {
       </section>
 
       <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Auto contrast on custom backgrounds
+        </h2>
+        <p style={{ fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Opt in to <code>textColor="auto"</code> for solid colors, including browser-supported
+          colors and transparency over a known solid backdrop. For gradients, background images,
+          blending or an unknown backdrop, explicitly choose and verify foreground contrast.
+        </p>
+        <DemoCard label="Custom color and alpha" data-kx-button-auto-custom="">
+          <Flex gap={3} wrap="wrap">
+            <Button textColor="auto" style={{ backgroundColor: "color(display-p3 0.1 0.1 0.1)" }}>
+              Display P3
+            </Button>
+            <Button textColor="auto" style={{ backgroundColor: "lab(90% 0 0)" }}>
+              Lab
+            </Button>
+            <Button textColor="auto" style={{ backgroundColor: "oklab(0.9 0 0)" }}>
+              Oklab
+            </Button>
+            <Box style={{ backgroundColor: "#ffffff", padding: 8 }}>
+              <Button textColor="auto" style={{ backgroundColor: "rgb(0 0 0 / 10%)" }}>
+                Light backdrop
+              </Button>
+            </Box>
+            <Box style={{ backgroundColor: "#000000", padding: 8 }}>
+              <Button textColor="auto" style={{ backgroundColor: "rgb(255 255 255 / 10%)" }}>
+                Dark backdrop
+              </Button>
+            </Box>
+            <Button textColor="light" style={{ backgroundImage: "linear-gradient(#000, #222)" }}>
+              Explicit gradient
+            </Button>
+          </Flex>
+        </DemoCard>
+        <ExampleCode
+          code={`<Button textColor="auto" style={{ backgroundColor: "lab(90% 0 0)" }}>Lab</Button>\n<div style={{ backgroundColor: "#fff" }}>\n  <Button textColor="auto" style={{ backgroundColor: "rgb(0 0 0 / 10%)" }}>Light backdrop</Button>\n</div>\n<Button textColor="light" style={{ backgroundImage: "linear-gradient(#000, #222)" }}>Explicit gradient</Button>`}
+        />
+      </section>
+
+      <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Links and danger</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>href</code> to render a link. Links keep the button look. A disabled or loading
@@ -735,7 +775,7 @@ function ButtonPageContent() {
       <PropsTable
         title="Button Props"
         rows={PROPS}
-        description="Button accepts native HTML button attributes, React refs, Base UI state callbacks and data-* attributes. ThemeProvider supports component defaults and button radius. Give icon-only controls an accessible name. Link-only attributes apply when href is set."
+        description="Button accepts native HTML button attributes, React refs, Base UI state callbacks and data-* attributes. With href, ButtonLinkProps infers native anchor attributes, events and refs (no Base UI event methods). ThemeProvider supports component defaults and button radius. Give icon-only controls an accessible name. Link-only attributes apply when href is set."
       />
     </Stack>
   );

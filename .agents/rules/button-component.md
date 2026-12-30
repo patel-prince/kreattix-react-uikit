@@ -8,7 +8,7 @@ description: Conventions and invariants for the Button component and semantic th
 - **Unmixed solid colors**: Keep `Button` `solid` variant backgrounds using the original semantic token (`var(--kx-btn-accent)`). Do not darken `success`/`warning` with `color-mix(..., black)`.
 - **`textColor` contract** (`"default" | "auto" | "light" | "dark"`):
   - Omitted and explicit `"default"` use theme-fixed white in light mode and black in dark mode. Only `"auto"` adapts foreground for resting and hover/pressed backgrounds independently. Explicit light/dark force white/black. Fixed modes can reduce contrast; choose auto when accessible contrast is required.
-  - Preserve original accent backgrounds; use computed luminance for custom colors and deterministic token-based CSS fallback for built-in palette before hydration.
+  - Preserve original accent backgrounds; use computed luminance for custom colors and deterministic token-based CSS fallback for built-in palette before hydration. Auto decodes supported CSS colors through browser canvas when necessary, compositing alpha over a known solid ancestor backdrop. For gradients, images, blends or unknown backdrops use an explicit foreground and verify contrast.
   - Never make theme descendant selectors that can override a nearer nested provider; use inherited theme-scoped tokens.
   - Non-solid variants ignore textColor. All solid colors, including neutral, honor the selected textColor mode.
 - **Inverse color**: A semantic accent (not a paint variant), black in light themes and white in dark themes, usable in all six paint variants. Solid default text is opposite; non-solid text/icons and Outline/Dashed borders use the exact accent. Preserve structural tint/hover behavior. Existing ThemeProvider surface-token isolation issue: a nested light provider under a dark provider can inherit dark surface variables; track separately in ThemeProvider review instead of changing the inverse accent.
@@ -18,5 +18,5 @@ description: Conventions and invariants for the Button component and semantic th
   - `Button` solid hover mixes `--kx-btn-accent` with `--kx-hover-mix` (`black` in light, `white` in dark) at `--kx-hover-pct`.
 - **Implementation**:
   - `useTheme()` exposes theme, colors and components; recompute contrast when these or relevant root props change.
-  - Disabled/loading anchor destinations must be removed; retain link role and aria-disabled, suppress primary/auxiliary activation.
+  - Disabled/loading anchor destinations must be removed; retain link role and aria-disabled, suppress primary/auxiliary activation. Links use native React anchor events and refs (ButtonLinkProps); do not expose Base UI-only props or form attributes on the anchor.
   - Keep shared attributes (`className`, `style`, `data-kx-button`, `data-loading`, `aria-busy`) in `sharedProps` across the `<a>` (`href`) and `<BaseButton>` render branches.
