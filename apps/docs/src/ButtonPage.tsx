@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
 import {
   LuArrowRight,
   LuCheck,
@@ -21,14 +20,21 @@ import {
   Flex,
   Stack,
   type ButtonColor,
-  type ButtonIconPosition,
   type ButtonRadius,
   type ButtonShape,
   type ButtonSize,
-  type ButtonTextColor,
   type ButtonVariant,
+  type ButtonProps,
 } from "@kreattix/react-ui";
 import { ExampleCode } from "./components/ExampleCode";
+import { DemoCard } from "./components/DemoCard";
+import {
+  LayoutPlayground,
+  jsxProps,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
 const VARIANTS: ButtonVariant[] = ["solid", "outline", "ghost", "soft", "dashed", "link"];
 const COLORS: ButtonColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
@@ -85,105 +91,276 @@ const LOADING_ICONS = {
 
 type LoadingIconName = keyof typeof LOADING_ICONS;
 
-const propDescriptions: Record<string, string> = {
-  "variant": "Paint treatment; color is independent.",
-  "color": "Semantic or palette accent.",
-  "danger": "Shortcut for danger color.",
-  "size": "Minimum control height: 32/38/44px at default scale.",
-  "textColor": "Adaptive by default or auto; light/dark force foreground for solid.",
-  "radius": "Corner radius; theme override applies if unset.",
-  "shape": "Regular, pill or circular control. Use an icon and accessible name for circle; avoid full-width circle.",
-  "icon": "Decorative icon beside the label.",
-  "iconPosition": "Logical start or end (RTL-aware).",
-  "loading": "Disables immediately; optional delayed spinner.",
-  "loadingIcon": "Custom loading indicator.",
-  "loadingText": "Optional replacement label while loading.",
-  "fullWidth": "Fill available parent width.",
-  "block": "Alias for fullWidth.",
-  "autoInsertSpace": "Space two Chinese characters, except link and ghost.",
-  "ripple": "Click feedback; respects reduced motion.",
-  "href": "Render link; destination removed while disabled/loading.",
-  "target / rel / download / referrerPolicy": "Native anchor attributes; blank target defaults to safe rel.",
-  "disabled": "Prevent activation.",
-  "classNames": "Additional classes on individual parts.",
-  "styles": "Inline styles on individual parts.",
-};
+const PROPS: readonly PropRow[] = [
+  [
+    "variant",
+    "'solid' | 'outline' | 'ghost' | 'soft' | 'dashed' | 'link'",
+    "'solid'",
+    "Paint treatment; color is independent.",
+  ],
+  [
+    "color",
+    "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 21 preset colors",
+    "'primary'",
+    "Semantic or palette accent.",
+  ],
+  ["danger", "boolean", "false", "Shortcut for danger color."],
+  ["size", "'sm' | 'md' | 'lg'", "'md'", "Minimum control height: 32/38/44px at default scale."],
+  [
+    "textColor",
+    "'default' | 'auto' | 'light' | 'dark'",
+    "'default'",
+    "Adaptive by default or auto; light/dark force foreground for solid.",
+  ],
+  [
+    "radius",
+    "'none' | 'sm' | 'md' | 'lg' | 'full'",
+    "'md'",
+    "Corner radius; theme override applies if unset.",
+  ],
+  [
+    "shape",
+    "'default' | 'round' | 'circle'",
+    "'default'",
+    "Regular, pill or circular control. Use an icon and accessible name for circle; avoid full-width circle.",
+  ],
+  ["icon", "ReactNode", "—", "Decorative icon beside the label."],
+  ["iconPosition", "'start' | 'end'", "'start'", "Logical start or end (RTL-aware)."],
+  [
+    "loading",
+    "boolean | { delay?, icon?, text? }",
+    "false",
+    "Disables immediately; optional delayed spinner.",
+  ],
+  ["loadingIcon", "ReactNode", "Built-in spinner", "Custom loading indicator."],
+  ["loadingText", "ReactNode", "—", "Optional replacement label while loading."],
+  ["fullWidth", "boolean", "false", "Fill available parent width."],
+  ["block", "boolean (alias for fullWidth)", "false", "Alias for fullWidth."],
+  ["autoInsertSpace", "boolean", "true", "Space two Chinese characters, except link and ghost."],
+  ["ripple", "boolean", "true", "Click feedback; respects reduced motion."],
+  ["href", "string", "—", "Render link; destination removed while disabled/loading."],
+  ["disabled", "boolean", "false", "Prevent activation."],
+  [
+    "classNames",
+    "{ root, icon, spinner, loadingIcon, loadingText, ripple }",
+    "—",
+    "Additional classes on individual parts.",
+  ],
+  [
+    "styles",
+    "{ root, icon, spinner, loadingIcon, loadingText, ripple }",
+    "—",
+    "Inline styles on individual parts.",
+  ],
+  ["target", "string", "Unset", "Native anchor browsing context; applies with href."],
+  [
+    "rel",
+    "string",
+    "noopener noreferrer for _blank",
+    "Explicit link relationship overrides the safe default.",
+  ],
+  ["download", "string", "Unset", "Suggest a downloaded filename for a link."],
+  ["referrerPolicy", "ReferrerPolicy", "Unset", "Control referrer information for a link."],
+  ["type", "button | submit | reset", "button", "Native button form behavior (ignored for href)."],
+  [
+    "focusableWhenDisabled",
+    "boolean",
+    "false",
+    "Keep disabled controls keyboard focusable when appropriate.",
+  ],
+  [
+    "children",
+    "ReactNode",
+    "Unset",
+    "Visible button label; icon-only controls need an accessible name.",
+  ],
+  [
+    "className",
+    "string | (state) => string",
+    "Unset",
+    "Root class, optionally derived from disabled state.",
+  ],
+  [
+    "style",
+    "CSSProperties | (state) => CSSProperties",
+    "Unset",
+    "Root styles, optionally derived from disabled state.",
+  ],
+];
 
-const fieldStyle = {
-  padding: "6px 8px",
-  borderRadius: 6,
-  border: "1px solid var(--kx-border)",
-  background: "var(--kx-bg)",
-};
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Appearance",
+    fields: [
+      { key: "variant", options: VARIANTS },
+      { key: "color", options: [...COLORS, ...PRESET_COLORS] },
+      { key: "textColor", options: ["default", "auto", "light", "dark"] },
+      { key: "danger", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Size & shape",
+    fields: [
+      { key: "size", options: SIZES },
+      { key: "radius", options: RADII },
+      { key: "shape", options: SHAPES },
+      { key: "fullWidth", options: [true, false] },
+      { key: "block", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Content & icons",
+    fields: [
+      { key: "content", text: true, placeholder: "Button label" },
+      { key: "icon", options: Object.keys(ICONS) },
+      { key: "iconPosition", options: ["start", "end"] },
+      { key: "autoInsertSpace", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Loading & interaction",
+    fields: [
+      { key: "loading", options: [true, false] },
+      { key: "loadingDelay", numeric: true },
+      { key: "loadingIcon", options: Object.keys(LOADING_ICONS) },
+      { key: "loadingText", text: true, placeholder: "Saving" },
+      { key: "disabled", options: [true, false] },
+      { key: "ripple", options: [true, false] },
+      { key: "focusableWhenDisabled", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Link & native props",
+    fields: [
+      { key: "href", text: true, placeholder: "/docs" },
+      { key: "target", options: ["_self", "_blank", "_parent", "_top"] },
+      { key: "rel", text: true, placeholder: "noopener noreferrer" },
+      { key: "download", text: true },
+      {
+        key: "referrerPolicy",
+        options: [
+          "no-referrer",
+          "origin",
+          "strict-origin",
+          "strict-origin-when-cross-origin",
+          "same-origin",
+        ],
+      },
+      { key: "type", options: ["button", "submit", "reset"] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
+const DEFAULTS: PlaygroundState = { content: "Save Changes", icon: "LuStar" };
+
+function playgroundProps(state: PlaygroundState) {
+  const { content, icon, loading, loadingDelay, loadingIcon, loadingText, ...props } = state;
+  const label = String(content ?? "");
+  const circle = props.shape === "circle";
+  const iconName = (circle && (!icon || icon === "None") ? "LuPlus" : icon) as IconName | undefined;
+  const Icon = iconName ? ICONS[iconName] : undefined;
+  const loaderName = loadingIcon as LoadingIconName | undefined;
+  const Loader = loaderName ? LOADING_ICONS[loaderName] : undefined;
+  const base: PlaygroundState = { ...props };
+  if (circle) {
+    base["aria-label"] = label || "Add";
+    delete base.fullWidth;
+    delete base.block;
+  }
+  if (!Icon) delete base.iconPosition;
+  if (base.href) delete base.type;
+  else {
+    delete base.target;
+    delete base.rel;
+    delete base.download;
+    delete base.referrerPolicy;
+  }
+  const activeLoading = loading === true;
+  const visibleLoadingText = !circle && typeof loadingText === "string" ? loadingText : undefined;
+  const delay = typeof loadingDelay === "number" && loadingDelay > 0 ? loadingDelay : undefined;
+  const buttonProps: ButtonProps = {
+    ...(base as ButtonProps),
+    icon: Icon ? <Icon /> : undefined,
+    ...(activeLoading && delay !== undefined
+      ? {
+          loading: {
+            delay,
+            icon: Loader ? <Loader /> : undefined,
+            text: visibleLoadingText,
+          },
+        }
+      : {
+          loading: loading as boolean | undefined,
+          loadingIcon: activeLoading && Loader ? <Loader /> : undefined,
+          loadingText: activeLoading ? visibleLoadingText : undefined,
+        }),
+  };
+  const attributes = [jsxProps(base)];
+  if (Icon && iconName) attributes.push("icon={<" + iconName + " />}");
+  if (activeLoading && delay !== undefined) {
+    const config = ["delay: " + delay];
+    if (Loader && loaderName) config.push("icon: <" + loaderName + " />");
+    if (visibleLoadingText !== undefined)
+      config.push("text: " + JSON.stringify(visibleLoadingText));
+    attributes.push("loading={{ " + config.join(", ") + " }}");
+  } else if (loading !== undefined) {
+    attributes.push(loading === true ? "loading" : "loading={false}");
+    if (activeLoading && Loader && loaderName)
+      attributes.push("loadingIcon={<" + loaderName + " />}");
+    if (activeLoading && visibleLoadingText !== undefined)
+      attributes.push(jsxProps({ loadingText: visibleLoadingText }));
+  }
+  const imports = [
+    ...new Set([Icon && iconName, activeLoading && Loader && loaderName].filter(Boolean)),
+  ];
+  const args = attributes.filter(Boolean).join(" ");
+  const children = circle ? "" : label;
+  const safeChildren = /[{}<>&\r\n]/.test(children)
+    ? "{" + JSON.stringify(children) + "}"
+    : children;
+  const jsx =
+    "<Button" + (args ? " " + args : "") + (circle ? " />" : ">" + safeChildren + "</Button>");
+  const code = [
+    'import { Button } from "@kreattix/react-ui";',
+    imports.length ? "import { " + imports.join(", ") + ' } from "react-icons/lu";' : "",
+    "",
+    jsx,
+  ]
+    .filter((line, index) => line || index === 2)
+    .join("\n");
+  return { buttonProps, children, code };
+}
+
+function ButtonPlayground() {
+  return (
+    <LayoutPlayground
+      name="Button"
+      groups={GROUPS}
+      defaults={DEFAULTS}
+      labels={[]}
+      description="Explore button appearance, size, icons, loading, disabled state and native link behavior. Copy the exact JSX. Circle previews use an accessible icon-only label; width and loading text controls apply to non-circular buttons. Clicks on preview links do not navigate."
+      renderPreview={(state) => {
+        const { buttonProps, children } = playgroundProps(state);
+        return (
+          <Flex w="full" align="center" justify="center" style={{ minHeight: "100%" }}>
+            <Button
+              {...buttonProps}
+              onClick={(event) => event.preventDefault()}
+              onAuxClick={(event) => event.preventDefault()}
+              data-testid="button-playground-preview"
+            >
+              {children}
+            </Button>
+          </Flex>
+        );
+      }}
+      formatCode={(_, __, state) => playgroundProps(state).code}
+    />
+  );
+}
 
 export function ButtonPage() {
-  const [label, setLabel] = useState("Save Changes");
-  const [variant, setVariant] = useState<ButtonVariant | "">("");
-  const [color, setColor] = useState<ButtonColor | "">("");
-  const [size, setSize] = useState<ButtonSize | "">("");
-  const [textColor, setTextColor] = useState<ButtonTextColor | "">("");
-  const [radius, setRadius] = useState<ButtonRadius | "">("");
-  const [shape, setShape] = useState<ButtonShape | "">("");
-  const [selectedIcon, setSelectedIcon] = useState<IconName>("LuStar");
-  const [iconPosition, setIconPosition] = useState<ButtonIconPosition | "">("");
-  const [loading, setLoading] = useState(false);
-  const [selectedLoadingIcon, setSelectedLoadingIcon] = useState<LoadingIconName>("None");
-  const [loadingText, setLoadingText] = useState("Saving");
-  const [disabled, setDisabled] = useState(false);
-  const [danger, setDanger] = useState(false);
-  const [fullWidth, setFullWidth] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
-  const [showCode, setShowCode] = useState(false);
   const [delayedLoading, setDelayedLoading] = useState(false);
   const [submissions, setSubmissions] = useState(0);
-
-  const propsList = [
-    variant ? `variant="${variant}"` : "",
-    color ? `color="${color}"` : "",
-    size ? `size="${size}"` : "",
-    textColor ? `textColor="${textColor}"` : "",
-    radius ? `radius="${radius}"` : "",
-    shape ? `shape="${shape}"` : "",
-    danger ? `danger` : "",
-    selectedIcon !== "None" ? `icon={<${selectedIcon} />}` : "",
-    selectedIcon !== "None" && iconPosition ? `iconPosition="${iconPosition}"` : "",
-    loading ? `loading` : "",
-    loading && selectedLoadingIcon !== "None" ? `loadingIcon={<${selectedLoadingIcon} />}` : "",
-    loading && loadingText ? `loadingText="${loadingText}"` : "",
-    disabled ? `disabled` : "",
-    fullWidth ? `fullWidth` : "",
-  ].filter(Boolean);
-
-  const luImports = Array.from(
-    new Set(
-      [
-        selectedIcon !== "None" ? selectedIcon : "",
-        loading && selectedLoadingIcon !== "None" ? selectedLoadingIcon : "",
-      ].filter(Boolean),
-    ),
-  );
-
-  const imports = [
-    `import { Button } from "@kreattix/react-ui";`,
-    luImports.length > 0 ? `import { ${luImports.join(", ")} } from "react-icons/lu";` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const jsxSnippet =
-    propsList.length === 0
-      ? `<Button>${label}</Button>`
-      : propsList.length <= 2
-        ? `<Button ${propsList.join(" ")}>${label}</Button>`
-        : `<Button\n  ${propsList.join("\n  ")}\n>\n  ${label}\n</Button>`;
-
-  const codeSnippet = `${imports}\n\n${jsxSnippet}`;
-
-  const copyCode = () => {
-    navigator.clipboard?.writeText(codeSnippet);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 1500);
-  };
 
   const startDelayedLoading = () => {
     setDelayedLoading(true);
@@ -192,292 +369,25 @@ export function ButtonPage() {
 
   return (
     <Stack gap={8}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{ display: "grid", gridTemplateColumns: "1fr 300px", minHeight: 460 }}
-        >
-          <Flex
-            align="center"
-            justify="center"
-            p={8}
-            bg="surface"
-            style={{ overflow: "auto", minWidth: 0 }}
-          >
-            <Button
-              variant={variant || undefined}
-              color={color || undefined}
-              size={size || undefined}
-              textColor={textColor || undefined}
-              radius={radius || undefined}
-              shape={shape || undefined}
-              danger={danger}
-              icon={(() => {
-                const IconComp = ICONS[selectedIcon];
-                return IconComp ? <IconComp /> : undefined;
-              })()}
-              iconPosition={iconPosition || undefined}
-              loading={loading}
-              loadingIcon={(() => {
-                const LoaderComp = LOADING_ICONS[selectedLoadingIcon];
-                return LoaderComp ? <LoaderComp /> : undefined;
-              })()}
-              loadingText={loadingText || undefined}
-              disabled={disabled}
-              fullWidth={fullWidth}
-            >
-              {shape === "circle" ? <LuPlus /> : label}
-            </Button>
-          </Flex>
-
-          <Stack gap={3} p={4} borderLeft style={{ fontSize: 13, overflowY: "auto" }}>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Label</span>
-              <input value={label} onChange={(e) => setLabel(e.target.value)} style={fieldStyle} />
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Variant</span>
-              <select
-                value={variant}
-                onChange={(e) => setVariant(e.target.value as ButtonVariant | "")}
-                style={fieldStyle}
-              >
-                <option value="">Default (solid)</option>
-                {VARIANTS.map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Color</span>
-              <select
-                value={color}
-                onChange={(e) => setColor(e.target.value as ButtonColor | "")}
-                style={fieldStyle}
-              >
-                <option value="">Default (primary)</option>
-                {COLORS.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-                <optgroup label="Preset colors">
-                  {PRESET_COLORS.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </optgroup>
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Size</span>
-              <select
-                value={size}
-                onChange={(e) => setSize(e.target.value as ButtonSize | "")}
-                style={fieldStyle}
-              >
-                <option value="">Default (md)</option>
-                {SIZES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Text Color</span>
-              <select
-                value={textColor}
-                onChange={(e) => setTextColor(e.target.value as ButtonTextColor | "")}
-                style={fieldStyle}
-              >
-                <option value="">Use default</option>
-                <option value="default">default</option>
-                <option value="auto">auto</option>
-                <option value="light">light</option>
-                <option value="dark">dark</option>
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Shape</span>
-              <select
-                value={shape}
-                onChange={(e) => setShape(e.target.value as ButtonShape | "")}
-                style={fieldStyle}
-              >
-                <option value="">Default</option>
-                {SHAPES.filter((s) => s !== "default").map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Radius</span>
-              <select
-                value={radius}
-                onChange={(e) => setRadius(e.target.value as ButtonRadius | "")}
-                style={fieldStyle}
-              >
-                <option value="">Default (md)</option>
-                {RADII.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Icon Position</span>
-              <select
-                value={iconPosition}
-                onChange={(e) => setIconPosition(e.target.value as ButtonIconPosition | "")}
-                style={fieldStyle}
-              >
-                <option value="">Default (start)</option>
-                <option value="start">start</option>
-                <option value="end">end</option>
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Loading Text</span>
-              <input
-                value={loadingText}
-                onChange={(e) => setLoadingText(e.target.value)}
-                placeholder="Optional"
-                style={fieldStyle}
-              />
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Icon (react-icons/lu)</span>
-              <select
-                value={selectedIcon}
-                onChange={(e) => setSelectedIcon(e.target.value as IconName)}
-                style={fieldStyle}
-              >
-                {Object.keys(ICONS).map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <input
-                type="checkbox"
-                checked={loading}
-                onChange={(e) => setLoading(e.target.checked)}
-              />
-              Loading
-            </label>
-            <label style={{ display: "grid", gap: 4 }}>
-              <span style={{ fontWeight: 500 }}>Loading Icon (react-icons/lu)</span>
-              <select
-                value={selectedLoadingIcon}
-                onChange={(e) => setSelectedLoadingIcon(e.target.value as LoadingIconName)}
-                style={fieldStyle}
-              >
-                {Object.keys(LOADING_ICONS).map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <input
-                type="checkbox"
-                checked={danger}
-                onChange={(e) => setDanger(e.target.checked)}
-              />
-              Danger
-            </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <input
-                type="checkbox"
-                checked={disabled}
-                onChange={(e) => setDisabled(e.target.checked)}
-              />
-              Disabled
-            </label>
-            <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <input
-                type="checkbox"
-                checked={fullWidth}
-                onChange={(e) => setFullWidth(e.target.checked)}
-              />
-              Full Width
-            </label>
-          </Stack>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              size="sm"
-              variant="ghost"
-              color="neutral"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button size="sm" variant="outline" color="neutral" onClick={copyCode}>
-              {copiedCode ? "Copied!" : "Copy"}
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={codeSnippet} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre
-                  style={{
-                    ...style,
-                    padding: 16,
-                    fontFamily: "var(--kx-font-mono)",
-                    fontSize: 13,
-                    overflowX: "auto",
-                    margin: 0,
-                  }}
-                >
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
-      </section>
+      <ButtonPlayground />
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants & Colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Solid buttons pick a readable text color for light theme colors. Solid success and warning
-          use a darker shade of the theme color so white text keeps good contrast. Outline, ghost,
-          soft, dashed and link use color mixes that keep contrast in light and dark mode.
+          Solid preserves the selected accent background and adapts its black or white foreground.
+          Outline, ghost, soft, dashed and link use the same semantic and preset colors.
         </p>
-        <Stack gap={3} p={3} border radius="md" data-kx-button-variants="">
+        <Stack gap={3} data-kx-button-variants="">
           {VARIANTS.map((v) => (
-            <Flex key={v} gap={3} wrap="wrap" align="center">
-              <Box as="span" w={8} color="muted" style={{ fontSize: 13 }}>
-                {v}
-              </Box>
-              {COLORS.map((c) => (
-                <Button key={c} variant={v} color={c}>
-                  {c}
-                </Button>
-              ))}
-            </Flex>
+            <DemoCard key={v} label={v}>
+              <Flex gap={3} wrap="wrap" align="center">
+                {COLORS.map((c) => (
+                  <Button key={c} variant={v} color={c}>
+                    {c}
+                  </Button>
+                ))}
+              </Flex>
+            </DemoCard>
           ))}
         </Stack>
         <ExampleCode
@@ -489,35 +399,30 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           <code>textColor</code> sets the text color on solid buttons. <code>default</code>{" "}
-          (default) and <code>auto</code> choose black or white for readable contrast on the actual solid background, including hover and pressed states. <code>light</code> forces white
-          text and <code>dark</code> forces black text. Other variants ignore this prop. A forced
-          color can have lower contrast, so check it with your colors.
+          (default) and <code>auto</code> choose black or white for readable contrast on the actual
+          solid background, including hover and pressed states. <code>light</code> forces white text
+          and <code>dark</code> forces black text. Other variants ignore this prop. A forced color
+          can have lower contrast, so check it with your colors.
         </p>
-        <Flex
-          gap={3}
-          p={3}
-          border
-          radius="md"
-          align="center"
-          wrap="wrap"
-          data-kx-button-text-color=""
-        >
-          <Button data-demo="default" color="primary" textColor="default">
-            Default
-          </Button>
-          <Button data-demo="auto" color="primary" textColor="auto">
-            Auto
-          </Button>
-          <Button data-demo="light" color="primary" textColor="light">
-            Light
-          </Button>
-          <Button data-demo="dark" color="primary" textColor="dark">
-            Dark
-          </Button>
-          <Button data-demo="outline" variant="outline" textColor="light">
-            Outline
-          </Button>
-        </Flex>
+        <DemoCard label="Foreground contrast" data-kx-button-text-color="">
+          <Flex gap={3} align="center" wrap="wrap">
+            <Button data-demo="default" color="primary" textColor="default">
+              Default
+            </Button>
+            <Button data-demo="auto" color="primary" textColor="auto">
+              Auto
+            </Button>
+            <Button data-demo="light" color="primary" textColor="light">
+              Light
+            </Button>
+            <Button data-demo="dark" color="primary" textColor="dark">
+              Dark
+            </Button>
+            <Button data-demo="outline" variant="outline" textColor="light">
+              Outline
+            </Button>
+          </Flex>
+        </DemoCard>
         <ExampleCode
           code={`<Button textColor="light">Light text</Button>\n<Button textColor="dark">Dark text</Button>\n<Button textColor="auto">Auto text</Button>`}
         />
@@ -527,19 +432,12 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Preset colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>color</code> to any of the {PRESET_COLORS.length} palette colors. Preset colors
-          work with every variant. The library automatically chooses a readable solid foreground by default.
+          work with every variant. The library automatically chooses a readable solid foreground by
+          default.
         </p>
-        <Stack gap={3} p={3} border radius="md" data-kx-button-presets="">
+        <Stack gap={3} data-kx-button-presets="">
           {(["solid", "outline", "soft"] as ButtonVariant[]).map((v) => (
-            <Flex key={v} gap={3} align="start">
-              <Box
-                as="span"
-                w={8}
-                color="muted"
-                style={{ fontSize: 13, flexShrink: 0, paddingTop: 9 }}
-              >
-                {v}
-              </Box>
+            <DemoCard key={v} label={v}>
               <Flex gap={3} wrap="wrap" align="center" style={{ flex: 1, minWidth: 0 }}>
                 {PRESET_COLORS.map((c) => (
                   <Button key={c} variant={v} color={c}>
@@ -547,7 +445,7 @@ export function ButtonPage() {
                   </Button>
                 ))}
               </Flex>
-            </Flex>
+            </DemoCard>
           ))}
         </Stack>
         <ExampleCode
@@ -566,29 +464,31 @@ export function ButtonPage() {
           click. The ripple stops for reduced motion, and when the button is disabled or a link
           variant.
         </p>
-        <Stack gap={4} p={3} border radius="md" data-kx-button-extras="">
-          <Flex gap={3} align="center" wrap="wrap">
-            <Button data-demo="cjk-default">提交</Button>
-            <Button data-demo="cjk-off" autoInsertSpace={false}>
-              提交
-            </Button>
-            <Button data-demo="cjk-link" variant="link">
-              提交
-            </Button>
-            <Button data-demo="cjk-long">保存草稿</Button>
-          </Flex>
-          <Box>
-            <Button data-demo="block" block icon={<LuDownload />}>
-              Block button
-            </Button>
-          </Box>
-          <Flex gap={3} align="center" wrap="wrap">
-            <Button data-demo="ripple">Click for ripple</Button>
-            <Button data-demo="ripple-off" ripple={false}>
-              No ripple
-            </Button>
-          </Flex>
-        </Stack>
+        <DemoCard label="Spacing, full width and feedback" data-kx-button-extras="">
+          <Stack gap={4}>
+            <Flex gap={3} align="center" wrap="wrap">
+              <Button data-demo="cjk-default">提交</Button>
+              <Button data-demo="cjk-off" autoInsertSpace={false}>
+                提交
+              </Button>
+              <Button data-demo="cjk-link" variant="link">
+                提交
+              </Button>
+              <Button data-demo="cjk-long">保存草稿</Button>
+            </Flex>
+            <Box>
+              <Button data-demo="block" block icon={<LuDownload />}>
+                Block button
+              </Button>
+            </Box>
+            <Flex gap={3} align="center" wrap="wrap">
+              <Button data-demo="ripple">Click for ripple</Button>
+              <Button data-demo="ripple-off" ripple={false}>
+                No ripple
+              </Button>
+            </Flex>
+          </Stack>
+        </DemoCard>
         <ExampleCode
           code={`<Button>提交</Button>\n<Button autoInsertSpace={false}>提交</Button>\n<Button block>Full width</Button>\n<Button ripple={false}>No ripple</Button>`}
         />
@@ -598,30 +498,32 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
           Sizes, shapes, and radius
         </h2>
-        <Stack gap={4} p={3} border radius="md" data-kx-button-sizes="">
-          <Flex gap={3} align="center" wrap="wrap">
-            {SIZES.map((s) => (
-              <Button key={s} size={s}>
-                Size {s.toUpperCase()}
-              </Button>
-            ))}
-          </Flex>
-          <Flex gap={3} align="center" wrap="wrap">
-            <Button shape="round">Round</Button>
-            {SIZES.map((s) => (
-              <Button key={s} size={s} shape="circle" aria-label={`Add ${s}`}>
-                <LuPlus />
-              </Button>
-            ))}
-          </Flex>
-          <Flex gap={3} align="center" wrap="wrap">
-            {RADII.map((r) => (
-              <Button key={r} radius={r}>
-                Radius {r}
-              </Button>
-            ))}
-          </Flex>
-        </Stack>
+        <DemoCard label="Size, shape and radius options" data-kx-button-sizes="">
+          <Stack gap={4}>
+            <Flex gap={3} align="center" wrap="wrap">
+              {SIZES.map((s) => (
+                <Button key={s} size={s}>
+                  Size {s.toUpperCase()}
+                </Button>
+              ))}
+            </Flex>
+            <Flex gap={3} align="center" wrap="wrap">
+              <Button shape="round">Round</Button>
+              {SIZES.map((s) => (
+                <Button key={s} size={s} shape="circle" aria-label={`Add ${s}`}>
+                  <LuPlus />
+                </Button>
+              ))}
+            </Flex>
+            <Flex gap={3} align="center" wrap="wrap">
+              {RADII.map((r) => (
+                <Button key={r} radius={r}>
+                  Radius {r}
+                </Button>
+              ))}
+            </Flex>
+          </Stack>
+        </DemoCard>
         <ExampleCode
           code={`<Button size="lg">Large</Button>\n<Button shape="round">Round</Button>\n<Button shape="circle" aria-label="Add"><LuPlus /></Button>`}
         />
@@ -631,38 +533,42 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
           Icons, loading, and block
         </h2>
-        <Stack gap={4} p={3} border radius="md" data-kx-button-loading="">
-          <Flex gap={3} align="center" wrap="wrap">
-            <Button icon={<LuSave />}>Save</Button>
-            <Button variant="outline" icon={<LuArrowRight />} iconPosition="end">
-              Next
-            </Button>
-            <Button variant="ghost" color="danger" icon={<LuTrash2 />}>
-              Delete
-            </Button>
-          </Flex>
-          <Flex gap={3} align="center" wrap="wrap">
-            <Button loading>Default</Button>
-            <Button loading loadingText="Saving">
-              Save
-            </Button>
-            <Button loading loadingIcon={<LuLoader />} loadingText="Syncing">
-              Sync
-            </Button>
-            <Button
-              loading={delayedLoading ? { delay: 500, text: "Saving", icon: <LuLoader /> } : false}
-              onClick={startDelayedLoading}
-              data-kx-button-delay=""
-            >
-              Load with delay
-            </Button>
-          </Flex>
-          <Box>
-            <Button fullWidth icon={<LuDownload />}>
-              Full width button
-            </Button>
-          </Box>
-        </Stack>
+        <DemoCard label="Icon and loading states" data-kx-button-loading="">
+          <Stack gap={4}>
+            <Flex gap={3} align="center" wrap="wrap">
+              <Button icon={<LuSave />}>Save</Button>
+              <Button variant="outline" icon={<LuArrowRight />} iconPosition="end">
+                Next
+              </Button>
+              <Button variant="ghost" color="danger" icon={<LuTrash2 />}>
+                Delete
+              </Button>
+            </Flex>
+            <Flex gap={3} align="center" wrap="wrap">
+              <Button loading>Default</Button>
+              <Button loading loadingText="Saving">
+                Save
+              </Button>
+              <Button loading loadingIcon={<LuLoader />} loadingText="Syncing">
+                Sync
+              </Button>
+              <Button
+                loading={
+                  delayedLoading ? { delay: 500, text: "Saving", icon: <LuLoader /> } : false
+                }
+                onClick={startDelayedLoading}
+                data-kx-button-delay=""
+              >
+                Load with delay
+              </Button>
+            </Flex>
+            <Box>
+              <Button fullWidth icon={<LuDownload />}>
+                Full width button
+              </Button>
+            </Box>
+          </Stack>
+        </DemoCard>
         <ExampleCode
           code={`<Button icon={<LuSave />}>Save</Button>\n<Button loading={{ delay: 500, text: "Saving" }}>Load</Button>\n<Button fullWidth>Full width</Button>`}
         />
@@ -672,121 +578,106 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Links and danger</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>href</code> to render a link. Links keep the button look. A disabled or loading
-          link has <code>aria-disabled</code> and temporarily removes its destination, so it cannot navigate via click or browser link actions. <code>danger</code> is a
-          shortcut for <code>color="danger"</code>.
+          link has <code>aria-disabled</code> and temporarily removes its destination, so it cannot
+          navigate via click or browser link actions. <code>danger</code> is a shortcut for{" "}
+          <code>color="danger"</code>.
         </p>
-        <Flex gap={3} p={3} border radius="md" align="center" wrap="wrap" data-kx-button-links="">
-          <Button href="#button" variant="link">
-            Link button
-          </Button>
-          <Button href="#button" variant="outline" icon={<LuArrowRight />} iconPosition="end">
-            Read docs
-          </Button>
-          <Button href="https://ant.design" target="_blank" variant="soft" color="info">
-            External link
-          </Button>
-          <Button href="#button" disabled>
-            Disabled link
-          </Button>
-          <Button danger icon={<LuTrash2 />}>
-            Delete
-          </Button>
-        </Flex>
+        <DemoCard label="Link and destructive actions" data-kx-button-links="">
+          <Flex gap={3} align="center" wrap="wrap">
+            <Button href="#button" variant="link">
+              Link button
+            </Button>
+            <Button href="#button" variant="outline" icon={<LuArrowRight />} iconPosition="end">
+              Read docs
+            </Button>
+            <Button href="https://ant.design" target="_blank" variant="soft" color="info">
+              External link
+            </Button>
+            <Button href="#button" disabled>
+              Disabled link
+            </Button>
+            <Button danger icon={<LuTrash2 />}>
+              Delete
+            </Button>
+          </Flex>
+        </DemoCard>
         <ExampleCode
           code={`<Button href="/docs" variant="link">Docs</Button>\n<Button href="/docs" target="_blank">Open</Button>\n<Button danger>Delete</Button>`}
         />
       </section>
 
       <section data-kx-button-interactions="">
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Keyboard and responsive use</h2>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+          Keyboard and responsive use
+        </h2>
         <p style={{ marginTop: 0, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Buttons default to type="button". Set type="submit" for form submission. Labels wrap in narrow containers; start and end icons follow the writing direction.
+          Buttons default to type="button". Set type="submit" for form submission. Labels wrap in
+          narrow containers; start and end icons follow the writing direction.
         </p>
-        <Stack gap={3} p={3} border radius="md">
-          <form onSubmit={(event) => { event.preventDefault(); setSubmissions((value) => value + 1); }}>
-            <Flex gap={2} wrap="wrap">
-              <Button data-demo="form-action">Regular action</Button>
-              <Button data-demo="form-submit" type="submit">Submit form</Button>
-              <Button data-demo="form-disabled" disabled type="submit">Disabled submit</Button>
-            </Flex>
-            <p role="status">Submissions: {submissions}</p>
-          </form>
-          <div style={{ width: 160, maxWidth: "100%" }}>
-            <Button data-demo="narrow-label" fullWidth>Continue with a longer translated label</Button>
-          </div>
-          <div dir="rtl">
-            <Button data-demo="rtl-icon" icon={<LuArrowRight />} iconPosition="start">RTL icon start</Button>
-          </div>
-        </Stack>
-        <ExampleCode code={'<Button type="submit">Submit form</Button>\\n<Button fullWidth>Long translated label</Button>'} />
+        <DemoCard label="Interactive keyboard and layout examples">
+          <Stack gap={3}>
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                setSubmissions((value) => value + 1);
+              }}
+            >
+              <Flex gap={2} wrap="wrap">
+                <Button data-demo="form-action">Regular action</Button>
+                <Button data-demo="form-submit" type="submit">
+                  Submit form
+                </Button>
+                <Button data-demo="form-disabled" disabled type="submit">
+                  Disabled submit
+                </Button>
+              </Flex>
+              <p role="status">Submissions: {submissions}</p>
+            </form>
+            <div style={{ width: 160, maxWidth: "100%" }}>
+              <Button data-demo="narrow-label" fullWidth>
+                Continue with a longer translated label
+              </Button>
+            </div>
+            <div dir="rtl">
+              <Button data-demo="rtl-icon" icon={<LuArrowRight />} iconPosition="start">
+                RTL icon start
+              </Button>
+            </div>
+          </Stack>
+        </DemoCard>
+        <ExampleCode
+          code={
+            '<Button type="submit">Submit form</Button>\n<Button fullWidth>Long translated label</Button>'
+          }
+        />
       </section>
 
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box border radius="lg" overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr
-                style={{
-                  background: "var(--kx-surface)",
-                  borderBottom: "1px solid var(--kx-border)",
-                  textAlign: "left",
-                }}
-              >
-                <th style={{ padding: "10px 14px" }}>Prop</th>
-                <th style={{ padding: "10px 14px" }}>Type</th>
-                <th style={{ padding: "10px 14px" }}>Default</th>
-                <th style={{ padding: "10px 14px" }}>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                [
-                  "variant",
-                  "'solid' | 'outline' | 'ghost' | 'soft' | 'dashed' | 'link'",
-                  "'solid'",
-                ],
-                [
-                  "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 21 preset colors",
-                  "'primary'",
-                ],
-                ["danger", "boolean", "false"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                ["textColor", "'default' | 'auto' | 'light' | 'dark'", "'default'"],
-                ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
-                ["shape", "'default' | 'round' | 'circle'", "'default'"],
-                ["icon", "ReactNode", "—"],
-                ["iconPosition", "'start' | 'end'", "'start'"],
-                ["loading", "boolean | { delay?, icon?, text? }", "false"],
-                ["loadingIcon", "ReactNode", "Built-in spinner"],
-                ["loadingText", "ReactNode", "—"],
-                ["fullWidth", "boolean", "false"],
-                ["block", "boolean (alias for fullWidth)", "false"],
-                ["autoInsertSpace", "boolean", "true"],
-                ["ripple", "boolean", "true"],
-                ["href", "string", "—"],
-                ["target / rel / download / referrerPolicy", "link attributes", "—"],
-                ["disabled", "boolean", "false"],
-                ["classNames", "{ root, icon, spinner, loadingIcon, loadingText, ripple }", "—"],
-                ["styles", "{ root, icon, spinner, loadingIcon, loadingText, ripple }", "—"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop} style={{ borderBottom: "1px solid var(--kx-border)" }}>
-                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
-                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{type}</td>
-                  <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{def}</td>
-                  <td style={{ padding: "10px 14px" }}>{propDescriptions[prop]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
-        <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Button accepts HTML button props, React refs and <code>data-*</code> attributes. State callbacks for className and style receive the disabled state. Use an accessible name for icon-only controls.
-          <code>ThemeProvider</code> can set <code>components.Button.defaultProps</code> and
-          <code>components.Button.radius</code>.
-        </p>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Part customization</h2>
+        <DemoCard
+          label="Root and icon styling"
+          description="Use classNames and styles to customize the named parts without replacing the button."
+        >
+          <Button
+            variant="outline"
+            icon={<LuSave />}
+            classNames={{ root: "save-button", icon: "save-icon" }}
+            styles={{ root: { fontWeight: 600 }, icon: { color: "var(--kx-success-text)" } }}
+          >
+            Save
+          </Button>
+        </DemoCard>
+        <ExampleCode
+          code={
+            '<Button variant="outline" icon={<LuSave />} classNames={{ root: "save-button", icon: "save-icon" }} styles={{ root: { fontWeight: 600 }, icon: { color: "var(--kx-success-text)" } }}>Save</Button>'
+          }
+        />
       </section>
+      <PropsTable
+        title="Button Props"
+        rows={PROPS}
+        description="Button accepts native HTML button attributes, React refs, Base UI state callbacks and data-* attributes. ThemeProvider supports component defaults and button radius. Give icon-only controls an accessible name. Link-only attributes apply when href is set."
+      />
     </Stack>
   );
 }

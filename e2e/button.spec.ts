@@ -6,11 +6,7 @@ async function loadAxe(page: Page) {
   await page.addScriptTag({ content: axe.source });
 }
 
-async function runAxe(
-  page: Page,
-  selector: string,
-  options?: { contrastOnly?: boolean },
-) {
+async function runAxe(page: Page, selector: string, options?: { contrastOnly?: boolean }) {
   return page.evaluate(
     async ({ selector, contrastOnly }) => {
       const element = document.querySelector(selector);
@@ -77,8 +73,7 @@ test.describe("Button in a real browser", () => {
     for (const solid of [solidSuccess, solidWarning]) {
       const ratio = await solid.evaluate((el) => {
         const style = getComputedStyle(el);
-        const parse = (value: string) =>
-          (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+        const parse = (value: string) => (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
         const lin = (c: number) => {
           const v = c / 255;
           return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
@@ -239,7 +234,12 @@ test.describe("Button in a real browser", () => {
     await expect(section.getByRole("status")).toHaveText("Submissions: 2");
     await expect(section.locator("[data-demo=form-disabled]")).toBeDisabled();
     const label = section.locator("[data-demo=narrow-label]");
-    const bounds = await label.evaluate((el) => ({ width: el.clientWidth, scrollWidth: el.scrollWidth, height: el.clientHeight, scrollHeight: el.scrollHeight }));
+    const bounds = await label.evaluate((el) => ({
+      width: el.clientWidth,
+      scrollWidth: el.scrollWidth,
+      height: el.clientHeight,
+      scrollHeight: el.scrollHeight,
+    }));
     expect(bounds.width).toBeLessThanOrEqual(160);
     expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.width);
     expect(bounds.scrollHeight).toBeLessThanOrEqual(bounds.height);
@@ -250,5 +250,78 @@ test.describe("Button in a real browser", () => {
       return icon.left + icon.width / 2 > box.left + box.width / 2;
     });
     expect(rtl).toBe(true);
+  });
+  test("shared Button playground, exact JSX, reset and mobile layout", async ({
+    page,
+    context,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openButtonPage(page);
+    const playground = page.locator("[data-kx-button-playground]");
+    const preview = playground.getByTestId("button-playground-preview");
+    await expect(playground.getByRole("group", { name: "Button prop categories" })).toBeVisible();
+    await expect(playground.getByLabel("Button breakpoint")).toHaveCount(0);
+    await expect(preview).toHaveText("Save Changes");
+    await playground.getByLabel("variant", { exact: true }).selectOption("outline");
+    await playground.getByLabel("color", { exact: true }).selectOption("success");
+    await expect(preview).toHaveClass(/variant-outline/);
+    await expect(preview).toHaveClass(/color-success/);
+    await playground.getByRole("button", { name: "Content & icons", exact: true }).click();
+    await playground.getByLabel("content", { exact: true }).fill("Save <now>");
+    await playground.getByLabel("icon", { exact: true }).selectOption("LuSave");
+    await playground.getByLabel("iconPosition", { exact: true }).selectOption("end");
+    await expect(preview).toHaveText("Save <now>");
+    await playground.getByRole("button", { name: "Show Code", exact: true }).click();
+    const generated = playground.getByTestId("button-playground-code");
+    await expect(generated).toContainText('import { LuSave } from "react-icons/lu";');
+    await expect(generated).toContainText('variant="outline"');
+    await expect(generated).toContainText('iconPosition="end"');
+    await expect(generated).toContainText("icon={<LuSave />}>");
+    await expect(generated).toContainText('{"Save <now>"}');
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await playground.getByRole("button", { name: "Copy JSX", exact: true }).click();
+    await expect(playground.getByRole("status")).toHaveText("Copied!");
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain("icon={<LuSave />}");
+    expect(copied).toContain('{"Save <now>"}');
+    await playground.getByRole("button", { name: "Size & shape", exact: true }).click();
+    await playground.getByLabel("shape", { exact: true }).selectOption("circle");
+    await expect(generated).toContainText('aria-label={"Save <now>"}');
+    await playground.getByRole("button", { name: "Show Preview", exact: true }).click();
+    await expect(preview).toHaveAccessibleName("Save <now>");
+    await expect(preview).not.toContainText("Save <now>");
+    await playground.getByRole("button", { name: "Loading & interaction", exact: true }).click();
+    await playground.getByLabel("loadingText", { exact: true }).fill("Saving");
+    await playground.getByLabel("loading", { exact: true }).selectOption("true");
+    await expect(preview).toBeDisabled();
+    await expect(preview).toHaveAccessibleName("Save <now>");
+    await expect(preview).not.toContainText("Saving");
+    await playground.getByRole("button", { name: "Show Code", exact: true }).click();
+    await expect(generated).not.toContainText("loadingText");
+    await playground.getByRole("button", { name: "Show Preview", exact: true }).click();
+    await playground.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(preview).toHaveText("Save Changes");
+    await expect(preview).toHaveClass(/variant-solid/);
+    // The existing docs sidebar occupies 200px; exercise the shared responsive workspace at a narrow content width.
+    await page.setViewportSize({ width: 760, height: 844 });
+    const workspace = playground.getByTestId("button-playground-workspace");
+    const layout = await workspace.evaluate((node) => {
+      const [preview, controls] = Array.from(node.children).map((el) => el.getBoundingClientRect());
+      return {
+        stacked: controls.top >= preview.bottom - 1,
+        fits: node.scrollWidth <= node.clientWidth + 1,
+      };
+    });
+    expect(layout).toEqual({ stacked: true, fits: true });
+    const table = page.getByRole("table", { name: "Button Props", exact: true });
+    await expect(table.getByRole("columnheader")).toHaveText([
+      "Prop",
+      "Type",
+      "Default",
+      "Description",
+    ]);
+    await expect(table.getByRole("row")).toHaveCount(30);
+    await loadAxe(page);
+    expect(await runAxe(page, "[data-kx-button-playground]")).toEqual([]);
   });
 });
