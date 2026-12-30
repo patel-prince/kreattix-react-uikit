@@ -35,6 +35,8 @@ const exactColorExamples = [
   "[data-kx-button-variants]",
   "[data-kx-button-presets]",
   "[data-kx-button-extras]",
+  "[data-kx-button-sizes]",
+  "[data-kx-button-interactions]",
   "[data-kx-button-loading]",
   "[data-kx-button-links]",
 ];
@@ -46,11 +48,7 @@ test.describe("Button in a real browser", () => {
     test.setTimeout(90000);
     await openButtonPage(page);
     await loadAxe(page);
-    for (const selector of [
-      ...accessibleSemantic,
-      ...accessiblePresets,
-      "[data-kx-button-sizes]",
-    ]) {
+    for (const selector of [...accessibleSemantic, ...accessiblePresets]) {
       expect(await runAxe(page, selector)).toEqual([]);
     }
     // Fixed-color examples intentionally expose the contrast tradeoff: preserve full axe inspection and allow only that documented rule.
@@ -67,7 +65,11 @@ test.describe("Button in a real browser", () => {
               if (!button) return false;
               return (
                 !button.className.includes("variant-solid") ||
-                Boolean(button.closest("[data-kx-button-variants], [data-kx-button-presets]"))
+                Boolean(
+                  button.closest(
+                    "[data-kx-button-variants], [data-kx-button-presets], [data-kx-button-extras], [data-kx-button-sizes], [data-kx-button-loading], [data-kx-button-links], [data-kx-button-interactions]",
+                  ),
+                )
               );
             });
           expect(deliberate, "Unexpected contrast violation: " + target).toBe(true);
@@ -380,6 +382,35 @@ test.describe("Button in a real browser", () => {
     const sectionBox = await loading.boundingBox();
     const buttonBox = await fullWidth.boundingBox();
     expect((buttonBox?.width ?? 0) > (sectionBox?.width ?? 0) - 32).toBe(true);
+  });
+
+  test("general Solid examples honor the omitted fixed textColor in both themes", async ({
+    page,
+  }) => {
+    await openButtonPage(page);
+    const sections = ["extras", "sizes", "loading", "links", "interactions"];
+    const verify = async (expected: string) => {
+      for (const section of sections) {
+        const solids = page.locator(
+          `[data-kx-button-${section}] [data-kx-button][class*="variant-solid"]`,
+        );
+        expect(await solids.count()).toBeGreaterThan(0);
+        for (const solid of await solids.all()) {
+          await expect(solid).toHaveCSS("color", expected);
+          for (const icon of await solid.locator("svg").all())
+            await expect(icon).toHaveCSS("color", expected);
+        }
+      }
+      await expect(page.getByTestId("button-playground-preview")).toHaveCSS("color", expected);
+      await expect(
+        page
+          .locator("[data-kx-button-auto-semantic]")
+          .getByRole("button", { name: "warning", exact: true }),
+      ).toHaveCSS("color", "rgb(0, 0, 0)");
+    };
+    await verify("rgb(255, 255, 255)");
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await verify("rgb(0, 0, 0)");
   });
 
   test("delayed loading disables at once and shows the spinner later", async ({ page }) => {

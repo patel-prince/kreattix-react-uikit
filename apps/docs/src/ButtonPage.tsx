@@ -17,6 +17,7 @@ import {
 import {
   Box,
   Button,
+  ComponentDefaultsProvider,
   Flex,
   Stack,
   type ButtonColor,
@@ -352,7 +353,6 @@ function ButtonPlayground() {
           <Flex w="full" align="center" justify="center" style={{ minHeight: "100%" }}>
             <Button
               {...buttonProps}
-              textColor={buttonProps.textColor ?? "default"}
               onClick={(event) => event.preventDefault()}
               onAuxClick={(event) => event.preventDefault()}
               data-testid="button-playground-preview"
@@ -368,6 +368,15 @@ function ButtonPlayground() {
 }
 
 export function ButtonPage() {
+  // Preserve global theme customization but preview the package default in this page.
+  return (
+    <ComponentDefaultsProvider components={{ Button: { defaultProps: { textColor: "default" } } }}>
+      <ButtonPageContent />
+    </ComponentDefaultsProvider>
+  );
+}
+
+function ButtonPageContent() {
   const [delayedLoading, setDelayedLoading] = useState(false);
   const [submissions, setSubmissions] = useState(0);
 
@@ -400,7 +409,7 @@ export function ButtonPage() {
             >
               <Flex gap={3} wrap="wrap" align="center">
                 {COLORS.map((c) => (
-                  <Button key={c} variant={v} color={c} textColor="default">
+                  <Button key={c} variant={v} color={c}>
                     {c}
                   </Button>
                 ))}
@@ -479,7 +488,7 @@ export function ButtonPage() {
             >
               <Flex gap={3} wrap="wrap" align="center" style={{ flex: 1, minWidth: 0 }}>
                 {PRESET_COLORS.map((c) => (
-                  <Button key={c} variant={v} color={c} textColor="default">
+                  <Button key={c} variant={v} color={c}>
                     {c}
                   </Button>
                 ))}
