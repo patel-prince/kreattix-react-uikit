@@ -8030,20 +8030,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "play/play-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "PlayDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "play/play-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "play/play-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "pause",
@@ -8086,20 +8089,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "pause/pause-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "PauseDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pause/pause-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PauseDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "pause/pause-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "stop",
@@ -8142,20 +8148,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "stop/stop-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "StopDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "stop/stop-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StopDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "stop/stop-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "skip-next",
@@ -10362,20 +10371,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "shield/shield-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "ShieldDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield/shield-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "shield/shield-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "shield-check",
@@ -11045,20 +11057,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "navigation-pointer/navigation-pointer-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "NavigationPointerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "navigation-pointer/navigation-pointer-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NavigationPointerDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "navigation-pointer/navigation-pointer-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "globe",
@@ -11862,6 +11877,20 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "moon/moon-filled.svg",
         "status": "pilot"
+      },
+      {
+        "export": "MoonDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "moon/moon-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoonDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "moon/moon-duotone-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
@@ -11869,16 +11898,6 @@ export const iconCatalog = [
         "style": "filled",
         "shape": "sharp",
         "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
       }
     ]
   },
@@ -12097,20 +12116,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "puzzle/puzzle-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "PuzzleDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "puzzle/puzzle-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PuzzleDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "puzzle/puzzle-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "bell",
@@ -12611,20 +12633,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "star/star-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "StarDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "star/star-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "star/star-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "star-off",
@@ -12721,20 +12746,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "heart/heart-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "HeartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "heart/heart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "heart/heart-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "heart-off",
@@ -14852,6 +14880,20 @@ export const iconCatalog = [
         "shape": "rounded",
         "source": "cloud/cloud-filled.svg",
         "status": "pilot"
+      },
+      {
+        "export": "CloudDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud/cloud-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud/cloud-duotone-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
@@ -14859,16 +14901,6 @@ export const iconCatalog = [
         "style": "filled",
         "shape": "sharp",
         "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
       }
     ]
   },
@@ -15650,20 +15682,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "quote/quote-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "QuoteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "quote/quote-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QuoteDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "quote/quote-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "highlighter",
@@ -15947,20 +15982,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "discount/discount-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "DiscountDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "discount/discount-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DiscountDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "discount/discount-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "barcode",
@@ -16860,20 +16898,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "plane/plane-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "PlaneDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "plane/plane-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaneDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "plane/plane-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "walk",
@@ -17383,20 +17424,23 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "zap/zap-filled-sharp.svg",
         "status": "pilot"
-      }
-    ],
-    "unavailable": [
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
       },
       {
+        "export": "ZapDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "zap/zap-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZapDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+        "source": "zap/zap-duotone-sharp.svg",
+        "status": "pilot"
       }
-    ]
+    ],
+    "unavailable": []
   },
   {
     "id": "bug",
