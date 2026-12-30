@@ -11002,6 +11002,13 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "RouteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "route/route-filled.svg",
+        "status": "pilot"
+      },
+      {
         "export": "RouteDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -11017,11 +11024,6 @@ export const iconCatalog = [
       }
     ],
     "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
       {
         "style": "filled",
         "shape": "sharp",
@@ -11119,6 +11121,13 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "GlobeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "globe/globe-filled.svg",
+        "status": "pilot"
+      },
+      {
         "export": "GlobeDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -11134,11 +11143,6 @@ export const iconCatalog = [
       }
     ],
     "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
       {
         "style": "filled",
         "shape": "sharp",
@@ -11176,6 +11180,20 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "LocateFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "locate/locate-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LocateFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "locate/locate-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
         "export": "LocateDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -11190,18 +11208,7 @@ export const iconCatalog = [
         "status": "pilot"
       }
     ],
-    "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
-      {
-        "style": "filled",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      }
-    ]
+    "unavailable": []
   },
   {
     "id": "clock",
@@ -14390,6 +14397,20 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "GroupFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "group/group-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GroupFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "group/group-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
         "export": "GroupDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -14404,18 +14425,7 @@ export const iconCatalog = [
         "status": "pilot"
       }
     ],
-    "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
-      {
-        "style": "filled",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      }
-    ]
+    "unavailable": []
   },
   {
     "id": "ungroup",
@@ -14447,6 +14457,20 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "UngroupFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "ungroup/ungroup-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UngroupFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "ungroup/ungroup-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
         "export": "UngroupDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -14461,18 +14485,7 @@ export const iconCatalog = [
         "status": "pilot"
       }
     ],
-    "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
-      {
-        "style": "filled",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      }
-    ]
+    "unavailable": []
   },
   {
     "id": "bring-to-front",
@@ -14504,6 +14517,20 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "BringToFrontFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bring-to-front/bring-to-front-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BringToFrontFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bring-to-front/bring-to-front-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
         "export": "BringToFrontDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -14518,18 +14545,7 @@ export const iconCatalog = [
         "status": "pilot"
       }
     ],
-    "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
-      {
-        "style": "filled",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      }
-    ]
+    "unavailable": []
   },
   {
     "id": "send-to-back",
@@ -14561,6 +14577,20 @@ export const iconCatalog = [
         "status": "pilot"
       },
       {
+        "export": "SendToBackFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "send-to-back/send-to-back-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendToBackFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "send-to-back/send-to-back-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
         "export": "SendToBackDuotone",
         "style": "duotone",
         "shape": "rounded",
@@ -14575,18 +14605,7 @@ export const iconCatalog = [
         "status": "pilot"
       }
     ],
-    "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
-      {
-        "style": "filled",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      }
-    ]
+    "unavailable": []
   },
   {
     "id": "layers",
@@ -15447,30 +15466,37 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "cast/cast-sharp.svg",
         "status": "pilot"
+      },
+      {
+        "export": "CastFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cast/cast-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cast/cast-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cast/cast-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cast/cast-duotone-sharp.svg",
+        "status": "pilot"
       }
     ],
-    "unavailable": [
-      {
-        "style": "filled",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
-      },
-      {
-        "style": "filled",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
-      }
-    ]
+    "unavailable": []
   },
   {
     "id": "text-cursor",
@@ -16123,6 +16149,20 @@ export const iconCatalog = [
         "shape": "sharp",
         "source": "qr-code/qr-code-sharp.svg",
         "status": "pilot"
+      },
+      {
+        "export": "QrCodeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "qr-code/qr-code-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QrCodeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "qr-code/qr-code-duotone-sharp.svg",
+        "status": "pilot"
       }
     ],
     "unavailable": [
@@ -16135,16 +16175,6 @@ export const iconCatalog = [
         "style": "filled",
         "shape": "sharp",
         "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "rounded",
-        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
-      },
-      {
-        "style": "duotone",
-        "shape": "sharp",
-        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
       }
     ]
   },
