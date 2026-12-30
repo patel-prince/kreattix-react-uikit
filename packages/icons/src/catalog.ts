@@ -20025,5 +20025,601 @@ export const iconCatalog = [
         "reason": "There is no distinct supporting region for a meaningful tint."
       }
     ]
+  },
+  {
+    "id": "paintbrush",
+    "name": "Paintbrush",
+    "category": "editing",
+    "tags": [
+      "brush",
+      "paint",
+      "format",
+      "draw"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Paintbrush",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paintbrush/paintbrush.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "paintbrush/paintbrush-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "paintbrush/paintbrush-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "paintbrush/paintbrush-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "paintbrush/paintbrush-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "paintbrush/paintbrush-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "paint-bucket",
+    "name": "PaintBucket",
+    "category": "editing",
+    "tags": [
+      "fill",
+      "paint",
+      "color",
+      "pour"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "PaintBucket",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paint-bucket/paint-bucket.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "paint-bucket/paint-bucket-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "paint-bucket/paint-bucket-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "paint-bucket/paint-bucket-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "paint-bucket/paint-bucket-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "paint-bucket/paint-bucket-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "pen-tool",
+    "name": "PenTool",
+    "category": "editing",
+    "tags": [
+      "nib",
+      "vector",
+      "path",
+      "drawing"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "PenTool",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pen-tool/pen-tool.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pen-tool/pen-tool-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "pen-tool/pen-tool-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "pen-tool/pen-tool-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pen-tool/pen-tool-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "pen-tool/pen-tool-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "ruler",
+    "name": "Ruler",
+    "category": "editing",
+    "tags": [
+      "measure",
+      "length",
+      "scale",
+      "dimensions"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Ruler",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "ruler/ruler.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "ruler/ruler-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "ruler/ruler-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "ruler/ruler-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "ruler/ruler-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "ruler/ruler-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "gift",
+    "name": "Gift",
+    "category": "commerce",
+    "tags": [
+      "present",
+      "reward",
+      "celebration",
+      "box"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Gift",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "gift/gift.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "gift/gift-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "gift/gift-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "gift/gift-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "gift/gift-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "gift/gift-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "package",
+    "name": "Package",
+    "category": "commerce",
+    "tags": [
+      "parcel",
+      "shipping",
+      "box",
+      "delivery"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Package",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "package/package.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "package/package-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "package/package-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "package/package-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "package/package-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "package/package-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "truck",
+    "name": "Truck",
+    "category": "commerce",
+    "tags": [
+      "delivery",
+      "shipping",
+      "vehicle",
+      "logistics"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Truck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "truck/truck.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "truck/truck-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "truck/truck-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "truck/truck-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "truck/truck-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "truck/truck-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calculator",
+    "name": "Calculator",
+    "category": "commerce",
+    "tags": [
+      "calculate",
+      "math",
+      "numbers",
+      "finance"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Calculator",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calculator/calculator.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calculator/calculator-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calculator/calculator-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calculator/calculator-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calculator/calculator-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calculator/calculator-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "yen-sign",
+    "name": "YenSign",
+    "category": "commerce",
+    "tags": [
+      "yen",
+      "jpy",
+      "currency",
+      "money"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "YenSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "yen-sign/yen-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "YenSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "yen-sign/yen-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "The glyph has no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "The glyph has no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "currency-exchange",
+    "name": "CurrencyExchange",
+    "category": "commerce",
+    "tags": [
+      "conversion",
+      "transfer",
+      "foreign exchange",
+      "money"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "CurrencyExchange",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "currency-exchange/currency-exchange.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CurrencyExchangeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "currency-exchange/currency-exchange-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "The glyph has no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "The glyph has no distinct supporting tint region."
+      }
+    ]
   }
 ] as const;
