@@ -4,5 +4,8 @@
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "src/setupTests.ts"
-  ]
+  ],
+  "compilerOptions": {
+    "declarationMap": false
+  }
 }

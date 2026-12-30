@@ -11,6 +11,18 @@ export default defineConfig(({ command }) => ({
       ? {
           alias: [
             {
+              find: /^@kreattix\/icons\/catalog$/,
+              replacement: fileURLToPath(
+                new URL("../../packages/icons/src/catalog.ts", import.meta.url),
+              ),
+            },
+            {
+              find: /^@kreattix\/icons$/,
+              replacement: fileURLToPath(
+                new URL("../../packages/icons/src/index.ts", import.meta.url),
+              ),
+            },
+            {
               find: /^@kreattix\/react-ui\/styles\.css$/,
               replacement: fileURLToPath(
                 new URL("../../packages/ui/src/styles/styles.css", import.meta.url),

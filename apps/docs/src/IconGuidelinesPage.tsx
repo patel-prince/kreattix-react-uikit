@@ -281,7 +281,7 @@ export function IconGuidelinesPage() {
             <h4>Rounded master</h4>
             <p>
               At 24 units: centered 1.5-unit stroke, round caps/joins, main 2-unit corner radii and
-              small 1-unit radii when geometry permits. Keep at least 2 units of clear space between
+              small 1-unit radii when geometry permits. Use the painted gap scale of 1.5, 2, and 3 units between
               independent painted shapes. Prefer whole-coordinate orthogonal centerlines; optical
               corrections must be intentional.
             </p>
@@ -455,7 +455,7 @@ export function IconGuidelinesPage() {
           />
           <Pair
             title="11 / Stroke alignment"
-            rule="Keep strokes centered on the authored path. At the 24-unit master size, orthogonal centerlines normally land on whole-number coordinates."
+            rule="Keep strokes centered on the authored path. For an arc joined to a V arrowhead, the arc tangent must meet the tip along the arrowhead’s bisector (90° to the circle’s radius). A vertical arrow joins at the left or right cardinal point; a horizontal arrow joins at the top or bottom cardinal point. Prefer whole-number centerlines for orthogonal strokes."
             good={
               <Preview>
                 <path d="M5 5v14h14" />
@@ -487,10 +487,10 @@ export function IconGuidelinesPage() {
           />
           <Pair
             title="13 / Interior spacing"
-            rule="Leave at least 2 units of visible air between separate stroked parts, except intentional connections or intersections."
+            rule="Use the 1.5-unit compact, 2-unit default, and 3-unit spacious scale for intentional gaps at the 1.5-unit default stroke. Prefer 2 units; use compact or spacious when needed for recognition. Keep equivalent gaps optically consistent across variants. Existing balanced artwork, structural openings, and intentional connections may retain their geometry after visual review."
             good={
               <Preview>
-                <path d="M5 6h14M5 10h14M5 14h10M5 18h14" />
+                <path d="M5 6h14M5 9h14M5 12.5h10M5 17h14" />
               </Preview>
             }
             bad={
@@ -498,8 +498,8 @@ export function IconGuidelinesPage() {
                 <path d="M5 6h14M5 8.5h14M5 11h10M5 13.5h14M5 16h14" />
               </Preview>
             }
-            doText="At the 1.5-unit default, a 4-unit centerline gap leaves 2.5 units of clear space."
-            dontText="Pack strokes so tightly that they merge at small sizes."
+            doText="Compact 1.5, default 2, spacious 3: centerline gaps of 3, 3.5, and 4.5 units, respectively, leave these exact painted gaps. Measure the shortest designed edge-to-edge gap, not every incidental curved distance."
+            dontText="Avoid arbitrary tight gaps that visually merge unrelated parts. Do not force a balanced silhouette or an intentional connection apart; check legibility at 16 pixels and all supported stroke overrides."
           />
           <Pair
             title="14 / Optical weight"
@@ -840,12 +840,27 @@ export function IconGuidelinesPage() {
             </thead>
             <tbody>
               {[
-                ["CircleCheck", "Outline", "Rounded", "circle-check.svg"],
-                ["CircleCheckSharp", "Outline", "Sharp", "circle-check-sharp.svg"],
-                ["CircleCheckFilled", "Filled", "Rounded", "circle-check-filled.svg"],
-                ["CircleCheckFilledSharp", "Filled", "Sharp", "circle-check-filled-sharp.svg"],
-                ["CircleCheckDuotone", "Duotone", "Rounded", "circle-check-duotone.svg"],
-                ["CircleCheckDuotoneSharp", "Duotone", "Sharp", "circle-check-duotone-sharp.svg"],
+                ["CircleCheck", "Outline", "Rounded", "circle-check/circle-check.svg"],
+                ["CircleCheckSharp", "Outline", "Sharp", "circle-check/circle-check-sharp.svg"],
+                ["CircleCheckFilled", "Filled", "Rounded", "circle-check/circle-check-filled.svg"],
+                [
+                  "CircleCheckFilledSharp",
+                  "Filled",
+                  "Sharp",
+                  "circle-check/circle-check-filled-sharp.svg",
+                ],
+                [
+                  "CircleCheckDuotone",
+                  "Duotone",
+                  "Rounded",
+                  "circle-check/circle-check-duotone.svg",
+                ],
+                [
+                  "CircleCheckDuotoneSharp",
+                  "Duotone",
+                  "Sharp",
+                  "circle-check/circle-check-duotone-sharp.svg",
+                ],
               ].map(([name, paint, geometry, file]) => (
                 <tr key={name}>
                   <td>
@@ -1227,7 +1242,7 @@ export function IconGuidelinesPage() {
           <pre>
             <code>
               {
-                "packages/icons/\n  svg/                          # original, canonical geometry\n    circle-check.svg\n    circle-check-sharp.svg\n    circle-check-filled.svg\n    circle-check-filled-sharp.svg\n    circle-check-duotone.svg\n    circle-check-duotone-sharp.svg\n  catalog.json                 # one record for each concept\n  src/internal/IconBase.tsx     # size, color, ref, safe ARIA\n  src/generated/               # one module per available export\n  src/index.ts                 # generated named exports\n  scripts/                     # validate and generate\n  tests/                       # geometry, contract and visual fixtures"
+                "packages/icons/\n  svg/                          # original, canonical geometry\n    circle-check/\n      circle-check.svg\n      circle-check-sharp.svg\n      circle-check-filled.svg\n      circle-check-filled-sharp.svg\n      circle-check-duotone.svg\n      circle-check-duotone-sharp.svg\n  catalog.json                 # one record for each concept\n  src/internal/IconBase.tsx     # size, color, ref, safe ARIA\n  src/generated/               # one module per available export\n  src/index.ts                 # generated named exports\n  scripts/                     # validate and generate\n  tests/                       # geometry, contract and visual fixtures"
               }
             </code>
           </pre>
@@ -1313,7 +1328,7 @@ export function IconGuidelinesPage() {
           {[
             [
               "Names and filenames",
-              "Use descriptive kebab-case source filenames and PascalCase exports. Omit default Outline and Rounded; append Filled or Duotone before Sharp. Keep each independently authored export under one concept; search aliases are metadata, not duplicate SVGs.",
+              "Group each concept’s SVGs and generated React variants in its own kebab-case folder. Use descriptive kebab-case source filenames and PascalCase public exports. Omit default Outline and Rounded; append Filled or Duotone before Sharp. Keep each independently authored export under one concept; search aliases are metadata, not duplicate SVGs.",
             ],
             [
               "Catalog metadata",
@@ -1385,13 +1400,13 @@ export function IconGuidelinesPage() {
               {[
                 [
                   "SVG geometry",
-                  "viewBox 0 0 24 24, measured painted bounds inside x/y 2-22 at master size, all widths inside canvas.",
-                  "Wrong dimensions, clipped strokes or accidental overlaps.",
+                  "viewBox 0 0 24 24; painted bounds inside x/y 2-22 at master size, all widths inside canvas; measure internal part axes and intentional symmetry.",
+                  "Wrong dimensions, misaligned internal marks, clipped strokes or accidental overlaps.",
                 ],
                 [
                   "Style rules",
                   "Outline centered stroke 1.5; Rounded/Sharp consistent; Filled transparent cutouts; Duotone exact same color and fillOpacity 0.16, strokeOpacity 1.",
-                  "Hardcoded colors, mismatched shape or extra translucent overlaps.",
+                  "Hardcoded colors, mismatched painted footprint or inner-mark size, or extra translucent overlaps.",
                 ],
                 [
                   "Names and metadata",
@@ -1401,7 +1416,7 @@ export function IconGuidelinesPage() {
                 [
                   "Visual regression",
                   "Contact sheet at 16, 20, 24, 32px, light/dark, widths 1/1.5/2/2.5/3 for stroked variants. Compare six siblings and reference icons.",
-                  "Unreviewed visual drift, closed counters, inconsistent weight or clipping.",
+                  "Unreviewed visual drift, stretched silhouettes, closed counters, inconsistent weight or clipping.",
                 ],
                 [
                   "Accessibility and RTL",
@@ -1461,9 +1476,9 @@ export function IconGuidelinesPage() {
         <ul>
           {[
             "24 × 24 viewBox, painted bounds within the safe area",
-            "Consistent style-specific geometry; Outline masters use a centered 1.5-unit stroke",
-            "Whole-unit orthogonal alignment, controlled radii and sufficient internal gaps",
-            "Optically centered, clear at 16/20/24/32px",
+            "Consistent style-specific geometry and matched painted footprint and marks across variants; Outline masters use a centered 1.5-unit stroke",
+            "Orthogonal alignment, controlled radii and sufficient internal gaps; preserve meaningful asymmetric geometry",
+            "Optically centered, with natural proportions at 16/20/24/32px; shared internal axes and intended mirror/rotation symmetry verified where applicable",
             "No hardcoded styling or third-party icon geometry",
             "Correct semantic name, accessibility and RTL behavior; no variant-specific meaning drift",
             "Verified light/dark, actual component usage, and consumer override",
@@ -1473,7 +1488,7 @@ export function IconGuidelinesPage() {
         </ul>
         <p className={styles.muted}>
           These are the foundation rules for @kreattix/icons. Construction diagrams illustrate the
-          rules; the Icons catalog shows the actual pilot exports.
+          rules; the Icons catalog shows the currently available exports.
         </p>
       </section>
     </main>

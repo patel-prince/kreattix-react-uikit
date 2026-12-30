@@ -1,11 +1,13 @@
 {
   "name": "@kreattix/icons",
   "version": "0.1.0",
-  "description": "Original Kreattix SVG system icons",
+  "description": "Original Kreattix SVG icons for React",
   "files": [
     "dist",
     "svg",
-    "catalog.json"
+    "catalog.json",
+    "LICENSE",
+    "README.md"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -13,21 +15,31 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./catalog": {
-      "types": "./dist/catalog.d.ts",
-      "import": "./dist/catalog.js",
-      "require": "./dist/catalog.cjs"
+      "import": {
+        "types": "./dist/catalog.d.ts",
+        "default": "./dist/catalog.js"
+      },
+      "require": {
+        "types": "./dist/catalog.d.cts",
+        "default": "./dist/catalog.cjs"
+      }
     }
   },
   "sideEffects": false,
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "validate": "node scripts/generate.mjs --check",
-    "build": "pnpm validate && vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/check-build.mjs",
+    "build": "pnpm validate && vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/prepare-declarations.mjs && node scripts/check-build.mjs",
     "dev": "vite build --watch",
     "test": "pnpm validate && vitest run",
     "lint": "pnpm validate && tsc --noEmit"
@@ -48,5 +60,18 @@
     "typescript": "^5.7.2",
     "vite": "^6.0.1",
     "vitest": "^5.1.2"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patel-prince/kreattix-react-uikit.git",
+    "directory": "packages/icons"
+  },
+  "homepage": "https://github.com/patel-prince/kreattix-react-uikit",
+  "bugs": {
+    "url": "https://github.com/patel-prince/kreattix-react-uikit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

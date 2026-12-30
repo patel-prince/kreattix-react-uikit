@@ -3,13 +3,33 @@ import { Link } from "react-router";
 import * as Icons from "@kreattix/icons";
 import { iconCatalog } from "@kreattix/icons/catalog";
 import styles from "./IconsPage.module.css";
+import { orderIconConcepts } from "./iconSemanticOrder";
 
-type Variant = (typeof iconCatalog)[number]["variants"][number];
-type Concept = (typeof iconCatalog)[number];
-const entries = iconCatalog.flatMap((concept) =>
+// Widen the generated literal catalog at the UI boundary. The public package keeps exact exports.
+type Variant = {
+  readonly export: keyof typeof Icons;
+  readonly style: "outline" | "filled" | "duotone";
+  readonly shape: "rounded" | "sharp";
+  readonly source: string;
+};
+type Concept = {
+  readonly id: string;
+  readonly name: string;
+  readonly category: string;
+  readonly tags: readonly string[];
+  readonly variants: readonly Variant[];
+  readonly unavailable: readonly {
+    readonly style: Variant["style"];
+    readonly shape: Variant["shape"];
+    readonly reason: string;
+  }[];
+};
+type CatalogEntry = { concept: Concept; variant: Variant };
+const catalog: readonly Concept[] = orderIconConcepts<Concept>(iconCatalog);
+const entries: CatalogEntry[] = catalog.flatMap((concept) =>
   concept.variants.map((variant) => ({ concept, variant })),
 );
-const categories = [...new Set(iconCatalog.map((concept) => concept.category))];
+const categories = [...new Set(catalog.map((concept) => concept.category))].sort();
 const widths = [1, 1.5, 2, 2.5, 3];
 const themeColors = [
   "inherit",
@@ -91,6 +111,12 @@ export function IconsPage() {
       (shape === "all" || variant.shape === shape) &&
       (category === "all" || concept.category === category),
   );
+  const groups = categories
+    .map((category) => ({
+      category,
+      items: filtered.filter(({ concept }) => concept.category === category),
+    }))
+    .filter((group) => group.items.length > 0);
   const selectedConcept = entries.find(({ variant }) => variant.export === selected)?.concept;
   const currentCard =
     filtered.find(({ variant }) => variant.export === selected) ??
@@ -134,8 +160,8 @@ export function IconsPage() {
           <p className={styles.eyebrow}>KREATTIX / ICONOGRAPHY</p>
           <h2>Icons</h2>
           <p className={styles.muted}>
-            An original 24-unit SVG family. Browse unique icons, compare their variants, and copy an
-            individual named export.
+            An original 24-unit SVG family. Browse icons by category, compare their variants, and
+            copy an individual named export.
           </p>
         </div>
         <div className={styles.links}>
@@ -145,8 +171,8 @@ export function IconsPage() {
       </header>
       <div className={styles.metrics}>
         <div>
-          <strong>{iconCatalog.length}</strong>
-          <span>Pilot concepts</span>
+          <strong>{catalog.length}</strong>
+          <span>Icon concepts</span>
         </div>
         <div>
           <strong>{entries.length}</strong>
@@ -297,34 +323,46 @@ export function IconsPage() {
             <span aria-live="polite">
               {paint === "all" || shape === "all"
                 ? `${filtered.length} of ${entries.length} variants`
-                : `${filtered.length} of ${iconCatalog.length} icons`}
+                : `${filtered.length} of ${catalog.length} icons`}
             </span>
           </div>
           {filtered.length === 0 ? (
             <p className={styles.empty}>No matching icons. Try another name or filter.</p>
           ) : (
-            <div className={styles.grid}>
-              {filtered.map(({ concept, variant }) => (
-                <button
-                  type="button"
-                  key={variant.export}
-                  aria-pressed={currentCard?.variant.export === variant.export}
-                  onClick={() => {
-                    setSelected(variant.export);
-                    setPreviewOverride(null);
-                    setCopyStatus("");
-                  }}
-                  className={styles.card}
-                  data-icon-export={variant.export}
-                  data-icon-paint={variant.style}
-                  data-icon-shape={variant.shape}
+            <div className={styles.categoryGroups}>
+              {groups.map(({ category, items }) => (
+                <section
+                  key={category}
+                  className={styles.categoryGroup}
+                  data-icon-category={category}
+                  aria-label={label(category)}
                 >
-                  <span className={styles.iconStage} style={{ color: chosen }}>
-                    <IconPreview variant={variant} size={size} strokeWidth={strokeWidth} />
-                  </span>
-                  <span className={styles.iconName}>{variant.export}</span>
-                  <span className={styles.srOnly}>{concept.category}</span>
-                </button>
+                  <h4 className={styles.categoryTitle}>{label(category)}</h4>
+                  <div className={styles.grid}>
+                    {items.map(({ concept, variant }) => (
+                      <button
+                        type="button"
+                        key={variant.export}
+                        aria-pressed={currentCard?.variant.export === variant.export}
+                        onClick={() => {
+                          setSelected(variant.export);
+                          setPreviewOverride(null);
+                          setCopyStatus("");
+                        }}
+                        className={styles.card}
+                        data-icon-export={variant.export}
+                        data-icon-paint={variant.style}
+                        data-icon-shape={variant.shape}
+                      >
+                        <span className={styles.iconStage} style={{ color: chosen }}>
+                          <IconPreview variant={variant} size={size} strokeWidth={strokeWidth} />
+                        </span>
+                        <span className={styles.iconName}>{variant.export}</span>
+                        <span className={styles.srOnly}>{concept.category}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           )}

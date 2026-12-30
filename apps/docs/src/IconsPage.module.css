@@ -156,6 +156,21 @@
   color: var(--kx-text-muted);
   font-size: 12px;
 }
+.categoryGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.categoryGroup {
+  min-width: 0;
+}
+.page .categoryTitle {
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--kx-border);
+  margin-bottom: 6px;
+}
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 92px), 1fr));

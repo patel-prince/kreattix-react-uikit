@@ -19,14 +19,14 @@ export const iconCatalog = [
         "export": "Tick",
         "style": "outline",
         "shape": "rounded",
-        "source": "tick.svg",
+        "source": "tick/tick.svg",
         "status": "pilot"
       },
       {
         "export": "TickSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "tick-sharp.svg",
+        "source": "tick/tick-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -72,42 +72,42 @@ export const iconCatalog = [
         "export": "CircleCheck",
         "style": "outline",
         "shape": "rounded",
-        "source": "circle-check.svg",
+        "source": "circle-check/circle-check.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "circle-check-sharp.svg",
+        "source": "circle-check/circle-check-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "circle-check-filled.svg",
+        "source": "circle-check/circle-check-filled.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "circle-check-filled-sharp.svg",
+        "source": "circle-check/circle-check-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "circle-check-duotone.svg",
+        "source": "circle-check/circle-check-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "CircleCheckDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "circle-check-duotone-sharp.svg",
+        "source": "circle-check/circle-check-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -132,42 +132,42 @@ export const iconCatalog = [
         "export": "CircleX",
         "style": "outline",
         "shape": "rounded",
-        "source": "circle-x.svg",
+        "source": "circle-x/circle-x.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "circle-x-sharp.svg",
+        "source": "circle-x/circle-x-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "circle-x-filled.svg",
+        "source": "circle-x/circle-x-filled.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "circle-x-filled-sharp.svg",
+        "source": "circle-x/circle-x-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "circle-x-duotone.svg",
+        "source": "circle-x/circle-x-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "CircleXDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "circle-x-duotone-sharp.svg",
+        "source": "circle-x/circle-x-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -192,42 +192,42 @@ export const iconCatalog = [
         "export": "TriangleAlert",
         "style": "outline",
         "shape": "rounded",
-        "source": "triangle-alert.svg",
+        "source": "triangle-alert/triangle-alert.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "triangle-alert-sharp.svg",
+        "source": "triangle-alert/triangle-alert-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "triangle-alert-filled.svg",
+        "source": "triangle-alert/triangle-alert-filled.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "triangle-alert-filled-sharp.svg",
+        "source": "triangle-alert/triangle-alert-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "triangle-alert-duotone.svg",
+        "source": "triangle-alert/triangle-alert-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "TriangleAlertDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "triangle-alert-duotone-sharp.svg",
+        "source": "triangle-alert/triangle-alert-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -252,42 +252,42 @@ export const iconCatalog = [
         "export": "CircleInfo",
         "style": "outline",
         "shape": "rounded",
-        "source": "circle-info.svg",
+        "source": "circle-info/circle-info.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "circle-info-sharp.svg",
+        "source": "circle-info/circle-info-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "circle-info-filled.svg",
+        "source": "circle-info/circle-info-filled.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "circle-info-filled-sharp.svg",
+        "source": "circle-info/circle-info-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "circle-info-duotone.svg",
+        "source": "circle-info/circle-info-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "CircleInfoDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "circle-info-duotone-sharp.svg",
+        "source": "circle-info/circle-info-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -312,14 +312,14 @@ export const iconCatalog = [
         "export": "Close",
         "style": "outline",
         "shape": "rounded",
-        "source": "close.svg",
+        "source": "close/close.svg",
         "status": "pilot"
       },
       {
         "export": "CloseSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "close-sharp.svg",
+        "source": "close/close-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -365,14 +365,14 @@ export const iconCatalog = [
         "export": "ChevronDown",
         "style": "outline",
         "shape": "rounded",
-        "source": "chevron-down.svg",
+        "source": "chevron-down/chevron-down.svg",
         "status": "pilot"
       },
       {
         "export": "ChevronDownSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "chevron-down-sharp.svg",
+        "source": "chevron-down/chevron-down-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -418,14 +418,14 @@ export const iconCatalog = [
         "export": "ChevronRight",
         "style": "outline",
         "shape": "rounded",
-        "source": "chevron-right.svg",
+        "source": "chevron-right/chevron-right.svg",
         "status": "pilot"
       },
       {
         "export": "ChevronRightSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "chevron-right-sharp.svg",
+        "source": "chevron-right/chevron-right-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -471,14 +471,14 @@ export const iconCatalog = [
         "export": "ArrowLeft",
         "style": "outline",
         "shape": "rounded",
-        "source": "arrow-left.svg",
+        "source": "arrow-left/arrow-left.svg",
         "status": "pilot"
       },
       {
         "export": "ArrowLeftSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "arrow-left-sharp.svg",
+        "source": "arrow-left/arrow-left-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -524,42 +524,42 @@ export const iconCatalog = [
         "export": "Search",
         "style": "outline",
         "shape": "rounded",
-        "source": "search.svg",
+        "source": "search/search.svg",
         "status": "pilot"
       },
       {
         "export": "SearchSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "search-sharp.svg",
+        "source": "search/search-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "SearchFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "search-filled.svg",
+        "source": "search/search-filled.svg",
         "status": "pilot"
       },
       {
         "export": "SearchFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "search-filled-sharp.svg",
+        "source": "search/search-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "SearchDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "search-duotone.svg",
+        "source": "search/search-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "SearchDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "search-duotone-sharp.svg",
+        "source": "search/search-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -584,42 +584,42 @@ export const iconCatalog = [
         "export": "Mail",
         "style": "outline",
         "shape": "rounded",
-        "source": "mail.svg",
+        "source": "mail/mail.svg",
         "status": "pilot"
       },
       {
         "export": "MailSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "mail-sharp.svg",
+        "source": "mail/mail-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "MailFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "mail-filled.svg",
+        "source": "mail/mail-filled.svg",
         "status": "pilot"
       },
       {
         "export": "MailFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "mail-filled-sharp.svg",
+        "source": "mail/mail-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "MailDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "mail-duotone.svg",
+        "source": "mail/mail-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "MailDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "mail-duotone-sharp.svg",
+        "source": "mail/mail-duotone-sharp.svg",
         "status": "pilot"
       }
     ],
@@ -644,42 +644,20762 @@ export const iconCatalog = [
         "export": "Document",
         "style": "outline",
         "shape": "rounded",
-        "source": "document.svg",
+        "source": "document/document.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentSharp",
         "style": "outline",
         "shape": "sharp",
-        "source": "document-sharp.svg",
+        "source": "document/document-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentFilled",
         "style": "filled",
         "shape": "rounded",
-        "source": "document-filled.svg",
+        "source": "document/document-filled.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentFilledSharp",
         "style": "filled",
         "shape": "sharp",
-        "source": "document-filled-sharp.svg",
+        "source": "document/document-filled-sharp.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentDuotone",
         "style": "duotone",
         "shape": "rounded",
-        "source": "document-duotone.svg",
+        "source": "document/document-duotone.svg",
         "status": "pilot"
       },
       {
         "export": "DocumentDuotoneSharp",
         "style": "duotone",
         "shape": "sharp",
-        "source": "document-duotone-sharp.svg",
+        "source": "document/document-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "plus",
+    "name": "Plus",
+    "category": "actions",
+    "tags": [
+      "add",
+      "create",
+      "new",
+      "positive"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Plus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "plus/plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "plus/plus-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "minus",
+    "name": "Minus",
+    "category": "actions",
+    "tags": [
+      "subtract",
+      "remove",
+      "decrease"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Minus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "minus/minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "minus/minus-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "edit",
+    "name": "Edit",
+    "category": "actions",
+    "tags": [
+      "pencil",
+      "modify",
+      "rename"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Edit",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "edit/edit.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "edit/edit-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "edit/edit-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "edit/edit-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "edit/edit-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EditDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "edit/edit-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "delete",
+    "name": "Delete",
+    "category": "actions",
+    "tags": [
+      "trash",
+      "remove",
+      "discard"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Delete",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "delete/delete.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "delete/delete-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "delete/delete-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "delete/delete-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "delete/delete-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DeleteDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "delete/delete-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "copy",
+    "name": "Copy",
+    "category": "actions",
+    "tags": [
+      "duplicate",
+      "clipboard",
+      "clone"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Copy",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "copy/copy.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "copy/copy-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "copy/copy-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "copy/copy-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "copy/copy-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CopyDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "copy/copy-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "save",
+    "name": "Save",
+    "category": "actions",
+    "tags": [
+      "disk",
+      "store",
+      "persist"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Save",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "save/save.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "save/save-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "save/save-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "save/save-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "save/save-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SaveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "save/save-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "download",
+    "name": "Download",
+    "category": "actions",
+    "tags": [
+      "export",
+      "receive",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Download",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "download/download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "download/download-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "upload",
+    "name": "Upload",
+    "category": "actions",
+    "tags": [
+      "import",
+      "send",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Upload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "upload/upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "upload/upload-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "undo",
+    "name": "Undo",
+    "category": "actions",
+    "tags": [
+      "revert",
+      "previous",
+      "back"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Undo",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "undo/undo.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UndoSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "undo/undo-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "rotate",
+    "name": "Rotate",
+    "category": "actions",
+    "tags": [
+      "rotate",
+      "clockwise",
+      "reload",
+      "single arrow"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix circular arc; 90-degree radius/tangent relationship and symmetric 45-degree arrowhead arms.",
+    "variants": [
+      {
+        "export": "Rotate",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rotate/rotate.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RotateSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rotate/rotate-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "rotate-inverse",
+    "name": "RotateInverse",
+    "category": "actions",
+    "tags": [
+      "rotate",
+      "counterclockwise",
+      "reverse",
+      "single arrow"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Mirrored original Kreattix Rotate geometry; counterclockwise direction.",
+    "variants": [
+      {
+        "export": "RotateInverse",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rotate-inverse/rotate-inverse.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RotateInverseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rotate-inverse/rotate-inverse-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "refresh",
+    "name": "Refresh",
+    "category": "actions",
+    "tags": [
+      "refresh",
+      "reload",
+      "sync",
+      "two arrows"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix two-arc design derived from Rotate using 180-degree symmetry.",
+    "variants": [
+      {
+        "export": "Refresh",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "refresh/refresh.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RefreshSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "refresh/refresh-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "redo",
+    "name": "Redo",
+    "category": "actions",
+    "tags": [
+      "repeat",
+      "forward",
+      "restore"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Redo",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "redo/redo.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RedoSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "redo/redo-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only action has no distinct enclosed region; avoid inventing duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "cut",
+    "name": "Cut",
+    "category": "actions",
+    "tags": [
+      "scissors",
+      "clipboard",
+      "remove"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Cut",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cut/cut.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CutSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cut/cut-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CutFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cut/cut-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CutFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cut/cut-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CutDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cut/cut-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CutDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cut/cut-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "paste",
+    "name": "Paste",
+    "category": "actions",
+    "tags": [
+      "clipboard",
+      "insert",
+      "copy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Paste",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paste/paste.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasteSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "paste/paste-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "paste/paste-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasteFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "paste/paste-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "paste/paste-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasteDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "paste/paste-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "print",
+    "name": "Print",
+    "category": "actions",
+    "tags": [
+      "printer",
+      "document",
+      "paper"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Print",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "print/print.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PrintSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "print/print-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PrintFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "print/print-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PrintFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "print/print-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PrintDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "print/print-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PrintDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "print/print-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "share",
+    "name": "Share",
+    "category": "actions",
+    "tags": [
+      "send",
+      "network",
+      "connections"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Share",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "share/share.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "share/share-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "share/share-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "share/share-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShareDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "share/share-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Circular nodes and hidden connector ends produce identical filled silhouettes; avoid duplicate geometry."
+      }
+    ]
+  },
+  {
+    "id": "zoom-in",
+    "name": "ZoomIn",
+    "category": "actions",
+    "tags": [
+      "magnify",
+      "enlarge",
+      "search",
+      "plus"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "ZoomIn",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "zoom-in/zoom-in.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomInSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "zoom-in/zoom-in-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomInFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "zoom-in/zoom-in-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomInFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "zoom-in/zoom-in-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomInDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "zoom-in/zoom-in-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomInDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "zoom-in/zoom-in-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "zoom-out",
+    "name": "ZoomOut",
+    "category": "actions",
+    "tags": [
+      "magnify",
+      "reduce",
+      "search",
+      "minus"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "ZoomOut",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "zoom-out/zoom-out.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomOutSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "zoom-out/zoom-out-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomOutFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "zoom-out/zoom-out-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomOutFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "zoom-out/zoom-out-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomOutDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "zoom-out/zoom-out-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZoomOutDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "zoom-out/zoom-out-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "category": "actions",
+    "tags": [
+      "chain",
+      "connect",
+      "url"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Link",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "link/link.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LinkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "link/link-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "unlink",
+    "name": "Unlink",
+    "category": "actions",
+    "tags": [
+      "chain",
+      "disconnect",
+      "remove link"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Unlink",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unlink/unlink.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlinkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unlink/unlink-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only chain geometry has no distinct enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "lock",
+    "name": "Lock",
+    "category": "actions",
+    "tags": [
+      "secure",
+      "padlock",
+      "privacy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Lock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "lock/lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "lock/lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "lock/lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "lock/lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "lock/lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "lock/lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "unlock",
+    "name": "Unlock",
+    "category": "actions",
+    "tags": [
+      "open",
+      "padlock",
+      "access"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Unlock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unlock/unlock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unlock/unlock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "unlock/unlock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "unlock/unlock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "unlock/unlock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnlockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "unlock/unlock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "eye",
+    "name": "Eye",
+    "category": "actions",
+    "tags": [
+      "view",
+      "visible",
+      "show"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Eye",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "eye/eye.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "eye/eye-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "eye/eye-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "eye/eye-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "eye/eye-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "eye/eye-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "eye-off",
+    "name": "EyeOff",
+    "category": "actions",
+    "tags": [
+      "hide",
+      "hidden",
+      "visibility off"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "EyeOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "eye-off/eye-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "eye-off/eye-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "eye-off/eye-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "eye-off/eye-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "eye-off/eye-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EyeOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "eye-off/eye-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "filter",
+    "name": "Filter",
+    "category": "actions",
+    "tags": [
+      "funnel",
+      "refine",
+      "criteria"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Filter",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "filter/filter.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "filter/filter-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "filter/filter-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "filter/filter-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "filter/filter-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilterDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "filter/filter-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "sort-ascending",
+    "name": "SortAscending",
+    "category": "actions",
+    "tags": [
+      "sort",
+      "ascending",
+      "order"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "SortAscending",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sort-ascending/sort-ascending.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SortAscendingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sort-ascending/sort-ascending-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "sort-descending",
+    "name": "SortDescending",
+    "category": "actions",
+    "tags": [
+      "sort",
+      "descending",
+      "order"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "SortDescending",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sort-descending/sort-descending.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SortDescendingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sort-descending/sort-descending-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "pin",
+    "name": "Pin",
+    "category": "actions",
+    "tags": [
+      "pin",
+      "thumbtack",
+      "fix"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Pin",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pin/pin.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pin/pin-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "pin/pin-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "pin/pin-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pin/pin-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PinDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "pin/pin-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "unpin",
+    "name": "Unpin",
+    "category": "actions",
+    "tags": [
+      "unpin",
+      "detach",
+      "release"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Unpin",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unpin/unpin.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unpin/unpin-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "unpin/unpin-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "unpin/unpin-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "unpin/unpin-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnpinDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "unpin/unpin-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bookmark",
+    "name": "Bookmark",
+    "category": "actions",
+    "tags": [
+      "bookmark",
+      "save",
+      "favorite"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Bookmark",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bookmark/bookmark.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bookmark/bookmark-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bookmark/bookmark-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bookmark/bookmark-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bookmark/bookmark-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bookmark/bookmark-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bookmark-off",
+    "name": "BookmarkOff",
+    "category": "actions",
+    "tags": [
+      "remove bookmark",
+      "unsave",
+      "favorite off"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "BookmarkOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bookmark-off/bookmark-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bookmark-off/bookmark-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bookmark-off/bookmark-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bookmark-off/bookmark-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bookmark-off/bookmark-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BookmarkOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bookmark-off/bookmark-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "expand",
+    "name": "Expand",
+    "category": "actions",
+    "tags": [
+      "maximize",
+      "fullscreen",
+      "expand"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Expand",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "expand/expand.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ExpandSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "expand/expand-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "collapse",
+    "name": "Collapse",
+    "category": "actions",
+    "tags": [
+      "minimize",
+      "exit fullscreen",
+      "collapse"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Collapse",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "collapse/collapse.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CollapseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "collapse/collapse-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "move",
+    "name": "Move",
+    "category": "actions",
+    "tags": [
+      "drag",
+      "move",
+      "pan"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Move",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "move/move.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "move/move-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "crop",
+    "name": "Crop",
+    "category": "actions",
+    "tags": [
+      "trim",
+      "crop",
+      "resize"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Crop",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "crop/crop.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CropSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "crop/crop-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "eraser",
+    "name": "Eraser",
+    "category": "actions",
+    "tags": [
+      "erase",
+      "clear",
+      "remove"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Eraser",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "eraser/eraser.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "eraser/eraser-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "eraser/eraser-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "eraser/eraser-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "eraser/eraser-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EraserDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "eraser/eraser-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "external-link",
+    "name": "ExternalLink",
+    "category": "actions",
+    "tags": [
+      "open external",
+      "new window",
+      "navigate"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "ExternalLink",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "external-link/external-link.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ExternalLinkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "external-link/external-link-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "select-all",
+    "name": "SelectAll",
+    "category": "actions",
+    "tags": [
+      "select all",
+      "selection",
+      "multiple"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "SelectAll",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "select-all/select-all.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectAllSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "select-all/select-all-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open line-only action geometry has no distinct supporting enclosed paint region; avoid duplicate variants."
+      }
+    ]
+  },
+  {
+    "id": "sliders",
+    "name": "Sliders",
+    "category": "actions",
+    "tags": [
+      "adjust",
+      "controls",
+      "tune",
+      "settings"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix action geometry",
+    "variants": [
+      {
+        "export": "Sliders",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sliders/sliders.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sliders/sliders-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "sliders/sliders-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "sliders/sliders-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "sliders/sliders-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SlidersDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "sliders/sliders-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mail-open",
+    "name": "MailOpen",
+    "category": "communication",
+    "tags": [
+      "email",
+      "envelope open",
+      "read"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "MailOpen",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mail-open/mail-open.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailOpenSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mail-open/mail-open-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailOpenFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mail-open/mail-open-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailOpenFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mail-open/mail-open-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailOpenDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mail-open/mail-open-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailOpenDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mail-open/mail-open-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mail-unread",
+    "name": "MailUnread",
+    "category": "communication",
+    "tags": [
+      "email",
+      "unread",
+      "notification"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "MailUnread",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mail-unread/mail-unread.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailUnreadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mail-unread/mail-unread-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailUnreadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mail-unread/mail-unread-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailUnreadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mail-unread/mail-unread-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailUnreadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mail-unread/mail-unread-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MailUnreadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mail-unread/mail-unread-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "chat-bubble",
+    "name": "ChatBubble",
+    "category": "communication",
+    "tags": [
+      "message",
+      "comment",
+      "chat"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ChatBubble",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chat-bubble/chat-bubble.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chat-bubble/chat-bubble-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "chat-bubble/chat-bubble-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "chat-bubble/chat-bubble-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "chat-bubble/chat-bubble-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "chat-bubble/chat-bubble-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "chat-bubble-dots",
+    "name": "ChatBubbleDots",
+    "category": "communication",
+    "tags": [
+      "typing",
+      "chat",
+      "message dots"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ChatBubbleDots",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chat-bubble-dots/chat-bubble-dots.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDotsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chat-bubble-dots/chat-bubble-dots-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDotsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "chat-bubble-dots/chat-bubble-dots-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDotsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "chat-bubble-dots/chat-bubble-dots-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDotsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "chat-bubble-dots/chat-bubble-dots-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubbleDotsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "chat-bubble-dots/chat-bubble-dots-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "chat-bubbles",
+    "name": "ChatBubbles",
+    "category": "communication",
+    "tags": [
+      "conversation",
+      "messages",
+      "chat"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ChatBubbles",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chat-bubbles/chat-bubbles.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubblesSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chat-bubbles/chat-bubbles-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubblesFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "chat-bubbles/chat-bubbles-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubblesFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "chat-bubbles/chat-bubbles-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubblesDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "chat-bubbles/chat-bubbles-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChatBubblesDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "chat-bubbles/chat-bubbles-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "send",
+    "name": "Send",
+    "category": "communication",
+    "tags": [
+      "paper plane",
+      "submit",
+      "message send"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Send",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "send/send.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "send/send-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "send/send-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "send/send-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "send/send-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "send/send-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "phone",
+    "name": "Phone",
+    "category": "communication",
+    "tags": [
+      "call",
+      "telephone",
+      "handset"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Phone",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "phone/phone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "phone/phone-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "phone/phone-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "phone/phone-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "phone/phone-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "phone/phone-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "phone-incoming",
+    "name": "PhoneIncoming",
+    "category": "communication",
+    "tags": [
+      "incoming call",
+      "receive call"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "PhoneIncoming",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "phone-incoming/phone-incoming.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneIncomingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "phone-incoming/phone-incoming-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneIncomingFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "phone-incoming/phone-incoming-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneIncomingFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "phone-incoming/phone-incoming-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneIncomingDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "phone-incoming/phone-incoming-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneIncomingDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "phone-incoming/phone-incoming-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "phone-outgoing",
+    "name": "PhoneOutgoing",
+    "category": "communication",
+    "tags": [
+      "outgoing call",
+      "dial"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "PhoneOutgoing",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "phone-outgoing/phone-outgoing.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOutgoingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "phone-outgoing/phone-outgoing-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOutgoingFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "phone-outgoing/phone-outgoing-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOutgoingFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "phone-outgoing/phone-outgoing-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOutgoingDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "phone-outgoing/phone-outgoing-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOutgoingDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "phone-outgoing/phone-outgoing-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "phone-missed",
+    "name": "PhoneMissed",
+    "category": "communication",
+    "tags": [
+      "missed call",
+      "unanswered call"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "PhoneMissed",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "phone-missed/phone-missed.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneMissedSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "phone-missed/phone-missed-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneMissedFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "phone-missed/phone-missed-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneMissedFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "phone-missed/phone-missed-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneMissedDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "phone-missed/phone-missed-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneMissedDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "phone-missed/phone-missed-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "video-call",
+    "name": "VideoCall",
+    "category": "communication",
+    "tags": [
+      "video chat",
+      "camera",
+      "meeting"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "VideoCall",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "video-call/video-call.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "video-call/video-call-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "video-call/video-call-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "video-call/video-call-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "video-call/video-call-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "video-call/video-call-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "video-call-off",
+    "name": "VideoCallOff",
+    "category": "communication",
+    "tags": [
+      "camera off",
+      "mute video",
+      "meeting"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "VideoCallOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "video-call-off/video-call-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "video-call-off/video-call-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "video-call-off/video-call-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "video-call-off/video-call-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "video-call-off/video-call-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VideoCallOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "video-call-off/video-call-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "reply",
+    "name": "Reply",
+    "category": "communication",
+    "tags": [
+      "reply",
+      "respond",
+      "message reply"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Reply",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "reply/reply.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "reply/reply-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "reply/reply-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "reply/reply-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "reply/reply-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "reply/reply-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder",
+    "name": "Folder",
+    "category": "files",
+    "tags": [
+      "directory",
+      "folder closed",
+      "files"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "Folder",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder/folder.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder/folder-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder/folder-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder/folder-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder/folder-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder/folder-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-open",
+    "name": "FolderOpen",
+    "category": "files",
+    "tags": [
+      "directory",
+      "open folder",
+      "browse"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FolderOpen",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-open/folder-open.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderOpenSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-open/folder-open-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderOpenFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-open/folder-open-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderOpenFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-open/folder-open-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderOpenDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-open/folder-open-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderOpenDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-open/folder-open-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-plus",
+    "name": "FolderPlus",
+    "category": "files",
+    "tags": [
+      "new folder",
+      "add directory"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FolderPlus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-plus/folder-plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderPlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-plus/folder-plus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderPlusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-plus/folder-plus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderPlusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-plus/folder-plus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderPlusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-plus/folder-plus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderPlusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-plus/folder-plus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-minus",
+    "name": "FolderMinus",
+    "category": "files",
+    "tags": [
+      "remove folder",
+      "subtract directory"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FolderMinus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-minus/folder-minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderMinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-minus/folder-minus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderMinusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-minus/folder-minus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderMinusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-minus/folder-minus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderMinusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-minus/folder-minus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderMinusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-minus/folder-minus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-check",
+    "name": "FolderCheck",
+    "category": "files",
+    "tags": [
+      "folder approved",
+      "folder complete"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FolderCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-check/folder-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-check/folder-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-check/folder-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-check/folder-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-check/folder-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-check/folder-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-x",
+    "name": "FolderX",
+    "category": "files",
+    "tags": [
+      "folder error",
+      "delete folder"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FolderX",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-x/folder-x.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderXSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-x/folder-x-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderXFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-x/folder-x-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderXFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-x/folder-x-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderXDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-x/folder-x-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderXDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-x/folder-x-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file",
+    "name": "File",
+    "category": "files",
+    "tags": [
+      "blank file",
+      "paper",
+      "page"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "File",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file/file.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file/file-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file/file-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file/file-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file/file-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file/file-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-plus",
+    "name": "FilePlus",
+    "category": "files",
+    "tags": [
+      "new file",
+      "add file"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FilePlus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-plus/file-plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-plus/file-plus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePlusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-plus/file-plus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePlusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-plus/file-plus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePlusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-plus/file-plus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePlusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-plus/file-plus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-minus",
+    "name": "FileMinus",
+    "category": "files",
+    "tags": [
+      "remove file",
+      "subtract file"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FileMinus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-minus/file-minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileMinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-minus/file-minus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileMinusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-minus/file-minus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileMinusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-minus/file-minus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileMinusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-minus/file-minus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileMinusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-minus/file-minus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-check",
+    "name": "FileCheck",
+    "category": "files",
+    "tags": [
+      "file approved",
+      "file complete"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FileCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-check/file-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-check/file-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-check/file-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-check/file-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-check/file-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-check/file-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-x",
+    "name": "FileX",
+    "category": "files",
+    "tags": [
+      "file error",
+      "delete file"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FileX",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-x/file-x.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileXSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-x/file-x-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileXFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-x/file-x-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileXFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-x/file-x-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileXDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-x/file-x-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileXDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-x/file-x-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-image",
+    "name": "FileImage",
+    "category": "files",
+    "tags": [
+      "image file",
+      "photo document",
+      "picture"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FileImage",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-image/file-image.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileImageSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-image/file-image-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileImageFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-image/file-image-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileImageFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-image/file-image-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileImageDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-image/file-image-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileImageDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-image/file-image-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-code",
+    "name": "FileCode",
+    "category": "files",
+    "tags": [
+      "source file",
+      "code document",
+      "programming"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FileCode",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-code/file-code.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCodeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-code/file-code-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCodeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-code/file-code-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCodeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-code/file-code-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCodeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-code/file-code-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileCodeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-code/file-code-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-archive",
+    "name": "FileArchive",
+    "category": "files",
+    "tags": [
+      "zip file",
+      "compressed file",
+      "archive document"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix file geometry",
+    "variants": [
+      {
+        "export": "FileArchive",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-archive/file-archive.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileArchiveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-archive/file-archive-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileArchiveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-archive/file-archive-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileArchiveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-archive/file-archive-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileArchiveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-archive/file-archive-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileArchiveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-archive/file-archive-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "checkbox",
+    "name": "Checkbox",
+    "category": "forms",
+    "tags": [
+      "check box",
+      "unchecked",
+      "selection"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "Checkbox",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "checkbox/checkbox.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "checkbox/checkbox-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "An unchecked box must remain empty; filled and duotone states would change selection semantics."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "An unchecked box must remain empty; filled and duotone states would change selection semantics."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "An unchecked box must remain empty; filled and duotone states would change selection semantics."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "An unchecked box must remain empty; filled and duotone states would change selection semantics."
+      }
+    ]
+  },
+  {
+    "id": "checkbox-checked",
+    "name": "CheckboxChecked",
+    "category": "forms",
+    "tags": [
+      "checked",
+      "selected",
+      "check box"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "CheckboxChecked",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "checkbox-checked/checkbox-checked.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxCheckedSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "checkbox-checked/checkbox-checked-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxCheckedFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "checkbox-checked/checkbox-checked-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxCheckedFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "checkbox-checked/checkbox-checked-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxCheckedDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "checkbox-checked/checkbox-checked-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxCheckedDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "checkbox-checked/checkbox-checked-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "checkbox-indeterminate",
+    "name": "CheckboxIndeterminate",
+    "category": "forms",
+    "tags": [
+      "mixed selection",
+      "partial check",
+      "select some"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "CheckboxIndeterminate",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "checkbox-indeterminate/checkbox-indeterminate.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxIndeterminateSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "checkbox-indeterminate/checkbox-indeterminate-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxIndeterminateFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "checkbox-indeterminate/checkbox-indeterminate-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxIndeterminateFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "checkbox-indeterminate/checkbox-indeterminate-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxIndeterminateDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "checkbox-indeterminate/checkbox-indeterminate-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CheckboxIndeterminateDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "checkbox-indeterminate/checkbox-indeterminate-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "radio",
+    "name": "Radio",
+    "category": "forms",
+    "tags": [
+      "radio button",
+      "unselected",
+      "single select"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "Radio",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "radio/radio.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "An unselected radio remains circular and empty; Sharp/Filled/Duotone would duplicate geometry or change state semantics."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "An unselected radio remains circular and empty; Sharp/Filled/Duotone would duplicate geometry or change state semantics."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "An unselected radio remains circular and empty; Sharp/Filled/Duotone would duplicate geometry or change state semantics."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "An unselected radio remains circular and empty; Sharp/Filled/Duotone would duplicate geometry or change state semantics."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "An unselected radio remains circular and empty; Sharp/Filled/Duotone would duplicate geometry or change state semantics."
+      }
+    ]
+  },
+  {
+    "id": "radio-checked",
+    "name": "RadioChecked",
+    "category": "forms",
+    "tags": [
+      "radio selected",
+      "single select",
+      "checked radio"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "RadioChecked",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "radio-checked/radio-checked.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadioCheckedDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "radio-checked/radio-checked-duotone.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "outline",
+        "shape": "sharp",
+        "reason": "A selected radio is inherently circular; Sharp would duplicate the geometry and a completely solid disc would conceal the selected state."
+      },
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "A selected radio is inherently circular; Sharp would duplicate the geometry and a completely solid disc would conceal the selected state."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "A selected radio is inherently circular; Sharp would duplicate the geometry and a completely solid disc would conceal the selected state."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "A selected radio is inherently circular; Sharp would duplicate the geometry and a completely solid disc would conceal the selected state."
+      }
+    ]
+  },
+  {
+    "id": "toggle-off",
+    "name": "ToggleOff",
+    "category": "forms",
+    "tags": [
+      "switch off",
+      "disabled toggle"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "ToggleOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "toggle-off/toggle-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "toggle-off/toggle-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "toggle-off/toggle-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "toggle-off/toggle-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "toggle-off/toggle-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "toggle-off/toggle-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "toggle-on",
+    "name": "ToggleOn",
+    "category": "forms",
+    "tags": [
+      "switch on",
+      "enabled toggle"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "ToggleOn",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "toggle-on/toggle-on.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOnSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "toggle-on/toggle-on-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOnFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "toggle-on/toggle-on-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOnFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "toggle-on/toggle-on-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOnDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "toggle-on/toggle-on-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ToggleOnDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "toggle-on/toggle-on-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "asterisk",
+    "name": "Asterisk",
+    "category": "forms",
+    "tags": [
+      "required field",
+      "mandatory",
+      "star symbol"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "Asterisk",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "asterisk/asterisk.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AsteriskSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "asterisk/asterisk-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Line-only symbol with no enclosed supporting region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Line-only symbol with no enclosed supporting region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Line-only symbol with no enclosed supporting region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Line-only symbol with no enclosed supporting region."
+      }
+    ]
+  },
+  {
+    "id": "form-input",
+    "name": "FormInput",
+    "category": "forms",
+    "tags": [
+      "input field",
+      "text field",
+      "form control"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "FormInput",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "form-input/form-input.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FormInputSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "form-input/form-input-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FormInputFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "form-input/form-input-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FormInputFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "form-input/form-input-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FormInputDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "form-input/form-input-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FormInputDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "form-input/form-input-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "textarea",
+    "name": "Textarea",
+    "category": "forms",
+    "tags": [
+      "multiline input",
+      "textarea",
+      "form field"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "Textarea",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "textarea/textarea.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextareaSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "textarea/textarea-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextareaFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "textarea/textarea-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextareaFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "textarea/textarea-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextareaDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "textarea/textarea-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextareaDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "textarea/textarea-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "select-dropdown",
+    "name": "SelectDropdown",
+    "category": "forms",
+    "tags": [
+      "select field",
+      "dropdown",
+      "combobox"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix form geometry",
+    "variants": [
+      {
+        "export": "SelectDropdown",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "select-dropdown/select-dropdown.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectDropdownSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "select-dropdown/select-dropdown-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectDropdownFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "select-dropdown/select-dropdown-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectDropdownFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "select-dropdown/select-dropdown-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectDropdownDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "select-dropdown/select-dropdown-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectDropdownDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "select-dropdown/select-dropdown-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "chevron-up",
+    "name": "ChevronUp",
+    "category": "navigation",
+    "tags": [
+      "up",
+      "expand"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronUp",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-up/chevron-up.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronUpSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-up/chevron-up-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "chevron-left",
+    "name": "ChevronLeft",
+    "category": "navigation",
+    "tags": [
+      "left",
+      "previous"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-left/chevron-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-left/chevron-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "chevron-double-left",
+    "name": "ChevronDoubleLeft",
+    "category": "navigation",
+    "tags": [
+      "left",
+      "previous"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronDoubleLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-double-left/chevron-double-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronDoubleLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-double-left/chevron-double-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "chevron-double-right",
+    "name": "ChevronDoubleRight",
+    "category": "navigation",
+    "tags": [
+      "right",
+      "next"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronDoubleRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-double-right/chevron-double-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronDoubleRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-double-right/chevron-double-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "chevron-double-up",
+    "name": "ChevronDoubleUp",
+    "category": "navigation",
+    "tags": [
+      "up"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronDoubleUp",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-double-up/chevron-double-up.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronDoubleUpSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-double-up/chevron-double-up-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "chevron-double-down",
+    "name": "ChevronDoubleDown",
+    "category": "navigation",
+    "tags": [
+      "down"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronDoubleDown",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-double-down/chevron-double-down.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronDoubleDownSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-double-down/chevron-double-down-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-right",
+    "name": "ArrowRight",
+    "category": "navigation",
+    "tags": [
+      "right",
+      "next"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-right/arrow-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-right/arrow-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-up",
+    "name": "ArrowUp",
+    "category": "navigation",
+    "tags": [
+      "up"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowUp",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-up/arrow-up.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowUpSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-up/arrow-up-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-down",
+    "name": "ArrowDown",
+    "category": "navigation",
+    "tags": [
+      "down"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowDown",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-down/arrow-down.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowDownSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-down/arrow-down-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-up-right",
+    "name": "ArrowUpRight",
+    "category": "navigation",
+    "tags": [
+      "diagonal",
+      "northeast"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowUpRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-up-right/arrow-up-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowUpRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-up-right/arrow-up-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-up-left",
+    "name": "ArrowUpLeft",
+    "category": "navigation",
+    "tags": [
+      "diagonal",
+      "northwest"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowUpLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-up-left/arrow-up-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowUpLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-up-left/arrow-up-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-down-right",
+    "name": "ArrowDownRight",
+    "category": "navigation",
+    "tags": [
+      "diagonal",
+      "southeast"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowDownRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-down-right/arrow-down-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowDownRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-down-right/arrow-down-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-down-left",
+    "name": "ArrowDownLeft",
+    "category": "navigation",
+    "tags": [
+      "diagonal",
+      "southwest"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowDownLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-down-left/arrow-down-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowDownLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-down-left/arrow-down-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "menu",
+    "name": "Menu",
+    "category": "navigation",
+    "tags": [
+      "hamburger",
+      "menu"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "Menu",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "menu/menu.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MenuSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "menu/menu-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "first-page",
+    "name": "FirstPage",
+    "category": "navigation",
+    "tags": [
+      "pagination",
+      "first"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "FirstPage",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "first-page/first-page.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FirstPageSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "first-page/first-page-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "last-page",
+    "name": "LastPage",
+    "category": "navigation",
+    "tags": [
+      "pagination",
+      "last"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "LastPage",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "last-page/last-page.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LastPageSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "last-page/last-page-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "back-to-top",
+    "name": "BackToTop",
+    "category": "navigation",
+    "tags": [
+      "scroll",
+      "top"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "BackToTop",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "back-to-top/back-to-top.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BackToTopSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "back-to-top/back-to-top-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "back-to-bottom",
+    "name": "BackToBottom",
+    "category": "navigation",
+    "tags": [
+      "scroll",
+      "bottom"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "BackToBottom",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "back-to-bottom/back-to-bottom.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BackToBottomSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "back-to-bottom/back-to-bottom-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "more-horizontal",
+    "name": "MoreHorizontal",
+    "category": "navigation",
+    "tags": [
+      "overflow",
+      "ellipsis",
+      "menu"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "MoreHorizontal",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "more-horizontal/more-horizontal.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoreHorizontalSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "more-horizontal/more-horizontal-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "more-vertical",
+    "name": "MoreVertical",
+    "category": "navigation",
+    "tags": [
+      "overflow",
+      "ellipsis",
+      "menu"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "MoreVertical",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "more-vertical/more-vertical.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoreVerticalSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "more-vertical/more-vertical-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "name": "Home",
+    "category": "navigation",
+    "tags": [
+      "house",
+      "start",
+      "dashboard"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "Home",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "home/home.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HomeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "home/home-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HomeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "home/home-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HomeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "home/home-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HomeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "home/home-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HomeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "home/home-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "circle-plus",
+    "name": "CirclePlus",
+    "category": "status",
+    "tags": [
+      "plus",
+      "create",
+      "increase"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "CirclePlus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "circle-plus/circle-plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "circle-plus/circle-plus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePlusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "circle-plus/circle-plus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePlusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "circle-plus/circle-plus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePlusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "circle-plus/circle-plus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePlusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "circle-plus/circle-plus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "circle-minus",
+    "name": "CircleMinus",
+    "category": "status",
+    "tags": [
+      "minus",
+      "remove",
+      "decrease"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "CircleMinus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "circle-minus/circle-minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleMinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "circle-minus/circle-minus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleMinusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "circle-minus/circle-minus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleMinusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "circle-minus/circle-minus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleMinusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "circle-minus/circle-minus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleMinusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "circle-minus/circle-minus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "circle-alert",
+    "name": "CircleAlert",
+    "category": "status",
+    "tags": [
+      "attention",
+      "error",
+      "warning"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "CircleAlert",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "circle-alert/circle-alert.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleAlertSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "circle-alert/circle-alert-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleAlertFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "circle-alert/circle-alert-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleAlertFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "circle-alert/circle-alert-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleAlertDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "circle-alert/circle-alert-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleAlertDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "circle-alert/circle-alert-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "circle-help",
+    "name": "CircleHelp",
+    "category": "status",
+    "tags": [
+      "question",
+      "help",
+      "support"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "CircleHelp",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "circle-help/circle-help.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleHelpSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "circle-help/circle-help-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleHelpFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "circle-help/circle-help-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleHelpFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "circle-help/circle-help-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleHelpDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "circle-help/circle-help-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleHelpDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "circle-help/circle-help-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "loader",
+    "name": "Loader",
+    "category": "status",
+    "tags": [
+      "loading",
+      "progress",
+      "spinner"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "Loader",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "loader/loader.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LoaderSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "loader/loader-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "user",
+    "name": "User",
+    "category": "people",
+    "tags": [
+      "person",
+      "account",
+      "profile"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "User",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user/user.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user/user-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user/user-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user/user-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user/user-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user/user-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-plus",
+    "name": "UserPlus",
+    "category": "people",
+    "tags": [
+      "invite",
+      "new",
+      "person"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserPlus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-plus/user-plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserPlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-plus/user-plus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserPlusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-plus/user-plus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserPlusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-plus/user-plus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserPlusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-plus/user-plus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserPlusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-plus/user-plus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-minus",
+    "name": "UserMinus",
+    "category": "people",
+    "tags": [
+      "remove",
+      "person"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserMinus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-minus/user-minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserMinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-minus/user-minus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserMinusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-minus/user-minus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserMinusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-minus/user-minus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserMinusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-minus/user-minus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserMinusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-minus/user-minus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-check",
+    "name": "UserCheck",
+    "category": "people",
+    "tags": [
+      "verified",
+      "person"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-check/user-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-check/user-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-check/user-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-check/user-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-check/user-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-check/user-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-x",
+    "name": "UserX",
+    "category": "people",
+    "tags": [
+      "blocked",
+      "person"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserX",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-x/user-x.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserXSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-x/user-x-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserXFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-x/user-x-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserXFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-x/user-x-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserXDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-x/user-x-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserXDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-x/user-x-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "users",
+    "name": "Users",
+    "category": "people",
+    "tags": [
+      "team",
+      "group",
+      "accounts"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "Users",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "users/users.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UsersSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "users/users-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UsersFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "users/users-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UsersFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "users/users-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UsersDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "users/users-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UsersDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "users/users-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "grid-view",
+    "name": "GridView",
+    "category": "layout",
+    "tags": [
+      "grid",
+      "tiles",
+      "gallery"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "GridView",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "grid-view/grid-view.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GridViewSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "grid-view/grid-view-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GridViewFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "grid-view/grid-view-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GridViewFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "grid-view/grid-view-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GridViewDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "grid-view/grid-view-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GridViewDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "grid-view/grid-view-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "columns",
+    "name": "Columns",
+    "category": "layout",
+    "tags": [
+      "columns",
+      "split",
+      "layout"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "Columns",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "columns/columns.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColumnsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "columns/columns-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColumnsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "columns/columns-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColumnsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "columns/columns-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColumnsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "columns/columns-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColumnsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "columns/columns-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "rows",
+    "name": "Rows",
+    "category": "layout",
+    "tags": [
+      "rows",
+      "stacked",
+      "layout"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "Rows",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rows/rows.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RowsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rows/rows-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RowsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "rows/rows-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RowsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "rows/rows-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RowsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "rows/rows-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RowsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "rows/rows-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "dashboard",
+    "name": "Dashboard",
+    "category": "layout",
+    "tags": [
+      "dashboard",
+      "widgets",
+      "layout"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "Dashboard",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "dashboard/dashboard.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DashboardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "dashboard/dashboard-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DashboardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "dashboard/dashboard-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DashboardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "dashboard/dashboard-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DashboardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "dashboard/dashboard-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DashboardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "dashboard/dashboard-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "list-view",
+    "name": "ListView",
+    "category": "layout",
+    "tags": [
+      "list",
+      "bullet",
+      "rows"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "ListView",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "list-view/list-view.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ListViewSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "list-view/list-view-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "panel-left",
+    "name": "PanelLeft",
+    "category": "layout",
+    "tags": [
+      "panel",
+      "layout",
+      "left"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "PanelLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "panel-left/panel-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "panel-left/panel-left-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelLeftFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "panel-left/panel-left-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelLeftFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "panel-left/panel-left-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelLeftDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "panel-left/panel-left-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelLeftDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "panel-left/panel-left-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "panel-right",
+    "name": "PanelRight",
+    "category": "layout",
+    "tags": [
+      "panel",
+      "layout",
+      "right"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "PanelRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "panel-right/panel-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "panel-right/panel-right-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelRightFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "panel-right/panel-right-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelRightFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "panel-right/panel-right-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelRightDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "panel-right/panel-right-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelRightDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "panel-right/panel-right-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "panel-top",
+    "name": "PanelTop",
+    "category": "layout",
+    "tags": [
+      "panel",
+      "layout",
+      "top"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "PanelTop",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "panel-top/panel-top.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelTopSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "panel-top/panel-top-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelTopFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "panel-top/panel-top-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelTopFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "panel-top/panel-top-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelTopDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "panel-top/panel-top-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelTopDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "panel-top/panel-top-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "panel-bottom",
+    "name": "PanelBottom",
+    "category": "layout",
+    "tags": [
+      "panel",
+      "layout",
+      "bottom"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "PanelBottom",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "panel-bottom/panel-bottom.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelBottomSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "panel-bottom/panel-bottom-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelBottomFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "panel-bottom/panel-bottom-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelBottomFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "panel-bottom/panel-bottom-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelBottomDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "panel-bottom/panel-bottom-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PanelBottomDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "panel-bottom/panel-bottom-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "monitor",
+    "name": "Monitor",
+    "category": "devices",
+    "tags": [
+      "desktop",
+      "display",
+      "screen"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Monitor",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "monitor/monitor.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MonitorSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "monitor/monitor-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MonitorFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "monitor/monitor-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MonitorFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "monitor/monitor-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MonitorDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "monitor/monitor-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MonitorDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "monitor/monitor-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "smartphone",
+    "name": "Smartphone",
+    "category": "devices",
+    "tags": [
+      "mobile",
+      "phone",
+      "device"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Smartphone",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "smartphone/smartphone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SmartphoneSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "smartphone/smartphone-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SmartphoneFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "smartphone/smartphone-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SmartphoneFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "smartphone/smartphone-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SmartphoneDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "smartphone/smartphone-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SmartphoneDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "smartphone/smartphone-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "tablet",
+    "name": "Tablet",
+    "category": "devices",
+    "tags": [
+      "tablet",
+      "ipad",
+      "device"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Tablet",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "tablet/tablet.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TabletSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "tablet/tablet-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TabletFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "tablet/tablet-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TabletFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "tablet/tablet-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TabletDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "tablet/tablet-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TabletDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "tablet/tablet-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "laptop",
+    "name": "Laptop",
+    "category": "devices",
+    "tags": [
+      "computer",
+      "notebook",
+      "device"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Laptop",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "laptop/laptop.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LaptopSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "laptop/laptop-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LaptopFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "laptop/laptop-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LaptopFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "laptop/laptop-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LaptopDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "laptop/laptop-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LaptopDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "laptop/laptop-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "wifi",
+    "name": "Wifi",
+    "category": "devices",
+    "tags": [
+      "network",
+      "wireless",
+      "internet"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Wifi",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "wifi/wifi.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WifiSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "wifi/wifi-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "wifi-off",
+    "name": "WifiOff",
+    "category": "devices",
+    "tags": [
+      "network",
+      "offline",
+      "wireless"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "WifiOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "wifi-off/wifi-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WifiOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "wifi-off/wifi-off-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "bluetooth",
+    "name": "Bluetooth",
+    "category": "devices",
+    "tags": [
+      "wireless",
+      "pairing",
+      "network"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Bluetooth",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bluetooth/bluetooth.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BluetoothSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bluetooth/bluetooth-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "signal",
+    "name": "Signal",
+    "category": "devices",
+    "tags": [
+      "network",
+      "reception",
+      "connection"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Signal",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "signal/signal.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SignalSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "signal/signal-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "battery",
+    "name": "Battery",
+    "category": "devices",
+    "tags": [
+      "power",
+      "charge",
+      "level"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Battery",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "battery/battery.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatterySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "battery/battery-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "battery/battery-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "battery/battery-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "battery/battery-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "battery/battery-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "play",
+    "name": "Play",
+    "category": "media",
+    "tags": [
+      "playback",
+      "start",
+      "video"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Play",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "play/play.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "play/play-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "play/play-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "play/play-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "play/play-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "play/play-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "pause",
+    "name": "Pause",
+    "category": "media",
+    "tags": [
+      "playback",
+      "pause"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Pause",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pause/pause.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PauseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pause/pause-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PauseFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "pause/pause-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PauseFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "pause/pause-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PauseDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pause/pause-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PauseDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "pause/pause-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "stop",
+    "name": "Stop",
+    "category": "media",
+    "tags": [
+      "playback",
+      "stop"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Stop",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "stop/stop.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StopSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "stop/stop-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StopFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "stop/stop-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StopFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "stop/stop-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StopDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "stop/stop-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StopDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "stop/stop-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "skip-next",
+    "name": "SkipNext",
+    "category": "media",
+    "tags": [
+      "playback",
+      "track"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "SkipNext",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "skip-next/skip-next.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipNextSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "skip-next/skip-next-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipNextFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "skip-next/skip-next-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipNextFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "skip-next/skip-next-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipNextDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "skip-next/skip-next-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipNextDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "skip-next/skip-next-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "skip-previous",
+    "name": "SkipPrevious",
+    "category": "media",
+    "tags": [
+      "playback",
+      "track"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "SkipPrevious",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "skip-previous/skip-previous.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipPreviousSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "skip-previous/skip-previous-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipPreviousFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "skip-previous/skip-previous-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipPreviousFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "skip-previous/skip-previous-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipPreviousDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "skip-previous/skip-previous-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SkipPreviousDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "skip-previous/skip-previous-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "volume",
+    "name": "Volume",
+    "category": "media",
+    "tags": [
+      "audio",
+      "sound",
+      "speaker"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Volume",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "volume/volume.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "volume/volume-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "volume/volume-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "volume/volume-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "volume/volume-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "volume/volume-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "volume-off",
+    "name": "VolumeOff",
+    "category": "media",
+    "tags": [
+      "mute",
+      "silent",
+      "speaker"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "VolumeOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "volume-off/volume-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "volume-off/volume-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "volume-off/volume-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "volume-off/volume-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "volume-off/volume-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "volume-off/volume-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mic",
+    "name": "Mic",
+    "category": "media",
+    "tags": [
+      "microphone",
+      "voice",
+      "audio"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Mic",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mic/mic.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mic/mic-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mic/mic-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mic/mic-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mic/mic-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mic/mic-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mic-off",
+    "name": "MicOff",
+    "category": "media",
+    "tags": [
+      "microphone",
+      "mute",
+      "voice"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "MicOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mic-off/mic-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mic-off/mic-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mic-off/mic-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mic-off/mic-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mic-off/mic-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MicOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mic-off/mic-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "image",
+    "name": "Image",
+    "category": "media",
+    "tags": [
+      "picture",
+      "photo",
+      "gallery"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Image",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "image/image.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ImageSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "image/image-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ImageFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "image/image-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ImageFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "image/image-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ImageDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "image/image-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ImageDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "image/image-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "category": "media",
+    "tags": [
+      "photo",
+      "capture",
+      "picture"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Camera",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "camera/camera.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CameraSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "camera/camera-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CameraFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "camera/camera-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CameraFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "camera/camera-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CameraDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "camera/camera-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CameraDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "camera/camera-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bold",
+    "name": "Bold",
+    "category": "editing",
+    "tags": [
+      "text",
+      "weight"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Bold",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bold/bold.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BoldSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bold/bold-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "italic",
+    "name": "Italic",
+    "category": "editing",
+    "tags": [
+      "text",
+      "slant"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Italic",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "italic/italic.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ItalicSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "italic/italic-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "underline",
+    "name": "Underline",
+    "category": "editing",
+    "tags": [
+      "text",
+      "underline"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Underline",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "underline/underline.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnderlineSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "underline/underline-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "strikethrough",
+    "name": "Strikethrough",
+    "category": "editing",
+    "tags": [
+      "text",
+      "strike"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Strikethrough",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "strikethrough/strikethrough.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StrikethroughSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "strikethrough/strikethrough-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "align-left",
+    "name": "AlignLeft",
+    "category": "editing",
+    "tags": [
+      "text",
+      "alignment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "AlignLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "align-left/align-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlignLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "align-left/align-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "align-center",
+    "name": "AlignCenter",
+    "category": "editing",
+    "tags": [
+      "text",
+      "alignment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "AlignCenter",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "align-center/align-center.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlignCenterSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "align-center/align-center-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "align-right",
+    "name": "AlignRight",
+    "category": "editing",
+    "tags": [
+      "text",
+      "alignment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "AlignRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "align-right/align-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlignRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "align-right/align-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "align-justify",
+    "name": "AlignJustify",
+    "category": "editing",
+    "tags": [
+      "text",
+      "alignment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "AlignJustify",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "align-justify/align-justify.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlignJustifySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "align-justify/align-justify-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "list-ordered",
+    "name": "ListOrdered",
+    "category": "editing",
+    "tags": [
+      "numbered",
+      "list"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "ListOrdered",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "list-ordered/list-ordered.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ListOrderedSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "list-ordered/list-ordered-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "indent-increase",
+    "name": "IndentIncrease",
+    "category": "editing",
+    "tags": [
+      "indent",
+      "text"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "IndentIncrease",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "indent-increase/indent-increase.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "IndentIncreaseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "indent-increase/indent-increase-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "indent-decrease",
+    "name": "IndentDecrease",
+    "category": "editing",
+    "tags": [
+      "outdent",
+      "text"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "IndentDecrease",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "indent-decrease/indent-decrease.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "IndentDecreaseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "indent-decrease/indent-decrease-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "code",
+    "name": "Code",
+    "category": "editing",
+    "tags": [
+      "markup",
+      "developer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Code",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "code/code.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CodeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "code/code-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "text-size",
+    "name": "TextSize",
+    "category": "editing",
+    "tags": [
+      "typography",
+      "type"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "TextSize",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "text-size/text-size.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextSizeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "text-size/text-size-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "shopping-cart",
+    "name": "ShoppingCart",
+    "category": "commerce",
+    "tags": [
+      "cart",
+      "checkout",
+      "basket"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "ShoppingCart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shopping-cart/shopping-cart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingCartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shopping-cart/shopping-cart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingCartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shopping-cart/shopping-cart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingCartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shopping-cart/shopping-cart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingCartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shopping-cart/shopping-cart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingCartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shopping-cart/shopping-cart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shopping-bag",
+    "name": "ShoppingBag",
+    "category": "commerce",
+    "tags": [
+      "shopping",
+      "bag",
+      "purchase"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "ShoppingBag",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shopping-bag/shopping-bag.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingBagSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shopping-bag/shopping-bag-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingBagFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shopping-bag/shopping-bag-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingBagFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shopping-bag/shopping-bag-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingBagDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shopping-bag/shopping-bag-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShoppingBagDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shopping-bag/shopping-bag-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "credit-card",
+    "name": "CreditCard",
+    "category": "commerce",
+    "tags": [
+      "payment",
+      "card",
+      "bank"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "CreditCard",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "credit-card/credit-card.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CreditCardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "credit-card/credit-card-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CreditCardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "credit-card/credit-card-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CreditCardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "credit-card/credit-card-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CreditCardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "credit-card/credit-card-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CreditCardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "credit-card/credit-card-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "wallet",
+    "name": "Wallet",
+    "category": "commerce",
+    "tags": [
+      "wallet",
+      "payment",
+      "money"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Wallet",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "wallet/wallet.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WalletSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "wallet/wallet-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WalletFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "wallet/wallet-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WalletFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "wallet/wallet-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WalletDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "wallet/wallet-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WalletDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "wallet/wallet-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "receipt",
+    "name": "Receipt",
+    "category": "commerce",
+    "tags": [
+      "invoice",
+      "bill",
+      "purchase"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Receipt",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "receipt/receipt.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReceiptSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "receipt/receipt-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReceiptFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "receipt/receipt-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReceiptFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "receipt/receipt-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReceiptDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "receipt/receipt-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReceiptDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "receipt/receipt-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "tag",
+    "name": "Tag",
+    "category": "commerce",
+    "tags": [
+      "price",
+      "label",
+      "commerce"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Tag",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "tag/tag.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TagSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "tag/tag-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TagFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "tag/tag-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TagFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "tag/tag-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TagDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "tag/tag-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TagDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "tag/tag-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "dollar-sign",
+    "name": "DollarSign",
+    "category": "commerce",
+    "tags": [
+      "currency",
+      "USD"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "DollarSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "dollar-sign/dollar-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DollarSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "dollar-sign/dollar-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "rupee-sign",
+    "name": "RupeeSign",
+    "category": "commerce",
+    "tags": [
+      "currency",
+      "INR"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "RupeeSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rupee-sign/rupee-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RupeeSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rupee-sign/rupee-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "euro-sign",
+    "name": "EuroSign",
+    "category": "commerce",
+    "tags": [
+      "currency",
+      "EUR"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "EuroSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "euro-sign/euro-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "EuroSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "euro-sign/euro-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "pound-sign",
+    "name": "PoundSign",
+    "category": "commerce",
+    "tags": [
+      "currency",
+      "GBP"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "PoundSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pound-sign/pound-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PoundSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pound-sign/pound-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "bar-chart",
+    "name": "BarChart",
+    "category": "charts",
+    "tags": [
+      "analytics",
+      "graph",
+      "statistics"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "BarChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bar-chart/bar-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bar-chart/bar-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bar-chart/bar-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bar-chart/bar-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bar-chart/bar-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bar-chart/bar-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "line-chart",
+    "name": "LineChart",
+    "category": "charts",
+    "tags": [
+      "analytics",
+      "graph",
+      "trend"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "LineChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "line-chart/line-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LineChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "line-chart/line-chart-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "trending-up",
+    "name": "TrendingUp",
+    "category": "charts",
+    "tags": [
+      "growth",
+      "increase"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "TrendingUp",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "trending-up/trending-up.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrendingUpSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "trending-up/trending-up-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "trending-down",
+    "name": "TrendingDown",
+    "category": "charts",
+    "tags": [
+      "decline",
+      "decrease"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "TrendingDown",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "trending-down/trending-down.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrendingDownSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "trending-down/trending-down-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "activity",
+    "name": "Activity",
+    "category": "charts",
+    "tags": [
+      "pulse",
+      "metrics"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "Activity",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "activity/activity.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ActivitySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "activity/activity-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "pie-chart",
+    "name": "PieChart",
+    "category": "charts",
+    "tags": [
+      "analytics",
+      "chart",
+      "report"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "PieChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pie-chart/pie-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PieChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pie-chart/pie-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PieChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "pie-chart/pie-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PieChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "pie-chart/pie-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PieChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pie-chart/pie-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PieChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "pie-chart/pie-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "category": "charts",
+    "tags": [
+      "data",
+      "spreadsheet",
+      "rows"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "Table",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "table/table.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TableSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "table/table-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TableFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "table/table-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TableFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "table/table-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TableDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "table/table-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TableDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "table/table-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "database",
+    "name": "Database",
+    "category": "charts",
+    "tags": [
+      "data",
+      "storage",
+      "server"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "Database",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "database/database.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DatabaseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "database/database-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DatabaseFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "database/database-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DatabaseDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "database/database-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DatabaseDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "database/database-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "shield",
+    "name": "Shield",
+    "category": "security",
+    "tags": [
+      "security",
+      "protection",
+      "guard"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "Shield",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shield/shield.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shield/shield-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shield/shield-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shield/shield-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield/shield-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shield/shield-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shield-check",
+    "name": "ShieldCheck",
+    "category": "security",
+    "tags": [
+      "verified",
+      "protected"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "ShieldCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shield-check/shield-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shield-check/shield-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shield-check/shield-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shield-check/shield-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield-check/shield-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shield-check/shield-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shield-alert",
+    "name": "ShieldAlert",
+    "category": "security",
+    "tags": [
+      "warning",
+      "protection"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "ShieldAlert",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shield-alert/shield-alert.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldAlertSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shield-alert/shield-alert-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldAlertFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shield-alert/shield-alert-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldAlertFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shield-alert/shield-alert-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldAlertDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield-alert/shield-alert-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldAlertDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shield-alert/shield-alert-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shield-off",
+    "name": "ShieldOff",
+    "category": "security",
+    "tags": [
+      "disabled",
+      "protection"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "ShieldOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shield-off/shield-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shield-off/shield-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shield-off/shield-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shield-off/shield-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield-off/shield-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shield-off/shield-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "key",
+    "name": "Key",
+    "category": "security",
+    "tags": [
+      "password",
+      "access",
+      "credential"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "Key",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "key/key.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "key/key-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "key/key-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "key/key-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "key/key-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "key/key-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "fingerprint",
+    "name": "Fingerprint",
+    "category": "security",
+    "tags": [
+      "biometric",
+      "identity",
+      "authentication"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "Fingerprint",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "fingerprint/fingerprint.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FingerprintSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "fingerprint/fingerprint-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "log-in",
+    "name": "LogIn",
+    "category": "security",
+    "tags": [
+      "session",
+      "access",
+      "signin"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "LogIn",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "log-in/log-in.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LogInSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "log-in/log-in-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "log-out",
+    "name": "LogOut",
+    "category": "security",
+    "tags": [
+      "session",
+      "access",
+      "signout"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "LogOut",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "log-out/log-out.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LogOutSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "log-out/log-out-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "map-pin",
+    "name": "MapPin",
+    "category": "maps",
+    "tags": [
+      "location",
+      "marker",
+      "place"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "MapPin",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "map-pin/map-pin.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "map-pin/map-pin-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "map-pin/map-pin-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "map-pin/map-pin-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "map-pin/map-pin-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "map-pin/map-pin-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "map",
+    "name": "Map",
+    "category": "maps",
+    "tags": [
+      "travel",
+      "directions",
+      "folded"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Map",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "map/map.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "map/map-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "map/map-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "map/map-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "map/map-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "map/map-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "compass",
+    "name": "Compass",
+    "category": "maps",
+    "tags": [
+      "direction",
+      "north",
+      "orientation"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Compass",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "compass/compass.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CompassSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "compass/compass-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CompassFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "compass/compass-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CompassFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "compass/compass-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CompassDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "compass/compass-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CompassDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "compass/compass-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "route",
+    "name": "Route",
+    "category": "maps",
+    "tags": [
+      "directions",
+      "path",
+      "journey"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Route",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "route/route.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouteSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "route/route-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "route/route-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "route/route-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouteDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "route/route-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "navigation-pointer",
+    "name": "NavigationPointer",
+    "category": "maps",
+    "tags": [
+      "gps",
+      "location",
+      "navigation"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "NavigationPointer",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "navigation-pointer/navigation-pointer.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NavigationPointerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "navigation-pointer/navigation-pointer-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NavigationPointerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "navigation-pointer/navigation-pointer-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NavigationPointerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "navigation-pointer/navigation-pointer-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NavigationPointerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "navigation-pointer/navigation-pointer-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NavigationPointerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "navigation-pointer/navigation-pointer-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "globe",
+    "name": "Globe",
+    "category": "maps",
+    "tags": [
+      "world",
+      "internet",
+      "language"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Globe",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "globe/globe.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GlobeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "globe/globe-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GlobeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "globe/globe-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GlobeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "globe/globe-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GlobeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "globe/globe-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "locate",
+    "name": "Locate",
+    "category": "maps",
+    "tags": [
+      "gps",
+      "target",
+      "location"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Locate",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "locate/locate.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LocateSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "locate/locate-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LocateFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "locate/locate-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LocateFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "locate/locate-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LocateDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "locate/locate-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LocateDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "locate/locate-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "clock",
+    "name": "Clock",
+    "category": "time",
+    "tags": [
+      "time",
+      "hour",
+      "schedule"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "Clock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "clock/clock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "clock/clock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "clock/clock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "clock/clock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "clock/clock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "clock/clock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "category": "time",
+    "tags": [
+      "date",
+      "calendar",
+      "appointment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "Calendar",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar/calendar.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar/calendar-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar/calendar-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar/calendar-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar/calendar-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar/calendar-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-days",
+    "name": "CalendarDays",
+    "category": "time",
+    "tags": [
+      "date",
+      "schedule",
+      "days"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarDays",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-days/calendar-days.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDaysSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-days/calendar-days-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDaysFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-days/calendar-days-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDaysFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-days/calendar-days-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDaysDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-days/calendar-days-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarDaysDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-days/calendar-days-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-range",
+    "name": "CalendarRange",
+    "category": "time",
+    "tags": [
+      "date",
+      "range",
+      "period"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarRange",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-range/calendar-range.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarRangeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-range/calendar-range-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarRangeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-range/calendar-range-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarRangeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-range/calendar-range-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarRangeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-range/calendar-range-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarRangeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-range/calendar-range-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-check",
+    "name": "CalendarCheck",
+    "category": "time",
+    "tags": [
+      "date",
+      "confirmed",
+      "event"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-check/calendar-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-check/calendar-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-check/calendar-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-check/calendar-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-check/calendar-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-check/calendar-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "timer",
+    "name": "Timer",
+    "category": "time",
+    "tags": [
+      "stopwatch",
+      "countdown",
+      "time"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "Timer",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "timer/timer.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TimerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "timer/timer-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TimerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "timer/timer-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TimerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "timer/timer-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TimerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "timer/timer-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TimerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "timer/timer-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "history",
+    "name": "History",
+    "category": "time",
+    "tags": [
+      "recent",
+      "past",
+      "time"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "History",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "history/history.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HistorySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "history/history-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "hourglass",
+    "name": "Hourglass",
+    "category": "time",
+    "tags": [
+      "wait",
+      "duration",
+      "time"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "Hourglass",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "hourglass/hourglass.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HourglassSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "hourglass/hourglass-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HourglassFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "hourglass/hourglass-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HourglassFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "hourglass/hourglass-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HourglassDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "hourglass/hourglass-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HourglassDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "hourglass/hourglass-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "settings",
+    "name": "Settings",
+    "category": "settings",
+    "tags": [
+      "preferences",
+      "gear",
+      "configure"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Settings",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "settings/settings.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SettingsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "settings/settings-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SettingsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "settings/settings-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SettingsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "settings/settings-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SettingsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "settings/settings-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SettingsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "settings/settings-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "wrench",
+    "name": "Wrench",
+    "category": "settings",
+    "tags": [
+      "tool",
+      "repair",
+      "service"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Wrench",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "wrench/wrench.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WrenchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "wrench/wrench-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WrenchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "wrench/wrench-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WrenchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "wrench/wrench-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WrenchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "wrench/wrench-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WrenchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "wrench/wrench-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "sun",
+    "name": "Sun",
+    "category": "settings",
+    "tags": [
+      "theme",
+      "light",
+      "brightness"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Sun",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sun/sun.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SunSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sun/sun-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SunFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "sun/sun-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SunFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "sun/sun-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SunDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "sun/sun-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SunDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "sun/sun-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "moon",
+    "name": "Moon",
+    "category": "settings",
+    "tags": [
+      "theme",
+      "dark",
+      "night"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Moon",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "moon/moon.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoonSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "moon/moon-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoonFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "moon/moon-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoonDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "moon/moon-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MoonDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "moon/moon-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "lightbulb",
+    "name": "Lightbulb",
+    "category": "settings",
+    "tags": [
+      "idea",
+      "hint",
+      "tip"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Lightbulb",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "lightbulb/lightbulb.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LightbulbSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "lightbulb/lightbulb-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LightbulbFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "lightbulb/lightbulb-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LightbulbFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "lightbulb/lightbulb-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LightbulbDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "lightbulb/lightbulb-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LightbulbDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "lightbulb/lightbulb-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "power",
+    "name": "Power",
+    "category": "settings",
+    "tags": [
+      "power",
+      "switch",
+      "shutdown"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Power",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "power/power.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PowerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "power/power-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "category": "settings",
+    "tags": [
+      "command",
+      "console",
+      "developer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Terminal",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "terminal/terminal.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TerminalSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "terminal/terminal-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TerminalFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "terminal/terminal-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TerminalFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "terminal/terminal-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TerminalDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "terminal/terminal-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TerminalDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "terminal/terminal-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "puzzle",
+    "name": "Puzzle",
+    "category": "settings",
+    "tags": [
+      "integration",
+      "extension",
+      "plugin"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Puzzle",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "puzzle/puzzle.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PuzzleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "puzzle/puzzle-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PuzzleFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "puzzle/puzzle-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PuzzleFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "puzzle/puzzle-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PuzzleDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "puzzle/puzzle-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PuzzleDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "puzzle/puzzle-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bell",
+    "name": "Bell",
+    "category": "communication",
+    "tags": [
+      "notifications",
+      "alert",
+      "reminder"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Bell",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bell/bell.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bell/bell-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bell/bell-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bell/bell-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bell/bell-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bell/bell-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bell-off",
+    "name": "BellOff",
+    "category": "communication",
+    "tags": [
+      "notifications",
+      "mute",
+      "silent"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "BellOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bell-off/bell-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bell-off/bell-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bell-off/bell-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bell-off/bell-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bell-off/bell-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bell-off/bell-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bell-ring",
+    "name": "BellRing",
+    "category": "communication",
+    "tags": [
+      "notification",
+      "ring",
+      "alert"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "BellRing",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bell-ring/bell-ring.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellRingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bell-ring/bell-ring-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellRingFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bell-ring/bell-ring-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellRingFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bell-ring/bell-ring-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellRingDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bell-ring/bell-ring-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BellRingDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bell-ring/bell-ring-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "paperclip",
+    "name": "Paperclip",
+    "category": "communication",
+    "tags": [
+      "attachment",
+      "clip",
+      "file"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Paperclip",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paperclip/paperclip.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaperclipSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "paperclip/paperclip-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "forward",
+    "name": "Forward",
+    "category": "communication",
+    "tags": [
+      "message",
+      "forward",
+      "send"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Forward",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "forward/forward.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ForwardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "forward/forward-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ForwardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "forward/forward-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ForwardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "forward/forward-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ForwardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "forward/forward-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ForwardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "forward/forward-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "at-sign",
+    "name": "AtSign",
+    "category": "communication",
+    "tags": [
+      "mention",
+      "address",
+      "contact"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "AtSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "at-sign/at-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AtSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "at-sign/at-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "archive",
+    "name": "Archive",
+    "category": "actions",
+    "tags": [
+      "store",
+      "storage"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "Archive",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "archive/archive.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArchiveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "archive/archive-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArchiveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "archive/archive-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArchiveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "archive/archive-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArchiveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "archive/archive-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArchiveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "archive/archive-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "unarchive",
+    "name": "Unarchive",
+    "category": "actions",
+    "tags": [
+      "restore",
+      "storage"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "Unarchive",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "unarchive/unarchive.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnarchiveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "unarchive/unarchive-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnarchiveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "unarchive/unarchive-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnarchiveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "unarchive/unarchive-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnarchiveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "unarchive/unarchive-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UnarchiveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "unarchive/unarchive-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "star",
+    "name": "Star",
+    "category": "actions",
+    "tags": [
+      "favorite",
+      "rating",
+      "save"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "Star",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "star/star.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "star/star-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "star/star-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "star/star-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "star/star-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "star/star-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "star-off",
+    "name": "StarOff",
+    "category": "actions",
+    "tags": [
+      "unfavorite",
+      "rating",
+      "disabled"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "StarOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "star-off/star-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "star-off/star-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "star-off/star-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "star-off/star-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "star-off/star-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "StarOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "star-off/star-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "heart",
+    "name": "Heart",
+    "category": "actions",
+    "tags": [
+      "like",
+      "favorite",
+      "love"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "Heart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "heart/heart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "heart/heart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "heart/heart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "heart/heart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "heart/heart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "heart/heart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "heart-off",
+    "name": "HeartOff",
+    "category": "actions",
+    "tags": [
+      "unlike",
+      "favorite",
+      "disabled"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "HeartOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "heart-off/heart-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "heart-off/heart-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "heart-off/heart-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "heart-off/heart-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "heart-off/heart-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeartOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "heart-off/heart-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "trash-restore",
+    "name": "TrashRestore",
+    "category": "actions",
+    "tags": [
+      "recover",
+      "undelete"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "TrashRestore",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "trash-restore/trash-restore.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrashRestoreSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "trash-restore/trash-restore-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrashRestoreFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "trash-restore/trash-restore-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrashRestoreFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "trash-restore/trash-restore-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrashRestoreDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "trash-restore/trash-restore-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrashRestoreDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "trash-restore/trash-restore-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "select-none",
+    "name": "SelectNone",
+    "category": "actions",
+    "tags": [
+      "deselect",
+      "selection",
+      "clear"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "SelectNone",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "select-none/select-none.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SelectNoneSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "select-none/select-none-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "chevron-up-down",
+    "name": "ChevronUpDown",
+    "category": "navigation",
+    "tags": [
+      "selection",
+      "swap"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ChevronUpDown",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "chevron-up-down/chevron-up-down.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ChevronUpDownSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "chevron-up-down/chevron-up-down-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-left-right",
+    "name": "ArrowLeftRight",
+    "category": "navigation",
+    "tags": [
+      "horizontal",
+      "bidirectional"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowLeftRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-left-right/arrow-left-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowLeftRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-left-right/arrow-left-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "arrow-up-down",
+    "name": "ArrowUpDown",
+    "category": "navigation",
+    "tags": [
+      "vertical",
+      "bidirectional"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "ArrowUpDown",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "arrow-up-down/arrow-up-down.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ArrowUpDownSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "arrow-up-down/arrow-up-down-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "corner-down-right",
+    "name": "CornerDownRight",
+    "category": "navigation",
+    "tags": [
+      "nested",
+      "indent"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "CornerDownRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "corner-down-right/corner-down-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CornerDownRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "corner-down-right/corner-down-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "file-spreadsheet",
+    "name": "FileSpreadsheet",
+    "category": "files",
+    "tags": [
+      "csv",
+      "excel",
+      "data"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileSpreadsheet",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-spreadsheet/file-spreadsheet.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSpreadsheetSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-spreadsheet/file-spreadsheet-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSpreadsheetFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-spreadsheet/file-spreadsheet-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSpreadsheetFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-spreadsheet/file-spreadsheet-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSpreadsheetDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-spreadsheet/file-spreadsheet-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSpreadsheetDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-spreadsheet/file-spreadsheet-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-audio",
+    "name": "FileAudio",
+    "category": "files",
+    "tags": [
+      "music",
+      "sound",
+      "recording"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileAudio",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-audio/file-audio.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileAudioSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-audio/file-audio-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileAudioFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-audio/file-audio-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileAudioFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-audio/file-audio-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileAudioDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-audio/file-audio-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileAudioDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-audio/file-audio-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-video",
+    "name": "FileVideo",
+    "category": "files",
+    "tags": [
+      "video",
+      "movie",
+      "media"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileVideo",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-video/file-video.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileVideoSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-video/file-video-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileVideoFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-video/file-video-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileVideoFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-video/file-video-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileVideoDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-video/file-video-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileVideoDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-video/file-video-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-upload",
+    "name": "FileUpload",
+    "category": "files",
+    "tags": [
+      "import",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileUpload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-upload/file-upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileUploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-upload/file-upload-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileUploadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-upload/file-upload-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileUploadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-upload/file-upload-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileUploadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-upload/file-upload-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileUploadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-upload/file-upload-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-download",
+    "name": "FileDownload",
+    "category": "files",
+    "tags": [
+      "export",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileDownload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-download/file-download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-download/file-download-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDownloadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-download/file-download-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDownloadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-download/file-download-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDownloadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-download/file-download-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileDownloadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-download/file-download-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-pdf",
+    "name": "FilePdf",
+    "category": "files",
+    "tags": [
+      "pdf",
+      "document",
+      "portable"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FilePdf",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-pdf/file-pdf.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePdfSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-pdf/file-pdf-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePdfFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-pdf/file-pdf-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePdfFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-pdf/file-pdf-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePdfDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-pdf/file-pdf-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilePdfDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-pdf/file-pdf-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-lock",
+    "name": "FolderLock",
+    "category": "files",
+    "tags": [
+      "private",
+      "secure",
+      "folder"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderLock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-lock/folder-lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderLockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-lock/folder-lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderLockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-lock/folder-lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderLockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-lock/folder-lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderLockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-lock/folder-lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderLockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-lock/folder-lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "number-input",
+    "name": "NumberInput",
+    "category": "forms",
+    "tags": [
+      "numeric",
+      "form",
+      "spinbutton"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix forms geometry",
+    "variants": [
+      {
+        "export": "NumberInput",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "number-input/number-input.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NumberInputSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "number-input/number-input-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NumberInputFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "number-input/number-input-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NumberInputFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "number-input/number-input-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NumberInputDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "number-input/number-input-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "NumberInputDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "number-input/number-input-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "password-input",
+    "name": "PasswordInput",
+    "category": "forms",
+    "tags": [
+      "password",
+      "secret",
+      "form"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix forms geometry",
+    "variants": [
+      {
+        "export": "PasswordInput",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "password-input/password-input.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasswordInputSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "password-input/password-input-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasswordInputFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "password-input/password-input-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasswordInputFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "password-input/password-input-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasswordInputDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "password-input/password-input-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasswordInputDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "password-input/password-input-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "color-picker",
+    "name": "ColorPicker",
+    "category": "forms",
+    "tags": [
+      "eyedropper",
+      "sample",
+      "color"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix forms geometry",
+    "variants": [
+      {
+        "export": "ColorPicker",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "color-picker/color-picker.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColorPickerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "color-picker/color-picker-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColorPickerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "color-picker/color-picker-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColorPickerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "color-picker/color-picker-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColorPickerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "color-picker/color-picker-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ColorPickerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "color-picker/color-picker-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "drag-handle",
+    "name": "DragHandle",
+    "category": "forms",
+    "tags": [
+      "reorder",
+      "grip",
+      "drag"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix forms geometry",
+    "variants": [
+      {
+        "export": "DragHandle",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "drag-handle/drag-handle.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DragHandleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "drag-handle/drag-handle-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "badge-check",
+    "name": "BadgeCheck",
+    "category": "status",
+    "tags": [
+      "verified",
+      "certified"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "BadgeCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "badge-check/badge-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "badge-check/badge-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "badge-check/badge-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "badge-check/badge-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "badge-check/badge-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "badge-check/badge-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "badge-alert",
+    "name": "BadgeAlert",
+    "category": "status",
+    "tags": [
+      "badge",
+      "warning"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "BadgeAlert",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "badge-alert/badge-alert.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeAlertSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "badge-alert/badge-alert-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeAlertFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "badge-alert/badge-alert-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeAlertFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "badge-alert/badge-alert-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeAlertDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "badge-alert/badge-alert-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BadgeAlertDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "badge-alert/badge-alert-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "circle-slash",
+    "name": "CircleSlash",
+    "category": "status",
+    "tags": [
+      "prohibited",
+      "unavailable",
+      "ban"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "CircleSlash",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "circle-slash/circle-slash.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleSlashSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "circle-slash/circle-slash-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleSlashFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "circle-slash/circle-slash-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleSlashDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "circle-slash/circle-slash-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CircleSlashDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "circle-slash/circle-slash-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "circle-pause",
+    "name": "CirclePause",
+    "category": "status",
+    "tags": [
+      "paused",
+      "inactive",
+      "status"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix status geometry",
+    "variants": [
+      {
+        "export": "CirclePause",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "circle-pause/circle-pause.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePauseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "circle-pause/circle-pause-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePauseFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "circle-pause/circle-pause-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePauseFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "circle-pause/circle-pause-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePauseDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "circle-pause/circle-pause-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CirclePauseDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "circle-pause/circle-pause-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-circle",
+    "name": "UserCircle",
+    "category": "people",
+    "tags": [
+      "account",
+      "avatar",
+      "profile"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserCircle",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-circle/user-circle.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCircleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-circle/user-circle-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCircleFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-circle/user-circle-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCircleFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-circle/user-circle-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCircleDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-circle/user-circle-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserCircleDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-circle/user-circle-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-settings",
+    "name": "UserSettings",
+    "category": "people",
+    "tags": [
+      "account",
+      "settings",
+      "configure"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserSettings",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-settings/user-settings.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSettingsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-settings/user-settings-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSettingsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-settings/user-settings-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSettingsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-settings/user-settings-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSettingsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-settings/user-settings-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSettingsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-settings/user-settings-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-lock",
+    "name": "UserLock",
+    "category": "people",
+    "tags": [
+      "private",
+      "account",
+      "access"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserLock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-lock/user-lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserLockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-lock/user-lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserLockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-lock/user-lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserLockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-lock/user-lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserLockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-lock/user-lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserLockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-lock/user-lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-search",
+    "name": "UserSearch",
+    "category": "people",
+    "tags": [
+      "find",
+      "profile",
+      "account"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-search/user-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-search/user-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-search/user-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-search/user-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-search/user-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-search/user-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "contact-card",
+    "name": "ContactCard",
+    "category": "people",
+    "tags": [
+      "identity",
+      "profile",
+      "contact"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "ContactCard",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "contact-card/contact-card.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ContactCardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "contact-card/contact-card-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ContactCardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "contact-card/contact-card-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ContactCardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "contact-card/contact-card-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ContactCardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "contact-card/contact-card-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ContactCardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "contact-card/contact-card-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "group",
+    "name": "Group",
+    "category": "layout",
+    "tags": [
+      "combine",
+      "objects",
+      "selection"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "Group",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "group/group.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GroupSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "group/group-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GroupFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "group/group-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GroupFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "group/group-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GroupDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "group/group-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GroupDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "group/group-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "ungroup",
+    "name": "Ungroup",
+    "category": "layout",
+    "tags": [
+      "separate",
+      "objects",
+      "selection"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "Ungroup",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "ungroup/ungroup.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UngroupSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "ungroup/ungroup-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UngroupFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "ungroup/ungroup-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UngroupFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "ungroup/ungroup-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UngroupDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "ungroup/ungroup-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UngroupDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "ungroup/ungroup-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bring-to-front",
+    "name": "BringToFront",
+    "category": "layout",
+    "tags": [
+      "z-order",
+      "layer",
+      "objects"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "BringToFront",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bring-to-front/bring-to-front.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BringToFrontSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bring-to-front/bring-to-front-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BringToFrontFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bring-to-front/bring-to-front-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BringToFrontFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bring-to-front/bring-to-front-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BringToFrontDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bring-to-front/bring-to-front-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BringToFrontDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bring-to-front/bring-to-front-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "send-to-back",
+    "name": "SendToBack",
+    "category": "layout",
+    "tags": [
+      "z-order",
+      "layer",
+      "objects"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "SendToBack",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "send-to-back/send-to-back.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendToBackSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "send-to-back/send-to-back-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendToBackFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "send-to-back/send-to-back-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendToBackFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "send-to-back/send-to-back-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendToBackDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "send-to-back/send-to-back-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SendToBackDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "send-to-back/send-to-back-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "layers",
+    "name": "Layers",
+    "category": "layout",
+    "tags": [
+      "stack",
+      "overlap",
+      "layer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "Layers",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "layers/layers.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayersSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "layers/layers-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayersFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "layers/layers-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayersDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "layers/layers-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayersDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "layers/layers-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "layout-template",
+    "name": "LayoutTemplate",
+    "category": "layout",
+    "tags": [
+      "template",
+      "webpage",
+      "layout"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix layout geometry",
+    "variants": [
+      {
+        "export": "LayoutTemplate",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "layout-template/layout-template.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayoutTemplateSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "layout-template/layout-template-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayoutTemplateFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "layout-template/layout-template-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayoutTemplateFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "layout-template/layout-template-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayoutTemplateDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "layout-template/layout-template-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LayoutTemplateDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "layout-template/layout-template-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "server",
+    "name": "Server",
+    "category": "devices",
+    "tags": [
+      "hosting",
+      "hardware",
+      "network"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Server",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "server/server.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ServerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "server/server-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ServerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "server/server-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ServerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "server/server-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ServerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "server/server-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ServerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "server/server-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "router",
+    "name": "Router",
+    "category": "devices",
+    "tags": [
+      "wifi",
+      "internet",
+      "network"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Router",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "router/router.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouterSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "router/router-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouterFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "router/router-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouterFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "router/router-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouterDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "router/router-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RouterDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "router/router-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "usb",
+    "name": "Usb",
+    "category": "devices",
+    "tags": [
+      "usb",
+      "connection",
+      "port"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Usb",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "usb/usb.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UsbSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "usb/usb-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "cloud",
+    "name": "Cloud",
+    "category": "devices",
+    "tags": [
+      "storage",
+      "hosting",
+      "network"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Cloud",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cloud/cloud.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cloud/cloud-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cloud/cloud-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud/cloud-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud/cloud-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "cloud-off",
+    "name": "CloudOff",
+    "category": "devices",
+    "tags": [
+      "offline",
+      "cloud",
+      "unavailable"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "CloudOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cloud-off/cloud-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cloud-off/cloud-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cloud-off/cloud-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cloud-off/cloud-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud-off/cloud-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud-off/cloud-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "battery-charging",
+    "name": "BatteryCharging",
+    "category": "devices",
+    "tags": [
+      "power",
+      "charging",
+      "energy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "BatteryCharging",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "battery-charging/battery-charging.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryChargingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "battery-charging/battery-charging-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryChargingFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "battery-charging/battery-charging-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryChargingFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "battery-charging/battery-charging-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryChargingDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "battery-charging/battery-charging-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryChargingDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "battery-charging/battery-charging-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "battery-low",
+    "name": "BatteryLow",
+    "category": "devices",
+    "tags": [
+      "power",
+      "low",
+      "energy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "BatteryLow",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "battery-low/battery-low.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryLowSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "battery-low/battery-low-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryLowFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "battery-low/battery-low-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryLowFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "battery-low/battery-low-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryLowDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "battery-low/battery-low-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BatteryLowDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "battery-low/battery-low-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "headphones",
+    "name": "Headphones",
+    "category": "media",
+    "tags": [
+      "audio",
+      "headset",
+      "listen"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Headphones",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "headphones/headphones.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeadphonesSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "headphones/headphones-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeadphonesFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "headphones/headphones-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeadphonesFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "headphones/headphones-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeadphonesDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "headphones/headphones-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HeadphonesDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "headphones/headphones-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "volume-low",
+    "name": "VolumeLow",
+    "category": "media",
+    "tags": [
+      "volume",
+      "audio",
+      "quiet"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "VolumeLow",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "volume-low/volume-low.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeLowSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "volume-low/volume-low-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeLowFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "volume-low/volume-low-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeLowFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "volume-low/volume-low-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeLowDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "volume-low/volume-low-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VolumeLowDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "volume-low/volume-low-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "music",
+    "name": "Music",
+    "category": "media",
+    "tags": [
+      "song",
+      "audio",
+      "notes"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Music",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "music/music.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MusicSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "music/music-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MusicFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "music/music-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MusicFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "music/music-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MusicDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "music/music-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MusicDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "music/music-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "film",
+    "name": "Film",
+    "category": "media",
+    "tags": [
+      "video",
+      "movie",
+      "filmstrip"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Film",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "film/film.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilmSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "film/film-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilmFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "film/film-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilmFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "film/film-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilmDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "film/film-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FilmDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "film/film-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "play-circle",
+    "name": "PlayCircle",
+    "category": "media",
+    "tags": [
+      "playback",
+      "video",
+      "start"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "PlayCircle",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "play-circle/play-circle.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayCircleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "play-circle/play-circle-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayCircleFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "play-circle/play-circle-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayCircleFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "play-circle/play-circle-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayCircleDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "play-circle/play-circle-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlayCircleDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "play-circle/play-circle-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cast",
+    "name": "Cast",
+    "category": "media",
+    "tags": [
+      "stream",
+      "screen",
+      "wireless"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Cast",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cast/cast.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cast/cast-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cast/cast-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cast/cast-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cast/cast-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CastDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cast/cast-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "text-cursor",
+    "name": "TextCursor",
+    "category": "editing",
+    "tags": [
+      "caret",
+      "insertion",
+      "text"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "TextCursor",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "text-cursor/text-cursor.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextCursorSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "text-cursor/text-cursor-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "superscript",
+    "name": "Superscript",
+    "category": "editing",
+    "tags": [
+      "exponent",
+      "typography"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Superscript",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "superscript/superscript.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SuperscriptSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "superscript/superscript-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "subscript",
+    "name": "Subscript",
+    "category": "editing",
+    "tags": [
+      "index",
+      "typography"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Subscript",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "subscript/subscript.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SubscriptSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "subscript/subscript-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "text-color",
+    "name": "TextColor",
+    "category": "editing",
+    "tags": [
+      "font",
+      "color",
+      "typography"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "TextColor",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "text-color/text-color.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextColorSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "text-color/text-color-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "quote",
+    "name": "Quote",
+    "category": "editing",
+    "tags": [
+      "blockquote",
+      "citation",
+      "quotation"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Quote",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "quote/quote.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QuoteSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "quote/quote-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QuoteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "quote/quote-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QuoteFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "quote/quote-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QuoteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "quote/quote-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QuoteDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "quote/quote-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "highlighter",
+    "name": "Highlighter",
+    "category": "editing",
+    "tags": [
+      "highlight",
+      "marker",
+      "annotation"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Highlighter",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "highlighter/highlighter.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HighlighterSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "highlighter/highlighter-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HighlighterFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "highlighter/highlighter-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HighlighterFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "highlighter/highlighter-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HighlighterDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "highlighter/highlighter-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HighlighterDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "highlighter/highlighter-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "coins",
+    "name": "Coins",
+    "category": "commerce",
+    "tags": [
+      "money",
+      "currency",
+      "payment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Coins",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "coins/coins.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CoinsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "coins/coins-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CoinsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "coins/coins-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CoinsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "coins/coins-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CoinsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "coins/coins-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CoinsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "coins/coins-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "banknote",
+    "name": "Banknote",
+    "category": "commerce",
+    "tags": [
+      "cash",
+      "bill",
+      "money"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Banknote",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "banknote/banknote.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BanknoteSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "banknote/banknote-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BanknoteFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "banknote/banknote-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BanknoteFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "banknote/banknote-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BanknoteDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "banknote/banknote-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BanknoteDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "banknote/banknote-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bank",
+    "name": "Bank",
+    "category": "commerce",
+    "tags": [
+      "banking",
+      "finance",
+      "institution"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Bank",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bank/bank.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BankSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bank/bank-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BankFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bank/bank-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BankFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bank/bank-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BankDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bank/bank-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BankDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bank/bank-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "discount",
+    "name": "Discount",
+    "category": "commerce",
+    "tags": [
+      "percent",
+      "sale",
+      "offer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Discount",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "discount/discount.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DiscountSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "discount/discount-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DiscountFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "discount/discount-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DiscountFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "discount/discount-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DiscountDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "discount/discount-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DiscountDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "discount/discount-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "barcode",
+    "name": "Barcode",
+    "category": "commerce",
+    "tags": [
+      "scan",
+      "code",
+      "product"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Barcode",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "barcode/barcode.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarcodeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "barcode/barcode-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "qr-code",
+    "name": "QrCode",
+    "category": "commerce",
+    "tags": [
+      "scan",
+      "code",
+      "payment"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "QrCode",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "qr-code/qr-code.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QrCodeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "qr-code/qr-code-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QrCodeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "qr-code/qr-code-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "QrCodeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "qr-code/qr-code-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "area-chart",
+    "name": "AreaChart",
+    "category": "charts",
+    "tags": [
+      "analytics",
+      "area",
+      "graph"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "AreaChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "area-chart/area-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AreaChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "area-chart/area-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AreaChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "area-chart/area-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AreaChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "area-chart/area-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AreaChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "area-chart/area-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AreaChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "area-chart/area-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "scatter-chart",
+    "name": "ScatterChart",
+    "category": "charts",
+    "tags": [
+      "analytics",
+      "dots",
+      "graph"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "ScatterChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "scatter-chart/scatter-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScatterChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "scatter-chart/scatter-chart-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "donut-chart",
+    "name": "DonutChart",
+    "category": "charts",
+    "tags": [
+      "analytics",
+      "ring",
+      "chart"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "DonutChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "donut-chart/donut-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DonutChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "donut-chart/donut-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DonutChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "donut-chart/donut-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DonutChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "donut-chart/donut-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "DonutChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "donut-chart/donut-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "histogram",
+    "name": "Histogram",
+    "category": "charts",
+    "tags": [
+      "distribution",
+      "analytics",
+      "frequency"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "Histogram",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "histogram/histogram.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HistogramSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "histogram/histogram-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HistogramFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "histogram/histogram-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HistogramDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "histogram/histogram-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HistogramDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "histogram/histogram-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "shield-lock",
+    "name": "ShieldLock",
+    "category": "security",
+    "tags": [
+      "security",
+      "locked",
+      "privacy"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "ShieldLock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shield-lock/shield-lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldLockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shield-lock/shield-lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldLockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shield-lock/shield-lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldLockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shield-lock/shield-lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldLockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield-lock/shield-lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldLockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shield-lock/shield-lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shield-x",
+    "name": "ShieldX",
+    "category": "security",
+    "tags": [
+      "security",
+      "rejected",
+      "unsafe"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "ShieldX",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shield-x/shield-x.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldXSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shield-x/shield-x-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldXFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "shield-x/shield-x-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldXFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "shield-x/shield-x-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldXDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "shield-x/shield-x-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShieldXDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "shield-x/shield-x-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "scan-face",
+    "name": "ScanFace",
+    "category": "security",
+    "tags": [
+      "biometric",
+      "identity",
+      "face"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "ScanFace",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "scan-face/scan-face.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScanFaceSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "scan-face/scan-face-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "passkey",
+    "name": "Passkey",
+    "category": "security",
+    "tags": [
+      "passwordless",
+      "authentication",
+      "credential"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "Passkey",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "passkey/passkey.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasskeySharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "passkey/passkey-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasskeyFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "passkey/passkey-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasskeyFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "passkey/passkey-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasskeyDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "passkey/passkey-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PasskeyDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "passkey/passkey-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "key-off",
+    "name": "KeyOff",
+    "category": "security",
+    "tags": [
+      "revoked",
+      "credential",
+      "disabled"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "KeyOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "key-off/key-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "key-off/key-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "key-off/key-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "key-off/key-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "key-off/key-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "key-off/key-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "map-pin-off",
+    "name": "MapPinOff",
+    "category": "maps",
+    "tags": [
+      "location",
+      "disabled",
+      "gps"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "MapPinOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "map-pin-off/map-pin-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "map-pin-off/map-pin-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "map-pin-off/map-pin-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "map-pin-off/map-pin-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "map-pin-off/map-pin-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MapPinOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "map-pin-off/map-pin-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "car",
+    "name": "Car",
+    "category": "maps",
+    "tags": [
+      "vehicle",
+      "drive",
+      "road"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Car",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "car/car.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CarSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "car/car-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CarFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "car/car-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CarFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "car/car-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CarDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "car/car-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CarDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "car/car-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bus",
+    "name": "Bus",
+    "category": "maps",
+    "tags": [
+      "transport",
+      "public",
+      "vehicle"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Bus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bus/bus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bus/bus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bus/bus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bus/bus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bus/bus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bus/bus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "train",
+    "name": "Train",
+    "category": "maps",
+    "tags": [
+      "rail",
+      "transit",
+      "transport"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Train",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "train/train.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrainSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "train/train-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrainFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "train/train-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrainFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "train/train-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrainDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "train/train-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TrainDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "train/train-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "plane",
+    "name": "Plane",
+    "category": "maps",
+    "tags": [
+      "flight",
+      "airplane",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Plane",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "plane/plane.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaneSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "plane/plane-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaneFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "plane/plane-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaneFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "plane/plane-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaneDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "plane/plane-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlaneDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "plane/plane-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "walk",
+    "name": "Walk",
+    "category": "maps",
+    "tags": [
+      "pedestrian",
+      "walking",
+      "route"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Walk",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "walk/walk.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "WalkSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "walk/walk-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful filled rounded treatment without changing its meaning."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful filled sharp treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "This geometry has no distinct meaningful duotone rounded treatment without changing its meaning."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "This geometry has no distinct meaningful duotone sharp treatment without changing its meaning."
+      }
+    ]
+  },
+  {
+    "id": "alarm-clock",
+    "name": "AlarmClock",
+    "category": "time",
+    "tags": [
+      "alarm",
+      "wake",
+      "time"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "AlarmClock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "alarm-clock/alarm-clock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmClockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "alarm-clock/alarm-clock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmClockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "alarm-clock/alarm-clock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmClockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "alarm-clock/alarm-clock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmClockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "alarm-clock/alarm-clock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmClockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "alarm-clock/alarm-clock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "alarm-off",
+    "name": "AlarmOff",
+    "category": "time",
+    "tags": [
+      "alarm",
+      "silent",
+      "disabled"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "AlarmOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "alarm-off/alarm-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "alarm-off/alarm-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "alarm-off/alarm-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "alarm-off/alarm-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "alarm-off/alarm-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AlarmOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "alarm-off/alarm-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-plus",
+    "name": "CalendarPlus",
+    "category": "time",
+    "tags": [
+      "new",
+      "schedule",
+      "event"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarPlus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-plus/calendar-plus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarPlusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-plus/calendar-plus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarPlusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-plus/calendar-plus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarPlusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-plus/calendar-plus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarPlusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-plus/calendar-plus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarPlusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-plus/calendar-plus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-minus",
+    "name": "CalendarMinus",
+    "category": "time",
+    "tags": [
+      "remove",
+      "schedule",
+      "event"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarMinus",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-minus/calendar-minus.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarMinusSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-minus/calendar-minus-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarMinusFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-minus/calendar-minus-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarMinusFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-minus/calendar-minus-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarMinusDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-minus/calendar-minus-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarMinusDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-minus/calendar-minus-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-x",
+    "name": "CalendarX",
+    "category": "time",
+    "tags": [
+      "cancel",
+      "calendar",
+      "event"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarX",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-x/calendar-x.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarXSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-x/calendar-x-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarXFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-x/calendar-x-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarXFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-x/calendar-x-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarXDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-x/calendar-x-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarXDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-x/calendar-x-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "screwdriver",
+    "name": "Screwdriver",
+    "category": "settings",
+    "tags": [
+      "tool",
+      "repair",
+      "maintenance"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Screwdriver",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "screwdriver/screwdriver.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScrewdriverSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "screwdriver/screwdriver-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScrewdriverFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "screwdriver/screwdriver-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScrewdriverFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "screwdriver/screwdriver-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScrewdriverDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "screwdriver/screwdriver-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScrewdriverDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "screwdriver/screwdriver-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "sparkles",
+    "name": "Sparkles",
+    "category": "settings",
+    "tags": [
+      "enhance",
+      "magic",
+      "ai"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Sparkles",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "sparkles/sparkles.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SparklesSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "sparkles/sparkles-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SparklesFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "sparkles/sparkles-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SparklesFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "sparkles/sparkles-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SparklesDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "sparkles/sparkles-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SparklesDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "sparkles/sparkles-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "zap",
+    "name": "Zap",
+    "category": "settings",
+    "tags": [
+      "energy",
+      "lightning",
+      "power"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Zap",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "zap/zap.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZapSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "zap/zap-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZapFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "zap/zap-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZapFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "zap/zap-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZapDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "zap/zap-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ZapDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "zap/zap-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bug",
+    "name": "Bug",
+    "category": "settings",
+    "tags": [
+      "debug",
+      "issue",
+      "insect"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Bug",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bug/bug.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BugSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bug/bug-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BugFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bug/bug-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BugFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bug/bug-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BugDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bug/bug-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BugDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bug/bug-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "plug",
+    "name": "Plug",
+    "category": "settings",
+    "tags": [
+      "power",
+      "connect",
+      "integration"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix settings geometry",
+    "variants": [
+      {
+        "export": "Plug",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "plug/plug.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlugSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "plug/plug-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlugFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "plug/plug-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlugFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "plug/plug-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlugDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "plug/plug-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PlugDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "plug/plug-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "clipboard",
+    "name": "Clipboard",
+    "category": "actions",
+    "tags": [
+      "copy",
+      "clip",
+      "board",
+      "notes"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "Clipboard",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "clipboard/clipboard.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "clipboard/clipboard-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "clipboard/clipboard-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "clipboard/clipboard-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "clipboard/clipboard-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "clipboard/clipboard-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "clipboard-check",
+    "name": "ClipboardCheck",
+    "category": "actions",
+    "tags": [
+      "checklist",
+      "done",
+      "complete",
+      "task"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "ClipboardCheck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "clipboard-check/clipboard-check.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardCheckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "clipboard-check/clipboard-check-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardCheckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "clipboard-check/clipboard-check-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardCheckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "clipboard-check/clipboard-check-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardCheckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "clipboard-check/clipboard-check-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardCheckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "clipboard-check/clipboard-check-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "clipboard-list",
+    "name": "ClipboardList",
+    "category": "actions",
+    "tags": [
+      "checklist",
+      "list",
+      "tasks",
+      "notes"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "ClipboardList",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "clipboard-list/clipboard-list.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardListSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "clipboard-list/clipboard-list-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardListFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "clipboard-list/clipboard-list-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardListFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "clipboard-list/clipboard-list-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardListDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "clipboard-list/clipboard-list-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ClipboardListDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "clipboard-list/clipboard-list-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "hand",
+    "name": "Hand",
+    "category": "actions",
+    "tags": [
+      "palm",
+      "pan",
+      "grab",
+      "stop"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "Hand",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "hand/hand.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HandSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "hand/hand-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HandFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "hand/hand-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HandFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "hand/hand-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HandDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "hand/hand-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HandDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "hand/hand-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mouse-pointer",
+    "name": "MousePointer",
+    "category": "actions",
+    "tags": [
+      "cursor",
+      "select",
+      "pointer",
+      "click"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix actions geometry",
+    "variants": [
+      {
+        "export": "MousePointer",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mouse-pointer/mouse-pointer.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MousePointerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mouse-pointer/mouse-pointer-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MousePointerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mouse-pointer/mouse-pointer-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MousePointerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mouse-pointer/mouse-pointer-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MousePointerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mouse-pointer/mouse-pointer-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MousePointerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mouse-pointer/mouse-pointer-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "corner-down-left",
+    "name": "CornerDownLeft",
+    "category": "navigation",
+    "tags": [
+      "corner",
+      "nested",
+      "turn",
+      "direction"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "CornerDownLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "corner-down-left/corner-down-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CornerDownLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "corner-down-left/corner-down-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open corner-arrow line geometry has no distinct enclosed Filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open corner-arrow line geometry has no distinct enclosed Filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open corner-arrow line geometry has no supporting region for a distinct Duotone treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open corner-arrow line geometry has no supporting region for a distinct Duotone treatment."
+      }
+    ]
+  },
+  {
+    "id": "corner-up-right",
+    "name": "CornerUpRight",
+    "category": "navigation",
+    "tags": [
+      "corner",
+      "nested",
+      "turn",
+      "direction"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "CornerUpRight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "corner-up-right/corner-up-right.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CornerUpRightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "corner-up-right/corner-up-right-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open corner-arrow line geometry has no distinct enclosed Filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open corner-arrow line geometry has no distinct enclosed Filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open corner-arrow line geometry has no supporting region for a distinct Duotone treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open corner-arrow line geometry has no supporting region for a distinct Duotone treatment."
+      }
+    ]
+  },
+  {
+    "id": "corner-up-left",
+    "name": "CornerUpLeft",
+    "category": "navigation",
+    "tags": [
+      "corner",
+      "nested",
+      "turn",
+      "direction"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix navigation geometry",
+    "variants": [
+      {
+        "export": "CornerUpLeft",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "corner-up-left/corner-up-left.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CornerUpLeftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "corner-up-left/corner-up-left-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open corner-arrow line geometry has no distinct enclosed Filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open corner-arrow line geometry has no distinct enclosed Filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open corner-arrow line geometry has no supporting region for a distinct Duotone treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open corner-arrow line geometry has no supporting region for a distinct Duotone treatment."
+      }
+    ]
+  },
+  {
+    "id": "inbox",
+    "name": "Inbox",
+    "category": "communication",
+    "tags": [
+      "incoming",
+      "messages",
+      "tray",
+      "inbox"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Inbox",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "inbox/inbox.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "InboxSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "inbox/inbox-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "InboxFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "inbox/inbox-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "InboxFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "inbox/inbox-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "InboxDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "inbox/inbox-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "InboxDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "inbox/inbox-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "reply-all",
+    "name": "ReplyAll",
+    "category": "communication",
+    "tags": [
+      "respond",
+      "reply",
+      "all recipients",
+      "conversation"
+    ],
+    "core": true,
+    "rtl": "mirror",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ReplyAll",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "reply-all/reply-all.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyAllSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "reply-all/reply-all-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyAllFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "reply-all/reply-all-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyAllFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "reply-all/reply-all-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyAllDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "reply-all/reply-all-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ReplyAllDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "reply-all/reply-all-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "phone-off",
+    "name": "PhoneOff",
+    "category": "communication",
+    "tags": [
+      "call",
+      "telephone",
+      "mute",
+      "hang up",
+      "disabled"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "PhoneOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "phone-off/phone-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "phone-off/phone-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "phone-off/phone-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "phone-off/phone-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "phone-off/phone-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PhoneOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "phone-off/phone-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "voicemail",
+    "name": "Voicemail",
+    "category": "communication",
+    "tags": [
+      "voice message",
+      "recording",
+      "telephone",
+      "audio"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "Voicemail",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "voicemail/voicemail.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "voicemail/voicemail-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "voicemail/voicemail-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "voicemail/voicemail-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "voicemail/voicemail-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "VoicemailDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "voicemail/voicemail-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "screen-share",
+    "name": "ScreenShare",
+    "category": "communication",
+    "tags": [
+      "screen",
+      "monitor",
+      "presentation",
+      "cast",
+      "share display"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ScreenShare",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "screen-share/screen-share.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "screen-share/screen-share-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "screen-share/screen-share-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "screen-share/screen-share-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "screen-share/screen-share-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "screen-share/screen-share-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "screen-share-off",
+    "name": "ScreenShareOff",
+    "category": "communication",
+    "tags": [
+      "screen",
+      "monitor",
+      "presentation",
+      "cast disabled",
+      "sharing off"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix communication geometry",
+    "variants": [
+      {
+        "export": "ScreenShareOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "screen-share-off/screen-share-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "screen-share-off/screen-share-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "screen-share-off/screen-share-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "screen-share-off/screen-share-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "screen-share-off/screen-share-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScreenShareOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "screen-share-off/screen-share-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-search",
+    "name": "FileSearch",
+    "category": "files",
+    "tags": [
+      "document",
+      "find",
+      "lookup",
+      "search file"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-search/file-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-search/file-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-search/file-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-search/file-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-search/file-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-search/file-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-search",
+    "name": "FolderSearch",
+    "category": "files",
+    "tags": [
+      "directory",
+      "find",
+      "lookup",
+      "search folder"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-search/folder-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-search/folder-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-search/folder-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-search/folder-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-search/folder-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-search/folder-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-lock",
+    "name": "FileLock",
+    "category": "files",
+    "tags": [
+      "document",
+      "protected",
+      "secure",
+      "private"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileLock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-lock/file-lock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-lock/file-lock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-lock/file-lock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-lock/file-lock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-lock/file-lock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileLockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-lock/file-lock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "file-edit",
+    "name": "FileEdit",
+    "category": "files",
+    "tags": [
+      "document",
+      "modify",
+      "pencil",
+      "write"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FileEdit",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "file-edit/file-edit.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "file-edit/file-edit-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "file-edit/file-edit-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "file-edit/file-edit-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "file-edit/file-edit-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FileEditDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "file-edit/file-edit-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-download",
+    "name": "FolderDownload",
+    "category": "files",
+    "tags": [
+      "directory",
+      "download",
+      "save files",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderDownload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-download/folder-download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-download/folder-download-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-download/folder-download-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-download/folder-download-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-download/folder-download-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderDownloadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-download/folder-download-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "folder-upload",
+    "name": "FolderUpload",
+    "category": "files",
+    "tags": [
+      "directory",
+      "upload",
+      "send files",
+      "transfer"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix files geometry",
+    "variants": [
+      {
+        "export": "FolderUpload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "folder-upload/folder-upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "folder-upload/folder-upload-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "folder-upload/folder-upload-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "folder-upload/folder-upload-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "folder-upload/folder-upload-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FolderUploadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "folder-upload/folder-upload-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-edit",
+    "name": "UserEdit",
+    "category": "people",
+    "tags": [
+      "person",
+      "profile",
+      "modify",
+      "edit user"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserEdit",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-edit/user-edit.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-edit/user-edit-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-edit/user-edit-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-edit/user-edit-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-edit/user-edit-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-edit/user-edit-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-off",
+    "name": "UserOff",
+    "category": "people",
+    "tags": [
+      "person",
+      "profile",
+      "hidden",
+      "disabled user"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-off/user-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-off/user-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-off/user-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-off/user-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-off/user-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-off/user-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "keyboard",
+    "name": "Keyboard",
+    "category": "devices",
+    "tags": [
+      "typing",
+      "keys",
+      "input",
+      "hardware"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Keyboard",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "keyboard/keyboard.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "keyboard/keyboard-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "keyboard/keyboard-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "keyboard/keyboard-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "keyboard/keyboard-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "keyboard/keyboard-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mouse",
+    "name": "Mouse",
+    "category": "devices",
+    "tags": [
+      "computer",
+      "cursor",
+      "scroll",
+      "input hardware"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Mouse",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mouse/mouse.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mouse/mouse-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mouse/mouse-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mouse/mouse-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mouse/mouse-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mouse/mouse-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cpu",
+    "name": "Cpu",
+    "category": "devices",
+    "tags": [
+      "processor",
+      "chip",
+      "microchip",
+      "hardware"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Cpu",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cpu/cpu.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cpu/cpu-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cpu/cpu-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cpu/cpu-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cpu/cpu-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cpu/cpu-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "hard-drive",
+    "name": "HardDrive",
+    "category": "devices",
+    "tags": [
+      "storage",
+      "disk",
+      "drive",
+      "hdd"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "HardDrive",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "hard-drive/hard-drive.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "hard-drive/hard-drive-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "hard-drive/hard-drive-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "hard-drive/hard-drive-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "hard-drive/hard-drive-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "hard-drive/hard-drive-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cloud-upload",
+    "name": "CloudUpload",
+    "category": "devices",
+    "tags": [
+      "cloud",
+      "upload",
+      "sync to cloud",
+      "storage"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "CloudUpload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cloud-upload/cloud-upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cloud-upload/cloud-upload-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cloud-upload/cloud-upload-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cloud-upload/cloud-upload-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud-upload/cloud-upload-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud-upload/cloud-upload-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cloud-download",
+    "name": "CloudDownload",
+    "category": "devices",
+    "tags": [
+      "cloud",
+      "download",
+      "retrieve from cloud",
+      "storage"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "CloudDownload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cloud-download/cloud-download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cloud-download/cloud-download-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cloud-download/cloud-download-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cloud-download/cloud-download-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud-download/cloud-download-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud-download/cloud-download-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "gamepad",
+    "name": "Gamepad",
+    "category": "devices",
+    "tags": [
+      "controller",
+      "gaming",
+      "joystick",
+      "console"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Gamepad",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "gamepad/gamepad.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "gamepad/gamepad-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "gamepad/gamepad-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "gamepad/gamepad-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "gamepad/gamepad-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "gamepad/gamepad-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "fast-forward",
+    "name": "FastForward",
+    "category": "media",
+    "tags": [
+      "seek",
+      "speed",
+      "forward",
+      "playback"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "FastForward",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "fast-forward/fast-forward.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "fast-forward/fast-forward-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "fast-forward/fast-forward-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "fast-forward/fast-forward-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "fast-forward/fast-forward-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "fast-forward/fast-forward-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "rewind",
+    "name": "Rewind",
+    "category": "media",
+    "tags": [
+      "seek backward",
+      "playback",
+      "previous",
+      "reverse"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Rewind",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "rewind/rewind.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "rewind/rewind-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "rewind/rewind-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "rewind/rewind-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "rewind/rewind-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RewindDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "rewind/rewind-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "shuffle",
+    "name": "Shuffle",
+    "category": "media",
+    "tags": [
+      "random",
+      "playback",
+      "cross arrows"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Shuffle",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "shuffle/shuffle.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShuffleSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "shuffle/shuffle-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "repeat",
+    "name": "Repeat",
+    "category": "media",
+    "tags": [
+      "loop",
+      "repeat playback",
+      "cycle"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Repeat",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "repeat/repeat.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RepeatSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "repeat/repeat-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "captions",
+    "name": "Captions",
+    "category": "media",
+    "tags": [
+      "closed captions",
+      "cc",
+      "subtitles",
+      "accessibility"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "Captions",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "captions/captions.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "captions/captions-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "captions/captions-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "captions/captions-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "captions/captions-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CaptionsDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "captions/captions-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "audio-waveform",
+    "name": "AudioWaveform",
+    "category": "media",
+    "tags": [
+      "sound",
+      "audio",
+      "waves",
+      "voice"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "AudioWaveform",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "audio-waveform/audio-waveform.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "AudioWaveformSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "audio-waveform/audio-waveform-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct enclosed filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open directional strokes have no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "picture-in-picture",
+    "name": "PictureInPicture",
+    "category": "media",
+    "tags": [
+      "pip",
+      "floating video",
+      "window",
+      "overlay"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "PictureInPicture",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "picture-in-picture/picture-in-picture.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "picture-in-picture/picture-in-picture-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "picture-in-picture/picture-in-picture-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "picture-in-picture/picture-in-picture-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "picture-in-picture/picture-in-picture-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PictureInPictureDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "picture-in-picture/picture-in-picture-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "list-bulleted",
+    "name": "ListBulleted",
+    "category": "editing",
+    "tags": [
+      "format list",
+      "bullet list",
+      "unordered",
+      "text"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "ListBulleted",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "list-bulleted/list-bulleted.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ListBulletedSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "list-bulleted/list-bulleted-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "text-wrap",
+    "name": "TextWrap",
+    "category": "editing",
+    "tags": [
+      "wrap lines",
+      "word wrap",
+      "text flow",
+      "format"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "TextWrap",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "text-wrap/text-wrap.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TextWrapSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "text-wrap/text-wrap-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "letter-spacing",
+    "name": "LetterSpacing",
+    "category": "editing",
+    "tags": [
+      "tracking",
+      "character spacing",
+      "typography",
+      "format"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "LetterSpacing",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "letter-spacing/letter-spacing.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LetterSpacingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "letter-spacing/letter-spacing-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "line-height",
+    "name": "LineHeight",
+    "category": "editing",
+    "tags": [
+      "leading",
+      "line spacing",
+      "typography",
+      "format"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "LineHeight",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "line-height/line-height.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "LineHeightSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "line-height/line-height-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open text-layout marks have no distinct enclosed filled silhouette."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "There is no distinct supporting region for a meaningful tint."
+      }
+    ]
+  },
+  {
+    "id": "paintbrush",
+    "name": "Paintbrush",
+    "category": "editing",
+    "tags": [
+      "brush",
+      "paint",
+      "format",
+      "draw"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Paintbrush",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paintbrush/paintbrush.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "paintbrush/paintbrush-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "paintbrush/paintbrush-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "paintbrush/paintbrush-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "paintbrush/paintbrush-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintbrushDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "paintbrush/paintbrush-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "paint-bucket",
+    "name": "PaintBucket",
+    "category": "editing",
+    "tags": [
+      "fill",
+      "paint",
+      "color",
+      "pour"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "PaintBucket",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "paint-bucket/paint-bucket.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "paint-bucket/paint-bucket-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "paint-bucket/paint-bucket-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "paint-bucket/paint-bucket-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "paint-bucket/paint-bucket-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PaintBucketDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "paint-bucket/paint-bucket-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "pen-tool",
+    "name": "PenTool",
+    "category": "editing",
+    "tags": [
+      "nib",
+      "vector",
+      "path",
+      "drawing"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "PenTool",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "pen-tool/pen-tool.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "pen-tool/pen-tool-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "pen-tool/pen-tool-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "pen-tool/pen-tool-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "pen-tool/pen-tool-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PenToolDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "pen-tool/pen-tool-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "ruler",
+    "name": "Ruler",
+    "category": "editing",
+    "tags": [
+      "measure",
+      "length",
+      "scale",
+      "dimensions"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix editing geometry",
+    "variants": [
+      {
+        "export": "Ruler",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "ruler/ruler.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "ruler/ruler-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "ruler/ruler-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "ruler/ruler-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "ruler/ruler-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RulerDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "ruler/ruler-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "gift",
+    "name": "Gift",
+    "category": "commerce",
+    "tags": [
+      "present",
+      "reward",
+      "celebration",
+      "box"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Gift",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "gift/gift.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "gift/gift-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "gift/gift-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "gift/gift-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "gift/gift-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GiftDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "gift/gift-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "package",
+    "name": "Package",
+    "category": "commerce",
+    "tags": [
+      "parcel",
+      "shipping",
+      "box",
+      "delivery"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Package",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "package/package.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "package/package-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "package/package-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "package/package-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "package/package-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "PackageDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "package/package-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "truck",
+    "name": "Truck",
+    "category": "commerce",
+    "tags": [
+      "delivery",
+      "shipping",
+      "vehicle",
+      "logistics"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Truck",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "truck/truck.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "truck/truck-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "truck/truck-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "truck/truck-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "truck/truck-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "TruckDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "truck/truck-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calculator",
+    "name": "Calculator",
+    "category": "commerce",
+    "tags": [
+      "calculate",
+      "math",
+      "numbers",
+      "finance"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "Calculator",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calculator/calculator.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calculator/calculator-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calculator/calculator-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calculator/calculator-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calculator/calculator-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalculatorDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calculator/calculator-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "yen-sign",
+    "name": "YenSign",
+    "category": "commerce",
+    "tags": [
+      "yen",
+      "jpy",
+      "currency",
+      "money"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "YenSign",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "yen-sign/yen-sign.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "YenSignSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "yen-sign/yen-sign-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "The glyph has no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "The glyph has no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "currency-exchange",
+    "name": "CurrencyExchange",
+    "category": "commerce",
+    "tags": [
+      "conversion",
+      "transfer",
+      "foreign exchange",
+      "money"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix commerce geometry",
+    "variants": [
+      {
+        "export": "CurrencyExchange",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "currency-exchange/currency-exchange.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CurrencyExchangeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "currency-exchange/currency-exchange-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open currency glyph strokes have no distinct enclosed filled treatment."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "The glyph has no distinct supporting tint region."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "The glyph has no distinct supporting tint region."
+      }
+    ]
+  },
+  {
+    "id": "bar-chart-horizontal",
+    "name": "BarChartHorizontal",
+    "category": "charts",
+    "tags": [
+      "horizontal bars",
+      "analytics",
+      "statistics",
+      "comparison"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "BarChartHorizontal",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bar-chart-horizontal/bar-chart-horizontal.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BarChartHorizontalDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bar-chart-horizontal/bar-chart-horizontal-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "gauge",
+    "name": "Gauge",
+    "category": "charts",
+    "tags": [
+      "meter",
+      "speed",
+      "performance",
+      "dial"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "Gauge",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "gauge/gauge.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "gauge/gauge-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "gauge/gauge-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "gauge/gauge-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "gauge/gauge-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GaugeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "gauge/gauge-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "radar-chart",
+    "name": "RadarChart",
+    "category": "charts",
+    "tags": [
+      "spider chart",
+      "analytics",
+      "multi axis",
+      "comparison"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "RadarChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "radar-chart/radar-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "radar-chart/radar-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "radar-chart/radar-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "radar-chart/radar-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "radar-chart/radar-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "RadarChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "radar-chart/radar-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "funnel-chart",
+    "name": "FunnelChart",
+    "category": "charts",
+    "tags": [
+      "conversion",
+      "analytics",
+      "stages",
+      "funnel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix charts geometry",
+    "variants": [
+      {
+        "export": "FunnelChart",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "funnel-chart/funnel-chart.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "funnel-chart/funnel-chart-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "funnel-chart/funnel-chart-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "funnel-chart/funnel-chart-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "funnel-chart/funnel-chart-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FunnelChartDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "funnel-chart/funnel-chart-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "scan",
+    "name": "Scan",
+    "category": "security",
+    "tags": [
+      "scanner",
+      "capture",
+      "code scan",
+      "frame"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "Scan",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "scan/scan.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ScanSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "scan/scan-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "Open scan-frame linework has no distinct filled region."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "Open scan-frame linework has no distinct filled region."
+      },
+      {
+        "style": "duotone",
+        "shape": "rounded",
+        "reason": "Open scan-frame linework has no supporting tint area."
+      },
+      {
+        "style": "duotone",
+        "shape": "sharp",
+        "reason": "Open scan-frame linework has no supporting tint area."
+      }
+    ]
+  },
+  {
+    "id": "security-camera",
+    "name": "SecurityCamera",
+    "category": "security",
+    "tags": [
+      "cctv",
+      "surveillance",
+      "camera",
+      "monitor"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix security geometry",
+    "variants": [
+      {
+        "export": "SecurityCamera",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "security-camera/security-camera.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "security-camera/security-camera-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "security-camera/security-camera-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "security-camera/security-camera-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "security-camera/security-camera-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "SecurityCameraDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "security-camera/security-camera-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "bike",
+    "name": "Bike",
+    "category": "maps",
+    "tags": [
+      "bicycle",
+      "cycling",
+      "transport",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Bike",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "bike/bike.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BikeSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "bike/bike-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BikeDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "bike/bike-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "BikeDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "bike/bike-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": [
+      {
+        "style": "filled",
+        "shape": "rounded",
+        "reason": "A bicycle frame and wheel-ring geometry is inherently line-based; this filled treatment would duplicate its Outline silhouette without meaningful solid regions."
+      },
+      {
+        "style": "filled",
+        "shape": "sharp",
+        "reason": "A bicycle frame and wheel-ring geometry is inherently line-based; this filled treatment would duplicate its Outline silhouette without meaningful solid regions."
+      }
+    ]
+  },
+  {
+    "id": "ship",
+    "name": "Ship",
+    "category": "maps",
+    "tags": [
+      "boat",
+      "cruise",
+      "ferry",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Ship",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "ship/ship.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "ship/ship-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "ship/ship-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "ship/ship-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "ship/ship-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ShipDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "ship/ship-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "fuel",
+    "name": "Fuel",
+    "category": "maps",
+    "tags": [
+      "gas station",
+      "petrol",
+      "pump",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Fuel",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "fuel/fuel.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "fuel/fuel-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "fuel/fuel-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "fuel/fuel-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "fuel/fuel-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FuelDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "fuel/fuel-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "parking",
+    "name": "Parking",
+    "category": "maps",
+    "tags": [
+      "parking lot",
+      "car park",
+      "transport",
+      "travel"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix maps geometry",
+    "variants": [
+      {
+        "export": "Parking",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "parking/parking.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "parking/parking-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "parking/parking-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "parking/parking-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "parking/parking-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "ParkingDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "parking/parking-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-clock",
+    "name": "CalendarClock",
+    "category": "time",
+    "tags": [
+      "date",
+      "schedule",
+      "appointment",
+      "time"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarClock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-clock/calendar-clock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-clock/calendar-clock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-clock/calendar-clock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-clock/calendar-clock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-clock/calendar-clock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-clock/calendar-clock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-search",
+    "name": "CalendarSearch",
+    "category": "time",
+    "tags": [
+      "date",
+      "find event",
+      "lookup",
+      "schedule"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-search/calendar-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-search/calendar-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-search/calendar-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-search/calendar-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-search/calendar-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-search/calendar-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-off",
+    "name": "CalendarOff",
+    "category": "time",
+    "tags": [
+      "date",
+      "disabled schedule",
+      "cancel calendar",
+      "unavailable"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-off/calendar-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-off/calendar-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-off/calendar-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-off/calendar-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-off/calendar-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-off/calendar-off-duotone-sharp.svg",
         "status": "pilot"
       }
     ],

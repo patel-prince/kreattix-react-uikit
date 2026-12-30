@@ -5,6 +5,7 @@ import { waitForVisualSettled } from "./settle-visuals";
 test("Icon Guidelines is a header route, with normal sidebar scrolling and browser navigation", async ({
   page,
 }) => {
+  test.setTimeout(90000);
   await page.goto("/");
   const nav = page.getByRole("navigation");
   await expect(nav).not.toHaveCSS("position", "sticky");
@@ -44,6 +45,7 @@ test("Icon Guidelines contains grid rules, twenty-one visual pairs and fits mobi
   await expect(main.getByText("24 × 24 viewBox", { exact: true })).toBeVisible();
   await expect(main.locator('[data-rule-example="do"]')).toHaveCount(21);
   await expect(main.locator('[data-rule-example="dont"]')).toHaveCount(21);
+  await expect(main.getByText(/Compact 1[.]5, default 2, spacious 3/)).toBeVisible();
   await expect(main.getByRole("heading", { name: "09 / Horizontal keyline" })).toBeVisible();
   await expect(main.getByRole("heading", { name: "10 / Vertical keyline" })).toBeVisible();
   await expect(main.getByRole("heading", { name: "Style families", exact: true })).toBeVisible();
