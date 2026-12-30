@@ -21220,5 +21220,188 @@
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "calendar-clock",
+    "name": "CalendarClock",
+    "category": "time",
+    "tags": [
+      "date",
+      "schedule",
+      "appointment",
+      "time"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarClock",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-clock/calendar-clock.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-clock/calendar-clock-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-clock/calendar-clock-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-clock/calendar-clock-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-clock/calendar-clock-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarClockDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-clock/calendar-clock-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-search",
+    "name": "CalendarSearch",
+    "category": "time",
+    "tags": [
+      "date",
+      "find event",
+      "lookup",
+      "schedule"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarSearch",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-search/calendar-search.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-search/calendar-search-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-search/calendar-search-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-search/calendar-search-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-search/calendar-search-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarSearchDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-search/calendar-search-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "calendar-off",
+    "name": "CalendarOff",
+    "category": "time",
+    "tags": [
+      "date",
+      "disabled schedule",
+      "cancel calendar",
+      "unavailable"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix time geometry",
+    "variants": [
+      {
+        "export": "CalendarOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "calendar-off/calendar-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "calendar-off/calendar-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "calendar-off/calendar-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "calendar-off/calendar-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "calendar-off/calendar-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CalendarOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "calendar-off/calendar-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
   }
 ]
