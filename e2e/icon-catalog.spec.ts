@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import axe from "axe-core";
 import { iconCatalog } from "../packages/icons/src/catalog";
+import { semanticIconOrder } from "../apps/docs/src/iconSemanticOrder";
 const conceptCount = iconCatalog.length;
 const variantCount = iconCatalog.reduce((count, item) => count + item.variants.length, 0);
 import { waitForVisualSettled } from "./settle-visuals";
@@ -22,8 +23,11 @@ test("catalog route, filters, named exports and preview props", async ({ page })
       .locator("[data-icon-category]")
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-icon-category"))),
   ).toEqual(groupIds);
+  expect(Object.keys(semanticIconOrder).sort()).toEqual(groupIds);
   for (const category of groupIds) {
-    const names = iconCatalog.filter((item) => item.category === category).map((item) => item.name);
+    const catalogNames = iconCatalog.filter((item) => item.category === category).map((item) => item.name);
+    const names = semanticIconOrder[category];
+    expect([...names].sort()).toEqual([...catalogNames].sort());
     const group = main.locator('[data-icon-category="' + category + '"]');
     expect(
       await group
@@ -31,6 +35,9 @@ test("catalog route, filters, named exports and preview props", async ({ page })
         .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-icon-export"))),
     ).toEqual(names);
   }
+  const actions = semanticIconOrder.actions;
+  expect(actions.slice(actions.indexOf("Cut"), actions.indexOf("Cut") + 3)).toEqual(["Cut", "Copy", "Paste"]);
+  expect(actions.slice(actions.indexOf("Undo"), actions.indexOf("Undo") + 2)).toEqual(["Undo", "Redo"]);
   const firstRow = await main.locator("[data-icon-export]").evaluateAll((cards) => {
     const top = cards[0].getBoundingClientRect().top;
     return cards.filter((card) => Math.abs(card.getBoundingClientRect().top - top) < 1).length;

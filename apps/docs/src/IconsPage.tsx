@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import * as Icons from "@kreattix/icons";
 import { iconCatalog } from "@kreattix/icons/catalog";
 import styles from "./IconsPage.module.css";
+import { orderIconConcepts } from "./iconSemanticOrder";
 
 // Widen the generated literal catalog at the UI boundary. The public package keeps exact exports.
 type Variant = {
@@ -24,7 +25,7 @@ type Concept = {
   }[];
 };
 type CatalogEntry = { concept: Concept; variant: Variant };
-const catalog: readonly Concept[] = iconCatalog;
+const catalog: readonly Concept[] = orderIconConcepts<Concept>(iconCatalog);
 const entries: CatalogEntry[] = catalog.flatMap((concept) =>
   concept.variants.map((variant) => ({ concept, variant })),
 );
