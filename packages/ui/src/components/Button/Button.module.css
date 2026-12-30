@@ -142,11 +142,8 @@
 }
 
 /* Built-in palette contrast fallback for browsers without contrast-color(), including SSR. */
-.color-geekblue {
-  --kx-btn-on: #ffffff;
-}
 .color-primary, .color-danger, .color-red, .color-blue, .color-indigo,
-.color-geekblue, .color-violet, .color-purple, .color-magenta, .color-rose {
+.color-geekblue, .color-violet, .color-purple, .color-pink, .color-rose {
   --kx-btn-on-hover: var(--kx-btn-deep-hover-on, #ffffff);
 }
 /* Inherited at each theme boundary; nested light/dark themes cannot leak ancestor selectors. */

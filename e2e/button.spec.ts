@@ -62,7 +62,7 @@ test.describe("Button in a real browser", () => {
     const solidWarning = buttons.filter({ hasText: /^warning$/ }).first();
     await expect(solidWarning).toHaveClass(/variant-solid/);
     await expect(solidWarning).toHaveClass(/color-warning/);
-    // The docs opt into automatic readable text on solid buttons.
+    // Canonical solid defaults adapt to the actual palette background.
     await expect(solidWarning).toHaveCSS("color", "rgb(0, 0, 0)");
 
     const solidSuccess = buttons.filter({ hasText: /^success$/ }).first();
@@ -73,7 +73,15 @@ test.describe("Button in a real browser", () => {
     for (const solid of [solidSuccess, solidWarning]) {
       const ratio = await solid.evaluate((el) => {
         const style = getComputedStyle(el);
-        const parse = (value: string) => (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext("2d", { willReadFrequently: true })!;
+        const parse = (value: string) => {
+          context.clearRect(0, 0, 1, 1);
+          context.fillStyle = value;
+          context.fillRect(0, 0, 1, 1);
+          return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3));
+        };
         const lin = (c: number) => {
           const v = c / 255;
           return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
@@ -131,7 +139,21 @@ test.describe("Button in a real browser", () => {
     const presets = page.locator("[data-kx-button-presets]");
     await expect(presets.locator("button")).toHaveCount(63);
     const solidBlue = presets.locator('button[class*="variant-solid"][class*="color-blue"]');
-    await expect(solidBlue).toHaveCSS("background-color", "rgb(59, 130, 246)");
+    const bluePaint = await solidBlue.evaluate((el) => {
+      const read = (color: string) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext("2d")!;
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return Array.from(context.getImageData(0, 0, 1, 1).data);
+      };
+      return {
+        real: read(getComputedStyle(el).backgroundColor),
+        expected: read("oklch(62.3% 0.214 259.815)"),
+      };
+    });
+    expect(bluePaint.real).toEqual(bluePaint.expected);
     const solidYellow = presets.getByRole("button", { name: "yellow", exact: true }).first();
     await expect(solidYellow).toHaveCSS("color", "rgb(0, 0, 0)");
     const softGold = presets.locator('button[class*="variant-soft"][class*="color-gold"]');
@@ -323,5 +345,123 @@ test.describe("Button in a real browser", () => {
     await expect(table.getByRole("row")).toHaveCount(30);
     await loadAxe(page);
     expect(await runAxe(page, "[data-kx-button-playground]")).toEqual([]);
+  });
+  test("canonical palette bases and native theme editor preserve exact defaults", async ({
+    page,
+  }) => {
+    await openButtonPage(page);
+    const expected = {
+      red: "oklch(63.7% 0.237 25.331)",
+      orange: "oklch(70.5% 0.213 47.604)",
+      volcano: "oklch(67.1% 0.217 36)",
+      amber: "oklch(76.9% 0.188 70.08)",
+      gold: "oklch(78.2% 0.16 78)",
+      yellow: "oklch(79.5% 0.184 86.047)",
+      lime: "oklch(76.8% 0.233 130.85)",
+      green: "oklch(72.3% 0.219 149.579)",
+      emerald: "oklch(69.6% 0.17 162.48)",
+      teal: "oklch(70.4% 0.14 182.503)",
+      cyan: "oklch(71.5% 0.143 215.221)",
+      sky: "oklch(68.5% 0.169 237.323)",
+      blue: "oklch(62.3% 0.214 259.815)",
+      indigo: "oklch(58.5% 0.233 277.117)",
+      geekblue: "oklch(60.4% 0.21 268)",
+      violet: "oklch(60.6% 0.25 292.717)",
+      purple: "oklch(62.7% 0.265 303.9)",
+      fuchsia: "oklch(66.7% 0.295 322.15)",
+      pink: "oklch(65.6% 0.241 354.308)",
+      magenta: "oklch(66.2% 0.252 338)",
+      rose: "oklch(64.5% 0.246 16.439)",
+    };
+    const actual = await page.evaluate((colors) => {
+      const root = getComputedStyle(document.documentElement);
+      return Object.fromEntries(
+        Object.keys(colors).map((name) => [
+          name,
+          root.getPropertyValue("--kx-" + name + "-500").trim(),
+        ]),
+      );
+    }, expected);
+    expect(actual).toEqual(expected);
+    const primary = page
+      .locator("[data-kx-button-variants] button")
+      .filter({ hasText: /^primary$/ })
+      .first();
+    const token = () =>
+      primary.evaluate((el) => getComputedStyle(el).getPropertyValue("--kx-primary").trim());
+    expect(await token()).toBe(expected.indigo);
+    await page.getByRole("button", { name: "Theme Settings", exact: true }).click();
+    const input = page.getByLabel("colorPrimary", { exact: true });
+    await expect(input).toHaveValue("#615fff");
+    await expect(page.getByRole("button", { name: "Reset colorPrimary", exact: true })).toHaveCount(
+      0,
+    );
+    await input.fill("#ffcc00");
+    expect(await token()).toBe("#ffcc00");
+    await page.getByRole("button", { name: "Reset colorPrimary", exact: true }).click();
+    await expect(input).toHaveValue("#615fff");
+    expect(await token()).toBe(expected.indigo);
+    await page.getByRole("button", { name: "Done", exact: true }).click();
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    expect(await token()).toBe(expected.indigo);
+  });
+  test("Colors page renders all source-derived shades and copies their CSS variable", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/colors");
+    const chromatic = page.locator('[data-kx-color-group="chromatic"]');
+    const gray = page.locator('[data-kx-color-group="gray"]');
+    await expect(chromatic.locator("[data-kx-color-swatch]")).toHaveCount(231);
+    await expect(gray.locator("[data-kx-color-swatch]")).toHaveCount(55);
+    const errors = await page.locator("[data-kx-color-swatch]").evaluateAll((nodes) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+      const pixel = (color: string) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
+        return Array.from(ctx.getImageData(0, 0, 1, 1).data).join(",");
+      };
+      const ratios: Record<number, number> = {
+        50: 8,
+        100: 16,
+        200: 30,
+        300: 50,
+        400: 75,
+        600: 82,
+        700: 65,
+        800: 45,
+        900: 28,
+        950: 20,
+      };
+      const failed: string[] = [];
+      for (const node of nodes) {
+        const token = node.getAttribute("data-kx-color-swatch")!;
+        const shade = Number(token.split("-").pop());
+        const baseToken = token.replace(/-\d+$/, "-500");
+        const base = getComputedStyle(node).getPropertyValue(baseToken).trim();
+        const current = getComputedStyle(node.firstElementChild!).backgroundColor;
+        const expected =
+          shade === 500
+            ? base
+            : "color-mix(in oklch, " +
+              base +
+              " " +
+              ratios[shade] +
+              "%, " +
+              (shade < 500 ? "white" : "black") +
+              ")";
+        const box = node.getBoundingClientRect();
+        if (!base || box.width <= 0 || box.height <= 0 || pixel(current) !== pixel(expected))
+          failed.push(token);
+      }
+      return failed;
+    });
+    expect(errors).toEqual([]);
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await chromatic.getByRole("button", { name: "indigo 500 base, copy CSS variable" }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("var(--kx-indigo-500)");
   });
 });

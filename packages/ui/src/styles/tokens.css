@@ -9,28 +9,30 @@
   --kx-neutral-base: #737373;
   --kx-stone-base: #78716c;
 
-  /* Full Rainbow Spectrum (21 Colors) */
-  --kx-red-base: #ef4444;
-  --kx-orange-base: #f97316;
-  --kx-volcano-base: #fa541c;
-  --kx-amber-base: #f59e0b;
-  --kx-gold-base: #faad14;
-  --kx-yellow-base: #eab308;
-  --kx-lime-base: #84cc16;
-  --kx-green-base: #22c55e;
-  --kx-emerald-base: #10b981;
-  --kx-teal-base: #14b8a6;
-  --kx-cyan-base: #06b6d4;
-  --kx-sky-base: #0ea5e9;
-  --kx-blue-base: #3b82f6;
-  --kx-indigo-base: #6366f1;
-  --kx-geekblue-base: #2f54eb;
-  --kx-violet-base: #8b5cf6;
-  --kx-purple-base: #a855f7;
-  --kx-fuchsia-base: #d946ef;
-  --kx-pink-base: #ec4899;
-  --kx-magenta-base: #eb2f96;
-  --kx-rose-base: #f43f5e;
+  /* 21 chromatic 500 bases: 17 exact Tailwind v4.3.0 OKLCH values, 4 original Kreattix colors.
+     Source: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.0/packages/tailwindcss/theme.css
+     Other shades remain Kreattix white/black color-mix derivatives. */
+  --kx-red-base: oklch(63.7% 0.237 25.331);
+  --kx-orange-base: oklch(70.5% 0.213 47.604);
+  --kx-volcano-base: oklch(67.1% 0.217 36);
+  --kx-amber-base: oklch(76.9% 0.188 70.08);
+  --kx-gold-base: oklch(78.2% 0.16 78);
+  --kx-yellow-base: oklch(79.5% 0.184 86.047);
+  --kx-lime-base: oklch(76.8% 0.233 130.85);
+  --kx-green-base: oklch(72.3% 0.219 149.579);
+  --kx-emerald-base: oklch(69.6% 0.17 162.48);
+  --kx-teal-base: oklch(70.4% 0.14 182.503);
+  --kx-cyan-base: oklch(71.5% 0.143 215.221);
+  --kx-sky-base: oklch(68.5% 0.169 237.323);
+  --kx-blue-base: oklch(62.3% 0.214 259.815);
+  --kx-indigo-base: oklch(58.5% 0.233 277.117);
+  --kx-geekblue-base: oklch(60.4% 0.21 268);
+  --kx-violet-base: oklch(60.6% 0.25 292.717);
+  --kx-purple-base: oklch(62.7% 0.265 303.9);
+  --kx-fuchsia-base: oklch(66.7% 0.295 322.15);
+  --kx-pink-base: oklch(65.6% 0.241 354.308);
+  --kx-magenta-base: oklch(66.2% 0.252 338);
+  --kx-rose-base: oklch(64.5% 0.246 16.439);
 
   /* =========================================================
      2. GRAY SCALES (Generated via color-mix)
