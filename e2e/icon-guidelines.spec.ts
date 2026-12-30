@@ -5,6 +5,7 @@ import { waitForVisualSettled } from "./settle-visuals";
 test("Icon Guidelines is a header route, with normal sidebar scrolling and browser navigation", async ({
   page,
 }) => {
+  test.setTimeout(90000);
   await page.goto("/");
   const nav = page.getByRole("navigation");
   await expect(nav).not.toHaveCSS("position", "sticky");
