@@ -451,6 +451,23 @@ test.describe("Button in a real browser", () => {
     }
   });
 
+  test("shared Spinner inherits the button foreground and respects reduced motion", async ({ page }) => {
+    await openButtonPage(page);
+    const button = page.locator("[data-kx-button-loading]").getByRole("button", { name: "Default", exact: true });
+    const spinner = button.locator('[class*="size-xs"][class*="color-current"]');
+    const svg = spinner.locator("svg");
+    await expect(spinner).toHaveAttribute("aria-hidden", "true");
+    await expect(svg.locator("circle")).toHaveCount(1);
+    await expect(svg).toHaveCSS("width", "14px");
+    await expect(svg).toHaveCSS("height", "14px");
+    await expect(svg).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(svg).not.toHaveCSS("animation-name", "none");
+    await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+    await expect(svg).toHaveCSS("color", "rgb(0, 0, 0)");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(svg).toHaveCSS("animation-name", "none");
+  });
+
   test("delayed loading disables at once and shows the spinner later", async ({ page }) => {
     await openButtonPage(page);
     const button = page.locator("[data-kx-button-delay]");
@@ -460,7 +477,7 @@ test.describe("Button in a real browser", () => {
     await expect(button).toHaveText("Load with delay");
 
     await expect(button).toHaveText("Saving", { timeout: 1500 });
-    await expect(button.locator("svg")).toBeVisible();
+    await expect(button.locator("svg > circle")).toHaveCount(1);
 
     await expect(button).toBeEnabled({ timeout: 2500 });
     await expect(button).toHaveText("Load with delay");

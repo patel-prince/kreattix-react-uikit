@@ -31,6 +31,10 @@ describe("Button server render", () => {
     expect(html).toContain('aria-busy="true"');
     expect(html).toContain("disabled");
     expect(html).toContain("Saving");
+    expect(html).toContain("size-xs");
+    expect(html).toContain("color-current");
+    expect(html).toContain("<circle");
+    expect(html).toContain('aria-hidden="true"');
   });
 
   it("renders an anchor when href is set", () => {

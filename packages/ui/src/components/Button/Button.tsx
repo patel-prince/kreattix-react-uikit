@@ -2,6 +2,7 @@ import { Button as BaseButton } from "@base-ui/react/button";
 import clsx from "clsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentPropsWithRef, CSSProperties, JSX, MouseEvent, ReactNode, Ref } from "react";
+import { Spinner } from "../Spinner";
 import { useComponentProps, useTheme } from "../ThemeProvider";
 import { resolveAutoForegrounds } from "./buttonContrast";
 import styles from "./Button.module.css";
@@ -394,9 +395,14 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
             {resolvedLoadingIcon}
           </span>
         ) : (
-          <span
+          <Spinner
+            variant="ring"
+            size="xs"
+            color="current"
             className={clsx(styles.spinner, classNames?.spinner)}
             style={partStyles?.spinner}
+            role="presentation"
+            aria-label=""
             aria-hidden="true"
           />
         ))}

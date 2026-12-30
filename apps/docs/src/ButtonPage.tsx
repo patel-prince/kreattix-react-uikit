@@ -141,7 +141,7 @@ const PROPS: readonly PropRow[] = [
     "false",
     "Disables immediately; optional delayed spinner.",
   ],
-  ["loadingIcon", "ReactNode", "Built-in spinner", "Custom loading indicator."],
+  ["loadingIcon", "ReactNode", "Spinner (ring, xs)", "Custom loading indicator; otherwise uses the shared Spinner in the button foreground color."],
   ["loadingText", "ReactNode", "—", "Optional replacement label while loading."],
   ["fullWidth", "boolean", "false", "Fill available parent width."],
   ["block", "boolean (alias for fullWidth)", "false", "Alias for fullWidth."],
@@ -614,7 +614,7 @@ function ButtonPageContent() {
                 Sync
               </Button>
               <Button
-                loading={delayedLoading ? { delay: 500, text: "Saving", icon: <Loader /> } : false}
+                loading={delayedLoading ? { delay: 500, text: "Saving" } : false}
                 onClick={startDelayedLoading}
                 data-kx-button-delay=""
               >
@@ -629,7 +629,7 @@ function ButtonPageContent() {
           </Stack>
         </DemoCard>
         <ExampleCode
-          code={`import { Save, Loader, Download } from "@kreattix/icons";\n\n<Button icon={<Save />}>Save</Button>\n<Button loading loadingIcon={<Loader />} loadingText="Syncing">Sync</Button>\n<Button loading={{ delay: 500, icon: <Loader />, text: "Saving" }}>Load</Button>\n<Button fullWidth icon={<Download />}>Full width</Button>`}
+          code={`import { Save, Loader, Download } from "@kreattix/icons";\n\n<Button icon={<Save />}>Save</Button>\n<Button loading>Default</Button>\n<Button loading loadingIcon={<Loader />} loadingText="Syncing">Sync</Button>\n<Button loading={{ delay: 500, text: "Saving" }}>Load</Button>\n<Button fullWidth icon={<Download />}>Full width</Button>`}
         />
       </section>
 

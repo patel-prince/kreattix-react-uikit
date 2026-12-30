@@ -40,6 +40,27 @@ describe("Button", () => {
     expect(loadingBtn).toHaveAttribute("data-loading", "true");
   });
 
+  it("uses the shared decorative Spinner without changing its size or color through theme defaults", () => {
+    const { rerender } = render(
+      <ThemeProvider components={{ Spinner: { defaultProps: { size: "xl", color: "danger", variant: "dots" } } }}>
+        <Button loading classNames={{ spinner: "part-spinner" }} styles={{ spinner: { marginInlineEnd: 3 } }}>
+          Save
+        </Button>
+      </ThemeProvider>,
+    );
+    const button = screen.getByRole("button", { name: "Save" });
+    const spinner = button.querySelector(".part-spinner");
+    expect(spinner).toHaveAttribute("aria-hidden", "true");
+    expect(spinner).toHaveAttribute("role", "presentation");
+    expect(spinner?.className).toContain("size-xs");
+    expect(spinner?.className).toContain("color-current");
+    expect(spinner).toHaveStyle({ marginInlineEnd: "3px" });
+    expect(spinner?.querySelector("svg > circle")).not.toBeNull();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    rerender(<Button>Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" }).querySelector("svg")).toBeNull();
+  });
+
   it("applies variant, color, size, radius and fullWidth classes", () => {
     render(
       <Button variant="outline" color="danger" size="lg" radius="full" fullWidth>
