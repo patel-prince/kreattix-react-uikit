@@ -47,4 +47,10 @@ describe("Button server render", () => {
     expect(html).toContain("rel=\"noopener noreferrer\"");
     expect(html).toContain("Docs");
   });
+  it("renders a disabled link without a navigable destination on the server", () => {
+    const html = renderToString(<Button href="/docs" loading>Docs</Button>);
+    expect(html).toContain('role="link"');
+    expect(html).toContain('aria-disabled="true"');
+    expect(html).not.toContain("href=");
+  });
 });

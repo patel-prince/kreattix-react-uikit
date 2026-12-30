@@ -219,9 +219,7 @@ export default function App() {
         Button: {
           radius: btnRadiusOverride || undefined,
           fontWeight: btnWeightOverride || undefined,
-          defaultProps: { textColor: "auto" },
         },
-        IconButton: { defaultProps: { textColor: "auto" } },
         Alert: { defaultProps: { textColor: "auto" } },
       }}
       radius={{

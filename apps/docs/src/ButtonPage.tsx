@@ -85,6 +85,30 @@ const LOADING_ICONS = {
 
 type LoadingIconName = keyof typeof LOADING_ICONS;
 
+const propDescriptions: Record<string, string> = {
+  "variant": "Paint treatment; color is independent.",
+  "color": "Semantic or palette accent.",
+  "danger": "Shortcut for danger color.",
+  "size": "Minimum control height: 32/38/44px at default scale.",
+  "textColor": "Adaptive by default or auto; light/dark force foreground for solid.",
+  "radius": "Corner radius; theme override applies if unset.",
+  "shape": "Regular, pill or circular control. Use an icon and accessible name for circle; avoid full-width circle.",
+  "icon": "Decorative icon beside the label.",
+  "iconPosition": "Logical start or end (RTL-aware).",
+  "loading": "Disables immediately; optional delayed spinner.",
+  "loadingIcon": "Custom loading indicator.",
+  "loadingText": "Optional replacement label while loading.",
+  "fullWidth": "Fill available parent width.",
+  "block": "Alias for fullWidth.",
+  "autoInsertSpace": "Space two Chinese characters, except link and ghost.",
+  "ripple": "Click feedback; respects reduced motion.",
+  "href": "Render link; destination removed while disabled/loading.",
+  "target / rel / download / referrerPolicy": "Native anchor attributes; blank target defaults to safe rel.",
+  "disabled": "Prevent activation.",
+  "classNames": "Additional classes on individual parts.",
+  "styles": "Inline styles on individual parts.",
+};
+
 const fieldStyle = {
   padding: "6px 8px",
   borderRadius: 6,
@@ -97,7 +121,7 @@ export function ButtonPage() {
   const [variant, setVariant] = useState<ButtonVariant | "">("");
   const [color, setColor] = useState<ButtonColor | "">("");
   const [size, setSize] = useState<ButtonSize | "">("");
-  const [textColor, setTextColor] = useState<ButtonTextColor | "">("auto");
+  const [textColor, setTextColor] = useState<ButtonTextColor | "">("");
   const [radius, setRadius] = useState<ButtonRadius | "">("");
   const [shape, setShape] = useState<ButtonShape | "">("");
   const [selectedIcon, setSelectedIcon] = useState<IconName>("LuStar");
@@ -111,6 +135,7 @@ export function ButtonPage() {
   const [copiedCode, setCopiedCode] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [delayedLoading, setDelayedLoading] = useState(false);
+  const [submissions, setSubmissions] = useState(0);
 
   const propsList = [
     variant ? `variant="${variant}"` : "",
@@ -272,7 +297,7 @@ export function ButtonPage() {
                 onChange={(e) => setTextColor(e.target.value as ButtonTextColor | "")}
                 style={fieldStyle}
               >
-                <option value="">Inherit docs theme (auto)</option>
+                <option value="">Use default</option>
                 <option value="default">default</option>
                 <option value="auto">auto</option>
                 <option value="light">light</option>
@@ -464,8 +489,7 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Text color</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           <code>textColor</code> sets the text color on solid buttons. <code>default</code>{" "}
-          (default) uses <code>var(--kx-surface)</code> so it follows the active theme.{" "}
-          <code>auto</code> picks the color with the best contrast. <code>light</code> forces white
+          (default) and <code>auto</code> choose black or white for readable contrast on the actual solid background, including hover and pressed states. <code>light</code> forces white
           text and <code>dark</code> forces black text. Other variants ignore this prop. A forced
           color can have lower contrast, so check it with your colors.
         </p>
@@ -503,8 +527,7 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Preset colors</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>color</code> to any of the {PRESET_COLORS.length} palette colors. Preset colors
-          work with every variant. The library default uses <code>var(--kx-surface)</code>; these docs opt in to{" "}
-          <code>textColor=&quot;auto&quot;</code> to pick a contrast color automatically.
+          work with every variant. The library automatically chooses a readable solid foreground by default.
         </p>
         <Stack gap={3} p={3} border radius="md" data-kx-button-presets="">
           {(["solid", "outline", "soft"] as ButtonVariant[]).map((v) => (
@@ -649,7 +672,7 @@ export function ButtonPage() {
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Links and danger</h2>
         <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
           Set <code>href</code> to render a link. Links keep the button look. A disabled or loading
-          link has <code>aria-disabled</code> and does not navigate. <code>danger</code> is a
+          link has <code>aria-disabled</code> and temporarily removes its destination, so it cannot navigate via click or browser link actions. <code>danger</code> is a
           shortcut for <code>color="danger"</code>.
         </p>
         <Flex gap={3} p={3} border radius="md" align="center" wrap="wrap" data-kx-button-links="">
@@ -674,6 +697,30 @@ export function ButtonPage() {
         />
       </section>
 
+      <section data-kx-button-interactions="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Keyboard and responsive use</h2>
+        <p style={{ marginTop: 0, fontSize: 13, color: "var(--kx-text-muted)" }}>
+          Buttons default to type="button". Set type="submit" for form submission. Labels wrap in narrow containers; start and end icons follow the writing direction.
+        </p>
+        <Stack gap={3} p={3} border radius="md">
+          <form onSubmit={(event) => { event.preventDefault(); setSubmissions((value) => value + 1); }}>
+            <Flex gap={2} wrap="wrap">
+              <Button data-demo="form-action">Regular action</Button>
+              <Button data-demo="form-submit" type="submit">Submit form</Button>
+              <Button data-demo="form-disabled" disabled type="submit">Disabled submit</Button>
+            </Flex>
+            <p role="status">Submissions: {submissions}</p>
+          </form>
+          <div style={{ width: 160, maxWidth: "100%" }}>
+            <Button data-demo="narrow-label" fullWidth>Continue with a longer translated label</Button>
+          </div>
+          <div dir="rtl">
+            <Button data-demo="rtl-icon" icon={<LuArrowRight />} iconPosition="start">RTL icon start</Button>
+          </div>
+        </Stack>
+        <ExampleCode code={'<Button type="submit">Submit form</Button>\\n<Button fullWidth>Long translated label</Button>'} />
+      </section>
+
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
         <Box border radius="lg" overflow="hidden">
@@ -689,6 +736,7 @@ export function ButtonPage() {
                 <th style={{ padding: "10px 14px" }}>Prop</th>
                 <th style={{ padding: "10px 14px" }}>Type</th>
                 <th style={{ padding: "10px 14px" }}>Default</th>
+                <th style={{ padding: "10px 14px" }}>Description</th>
               </tr>
             </thead>
             <tbody>
@@ -727,13 +775,14 @@ export function ButtonPage() {
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{prop}</td>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{type}</td>
                   <td style={{ padding: "10px 14px", fontFamily: "monospace" }}>{def}</td>
+                  <td style={{ padding: "10px 14px" }}>{propDescriptions[prop]}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </Box>
         <p style={{ marginTop: 10, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          Button accepts HTML button props, a ref, and <code>data-*</code> attributes.
+          Button accepts HTML button props, React refs and <code>data-*</code> attributes. State callbacks for className and style receive the disabled state. Use an accessible name for icon-only controls.
           <code>ThemeProvider</code> can set <code>components.Button.defaultProps</code> and
           <code>components.Button.radius</code>.
         </p>

@@ -73,7 +73,7 @@ export interface ButtonOwnProps {
   variant?: ButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
-  /** Text color on solid buttons. `auto` picks the color with the best contrast. */
+  /** Text color on solid buttons. Default and auto pick the color with the best contrast. */
   textColor?: ButtonTextColor;
   radius?: ButtonRadius;
   shape?: ButtonShape;
@@ -107,8 +107,8 @@ export type ButtonProps = ButtonOwnProps &
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const TWO_CJK_CHARS = /^[\u4e00-\u9fa5]{2}$/;
-// Match the ripple CSS: calc(4 * var(--kx-duration-normal, 200ms)).
-const RIPPLE_DURATION_MULTIPLIER = 4;
+// Match the ripple CSS: calc(2.5 * var(--kx-duration-normal, 200ms)).
+const RIPPLE_DURATION_MULTIPLIER = 2.5;
 const RIPPLE_FALLBACK_MS = 200;
 
 function parseDurationMs(value: string): number | null {
@@ -176,6 +176,10 @@ export function Button(rawProps: ButtonProps) {
     ref,
     onClick,
     type,
+    render,
+    nativeButton,
+    focusableWhenDisabled,
+    onAuxClick,
     ...props
   } = useComponentProps("Button", rawProps, {
     variant: "solid",
@@ -209,29 +213,59 @@ export function Button(rawProps: ButtonProps) {
   const setsRef = useCallback(
     (node: HTMLElement | null) => {
       rootRef.current = node;
-      if (typeof ref === "function") ref(node);
+      if (typeof ref === "function") {
+        const cleanup = ref(node);
+        if (typeof cleanup === "function") {
+          return () => {
+            rootRef.current = null;
+            cleanup();
+          };
+        }
+      }
       else if (ref) (ref as { current: HTMLElement | null }).current = node;
     },
     [ref],
   );
 
-  // Solid buttons with textColor="auto" pick a readable foreground from the final
-  // background color, so light theme colors such as warning keep contrast.
+  // Compute both surface states once per relevant prop/theme change, not on every hover.
+  // CSS provides a deterministic built-in palette fallback for SSR and first paint.
   const solidNeedsContrast = variant === "solid" && effectiveColor !== "neutral";
-  const [darkText, setDarkText] = useState<boolean | null>(null);
+  const adaptiveText = textColor === "auto" || textColor === "default";
+  const [foregrounds, setForegrounds] = useState<{ rest: string | null; hover: string | null } | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    if (!solidNeedsContrast || textColor !== "auto") {
-      setDarkText(null);
+    if (!solidNeedsContrast || !adaptiveText) {
+      setForegrounds(null);
       return;
     }
     const element = rootRef.current;
     if (!element) return;
-    const background = window.getComputedStyle(element).backgroundColor;
-    const luminance = relativeLuminance(background);
-    setDarkText(luminance === null ? null : needsDarkForeground(luminance));
+    const choose = (background: string) => {
+      const luminance = relativeLuminance(background);
+      return luminance === null ? null : needsDarkForeground(luminance) ? "#000000" : "#ffffff";
+    };
+    // Resolve the CSS hover token with the browser rather than attempting to parse color-mix().
+    // The temporary probe is immediately removed and is never exposed to assistive technology.
+    const probe = element.ownerDocument.createElement("span");
+    probe.setAttribute("aria-hidden", "true");
+    probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+    element.appendChild(probe);
+    const inlineBackground = element.style.backgroundColor;
+    probe.style.backgroundColor = inlineBackground || "var(--kx-btn-accent)";
+    const tokenRest = window.getComputedStyle(probe).backgroundColor;
+    // A hovered element can already have the hover background during a prop/theme change.
+    const rest = choose(element.matches(":hover, :active") ? tokenRest : window.getComputedStyle(element).backgroundColor);
+    probe.style.backgroundColor = inlineBackground || "var(--kx-btn-hover)";
+    const hover = choose(window.getComputedStyle(probe).backgroundColor);
+    probe.remove();
+    setForegrounds((previous) => previous?.rest === rest && previous.hover === hover ? previous : { rest, hover });
   }, [
     solidNeedsContrast,
+    adaptiveText,
+    isDisabled,
+    href,
+    render,
+    nativeButton,
     effectiveColor,
     theme,
     colors,
@@ -240,8 +274,6 @@ export function Button(rawProps: ButtonProps) {
     classNames?.root,
     partStyles?.root,
     style,
-    textColor,
-    variant,
   ]);
 
   const [rippleState, setRippleState] = useState<{
@@ -300,7 +332,7 @@ export function Button(rawProps: ButtonProps) {
     />
   ) : null;
 
-  const classes = clsx(
+  const baseClasses = clsx(
     styles.button,
     styles[size],
     styles[`variant-${variant}`],
@@ -309,8 +341,10 @@ export function Button(rawProps: ButtonProps) {
     shape !== "default" && styles[`shape-${shape}`],
     isFullWidth && styles.fullWidth,
     classNames?.root,
-    className,
   );
+  const resolveClassName = (state: BaseButton.State) =>
+    clsx(baseClasses, typeof className === "function" ? className(state) : className);
+  const classes = typeof className === "function" ? resolveClassName : resolveClassName({ disabled: isDisabled });
 
   const forcedOn =
     variant === "solid" && (textColor === "light" || textColor === "dark")
@@ -318,18 +352,20 @@ export function Button(rawProps: ButtonProps) {
         ? "#ffffff"
         : "#000000"
       : null;
-  const inlineOn = forcedOn ?? (solidNeedsContrast && textColor === "auto" && darkText !== null ? (darkText ? "#000000" : "#ffffff") : null);
+  const inlineOn = forcedOn ?? (solidNeedsContrast && adaptiveText ? foregrounds?.rest : null);
+  const inlineHover = forcedOn ?? (solidNeedsContrast && adaptiveText ? foregrounds?.hover : null);
 
-  const mergedStyle: CSSProperties | undefined =
-    inlineOn || partStyles?.root || (style && typeof style !== "function")
-      ? ({
-          ...(typeof style === "object" ? style : undefined),
-          ...partStyles?.root,
-          ...(inlineOn ? { "--kx-btn-on": inlineOn } : null),
-        } as CSSProperties)
-      : typeof style === "function"
-        ? (style as CSSProperties)
-        : undefined;
+  const resolveStyle = (state: BaseButton.State): CSSProperties | undefined => {
+    const userStyle = typeof style === "function" ? style(state) : style;
+    if (!userStyle && !partStyles?.root && !inlineOn && !inlineHover) return undefined;
+    return {
+      ...userStyle,
+      ...partStyles?.root,
+      ...(inlineOn ? { "--kx-btn-on": inlineOn } : null),
+      ...(inlineHover ? { "--kx-btn-on-hover": inlineHover } : null),
+    } as CSSProperties;
+  };
+  const mergedStyle = typeof style === "function" ? resolveStyle : resolveStyle({ disabled: isDisabled });
 
   const renderIcon = (position: ButtonIconPosition) =>
     !showSpinner && icon && iconPosition === position ? (
@@ -389,14 +425,25 @@ export function Button(rawProps: ButtonProps) {
       <a
         {...anchorProps}
         {...sharedProps}
-        href={href}
+        className={resolveClassName({ disabled: isDisabled })}
+        style={resolveStyle({ disabled: isDisabled })}
+        href={isDisabled ? undefined : href}
+        role={isDisabled ? (anchorProps.role ?? "link") : anchorProps.role}
         target={target}
         rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
         download={download}
         referrerPolicy={referrerPolicy}
         ref={setsRef as Ref<HTMLAnchorElement>}
         aria-disabled={isDisabled || undefined}
-        tabIndex={isDisabled ? -1 : anchorProps.tabIndex}
+        tabIndex={isDisabled ? (focusableWhenDisabled ? (anchorProps.tabIndex ?? 0) : -1) : anchorProps.tabIndex}
+        onAuxClick={(event) => {
+          if (isDisabled) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+          }
+          (onAuxClick as unknown as ComponentPropsWithRef<"a">["onAuxClick"])?.(event);
+        }}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
           if (isDisabled) {
             event.preventDefault();
@@ -420,6 +467,17 @@ export function Button(rawProps: ButtonProps) {
       {...props}
       {...sharedProps}
       ref={setsRef}
+      render={render}
+      nativeButton={nativeButton}
+      focusableWhenDisabled={focusableWhenDisabled}
+      onAuxClick={(event) => {
+        if (isDisabled) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        onAuxClick?.(event);
+      }}
       type={type ?? "button"}
       disabled={isDisabled}
       onClick={(event) => {

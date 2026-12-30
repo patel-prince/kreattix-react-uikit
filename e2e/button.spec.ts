@@ -215,6 +215,7 @@ test.describe("Button in a real browser", () => {
     await expect(external).toHaveAttribute("rel", "noopener noreferrer");
 
     const disabled = links.getByRole("link", { name: "Disabled link" });
+    expect(await disabled.getAttribute("href")).toBeNull();
     await expect(disabled).toHaveAttribute("aria-disabled", "true");
     await expect(disabled).toHaveAttribute("tabindex", "-1");
     await disabled.click({ force: true });
@@ -222,5 +223,32 @@ test.describe("Button in a real browser", () => {
 
     const danger = links.getByRole("button", { name: "Delete" });
     await expect(danger).toHaveClass(/color-danger/);
+  });
+  test("keyboard submission, responsive labels and RTL icon placement", async ({ page }) => {
+    await openButtonPage(page);
+    const section = page.locator("[data-kx-button-interactions]");
+    const regular = section.locator("[data-demo=form-action]");
+    const submit = section.locator("[data-demo=form-submit]");
+    await regular.focus();
+    await page.keyboard.press("Enter");
+    await expect(section.getByRole("status")).toHaveText("Submissions: 0");
+    await submit.focus();
+    await page.keyboard.press("Enter");
+    await expect(section.getByRole("status")).toHaveText("Submissions: 1");
+    await page.keyboard.press("Space");
+    await expect(section.getByRole("status")).toHaveText("Submissions: 2");
+    await expect(section.locator("[data-demo=form-disabled]")).toBeDisabled();
+    const label = section.locator("[data-demo=narrow-label]");
+    const bounds = await label.evaluate((el) => ({ width: el.clientWidth, scrollWidth: el.scrollWidth, height: el.clientHeight, scrollHeight: el.scrollHeight }));
+    expect(bounds.width).toBeLessThanOrEqual(160);
+    expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.width);
+    expect(bounds.scrollHeight).toBeLessThanOrEqual(bounds.height);
+    expect(bounds.height).toBeGreaterThan(38);
+    const rtl = await section.locator("[data-demo=rtl-icon]").evaluate((el) => {
+      const icon = el.querySelector("svg")!.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return icon.left + icon.width / 2 > box.left + box.width / 2;
+    });
+    expect(rtl).toBe(true);
   });
 });
