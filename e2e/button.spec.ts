@@ -468,21 +468,39 @@ test.describe("Button in a real browser", () => {
     await expect(preview).toHaveClass(/color-success/);
     await playground.getByRole("button", { name: "Content & icons", exact: true }).click();
     await playground.getByLabel("content", { exact: true }).fill("Save <now>");
-    await playground.getByLabel("icon", { exact: true }).selectOption("LuSave");
+    for (const name of [
+      "Star",
+      "Plus",
+      "Save",
+      "Delete",
+      "Download",
+      "Send",
+      "Tick",
+      "ArrowRight",
+      "Search",
+      "Settings",
+      "Refresh",
+    ]) {
+      await playground.getByLabel("icon", { exact: true }).selectOption(name);
+      await expect(preview.locator("svg")).toHaveAttribute("viewBox", "0 0 24 24");
+      await expect(preview.locator("svg")).toHaveAttribute("stroke-width", "1.5");
+      await expect(preview.locator("svg")).toHaveAttribute("aria-hidden", "true");
+    }
+    await playground.getByLabel("icon", { exact: true }).selectOption("Save");
     await playground.getByLabel("iconPosition", { exact: true }).selectOption("end");
     await expect(preview).toHaveText("Save <now>");
     await playground.getByRole("button", { name: "Show Code", exact: true }).click();
     const generated = playground.getByTestId("button-playground-code");
-    await expect(generated).toContainText('import { LuSave } from "react-icons/lu";');
+    await expect(generated).toContainText('import { Save } from "@kreattix/icons";');
     await expect(generated).toContainText('variant="outline"');
     await expect(generated).toContainText('iconPosition="end"');
-    await expect(generated).toContainText("icon={<LuSave />}>");
+    await expect(generated).toContainText("icon={<Save />}>");
     await expect(generated).toContainText('{"Save <now>"}');
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await playground.getByRole("button", { name: "Copy JSX", exact: true }).click();
     await expect(playground.getByRole("status")).toHaveText("Copied!");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toContain("icon={<LuSave />}");
+    expect(copied).toContain("icon={<Save />}");
     expect(copied).toContain('{"Save <now>"}');
     await playground.getByRole("button", { name: "Size & shape", exact: true }).click();
     await playground.getByLabel("shape", { exact: true }).selectOption("circle");
@@ -496,8 +514,15 @@ test.describe("Button in a real browser", () => {
     await expect(preview).toBeDisabled();
     await expect(preview).toHaveAccessibleName("Save <now>");
     await expect(preview).not.toContainText("Saving");
+    for (const name of ["Loader", "Rotate", "Refresh"]) {
+      await playground.getByLabel("loadingIcon", { exact: true }).selectOption(name);
+      await expect(preview.locator("svg")).toHaveAttribute("viewBox", "0 0 24 24");
+      await expect(preview.locator("svg")).toHaveAttribute("stroke-width", "1.5");
+    }
     await playground.getByRole("button", { name: "Show Code", exact: true }).click();
     await expect(generated).not.toContainText("loadingText");
+    await expect(generated).toContainText('import { Save, Refresh } from "@kreattix/icons";');
+    await expect(generated).toContainText("loadingIcon={<Refresh />}");
     await playground.getByRole("button", { name: "Show Preview", exact: true }).click();
     await playground.getByRole("button", { name: "Reset", exact: true }).click();
     await expect(preview).toHaveText("Save Changes");

@@ -1,19 +1,19 @@
 import { useState } from "react";
 import {
-  LuArrowRight,
-  LuCheck,
-  LuDownload,
-  LuLoader,
-  LuLoaderPinwheel,
-  LuPlus,
-  LuRefreshCw,
-  LuSave,
-  LuSearch,
-  LuSend,
-  LuSettings,
-  LuStar,
-  LuTrash2,
-} from "react-icons/lu";
+  ArrowRight,
+  Delete,
+  Download,
+  Loader,
+  Plus,
+  Refresh,
+  Rotate,
+  Save,
+  Search,
+  Send,
+  Settings,
+  Star,
+  Tick,
+} from "@kreattix/icons";
 import {
   Box,
   Button,
@@ -75,26 +75,26 @@ const SHAPES: ButtonShape[] = ["default", "round", "circle"];
 
 const ICONS = {
   None: null,
-  LuStar,
-  LuPlus,
-  LuSave,
-  LuTrash2,
-  LuDownload,
-  LuSend,
-  LuCheck,
-  LuArrowRight,
-  LuSearch,
-  LuSettings,
-  LuRefreshCw,
+  Star,
+  Plus,
+  Save,
+  Delete,
+  Download,
+  Send,
+  Tick,
+  ArrowRight,
+  Search,
+  Settings,
+  Refresh,
 } as const;
 
 type IconName = keyof typeof ICONS;
 
 const LOADING_ICONS = {
   None: null,
-  LuLoader,
-  LuLoaderPinwheel,
-  LuRefreshCw,
+  Loader,
+  Rotate,
+  Refresh,
 } as const;
 
 type LoadingIconName = keyof typeof LOADING_ICONS;
@@ -258,16 +258,16 @@ const GROUPS: readonly PlaygroundGroup[] = [
     ].map((field) => ({ ...field, responsive: false })),
   },
 ];
-const DEFAULTS: PlaygroundState = { content: "Save Changes", icon: "LuStar" };
+const DEFAULTS: PlaygroundState = { content: "Save Changes", icon: "Star" };
 
 function playgroundProps(state: PlaygroundState) {
   const { content, icon, loading, loadingDelay, loadingIcon, loadingText, ...props } = state;
   const label = String(content ?? "");
   const circle = props.shape === "circle";
-  const iconName = (circle && (!icon || icon === "None") ? "LuPlus" : icon) as IconName | undefined;
+  const iconName = (circle && (!icon || icon === "None") ? "Plus" : icon) as IconName | undefined;
   const Icon = iconName ? ICONS[iconName] : undefined;
   const loaderName = loadingIcon as LoadingIconName | undefined;
-  const Loader = loaderName ? LOADING_ICONS[loaderName] : undefined;
+  const LoadingIcon = loaderName ? LOADING_ICONS[loaderName] : undefined;
   const base: PlaygroundState = { ...props };
   if (circle) {
     base["aria-label"] = label || "Add";
@@ -292,13 +292,13 @@ function playgroundProps(state: PlaygroundState) {
       ? {
           loading: {
             delay,
-            icon: Loader ? <Loader /> : undefined,
+            icon: LoadingIcon ? <LoadingIcon /> : undefined,
             text: visibleLoadingText,
           },
         }
       : {
           loading: loading as boolean | undefined,
-          loadingIcon: activeLoading && Loader ? <Loader /> : undefined,
+          loadingIcon: activeLoading && LoadingIcon ? <LoadingIcon /> : undefined,
           loadingText: activeLoading ? visibleLoadingText : undefined,
         }),
   };
@@ -306,19 +306,19 @@ function playgroundProps(state: PlaygroundState) {
   if (Icon && iconName) attributes.push("icon={<" + iconName + " />}");
   if (activeLoading && delay !== undefined) {
     const config = ["delay: " + delay];
-    if (Loader && loaderName) config.push("icon: <" + loaderName + " />");
+    if (LoadingIcon && loaderName) config.push("icon: <" + loaderName + " />");
     if (visibleLoadingText !== undefined)
       config.push("text: " + JSON.stringify(visibleLoadingText));
     attributes.push("loading={{ " + config.join(", ") + " }}");
   } else if (loading !== undefined) {
     attributes.push(loading === true ? "loading" : "loading={false}");
-    if (activeLoading && Loader && loaderName)
+    if (activeLoading && LoadingIcon && loaderName)
       attributes.push("loadingIcon={<" + loaderName + " />}");
     if (activeLoading && visibleLoadingText !== undefined)
       attributes.push(jsxProps({ loadingText: visibleLoadingText }));
   }
   const imports = [
-    ...new Set([Icon && iconName, activeLoading && Loader && loaderName].filter(Boolean)),
+    ...new Set([Icon && iconName, activeLoading && LoadingIcon && loaderName].filter(Boolean)),
   ];
   const args = attributes.filter(Boolean).join(" ");
   const children = circle ? "" : label;
@@ -329,7 +329,7 @@ function playgroundProps(state: PlaygroundState) {
     "<Button" + (args ? " " + args : "") + (circle ? " />" : ">" + safeChildren + "</Button>");
   const code = [
     'import { Button } from "@kreattix/react-ui";',
-    imports.length ? "import { " + imports.join(", ") + ' } from "react-icons/lu";' : "",
+    imports.length ? "import { " + imports.join(", ") + ' } from "@kreattix/icons";' : "",
     "",
     jsx,
   ]
@@ -529,7 +529,7 @@ export function ButtonPage() {
               <Button data-demo="cjk-long">保存草稿</Button>
             </Flex>
             <Box>
-              <Button data-demo="block" block icon={<LuDownload />}>
+              <Button data-demo="block" block icon={<Download />}>
                 Block button
               </Button>
             </Box>
@@ -542,7 +542,7 @@ export function ButtonPage() {
           </Stack>
         </DemoCard>
         <ExampleCode
-          code={`<Button>提交</Button>\n<Button autoInsertSpace={false}>提交</Button>\n<Button block>Full width</Button>\n<Button ripple={false}>No ripple</Button>`}
+          code={`import { Download } from "@kreattix/icons";\n\n<Button>提交</Button>\n<Button autoInsertSpace={false}>提交</Button>\n<Button block icon={<Download />}>Full width</Button>\n<Button ripple={false}>No ripple</Button>`}
         />
       </section>
 
@@ -563,7 +563,7 @@ export function ButtonPage() {
               <Button shape="round">Round</Button>
               {SIZES.map((s) => (
                 <Button key={s} size={s} shape="circle" aria-label={`Add ${s}`}>
-                  <LuPlus />
+                  <Plus size="1.125em" />
                 </Button>
               ))}
             </Flex>
@@ -577,7 +577,7 @@ export function ButtonPage() {
           </Stack>
         </DemoCard>
         <ExampleCode
-          code={`<Button size="lg">Large</Button>\n<Button shape="round">Round</Button>\n<Button shape="circle" aria-label="Add"><LuPlus /></Button>`}
+          code={`import { Plus } from "@kreattix/icons";\n\n<Button size="lg">Large</Button>\n<Button shape="round">Round</Button>\n<Button shape="circle" aria-label="Add"><Plus size="1.125em" /></Button>`}
         />
       </section>
 
@@ -588,11 +588,11 @@ export function ButtonPage() {
         <DemoCard label="Icon and loading states" data-kx-button-loading="">
           <Stack gap={4}>
             <Flex gap={3} align="center" wrap="wrap">
-              <Button icon={<LuSave />}>Save</Button>
-              <Button variant="outline" icon={<LuArrowRight />} iconPosition="end">
+              <Button icon={<Save />}>Save</Button>
+              <Button variant="outline" icon={<ArrowRight />} iconPosition="end">
                 Next
               </Button>
-              <Button variant="ghost" color="danger" icon={<LuTrash2 />}>
+              <Button variant="ghost" color="danger" icon={<Delete />}>
                 Delete
               </Button>
             </Flex>
@@ -601,13 +601,11 @@ export function ButtonPage() {
               <Button loading loadingText="Saving">
                 Save
               </Button>
-              <Button loading loadingIcon={<LuLoader />} loadingText="Syncing">
+              <Button loading loadingIcon={<Loader />} loadingText="Syncing">
                 Sync
               </Button>
               <Button
-                loading={
-                  delayedLoading ? { delay: 500, text: "Saving", icon: <LuLoader /> } : false
-                }
+                loading={delayedLoading ? { delay: 500, text: "Saving", icon: <Loader /> } : false}
                 onClick={startDelayedLoading}
                 data-kx-button-delay=""
               >
@@ -615,14 +613,14 @@ export function ButtonPage() {
               </Button>
             </Flex>
             <Box>
-              <Button fullWidth icon={<LuDownload />}>
+              <Button fullWidth icon={<Download />}>
                 Full width button
               </Button>
             </Box>
           </Stack>
         </DemoCard>
         <ExampleCode
-          code={`<Button icon={<LuSave />}>Save</Button>\n<Button loading={{ delay: 500, text: "Saving" }}>Load</Button>\n<Button fullWidth>Full width</Button>`}
+          code={`import { Save, Loader, Download } from "@kreattix/icons";\n\n<Button icon={<Save />}>Save</Button>\n<Button loading loadingIcon={<Loader />} loadingText="Syncing">Sync</Button>\n<Button loading={{ delay: 500, icon: <Loader />, text: "Saving" }}>Load</Button>\n<Button fullWidth icon={<Download />}>Full width</Button>`}
         />
       </section>
 
@@ -639,7 +637,7 @@ export function ButtonPage() {
             <Button href="#button" variant="link">
               Link button
             </Button>
-            <Button href="#button" variant="outline" icon={<LuArrowRight />} iconPosition="end">
+            <Button href="#button" variant="outline" icon={<ArrowRight />} iconPosition="end">
               Read docs
             </Button>
             <Button href="https://ant.design" target="_blank" variant="soft" color="info">
@@ -648,13 +646,13 @@ export function ButtonPage() {
             <Button href="#button" disabled>
               Disabled link
             </Button>
-            <Button danger icon={<LuTrash2 />}>
+            <Button danger icon={<Delete />}>
               Delete
             </Button>
           </Flex>
         </DemoCard>
         <ExampleCode
-          code={`<Button href="/docs" variant="link">Docs</Button>\n<Button href="/docs" target="_blank">Open</Button>\n<Button danger>Delete</Button>`}
+          code={`import { ArrowRight, Delete } from "@kreattix/icons";\n\n<Button href="/docs" variant="link">Docs</Button>\n<Button href="/docs" variant="outline" icon={<ArrowRight />} iconPosition="end">Read docs</Button>\n<Button href="/docs" target="_blank">Open</Button>\n<Button danger icon={<Delete />}>Delete</Button>`}
         />
       </section>
 
@@ -691,7 +689,7 @@ export function ButtonPage() {
               </Button>
             </div>
             <div dir="rtl">
-              <Button data-demo="rtl-icon" icon={<LuArrowRight />} iconPosition="start">
+              <Button data-demo="rtl-icon" icon={<ArrowRight />} iconPosition="start">
                 RTL icon start
               </Button>
             </div>
@@ -699,7 +697,7 @@ export function ButtonPage() {
         </DemoCard>
         <ExampleCode
           code={
-            '<Button type="submit">Submit form</Button>\n<Button fullWidth>Long translated label</Button>'
+            'import { ArrowRight } from "@kreattix/icons";\n\n<Button type="submit">Submit form</Button>\n<Button fullWidth>Long translated label</Button>\n<div dir="rtl"><Button icon={<ArrowRight />} iconPosition="start">RTL icon start</Button></div>'
           }
         />
       </section>
@@ -712,7 +710,7 @@ export function ButtonPage() {
         >
           <Button
             variant="outline"
-            icon={<LuSave />}
+            icon={<Save />}
             classNames={{ root: "save-button", icon: "save-icon" }}
             styles={{ root: { fontWeight: 600 }, icon: { color: "var(--kx-success-text)" } }}
           >
@@ -721,7 +719,7 @@ export function ButtonPage() {
         </DemoCard>
         <ExampleCode
           code={
-            '<Button variant="outline" icon={<LuSave />} classNames={{ root: "save-button", icon: "save-icon" }} styles={{ root: { fontWeight: 600 }, icon: { color: "var(--kx-success-text)" } }}>Save</Button>'
+            'import { Save } from "@kreattix/icons";\n\n<Button variant="outline" icon={<Save />} classNames={{ root: "save-button", icon: "save-icon" }} styles={{ root: { fontWeight: 600 }, icon: { color: "var(--kx-success-text)" } }}>Save</Button>'
           }
         />
       </section>
