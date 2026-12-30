@@ -18856,5 +18856,615 @@ export const iconCatalog = [
       }
     ],
     "unavailable": []
+  },
+  {
+    "id": "user-edit",
+    "name": "UserEdit",
+    "category": "people",
+    "tags": [
+      "person",
+      "profile",
+      "modify",
+      "edit user"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserEdit",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-edit/user-edit.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-edit/user-edit-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-edit/user-edit-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-edit/user-edit-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-edit/user-edit-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserEditDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-edit/user-edit-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "user-off",
+    "name": "UserOff",
+    "category": "people",
+    "tags": [
+      "person",
+      "profile",
+      "hidden",
+      "disabled user"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix people geometry",
+    "variants": [
+      {
+        "export": "UserOff",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "user-off/user-off.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "user-off/user-off-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "user-off/user-off-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "user-off/user-off-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "user-off/user-off-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "UserOffDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "user-off/user-off-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "keyboard",
+    "name": "Keyboard",
+    "category": "devices",
+    "tags": [
+      "typing",
+      "keys",
+      "input",
+      "hardware"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Keyboard",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "keyboard/keyboard.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "keyboard/keyboard-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "keyboard/keyboard-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "keyboard/keyboard-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "keyboard/keyboard-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "KeyboardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "keyboard/keyboard-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "mouse",
+    "name": "Mouse",
+    "category": "devices",
+    "tags": [
+      "computer",
+      "cursor",
+      "scroll",
+      "input hardware"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Mouse",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "mouse/mouse.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "mouse/mouse-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "mouse/mouse-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "mouse/mouse-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "mouse/mouse-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "MouseDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "mouse/mouse-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cpu",
+    "name": "Cpu",
+    "category": "devices",
+    "tags": [
+      "processor",
+      "chip",
+      "microchip",
+      "hardware"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Cpu",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cpu/cpu.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cpu/cpu-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cpu/cpu-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cpu/cpu-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cpu/cpu-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CpuDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cpu/cpu-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "hard-drive",
+    "name": "HardDrive",
+    "category": "devices",
+    "tags": [
+      "storage",
+      "disk",
+      "drive",
+      "hdd"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "HardDrive",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "hard-drive/hard-drive.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "hard-drive/hard-drive-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "hard-drive/hard-drive-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "hard-drive/hard-drive-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "hard-drive/hard-drive-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "HardDriveDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "hard-drive/hard-drive-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cloud-upload",
+    "name": "CloudUpload",
+    "category": "devices",
+    "tags": [
+      "cloud",
+      "upload",
+      "sync to cloud",
+      "storage"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "CloudUpload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cloud-upload/cloud-upload.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cloud-upload/cloud-upload-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cloud-upload/cloud-upload-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cloud-upload/cloud-upload-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud-upload/cloud-upload-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudUploadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud-upload/cloud-upload-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "cloud-download",
+    "name": "CloudDownload",
+    "category": "devices",
+    "tags": [
+      "cloud",
+      "download",
+      "retrieve from cloud",
+      "storage"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "CloudDownload",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "cloud-download/cloud-download.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "cloud-download/cloud-download-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "cloud-download/cloud-download-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "cloud-download/cloud-download-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "cloud-download/cloud-download-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "CloudDownloadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "cloud-download/cloud-download-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "gamepad",
+    "name": "Gamepad",
+    "category": "devices",
+    "tags": [
+      "controller",
+      "gaming",
+      "joystick",
+      "console"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix devices geometry",
+    "variants": [
+      {
+        "export": "Gamepad",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "gamepad/gamepad.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "gamepad/gamepad-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "gamepad/gamepad-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "gamepad/gamepad-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "gamepad/gamepad-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "GamepadDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "gamepad/gamepad-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
+  },
+  {
+    "id": "fast-forward",
+    "name": "FastForward",
+    "category": "media",
+    "tags": [
+      "seek",
+      "speed",
+      "forward",
+      "playback"
+    ],
+    "core": true,
+    "rtl": "never",
+    "status": "pilot",
+    "designSpec": "1.0-rc.1",
+    "provenance": "Original Kreattix media geometry",
+    "variants": [
+      {
+        "export": "FastForward",
+        "style": "outline",
+        "shape": "rounded",
+        "source": "fast-forward/fast-forward.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardSharp",
+        "style": "outline",
+        "shape": "sharp",
+        "source": "fast-forward/fast-forward-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardFilled",
+        "style": "filled",
+        "shape": "rounded",
+        "source": "fast-forward/fast-forward-filled.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardFilledSharp",
+        "style": "filled",
+        "shape": "sharp",
+        "source": "fast-forward/fast-forward-filled-sharp.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardDuotone",
+        "style": "duotone",
+        "shape": "rounded",
+        "source": "fast-forward/fast-forward-duotone.svg",
+        "status": "pilot"
+      },
+      {
+        "export": "FastForwardDuotoneSharp",
+        "style": "duotone",
+        "shape": "sharp",
+        "source": "fast-forward/fast-forward-duotone-sharp.svg",
+        "status": "pilot"
+      }
+    ],
+    "unavailable": []
   }
 ] as const;
