@@ -519,19 +519,13 @@ function ButtonPageContent() {
         />
       </section>
 
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
-          Chinese spacing, block, and ripple
-        </h2>
-        <p style={{ marginTop: 0, marginBottom: 12, fontSize: 13, color: "var(--kx-text-muted)" }}>
-          <code>autoInsertSpace</code> (default on) inserts a space between two Chinese characters
-          on bordered buttons. Set it to <code>false</code> to turn it off. <code>block</code> is an
-          alias for <code>fullWidth</code>. <code>ripple</code> (default on) shows a ripple on
-          click. The ripple stops for reduced motion, and when the button is disabled or a link
-          variant.
-        </p>
-        <DemoCard label="Spacing, full width and feedback" data-kx-button-extras="">
-          <Stack gap={4}>
+      <Stack gap={8} data-kx-button-extras="">
+        <section>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Chinese spacing</h2>
+          <DemoCard
+            label="Automatic Chinese spacing"
+            description="autoInsertSpace is enabled by default for two Chinese characters, except Ghost and Link. Set it to false to turn it off."
+          >
             <Flex gap={3} align="center" wrap="wrap">
               <Button data-demo="cjk-default">提交</Button>
               <Button data-demo="cjk-off" autoInsertSpace={false}>
@@ -542,23 +536,45 @@ function ButtonPageContent() {
               </Button>
               <Button data-demo="cjk-long">保存草稿</Button>
             </Flex>
+          </DemoCard>
+          <ExampleCode
+            code={`<Button>提交</Button>\n<Button autoInsertSpace={false}>提交</Button>\n<Button variant="link">提交</Button>\n<Button>保存草稿</Button>`}
+          />
+        </section>
+        <section>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Block</h2>
+          <DemoCard
+            label="Full width"
+            description="block is an alias for fullWidth; the button fills its container."
+          >
             <Box>
               <Button data-demo="block" block icon={<Download />}>
                 Block button
               </Button>
             </Box>
+          </DemoCard>
+          <ExampleCode
+            code={`import { Download } from "@kreattix/icons";\n\n<Button block icon={<Download />}>Block button</Button>`}
+          />
+        </section>
+        <section data-kx-button-ripple="">
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Ripple On / Off</h2>
+          <DemoCard
+            label="Click feedback"
+            description="Ripple is enabled by default. Click either button to compare. It respects reduced motion and is suppressed for disabled buttons and the Link variant."
+          >
             <Flex gap={3} align="center" wrap="wrap">
-              <Button data-demo="ripple">Click for ripple</Button>
+              <Button data-demo="ripple">Ripple On</Button>
               <Button data-demo="ripple-off" ripple={false}>
-                No ripple
+                Ripple Off
               </Button>
             </Flex>
-          </Stack>
-        </DemoCard>
-        <ExampleCode
-          code={`import { Download } from "@kreattix/icons";\n\n<Button>提交</Button>\n<Button autoInsertSpace={false}>提交</Button>\n<Button block icon={<Download />}>Full width</Button>\n<Button ripple={false}>No ripple</Button>`}
-        />
-      </section>
+          </DemoCard>
+          <ExampleCode
+            code={`<Button>Ripple On</Button>\n<Button ripple={false}>Ripple Off</Button>`}
+          />
+        </section>
+      </Stack>
 
       <section>
         <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>

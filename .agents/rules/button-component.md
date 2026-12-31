@@ -16,6 +16,7 @@ description: Conventions and invariants for the Button component and semantic th
 - **Hover tokens**:
   - In `packages/ui/src/styles/tokens.css`, semantic colors (`primary`, `success`, `warning`, `danger`, `info`) use `-500` base, `-400` hover in light mode, and `-600` hover in dark mode.
   - `Button` solid hover uses the theme-scoped hover mix (black in light, white in dark). For auto contrast, keep ordinary hover paint when the resting foreground meets 4.5:1; otherwise mix the resting paint 90% with white for black text or black for white text in OKLCH. If that still fails, retain the resting paint. Use the resulting override for both hover and press.
+- **Pressed state**: Do not add an inset border or box-shadow while pressed. Keep existing hover/active background feedback, ripple behavior and visible keyboard focus. This applies to Button, IconButton and grouped controls.
 - **Implementation**:
   - `useTheme()` exposes theme, colors and components; recompute contrast when these or relevant root props change.
   - Disabled/loading anchor destinations must be removed; retain link role and aria-disabled, suppress primary/auxiliary activation. Links use native React anchor events and refs (ButtonLinkProps); do not expose Base UI-only props or form attributes on the anchor.
