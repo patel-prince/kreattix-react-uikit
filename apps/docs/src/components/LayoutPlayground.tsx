@@ -96,7 +96,8 @@ export function LayoutPlayground({
     | "ButtonGroup"
     | "IconButton"
     | "Input"
-    | "InputPassword";
+    | "InputPassword"
+    | "InputOTP";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
