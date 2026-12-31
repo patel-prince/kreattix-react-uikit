@@ -1,5 +1,14 @@
+/* A private Switch color follows the nearest theme host, including nested themes. */
+:global([data-theme="light"]) {
+  --kx-sw-thumb-color: #fff;
+}
+
+:global([data-theme="dark"]) {
+  --kx-sw-thumb-color: #000;
+}
 .wrapper {
-  --kx-sw-padding: calc(2px * var(--kx-scale, 1));
+  --kx-sw-padding: calc(var(--kx-sw-gap) * var(--kx-scale, 1));
+  --kx-sw-thumb-size: calc(var(--kx-sw-height) - var(--kx-sw-gap) * 2);
   --kx-sw-travel-direction: 1;
   display: inline-flex;
   align-items: center;
@@ -26,6 +35,7 @@
 }
 
 .root {
+  --kx-sw-track-bg: var(--kx-text-muted);
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
@@ -35,8 +45,8 @@
   padding: var(--kx-sw-padding);
   border: none;
   border-radius: 9999px;
-  background-color: color-mix(in oklch, var(--kx-text-muted) 90%, black);
-  box-shadow: inset 0 0 0 1px var(--kx-text-muted);
+  /* The single track paint includes its perimeter, so ON/OFF never desynchronizes. */
+  background-color: var(--kx-sw-track-bg);
   cursor: inherit;
   outline: 2px solid transparent;
   flex: none;
@@ -59,8 +69,7 @@
 }
 
 .root[data-checked] {
-  background-color: var(--kx-sw-fill, var(--kx-sw-color, var(--kx-primary)));
-  box-shadow: inset 0 0 0 1px var(--kx-sw-color, var(--kx-primary));
+  --kx-sw-track-bg: var(--kx-sw-color, var(--kx-primary));
 }
 
 .root[aria-invalid="true"] {
@@ -77,10 +86,10 @@
   display: block;
   box-sizing: border-box;
   flex: none;
-  inline-size: calc((var(--kx-sw-height) - 4px) * var(--kx-scale, 1));
-  block-size: calc((var(--kx-sw-height) - 4px) * var(--kx-scale, 1));
+  inline-size: calc(var(--kx-sw-thumb-size) * var(--kx-scale, 1));
+  block-size: calc(var(--kx-sw-thumb-size) * var(--kx-scale, 1));
   border-radius: 9999px;
-  background-color: #fff;
+  background-color: var(--kx-sw-thumb-color, #fff);
   border: none;
   box-shadow: var(--kx-shadow-sm);
   transition: transform var(--kx-duration-fast, 150ms) ease;
@@ -89,12 +98,43 @@
 .root[data-checked] .thumb {
   transform: translateX(
     calc(
-      (var(--kx-sw-width) - var(--kx-sw-height)) * var(--kx-scale, 1) *
+      (var(--kx-sw-width) - var(--kx-sw-thumb-size) - var(--kx-sw-gap) * 2) * var(--kx-scale, 1) *
         var(--kx-sw-travel-direction)
     )
   );
 }
 
+/* The native control retains the same size and movement. Thin draws the track
+ * behind a full-height thumb, so the larger circle overhangs symmetrically. */
+.wrapper.variant-thin {
+  --kx-sw-height: var(--kx-sw-thin-control-height);
+  --kx-sw-gap: 0px;
+}
+
+.variant-thin .root {
+  background: transparent;
+  box-shadow: none;
+}
+
+.variant-thin .root::after {
+  content: "";
+  position: absolute;
+  /* Align the thumb center with the rounded cap center at both ends. */
+  inset-inline: calc((var(--kx-sw-height) - var(--kx-sw-thin-height)) * var(--kx-scale, 1) / 2);
+  top: 50%;
+  block-size: calc(var(--kx-sw-thin-height) * var(--kx-scale, 1));
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background-color: var(--kx-sw-track-bg);
+  transition: background-color var(--kx-duration-fast, 150ms);
+  pointer-events: none;
+}
+
+.variant-thin .thumb {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--kx-text) 28%, transparent);
+}
 .label {
   min-inline-size: 0;
   overflow-wrap: anywhere;
@@ -104,60 +144,69 @@
 .size-sm {
   --kx-sw-width: 32px;
   --kx-sw-height: 18px;
+  --kx-sw-thin-control-height: 18px;
+  --kx-sw-gap: 3px;
+  --kx-sw-thin-height: 12px;
   --kx-sw-label-size: 0.8125rem;
 }
 
 .size-md {
   --kx-sw-width: 40px;
   --kx-sw-height: 22px;
+  --kx-sw-thin-control-height: 22px;
+  --kx-sw-gap: 3px;
+  --kx-sw-thin-height: 14px;
   --kx-sw-label-size: 0.875rem;
 }
 
 .size-lg {
   --kx-sw-width: 48px;
   --kx-sw-height: 26px;
+  --kx-sw-thin-control-height: 26px;
+  --kx-sw-gap: 4px;
+  --kx-sw-thin-height: 16px;
   --kx-sw-label-size: 1rem;
 }
 
-/* Preserve the semantic accent at the perimeter. Bright tracks use a locally
- * shaded fill so the unoutlined white thumb stays distinguishable. */
+/* Checked track and perimeter both use the exact selected semantic accent. */
 .color-primary {
   --kx-sw-color: var(--kx-primary);
 }
 .color-success {
   --kx-sw-color: var(--kx-success);
-  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 85%, black);
 }
 .color-warning {
   --kx-sw-color: var(--kx-warning);
-  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 85%, black);
 }
 .color-danger {
   --kx-sw-color: var(--kx-danger);
 }
 .color-info {
   --kx-sw-color: var(--kx-info);
-  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 90%, black);
 }
 .color-neutral {
   --kx-sw-color: var(--kx-text);
-  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 65%, black);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .root,
-  .thumb {
+  .thumb,
+  .variant-thin .root::after {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
   .root {
-    border: 1px solid ButtonText;
-    background: Canvas;
+    --kx-sw-track-bg: Canvas;
+    box-shadow: inset 0 0 0 1px ButtonText;
+    forced-color-adjust: none;
   }
   .root[data-checked] {
-    background: Highlight;
+    --kx-sw-track-bg: Highlight;
+  }
+  .variant-thin .root::after {
+    box-shadow: inset 0 0 0 1px ButtonText;
   }
   .thumb {
     border: 1px solid ButtonText;

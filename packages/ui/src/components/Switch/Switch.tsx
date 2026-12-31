@@ -11,6 +11,7 @@ import {
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Switch.module.css";
 
+export type SwitchVariant = "default" | "thin";
 export type SwitchSize = "sm" | "md" | "lg";
 export type SwitchColor = "primary" | "success" | "warning" | "danger" | "info" | "neutral";
 export type SwitchLabelPosition = "start" | "end";
@@ -31,6 +32,7 @@ export interface SwitchOwnProps {
   required?: boolean;
   error?: boolean;
   size?: SwitchSize;
+  variant?: SwitchVariant;
   color?: SwitchColor;
   label?: ReactNode;
   labelPosition?: SwitchLabelPosition;
@@ -62,6 +64,7 @@ export function Switch(rawProps: SwitchProps) {
     required,
     error,
     size,
+    variant,
     color,
     label,
     labelPosition,
@@ -81,6 +84,7 @@ export function Switch(rawProps: SwitchProps) {
     "aria-invalid": ariaInvalid,
   } = useComponentProps("Switch", rawProps, {
     size: "md",
+    variant: "default",
     color: "primary",
     labelPosition: "end",
     disabled: false,
@@ -118,6 +122,7 @@ export function Switch(rawProps: SwitchProps) {
   const wrapperClasses = clsx(
     styles.wrapper,
     styles[`size-${size}`],
+    variant === "thin" && styles["variant-thin"],
     styles[`color-${color}`],
     disabled && styles.disabled,
     readOnly && styles.readOnly,

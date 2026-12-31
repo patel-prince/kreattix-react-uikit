@@ -6,4 +6,5 @@ export type {
   SwitchOwnProps,
   SwitchProps,
   SwitchSize,
+  SwitchVariant,
 } from "./Switch";

@@ -31,4 +31,13 @@ describe("Switch SSR", () => {
     expect(html).toContain('aria-label="Notifications"');
     expect(html).toContain('value="no"');
   });
+  it("renders the thin variant with the same single native control and form field", () => {
+    const html = renderToString(
+      <Switch variant="thin" size="lg" label="Slim" name="slim" defaultChecked />,
+    );
+    expect(html).toContain("variant-thin");
+    expect(html.match(/role="switch"/g)).toHaveLength(1);
+    expect(html.match(/name="slim"/g)).toHaveLength(1);
+    expect(html).toContain('aria-checked="true"');
+  });
 });

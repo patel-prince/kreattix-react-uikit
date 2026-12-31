@@ -202,4 +202,42 @@ describe("Switch", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ notifications: true }));
   });
+  it("keeps the same native button, state and ref when the appearance variant changes", () => {
+    const ref = createRef<HTMLButtonElement>();
+    const onCheckedChange = vi.fn();
+    const { rerender } = render(
+      <Switch label="Variant" ref={ref} onCheckedChange={onCheckedChange} />,
+    );
+    const button = screen.getByRole("switch", { name: "Variant" });
+    const originalClass = button.parentElement?.className;
+    expect(originalClass).not.toContain("variant-thin");
+    fireEvent.click(button);
+    expect(button).toBeChecked();
+    rerender(<Switch label="Variant" variant="thin" ref={ref} onCheckedChange={onCheckedChange} />);
+    expect(screen.getByRole("switch", { name: "Variant" })).toBe(button);
+    expect(ref.current).toBe(button);
+    expect(button.parentElement?.className).toContain("variant-thin");
+    expect(button).toBeChecked();
+    expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(true);
+    rerender(
+      <Switch label="Variant" variant="default" ref={ref} onCheckedChange={onCheckedChange} />,
+    );
+    expect(button.parentElement?.className).toBe(originalClass);
+    expect(button).toBeChecked();
+  });
+
+  it("supports thin variant theme defaults and explicit default overrides", () => {
+    render(
+      <ThemeProvider components={{ Switch: { defaultProps: { variant: "thin" } } }}>
+        <Switch label="Themed thin" />
+        <Switch variant="default" label="Explicit default" />
+      </ThemeProvider>,
+    );
+    expect(screen.getByRole("switch", { name: "Themed thin" }).parentElement?.className).toContain(
+      "variant-thin",
+    );
+    expect(
+      screen.getByRole("switch", { name: "Explicit default" }).parentElement?.className,
+    ).not.toContain("variant-thin");
+  });
 });
