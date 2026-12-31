@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   Box,
   Button,
+  ComponentDefaultsProvider,
   Flex,
   Stack,
   Switch,
@@ -90,7 +91,7 @@ const PROPS: readonly PropRow[] = [
     "color",
     "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
     "'primary'",
-    "Checked track color from the active theme.",
+    "Checked track perimeter uses the selected semantic color; brighter fills are shaded in the same hue for the white thumb.",
   ],
   [
     "label",
@@ -254,89 +255,98 @@ function NativeFormDemo() {
   );
 }
 
+const ACTION_DEFAULTS = {
+  Button: { defaultProps: { textColor: "default" } },
+  IconButton: { defaultProps: { textColor: "default" } },
+} as const;
+
 export function SwitchPage() {
   return (
-    <Stack gap={8}>
-      <SwitchPlayground />
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes and colors</h2>
-        <DemoCard label="Sizes" data-demo="switch-sizes">
-          <Flex gap={4} wrap="wrap" align="center">
-            {SIZES.map((size) => (
-              <Switch key={size} size={size} defaultChecked label={size} />
-            ))}
-          </Flex>
-        </DemoCard>
-        <ExampleCode
-          code={SIZES.map(
-            (size) => `<Switch size="${size}" defaultChecked label="${size}" />`,
-          ).join("\n")}
-        />
-        <Box mt={3}>
-          <DemoCard label="Colors" data-demo="switch-colors">
+    <ComponentDefaultsProvider components={ACTION_DEFAULTS}>
+      <Stack gap={8}>
+        <SwitchPlayground />
+        <section>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes and colors</h2>
+          <DemoCard label="Sizes" data-demo="switch-sizes">
             <Flex gap={4} wrap="wrap" align="center">
-              {COLORS.map((color) => (
-                <Switch key={color} color={color} defaultChecked label={color} />
+              {SIZES.map((size) => (
+                <Switch key={size} size={size} defaultChecked label={size} />
               ))}
             </Flex>
           </DemoCard>
-        </Box>
-        <ExampleCode
-          code={COLORS.map(
-            (color) => `<Switch color="${color}" defaultChecked label="${color}" />`,
-          ).join("\n")}
+          <ExampleCode
+            code={SIZES.map(
+              (size) => `<Switch size="${size}" defaultChecked label="${size}" />`,
+            ).join("\n")}
+          />
+          <Box mt={3}>
+            <DemoCard label="Colors" data-demo="switch-colors">
+              <Flex gap={4} wrap="wrap" align="center">
+                {COLORS.map((color) => (
+                  <Switch key={color} color={color} defaultChecked label={color} />
+                ))}
+              </Flex>
+            </DemoCard>
+          </Box>
+          <ExampleCode
+            code={COLORS.map(
+              (color) => `<Switch color="${color}" defaultChecked label="${color}" />`,
+            ).join("\n")}
+          />
+        </section>
+        <section>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>States and labels</h2>
+          <DemoCard label="State and direction" data-demo="switch-states">
+            <Stack gap={3} align="start">
+              <Switch label="Off" />
+              <Switch defaultChecked label="On" />
+              <Switch disabled label="Disabled off" />
+              <Switch defaultChecked disabled label="Disabled on" />
+              <Switch readOnly defaultChecked label="Read-only" />
+              <Switch error label="Invalid" />
+              <Switch labelPosition="start" label="Label start" />
+              <Switch dir="rtl" defaultChecked label="RTL direction" />
+            </Stack>
+          </DemoCard>
+          <ExampleCode
+            code={
+              '<Switch label="Off" />\n<Switch defaultChecked label="On" />\n<Switch disabled label="Disabled off" />\n<Switch defaultChecked disabled label="Disabled on" />\n<Switch readOnly defaultChecked label="Read-only" />\n<Switch error label="Invalid" />\n<Switch labelPosition="start" label="Label start" />\n<Switch dir="rtl" defaultChecked label="RTL direction" />'
+            }
+          />
+        </section>
+        <section>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Controlled state</h2>
+          <DemoCard label="Controlled switch">
+            <ControlledDemo />
+          </DemoCard>
+          <ExampleCode
+            code={
+              'const [checked, setChecked] = useState(false);\n<Switch label="Controlled notifications" checked={checked} onCheckedChange={setChecked} />'
+            }
+          />
+        </section>
+        <section>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
+            Native form integration
+          </h2>
+          <DemoCard
+            label="Name, value, required, reset"
+            description="The required agreement must be on. Disabled fields are omitted, read-only fields retain their values, and uncheckedValue is optional."
+          >
+            <NativeFormDemo />
+          </DemoCard>
+          <ExampleCode
+            code={
+              '<form>\n  <Switch name="agreement" label="Accept terms" required />\n  <Switch name="notifications" value="yes" uncheckedValue="no" defaultChecked label="Email updates" />\n  <Switch name="disabled" defaultChecked disabled label="Disabled option" />\n  <Switch name="readonly" defaultChecked readOnly label="Read-only setting" />\n  <Button type="submit">Submit switch form</Button>\n  <Button type="reset" variant="outline" color="neutral">Reset switch form</Button>\n</form>'
+            }
+          />
+        </section>
+        <PropsTable
+          title="Switch props"
+          rows={PROPS}
+          description="Switch is a native button with switch semantics and an associated native form field. Use a visible label or an accessible name. For Form.Item set valuePropName to checked."
         />
-      </section>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>States and labels</h2>
-        <DemoCard label="State and direction" data-demo="switch-states">
-          <Stack gap={3} align="start">
-            <Switch label="Off" />
-            <Switch defaultChecked label="On" />
-            <Switch disabled label="Disabled off" />
-            <Switch defaultChecked disabled label="Disabled on" />
-            <Switch readOnly defaultChecked label="Read-only" />
-            <Switch error label="Invalid" />
-            <Switch labelPosition="start" label="Label start" />
-            <Switch dir="rtl" defaultChecked label="RTL direction" />
-          </Stack>
-        </DemoCard>
-        <ExampleCode
-          code={
-            '<Switch label="Off" />\n<Switch defaultChecked label="On" />\n<Switch disabled label="Disabled off" />\n<Switch defaultChecked disabled label="Disabled on" />\n<Switch readOnly defaultChecked label="Read-only" />\n<Switch error label="Invalid" />\n<Switch labelPosition="start" label="Label start" />\n<Switch dir="rtl" defaultChecked label="RTL direction" />'
-          }
-        />
-      </section>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Controlled state</h2>
-        <DemoCard label="Controlled switch">
-          <ControlledDemo />
-        </DemoCard>
-        <ExampleCode
-          code={
-            'const [checked, setChecked] = useState(false);\n<Switch label="Controlled notifications" checked={checked} onCheckedChange={setChecked} />'
-          }
-        />
-      </section>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Native form integration</h2>
-        <DemoCard
-          label="Name, value, required, reset"
-          description="The required agreement must be on. Disabled fields are omitted, read-only fields retain their values, and uncheckedValue is optional."
-        >
-          <NativeFormDemo />
-        </DemoCard>
-        <ExampleCode
-          code={
-            '<form>\n  <Switch name="agreement" label="Accept terms" required />\n  <Switch name="notifications" value="yes" uncheckedValue="no" defaultChecked label="Email updates" />\n  <Switch name="disabled" defaultChecked disabled label="Disabled option" />\n  <Switch name="readonly" defaultChecked readOnly label="Read-only setting" />\n  <Button type="submit">Submit</Button>\n  <Button type="reset">Reset</Button>\n</form>'
-          }
-        />
-      </section>
-      <PropsTable
-        title="Switch props"
-        rows={PROPS}
-        description="Switch is a native button with switch semantics and an associated native form field. Use a visible label or an accessible name. For Form.Item set valuePropName to checked."
-      />
-    </Stack>
+      </Stack>
+    </ComponentDefaultsProvider>
   );
 }

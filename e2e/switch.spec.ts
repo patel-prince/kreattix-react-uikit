@@ -187,6 +187,82 @@ test.describe("Switch in a real browser", () => {
     await expect(sw).toBeFocused();
   });
 
+  test("semantic checked perimeter, clean white thumb and contrast across all colors and themes", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const gallery = page.locator('[data-demo="switch-colors"]');
+    const names = ["primary", "success", "warning", "danger", "info", "neutral"];
+    async function audit(name: string, checked: boolean) {
+      const control = gallery.getByRole("switch", { name, exact: true });
+      const result = await control.evaluate((node, checked) => {
+        const track = getComputedStyle(node);
+        const thumb = getComputedStyle(node.firstElementChild!);
+        const canvas = document.createElement("canvas").getContext("2d")!;
+        function rgb(color: string) {
+          canvas.clearRect(0, 0, 1, 1);
+          canvas.fillStyle = color;
+          canvas.fillRect(0, 0, 1, 1);
+          return Array.from(canvas.getImageData(0, 0, 1, 1).data).slice(0, 3);
+        }
+        function luminance(color: string) {
+          return rgb(color)
+            .map((v) => v / 255)
+            .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+            .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        }
+        function contrast(a: string, b: string) {
+          const x = luminance(a),
+            y = luminance(b);
+          return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+        }
+        let ancestor = node.parentElement;
+        let background = "rgb(255, 255, 255)";
+        while (ancestor) {
+          const candidate = getComputedStyle(ancestor).backgroundColor;
+          if (candidate !== "rgba(0, 0, 0, 0)") {
+            background = candidate;
+            break;
+          }
+          ancestor = ancestor.parentElement;
+        }
+        const perimeter = track.boxShadow.slice(0, track.boxShadow.indexOf(" 0px"));
+        const token = track.getPropertyValue(checked ? "--kx-sw-color" : "--kx-text-muted").trim();
+        return {
+          perimeterMatches: rgb(perimeter).join(",") === rgb(token).join(","),
+          thumb: rgb(thumb.backgroundColor),
+          thumbBorder: thumb.borderTopWidth,
+          thumbContrast: contrast(track.backgroundColor, thumb.backgroundColor),
+          surroundingContrast: Math.max(
+            contrast(track.backgroundColor, background),
+            contrast(perimeter, background),
+          ),
+        };
+      }, checked);
+      expect(
+        result.perimeterMatches,
+        `${name} ${checked ? "checked" : "unchecked"} perimeter`,
+      ).toBe(true);
+      expect(result.thumb).toEqual([255, 255, 255]);
+      expect(result.thumbBorder).toBe("0px");
+      expect(result.thumbContrast).toBeGreaterThanOrEqual(3);
+      expect(result.surroundingContrast).toBeGreaterThanOrEqual(3);
+    }
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark") {
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+        await page.waitForTimeout(250);
+      }
+      for (const name of names) {
+        const control = gallery.getByRole("switch", { name, exact: true });
+        await expect(control).toBeChecked();
+        await audit(name, true);
+        await control.click();
+        await audit(name, false);
+        await control.click();
+      }
+    }
+  });
   test("Switch examples, native controls and playground pass axe in light and dark", async ({
     page,
   }) => {
@@ -196,6 +272,30 @@ test.describe("Switch in a real browser", () => {
         await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
         await page.waitForTimeout(250);
       }
+      const form = page.locator('[data-demo="switch-native-form"]');
+      const submit = form.getByRole("button", { name: "Submit switch form" });
+      await expect(submit).toHaveCSS(
+        "color",
+        theme === "light" ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)",
+      );
+      const reset = form.getByRole("button", { name: "Reset switch form" });
+      await expect(reset).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      expect(
+        await reset.evaluate((node) => {
+          const style = getComputedStyle(node);
+          const canvas = document.createElement("canvas").getContext("2d")!;
+          function rgb(color: string) {
+            canvas.clearRect(0, 0, 1, 1);
+            canvas.fillStyle = color;
+            canvas.fillRect(0, 0, 1, 1);
+            return Array.from(canvas.getImageData(0, 0, 1, 1).data).join(",");
+          }
+          return (
+            rgb(style.color) === rgb(style.borderColor) &&
+            rgb(style.color) === rgb(style.getPropertyValue("--kx-text-muted").trim())
+          );
+        }),
+      ).toBe(true);
       const violations = await page.evaluate(async () => {
         const checker = (window as unknown as { axe: typeof axe }).axe;
         const results = await checker.run({

@@ -35,7 +35,7 @@
   padding: var(--kx-sw-padding);
   border: none;
   border-radius: 9999px;
-  background-color: var(--kx-text-muted);
+  background-color: color-mix(in oklch, var(--kx-text-muted) 90%, black);
   box-shadow: inset 0 0 0 1px var(--kx-text-muted);
   cursor: inherit;
   outline: 2px solid transparent;
@@ -59,7 +59,8 @@
 }
 
 .root[data-checked] {
-  background-color: var(--kx-sw-color, var(--kx-primary));
+  background-color: var(--kx-sw-fill, var(--kx-sw-color, var(--kx-primary)));
+  box-shadow: inset 0 0 0 1px var(--kx-sw-color, var(--kx-primary));
 }
 
 .root[aria-invalid="true"] {
@@ -80,7 +81,7 @@
   block-size: calc((var(--kx-sw-height) - 4px) * var(--kx-scale, 1));
   border-radius: 9999px;
   background-color: #fff;
-  border: 1px solid #333;
+  border: none;
   box-shadow: var(--kx-shadow-sm);
   transition: transform var(--kx-duration-fast, 150ms) ease;
 }
@@ -118,23 +119,29 @@
   --kx-sw-label-size: 1rem;
 }
 
+/* Preserve the semantic accent at the perimeter. Bright tracks use a locally
+ * shaded fill so the unoutlined white thumb stays distinguishable. */
 .color-primary {
   --kx-sw-color: var(--kx-primary);
 }
 .color-success {
   --kx-sw-color: var(--kx-success);
+  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 85%, black);
 }
 .color-warning {
   --kx-sw-color: var(--kx-warning);
+  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 85%, black);
 }
 .color-danger {
   --kx-sw-color: var(--kx-danger);
 }
 .color-info {
   --kx-sw-color: var(--kx-info);
+  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 90%, black);
 }
 .color-neutral {
   --kx-sw-color: var(--kx-text);
+  --kx-sw-fill: color-mix(in oklch, var(--kx-sw-color) 65%, black);
 }
 
 @media (prefers-reduced-motion: reduce) {
