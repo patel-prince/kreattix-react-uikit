@@ -6,4 +6,8 @@ export type {
   TextareaResize,
   TextareaSize,
   TextareaVariant,
+  TextareaPart,
+  TextareaClassNames,
+  TextareaStyles,
 } from "./Textarea";
+export type { TextareaAutoSizeConfig } from "./textareaAutosize";

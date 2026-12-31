@@ -100,6 +100,7 @@ export function LayoutPlayground({
     | "InputPassword"
     | "InputOTP"
     | "InputNumber"
+    | "Textarea"
     | "Select";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;

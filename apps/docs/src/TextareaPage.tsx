@@ -1,320 +1,741 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
 import {
   Box,
   Button,
   Flex,
   Stack,
   Textarea,
+  type TextareaProps,
   type TextareaRadius,
   type TextareaResize,
   type TextareaSize,
   type TextareaVariant,
 } from "@kreattix/react-ui";
+import { DemoCard } from "./components/DemoCard";
+import { ExampleCode } from "./components/ExampleCode";
+import {
+  LayoutPlayground,
+  jsxProps,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
 const VARIANTS: TextareaVariant[] = ["outline", "filled", "ghost"];
 const SIZES: TextareaSize[] = ["sm", "md", "lg"];
 const RADII: TextareaRadius[] = ["none", "sm", "md", "lg"];
 const RESIZES: TextareaResize[] = ["none", "vertical", "horizontal", "both"];
+const ROWS = [1, 2, 3, 4, 5, 6, 8, 10];
 
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
+const DEFAULTS: PlaygroundState = {};
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Appearance",
+    fields: [
+      { key: "variant", options: VARIANTS },
+      { key: "size", options: SIZES },
+      { key: "radius", options: RADII },
+      { key: "fullWidth", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Sizing & resize",
+    fields: [
+      { key: "rows", options: ROWS },
+      { key: "cols", options: [10, 20, 30, 40, 50] },
+      { key: "resize", options: RESIZES },
+      { key: "autoSize", options: [true, false] },
+      { key: "minRows", options: ROWS },
+      { key: "maxRows", options: ROWS },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Content",
+    fields: [
+      { key: "placeholder", text: true, placeholder: "Optional hint" },
+      { key: "defaultValue", text: true, placeholder: "Optional initial value" },
+      { key: "showCount", options: [true, false] },
+      { key: "countFormatter", options: ["characters", "remaining"] },
+      { key: "aria-label", text: true, placeholder: "Textarea playground" },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "State & validation",
+    fields: [
+      { key: "error", options: [true, false] },
+      { key: "success", options: [true, false] },
+      { key: "disabled", options: [true, false] },
+      { key: "readOnly", options: [true, false] },
+      { key: "clearable", options: [true, false] },
+      { key: "required", options: [true, false] },
+      { key: "minLength", numeric: true },
+      { key: "maxLength", numeric: true },
+      { key: "aria-invalid", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Native textarea",
+    fields: [
+      { key: "name", text: true },
+      { key: "dir", options: ["ltr", "rtl"] },
+      { key: "wrap", options: ["soft", "hard", "off"] },
+      { key: "autoComplete", text: true },
+      {
+        key: "inputMode",
+        options: ["none", "text", "decimal", "numeric", "tel", "search", "email", "url"],
+      },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
+
+const PROPS: readonly PropRow[] = [
+  [
+    "variant",
+    "'outline' | 'filled' | 'ghost'",
+    "'outline'",
+    "Field background and border treatment.",
+  ],
+  ["size", "'sm' | 'md' | 'lg'", "'md'", "Text size and padding using the shared scale."],
+  ["radius", "'none' | 'sm' | 'md' | 'lg'", "'md'", "Corner radius using shared theme tokens."],
+  [
+    "rows",
+    "number",
+    "3",
+    "Native visible line count; also used as the autosize minimum when minRows is unset.",
+  ],
+  ["cols", "number", "20 (native)", "Native approximate visible character width."],
+  [
+    "resize",
+    "'none' | 'vertical' | 'horizontal' | 'both'",
+    "'vertical'",
+    "Manual resizing direction. autoSize supersedes manual resize.",
+  ],
+  [
+    "autoSize",
+    "boolean | { minRows?: number; maxRows?: number }",
+    "false",
+    "Grow and shrink to the content; optional minimum and maximum row bounds. Scrolls vertically once the maximum is reached.",
+  ],
+  [
+    "showCount",
+    "boolean",
+    "false",
+    "Display current character count, and /maxLength when supplied. The count is associated with the textarea for assistive technology.",
+  ],
+  [
+    "countFormatter",
+    "(count: number, maxLength?: number) => ReactNode",
+    "Unset",
+    "Customize count content when showCount is enabled. Return accessible text; the default remains count / maxLength when a limit is supplied.",
+  ],
+  [
+    "clearable",
+    "boolean",
+    "false",
+    "Show a clear button for a nonempty editable textarea. Hidden when disabled or read-only.",
+  ],
+  [
+    "onClear",
+    "() => void",
+    "Unset",
+    "Optional notification after clearing. Clearing also calls onChange; controlled owners update value through onChange.",
+  ],
+  [
+    "error",
+    "boolean",
+    "false",
+    "Error border/focus and aria-invalid; takes precedence over success.",
+  ],
+  ["success", "boolean", "false", "Success styling when error is not set."],
+  ["fullWidth", "boolean", "false", "Fill available container width."],
+  [
+    "value",
+    "string | number | readonly string[]",
+    "Unset",
+    "Controlled value; update it in onChange. The owner remains authoritative.",
+  ],
+  ["defaultValue", "string | number | readonly string[]", "Unset", "Initial uncontrolled value."],
+  [
+    "onChange",
+    "ChangeEventHandler<HTMLTextAreaElement>",
+    "Unset",
+    "Native change handler, including multiline input.",
+  ],
+  [
+    "placeholder",
+    "string",
+    "Unset",
+    "Optional empty-field hint; not a replacement for an accessible label.",
+  ],
+  ["disabled", "boolean", "false", "Disable editing, focus and native form submission."],
+  [
+    "readOnly",
+    "boolean",
+    "false",
+    "Prevent editing while preserving selection and form submission.",
+  ],
+  ["required", "boolean", "false", "Native required-field validation."],
+  ["minLength / maxLength", "number", "Unset", "Native UTF-16 character length constraints."],
+  ["name", "string", "Unset", "Native form submission name."],
+  ["id", "string", "Unset", "Associate with a visible label or native form."],
+  [
+    "aria-label",
+    "string",
+    "Unset",
+    "Accessible name when an associated visible label is unavailable.",
+  ],
+  [
+    "aria-describedby",
+    "string",
+    "Unset",
+    "Associate helper text or messages. Character count is appended when showCount is active.",
+  ],
+  [
+    "aria-invalid",
+    "boolean | 'grammar' | 'spelling'",
+    "Unset",
+    "Native validation semantics in addition to automatic error state.",
+  ],
+  [
+    "wrap",
+    "'soft' | 'hard' | 'off'",
+    "'soft' (native)",
+    "Native textarea line wrapping and submission wrapping behavior.",
+  ],
+  ["dir", "'ltr' | 'rtl' | 'auto'", "Inherited", "Native text direction."],
+  ["autoComplete", "string", "Unset", "Native autocomplete hint."],
+  ["inputMode", "HTML input mode", "Unset", "Hints which virtual keyboard should open."],
+  ["className", "string", "Unset", "Additional class on the native textarea."],
+  [
+    "style",
+    "CSSProperties",
+    "Unset",
+    "Inline style on the native textarea. Explicit inline sizing can override autosize CSS.",
+  ],
+  [
+    "classNames",
+    "{ root?, textarea?, count?, clearBtn? }",
+    "Unset",
+    "Additional classes for the wrapper, native textarea, count and clear button.",
+  ],
+  [
+    "styles",
+    "Partial<Record<TextareaPart, CSSProperties>>",
+    "Unset",
+    "Inline styles for the named parts; styles.textarea overrides matching native style keys.",
+  ],
+  ["ref", "Ref<HTMLTextAreaElement>", "Unset", "Ref to the native textarea element."],
+];
+
+const COUNT_FORMATTERS = {
+  characters: {
+    formatter: (count: number, maxLength?: number) =>
+      maxLength === undefined ? count + " characters" : count + " of " + maxLength + " characters",
+    jsx: '(count, maxLength) => maxLength === undefined ? count + " characters" : count + " of " + maxLength + " characters"',
+  },
+  remaining: {
+    formatter: (count: number, maxLength?: number) =>
+      maxLength === undefined
+        ? count + " characters"
+        : Math.max(0, maxLength - count) + " remaining",
+    jsx: '(count, maxLength) => maxLength === undefined ? count + " characters" : Math.max(0, maxLength - count) + " remaining"',
+  },
+} as const;
+
+function resolveExample(state: PlaygroundState) {
+  const {
+    "aria-label": ariaLabel,
+    autoSize,
+    minRows,
+    maxRows,
+    countFormatter,
+    ...selected
+  } = state;
+  const label =
+    typeof ariaLabel === "string" && ariaLabel.trim() ? ariaLabel : "Textarea playground";
+  const base: PlaygroundState = { "aria-label": label, ...selected };
+  const config = {
+    ...(typeof minRows === "number" ? { minRows } : {}),
+    ...(typeof maxRows === "number" ? { maxRows } : {}),
+  };
+  const bounded = autoSize === true && Object.keys(config).length > 0;
+  const formatter =
+    typeof countFormatter === "string" && countFormatter in COUNT_FORMATTERS
+      ? COUNT_FORMATTERS[countFormatter as keyof typeof COUNT_FORMATTERS]
+      : undefined;
+  const inputProps = {
+    ...base,
+    ...(autoSize !== undefined ? { autoSize: bounded ? config : autoSize } : {}),
+    ...(formatter ? { countFormatter: formatter.formatter } : {}),
+  } as TextareaProps;
+  const attrs = [jsxProps(base)];
+  if (bounded) {
+    attrs.push(
+      "autoSize={{ " +
+        Object.entries(config)
+          .map(([key, value]) => key + ": " + value)
+          .join(", ") +
+        " }}",
+    );
+  } else if (autoSize !== undefined) attrs.push(jsxProps({ autoSize }));
+  if (formatter) attrs.push("countFormatter={" + formatter.jsx + "}");
+  return { inputProps, jsx: "<Textarea " + attrs.filter(Boolean).join(" ") + " />" };
+}
+
+function exampleCode(states: readonly PlaygroundState[]) {
+  return [
+    'import { Textarea } from "@kreattix/react-ui";',
+    "",
+    ...states.map((state) => resolveExample(state).jsx),
+  ].join("\n");
+}
+
+function TextareaPlayground() {
+  const [resetVersion, setResetVersion] = useState(0);
   return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
-        >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
+    <LayoutPlayground
+      name="Textarea"
+      groups={GROUPS}
+      defaults={DEFAULTS}
+      labels={[]}
+      onReset={() => setResetVersion((version) => version + 1)}
+      description="The empty uncontrolled textarea starts with its actual defaults and only an accessible name. Select properties to preview their effects and copy exact JSX. Turn on autoSize before choosing its row bounds. Reset clears typed text and restores native defaults."
+      renderPreview={(state) => (
+        <Flex w="full" align="center" justify="center" style={{ minHeight: "100%" }}>
+          <Textarea
+            key={JSON.stringify([resetVersion, state.defaultValue])}
+            {...resolveExample(state).inputProps}
+            data-testid="textarea-playground-preview"
+          />
+        </Flex>
       )}
-    </Box>
+      formatCode={(_, __, state) => exampleCode([state])}
+    />
   );
 }
 
-export function TextareaPage() {
-  const [placeholder, setPlaceholder] = useState("Enter description...");
-  const [variant, setVariant] = useState<TextareaVariant | "">("");
-  const [size, setSize] = useState<TextareaSize | "">("");
-  const [radius, setRadius] = useState<TextareaRadius | "">("");
-  const [resize, setResize] = useState<TextareaResize | "">("");
-  const [error, setError] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const [fullWidth, setFullWidth] = useState(false);
-  const [showCode, setShowCode] = useState(false);
+type Example = { label: string; state: PlaygroundState };
+function examplesFor(prop: string, values: readonly (string | number | boolean)[]): Example[] {
+  return values.map((value) => ({
+    label: String(value),
+    state: { "aria-label": prop + " " + String(value), [prop]: value },
+  }));
+}
 
-  const propsList: string[] = [];
-  if (placeholder) propsList.push(`placeholder="${placeholder}"`);
-  if (variant) propsList.push(`variant="${variant}"`);
-  if (size) propsList.push(`size="${size}"`);
-  if (radius) propsList.push(`radius="${radius}"`);
-  if (resize) propsList.push(`resize="${resize}"`);
-  if (error) propsList.push("error");
-  if (success) propsList.push("success");
-  if (disabled) propsList.push("disabled");
-  if (fullWidth) propsList.push("fullWidth");
-
-  const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Textarea } from "@kreattix/react-ui";\n\n<Textarea${propsStr} />`;
-
+function ExampleGallery({
+  title,
+  label,
+  kind,
+  description,
+  examples,
+  wide = false,
+}: {
+  title: string;
+  label: string;
+  kind: string;
+  description?: string;
+  examples: readonly Example[];
+  wide?: boolean;
+}) {
   return (
-    <Stack gap={8}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
-        >
-          <Flex p={6} bg="surface" align="center" justify="center" overflow="auto" minW={0}>
-            <Textarea
-              placeholder={placeholder}
-              variant={variant || undefined}
-              size={size || undefined}
-              radius={radius || undefined}
-              resize={resize || undefined}
-              error={error}
-              success={success}
-              disabled={disabled}
-              fullWidth={fullWidth}
-            />
-          </Flex>
-
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
-          >
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Placeholder</span>
-              <input
-                type="text"
-                value={placeholder}
-                onChange={(e) => setPlaceholder(e.target.value)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              />
-            </label>
-
-            {(
-              [
-                ["Variant", variant, setVariant, VARIANTS],
-                ["Size", size, setSize, SIZES],
-                ["Radius", radius, setRadius, RADII],
-                ["Resize", resize, setResize, RESIZES],
-              ] as const
-            ).map(([labelText, val, setter, opts]) => (
-              <label key={labelText} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span>{labelText}</span>
-                <select
-                  value={val}
-                  onChange={(e) => (setter as (v: string) => void)(e.target.value)}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: "var(--kx-radius-md)",
-                    border: "1px solid var(--kx-border)",
-                    backgroundColor: "var(--kx-bg)",
-                    color: "var(--kx-text)",
-                  }}
-                >
-                  <option value="">None (default)</option>
-                  {opts.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-
-            <Flex gap={3} wrap="wrap">
-              {(
-                [
-                  ["error", error, setError],
-                  ["success", success, setSuccess],
-                  ["disabled", disabled, setDisabled],
-                  ["fullWidth", fullWidth, setFullWidth],
-                ] as const
-              ).map(([labelText, checked, setter]) => (
-                <label key={labelText} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={(e) => setter(e.target.checked)}
-                  />
-                  {labelText}
-                </label>
-              ))}
-            </Flex>
-          </Flex>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
+    <section data-kx-textarea-gallery={kind} {...{ ["data-kx-textarea-" + kind]: "" }}>
+      <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>{title}</h2>
+      <DemoCard label={label} description={description}>
+        <Flex gap={4} wrap="wrap" align="start">
+          {examples.map((example) => (
+            <Stack
+              key={example.label}
+              gap={1}
+              align="start"
+              style={{ minWidth: 0, maxWidth: "100%", width: wide ? "100%" : undefined }}
             >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants</h2>
-        <Flex gap={3} wrap="wrap">
-          {VARIANTS.map((v) => (
-            <Textarea key={v} variant={v} placeholder={`variant="${v}"`} />
+              <Box as="code" color="muted" style={{ fontSize: 12 }}>
+                {example.label}
+              </Box>
+              <Textarea {...resolveExample(example.state).inputProps} data-demo={example.label} />
+            </Stack>
           ))}
         </Flex>
+      </DemoCard>
+      <ExampleCode code={exampleCode(examples.map((example) => example.state))} />
+    </section>
+  );
+}
+
+function ControlledTextareaExample() {
+  const [value, setValue] = useState("Controlled value");
+  return (
+    <Textarea
+      aria-label="Controlled textarea"
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      showCount
+      clearable
+      data-demo="controlled"
+    />
+  );
+}
+
+const CONTROLLED_CODE = [
+  'import { useState } from "react";',
+  'import { Textarea } from "@kreattix/react-ui";',
+  "",
+  "function ControlledTextareaExample() {",
+  '  const [value, setValue] = useState("Controlled value");',
+  "  return (",
+  "    <Textarea",
+  '      aria-label="Controlled textarea"',
+  "      value={value}",
+  "      onChange={(event) => setValue(event.target.value)}",
+  "      showCount",
+  "      clearable",
+  "    />",
+  "  );",
+  "}",
+].join("\n");
+
+function ClearNotificationExample() {
+  const [clears, setClears] = useState(0);
+  return (
+    <Stack gap={2} align="start">
+      <Textarea
+        aria-label="Textarea with clear notification"
+        defaultValue="Clear me"
+        clearable
+        onClear={() => setClears((count) => count + 1)}
+        data-demo="onClear"
+      />
+      <p aria-live="polite">Clear actions: {clears}</p>
+    </Stack>
+  );
+}
+
+const CLEAR_NOTIFICATION_CODE = [
+  'import { useState } from "react";',
+  'import { Stack, Textarea } from "@kreattix/react-ui";',
+  "",
+  "function ClearNotificationExample() {",
+  "  const [clears, setClears] = useState(0);",
+  "  return (",
+  '    <Stack gap={2} align="start">',
+  '      <Textarea aria-label="Textarea with clear notification" defaultValue="Clear me" clearable onClear={() => setClears((count) => count + 1)} />',
+  '      <p aria-live="polite">Clear actions: {clears}</p>',
+  "    </Stack>",
+  "  );",
+  "}",
+].join("\n");
+
+export function TextareaPage() {
+  return (
+    <Stack gap={8}>
+      <TextareaPlayground />
+      <ExampleGallery
+        title="Basic Usage"
+        label="Default Textarea"
+        kind="default"
+        description="A native textarea with three rows, vertical resize, and no placeholder, value or optional visual override."
+        examples={[{ label: "Default", state: { "aria-label": "Default textarea" } }]}
+      />
+      <ExampleGallery
+        title="Variants"
+        label="Three variants"
+        kind="variants"
+        description="Each example changes only variant; all other props use their defaults."
+        examples={examplesFor("variant", VARIANTS)}
+      />
+      <ExampleGallery
+        title="Sizes"
+        label="Typography & padding"
+        kind="sizes"
+        examples={examplesFor("size", SIZES)}
+      />
+      <ExampleGallery
+        title="Radius"
+        label="Corner radius"
+        kind="radius"
+        examples={examplesFor("radius", RADII)}
+      />
+      <ExampleGallery
+        title="Rows & Columns"
+        label="Native dimensions"
+        kind="dimensions"
+        description="Set rows for the visible line count and cols for the approximate native character width."
+        examples={[
+          { label: "rows", state: { "aria-label": "Five-row textarea", rows: 5 } },
+          { label: "cols", state: { "aria-label": "Thirty-column textarea", cols: 30 } },
+        ]}
+      />
+      <ExampleGallery
+        title="Resize"
+        label="Manual resizing"
+        kind="resize"
+        wide
+        description="Drag the native resize handle to try each direction; none disables resizing."
+        examples={examplesFor("resize", RESIZES)}
+      />
+      <ExampleGallery
+        title="Auto Size"
+        label="Automatic height"
+        kind="autosize"
+        wide
+        description="Type and delete lines to grow or shrink the field. autoSize supersedes manual resize. Without a maximum it can keep growing; with maxRows it scrolls when the maximum is reached."
+        examples={[
+          { label: "autoSize", state: { "aria-label": "Autosizing textarea", autoSize: true } },
+          {
+            label: "bounded",
+            state: {
+              "aria-label": "Bounded autosizing textarea",
+              autoSize: true,
+              minRows: 2,
+              maxRows: 4,
+            },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Character Count"
+        label="Live count"
+        kind="count"
+        description="showCount tracks the native value while typing. Supplying maxLength displays the limit; the count uses the same UTF-16 length as the native maxLength."
+        examples={[
+          {
+            label: "showCount",
+            state: {
+              "aria-label": "Textarea with character count",
+              showCount: true,
+              defaultValue: "Kreattix",
+            },
+          },
+          {
+            label: "maxLength",
+            state: {
+              "aria-label": "Textarea with character limit",
+              showCount: true,
+              defaultValue: "Kreattix",
+              maxLength: 20,
+            },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Count Formatter"
+        label="Custom accessible count text"
+        kind="formatter"
+        description="countFormatter customizes the count display when showCount is enabled. Return accessible text; native maxLength behavior remains unchanged."
+        examples={[
+          {
+            label: "characters",
+            state: {
+              "aria-label": "Formatted character count",
+              showCount: true,
+              defaultValue: "Kreattix",
+              maxLength: 20,
+              countFormatter: "characters",
+            },
+          },
+          {
+            label: "remaining",
+            state: {
+              "aria-label": "Remaining character count",
+              showCount: true,
+              defaultValue: "Kreattix",
+              maxLength: 20,
+              countFormatter: "remaining",
+            },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Clearable"
+        label="Clear an editable value"
+        kind="clearable"
+        description="The clear button is shown only for a nonempty editable textarea. Clearing triggers onChange and optionally onClear, then restores focus."
+        examples={[
+          {
+            label: "clearable",
+            state: {
+              "aria-label": "Clearable textarea",
+              clearable: true,
+              defaultValue: "Clear me",
+            },
+          },
+        ]}
+      />
+      <section data-kx-textarea-onclear="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Clear Notification</h2>
+        <DemoCard
+          label="Optional onClear callback"
+          description="onClear is optional. The native value and count update without it; use this callback for additional app behavior."
+        >
+          <ClearNotificationExample />
+        </DemoCard>
+        <ExampleCode code={CLEAR_NOTIFICATION_CODE} />
+      </section>
+      <ExampleGallery
+        title="Status"
+        label="Validation styling"
+        kind="status"
+        description="Error sets aria-invalid and takes precedence over success. Provide associated error text when needed."
+        examples={[
+          { label: "error", state: { "aria-label": "Error textarea", error: true } },
+          { label: "success", state: { "aria-label": "Success textarea", success: true } },
+        ]}
+      />
+      <ExampleGallery
+        title="Disabled"
+        label="Disabled control"
+        kind="disabled"
+        examples={[
+          { label: "disabled", state: { "aria-label": "Disabled textarea", disabled: true } },
+        ]}
+      />
+      <ExampleGallery
+        title="Read Only"
+        label="Selectable but not editable"
+        kind="readonly"
+        examples={[
+          {
+            label: "readOnly",
+            state: {
+              "aria-label": "Read-only textarea",
+              readOnly: true,
+              defaultValue: "Read-only value",
+            },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Full Width"
+        label="Fill available width"
+        kind="fullwidth"
+        wide
+        examples={[
+          { label: "fullWidth", state: { "aria-label": "Full-width textarea", fullWidth: true } },
+        ]}
+      />
+      <ExampleGallery
+        title="Placeholder & Initial Value"
+        label="Content"
+        kind="content"
+        examples={[
+          {
+            label: "placeholder",
+            state: {
+              "aria-label": "Textarea with placeholder",
+              placeholder: "Write a description",
+            },
+          },
+          {
+            label: "defaultValue",
+            state: {
+              "aria-label": "Textarea with initial value",
+              defaultValue: "Initial description",
+            },
+          },
+        ]}
+      />
+      <section data-kx-textarea-controlled="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Controlled Value</h2>
+        <DemoCard
+          label="Owner-managed state"
+          description="Typing and clearing both notify onChange; the owner updates value and the count follows the accepted value. onClear is optional."
+        >
+          <ControlledTextareaExample />
+        </DemoCard>
+        <ExampleCode code={CONTROLLED_CODE} />
+      </section>
+      <section data-kx-textarea-reset="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Native Form Reset</h2>
+        <DemoCard
+          label="Reset an uncontrolled textarea"
+          description="Type multiline text, then reset the form. The value, count and automatic height return to their initial state."
+        >
+          <form>
+            <Stack gap={3} align="start">
+              <Textarea
+                aria-label="Resettable textarea"
+                name="description"
+                defaultValue="Initial value"
+                showCount
+                autoSize={{ minRows: 2, maxRows: 4 }}
+                data-demo="reset"
+              />
+              <Button type="reset">Reset form</Button>
+            </Stack>
+          </form>
+        </DemoCard>
         <ExampleCode
-          code={VARIANTS.map((v) => `<Textarea variant="${v}" placeholder="${v}" />`).join("\n")}
+          code={`import { Button, Stack, Textarea } from "@kreattix/react-ui";\n\n<form>\n  <Stack gap={3} align="start">\n    <Textarea aria-label="Resettable textarea" name="description" defaultValue="Initial value" showCount autoSize={{ minRows: 2, maxRows: 4 }} />\n    <Button type="reset">Reset form</Button>\n  </Stack>\n</form>`}
         />
       </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes &amp; States</h2>
-        <Stack gap={3}>
-          <Flex gap={3} wrap="wrap" align="start">
-            {SIZES.map((s) => (
-              <Textarea key={s} size={s} placeholder={`size="${s}"`} />
-            ))}
-          </Flex>
-          <Flex gap={3} wrap="wrap">
-            <Textarea error placeholder="error" />
-            <Textarea success placeholder="success" />
-            <Textarea disabled placeholder="disabled" />
-          </Flex>
-          <Textarea fullWidth placeholder="fullWidth" />
-        </Stack>
+      <ExampleGallery
+        title="Native Textarea Props"
+        label="Native constraints and behavior"
+        kind="native"
+        description="All standard native textarea attributes and event handlers are supported."
+        examples={[
+          { label: "required", state: { "aria-label": "Required textarea", required: true } },
+          { label: "maxLength", state: { "aria-label": "Five-character textarea", maxLength: 5 } },
+          { label: "wrap", state: { "aria-label": "Hard-wrapped textarea", wrap: "hard" } },
+          { label: "dir", state: { "aria-label": "Right-to-left textarea", dir: "rtl" } },
+        ]}
+      />
+      <section data-kx-textarea-slots="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Named Styling Parts</h2>
+        <DemoCard
+          label="classNames"
+          description="Assign your own CSS hooks to the root, native textarea, count and clear button. showCount and clearable make the optional parts visible in this example."
+        >
+          <Textarea
+            aria-label="Textarea with named classes"
+            defaultValue="Custom classes"
+            showCount
+            clearable
+            classNames={{
+              root: "custom-root",
+              textarea: "custom-textarea",
+              count: "custom-count",
+              clearBtn: "custom-clear",
+            }}
+            data-demo="classNames"
+          />
+        </DemoCard>
         <ExampleCode
-          code={`<Textarea size="sm" />\n<Textarea size="md" />\n<Textarea size="lg" />\n<Textarea error placeholder="error" />\n<Textarea success placeholder="success" />\n<Textarea disabled placeholder="disabled" />\n<Textarea fullWidth placeholder="fullWidth" />`}
+          code={`import { Textarea } from "@kreattix/react-ui";\n\n<Textarea\n  aria-label="Textarea with named classes"\n  defaultValue="Custom classes"\n  showCount\n  clearable\n  classNames={{ root: "custom-root", textarea: "custom-textarea", count: "custom-count", clearBtn: "custom-clear" }}\n/>`}
+        />
+        <DemoCard
+          label="styles"
+          description="Apply inline styles to the same named parts. Existing className and style still apply to the native textarea."
+        >
+          <Textarea
+            aria-label="Textarea with named styles"
+            defaultValue="Custom styles"
+            showCount
+            clearable
+            styles={{
+              root: { gap: 8 },
+              textarea: { fontWeight: 500 },
+              count: { fontWeight: 600 },
+              clearBtn: { borderRadius: "var(--kx-radius-full)" },
+            }}
+            data-demo="styles"
+          />
+        </DemoCard>
+        <ExampleCode
+          code={`import { Textarea } from "@kreattix/react-ui";\n\n<Textarea\n  aria-label="Textarea with named styles"\n  defaultValue="Custom styles"\n  showCount\n  clearable\n  styles={{ root: { gap: 8 }, textarea: { fontWeight: 500 }, count: { fontWeight: 600 }, clearBtn: { borderRadius: "var(--kx-radius-full)" } }}\n/>`}
         />
       </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["variant", "'outline' | 'filled' | 'ghost'", "'outline'"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                ["radius", "'none' | 'sm' | 'md' | 'lg'", "'md'"],
-                ["resize", "'none' | 'vertical' | 'horizontal' | 'both'", "'vertical'"],
-                ["error / success", "boolean", "false"],
-                ["fullWidth", "boolean", "false"],
-                ["rows", "number", "3"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
-      </section>
+      <PropsTable
+        title="Textarea props"
+        rows={PROPS}
+        description={
+          <>
+            Textarea uses a native multiline control and preserves native form and event behavior.
+            Prefer an associated visible label; use aria-label when needed. ThemeProvider can set{" "}
+            <code>components.Textarea.defaultProps</code>.
+          </>
+        }
+      />
     </Stack>
   );
 }
