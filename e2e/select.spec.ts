@@ -133,13 +133,16 @@ test.describe("Select in a real browser", () => {
       });
       expect(violations).toEqual([]);
       await page.getByRole("combobox", { name: "Keyboard framework", exact: true }).click();
-      const openViolations = await page.evaluate(async () => {
+      const listbox = page.getByRole("listbox");
+      await expect(listbox).toBeVisible();
+      const openViolations = await listbox.evaluate(async (node) => {
         const checker = (window as unknown as { axe: typeof axe }).axe;
-        const result = await checker.run(document.querySelector('[role="listbox"]')!);
+        const result = await checker.run(node);
         return result.violations.map((v) => v.id);
       });
       expect(openViolations).toEqual([]);
       await page.keyboard.press("Escape");
+      await expect(listbox).toBeHidden();
     }
   });
 
@@ -209,13 +212,16 @@ test.describe("Select in a real browser", () => {
       });
       expect(violations).toEqual([]);
       await page.getByRole("combobox", { name: "Grouped frameworks" }).click();
-      const open = await page.evaluate(async () => {
+      const listbox = page.getByRole("listbox");
+      await expect(listbox).toBeVisible();
+      const open = await listbox.evaluate(async (node) => {
         const checker = (window as unknown as { axe: typeof axe }).axe;
-        const result = await checker.run(document.querySelector('[role="listbox"]')!);
+        const result = await checker.run(node);
         return result.violations.map((v) => v.id);
       });
       expect(open).toEqual([]);
       await page.keyboard.press("Escape");
+      await expect(listbox).toBeHidden();
     }
   });
 
