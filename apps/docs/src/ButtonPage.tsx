@@ -423,7 +423,7 @@ function ButtonPageContent() {
           ))}
         </Stack>
         <DemoCard
-          label="solid (auto contrast)"
+          label={'solid (textColor="auto")'}
           description="Adaptive foreground stays the same on hover and press; recommended for accessibility."
           data-kx-button-auto-semantic=""
         >
@@ -502,7 +502,7 @@ function ButtonPageContent() {
           ))}
         </Stack>
         <DemoCard
-          label="solid (auto contrast)"
+          label={'solid (textColor="auto")'}
           description="All 21 presets with adaptive contrast; text stays the same on hover and press."
           data-kx-button-auto-presets=""
         >

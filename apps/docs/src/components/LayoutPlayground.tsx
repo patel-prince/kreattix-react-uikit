@@ -91,7 +91,8 @@ export function LayoutPlayground({
     | "Heading"
     | "Display"
     | "Label"
-    | "Button";
+    | "Button"
+    | "ButtonGroup";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;

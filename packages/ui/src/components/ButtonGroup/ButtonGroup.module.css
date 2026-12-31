@@ -74,10 +74,14 @@
   border-block-start-width: 0;
 }
 
-.attached > *:hover,
-.attached > *:focus-visible {
+.attached > *:hover {
   position: relative;
   z-index: 1;
+}
+
+.attached > *:focus-visible {
+  position: relative;
+  z-index: 2;
 }
 
 /* Split button: a 1px gap, and inner corners use half of the button radius. */

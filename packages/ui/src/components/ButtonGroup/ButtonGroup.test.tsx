@@ -43,6 +43,32 @@ describe("ButtonGroup", () => {
     }
   });
 
+  it("preserves focused child identity when group defaults are added or removed", () => {
+    const { rerender } = render(
+      <ButtonGroup>
+        <Button>Action</Button>
+      </ButtonGroup>,
+    );
+    const action = screen.getByRole("button", { name: "Action" });
+    action.focus();
+    rerender(
+      <ButtonGroup variant="outline" color="inverse">
+        <Button>Action</Button>
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Action" })).toBe(action);
+    expect(action).toHaveFocus();
+    expect(action.className).toContain("variant-outline");
+    rerender(
+      <ButtonGroup>
+        <Button>Action</Button>
+      </ButtonGroup>,
+    );
+    expect(screen.getByRole("button", { name: "Action" })).toBe(action);
+    expect(action).toHaveFocus();
+    expect(action.className).toContain("variant-solid");
+  });
+
   it("supports vertical orientation and detached mode with a gap", () => {
     render(
       <ButtonGroup orientation="vertical" attached={false} gap="lg">
@@ -90,6 +116,33 @@ describe("ButtonGroup", () => {
 
     expect(screen.getByRole("button", { name: "One" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "More" })).toBeDisabled();
+  });
+
+  it("preserves explicit child and nested group defaults over inherited defaults", () => {
+    render(
+      <ThemeProvider components={{ Button: { defaultProps: { color: "success", size: "lg" } } }}>
+        <ButtonGroup color="danger" disabled aria-label="Actions">
+          <Button>Inherited</Button>
+          <Button color="inverse" disabled={false}>
+            Explicit
+          </Button>
+          <ButtonGroup color="neutral">
+            <Button>Nested</Button>
+          </ButtonGroup>
+        </ButtonGroup>
+      </ThemeProvider>,
+    );
+    expect(screen.getByRole("group", { name: "Actions" })).toBeInTheDocument();
+    const inherited = screen.getByRole("button", { name: "Inherited" });
+    expect(inherited.className).toContain("color-danger");
+    expect(inherited.className).toContain("lg");
+    expect(inherited).toBeDisabled();
+    const explicit = screen.getByRole("button", { name: "Explicit" });
+    expect(explicit.className).toContain("color-inverse");
+    expect(explicit).toBeEnabled();
+    const nested = screen.getByRole("button", { name: "Nested" });
+    expect(nested.className).toContain("color-neutral");
+    expect(nested).toBeDisabled();
   });
 
   it("forwards ref, classNames and styles to the root", () => {
