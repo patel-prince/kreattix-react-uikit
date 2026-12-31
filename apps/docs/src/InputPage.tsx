@@ -45,6 +45,9 @@ const GROUPS: readonly PlaygroundGroup[] = [
       { key: "defaultValue", text: true, placeholder: "Optional initial value" },
       { key: "startIcon", options: Object.keys(ICONS) },
       { key: "endIcon", options: Object.keys(ICONS) },
+      { key: "prefix", text: true, placeholder: "Optional leading content" },
+      { key: "suffix", text: true, placeholder: "Optional trailing content" },
+      { key: "showCount", options: [true, false] },
       { key: "aria-label", text: true, placeholder: "Input playground" },
     ].map((field) => ({ ...field, responsive: false })),
   },
@@ -81,7 +84,7 @@ const GROUPS: readonly PlaygroundGroup[] = [
   },
 ];
 
-const PROPS: readonly PropRow[] = [
+export const INPUT_PROPS: readonly PropRow[] = [
   ["variant", "'outline' | 'filled' | 'ghost'", "'outline'", "Field surface and border treatment."],
   [
     "size",
@@ -100,6 +103,14 @@ const PROPS: readonly PropRow[] = [
   ["fullWidth", "boolean", "false", "Stretch the wrapper to the available container width."],
   ["startIcon", "ReactNode", "Unset", "Decorative content at the logical start of the input."],
   ["endIcon", "ReactNode", "Unset", "Decorative content at the logical end of the input."],
+  ["prefix", "ReactNode", "Unset", "Content before the editable value, such as a currency symbol."],
+  ["suffix", "ReactNode", "Unset", "Content after the editable value, such as a unit."],
+  [
+    "showCount",
+    "boolean",
+    "false",
+    "Display the current character count for text-like input types, including the limit when maxLength is supplied. The count is associated with the input for assistive technology.",
+  ],
   [
     "clearable",
     "boolean",
@@ -183,7 +194,7 @@ const PROPS: readonly PropRow[] = [
   ["pattern", "string", "Unset", "Native pattern validation on supported text input types."],
   [
     "classNames",
-    "{ root?, input?, icon?, clearBtn? }",
+    "{ root?, input?, icon?, clearBtn?, prefix?, suffix?, count? }",
     "Unset",
     "Additional classes for the named component parts.",
   ],
@@ -192,7 +203,9 @@ const PROPS: readonly PropRow[] = [
   ["ref", "Ref<HTMLInputElement>", "Unset", "Ref to the native input element."],
 ];
 
-function resolveExample(state: PlaygroundState) {
+type InputComponentName = "Input" | "Input.Password";
+
+function resolveExample(state: PlaygroundState, component: InputComponentName = "Input") {
   const { startIcon, endIcon, "aria-label": ariaLabel, ...selected } = state;
   const startName =
     typeof startIcon === "string" && startIcon in ICONS ? (startIcon as IconName) : undefined;
@@ -200,8 +213,14 @@ function resolveExample(state: PlaygroundState) {
     typeof endIcon === "string" && endIcon in ICONS ? (endIcon as IconName) : undefined;
   const StartIcon = startName ? ICONS[startName] : undefined;
   const EndIcon = endName ? ICONS[endName] : undefined;
-  const label = typeof ariaLabel === "string" && ariaLabel.trim() ? ariaLabel : "Input playground";
+  const label =
+    typeof ariaLabel === "string" && ariaLabel.trim()
+      ? ariaLabel
+      : component === "Input.Password"
+        ? "Password playground"
+        : "Input playground";
   const base: PlaygroundState = { "aria-label": label, ...selected };
+  if (component === "Input.Password") delete base.type;
   const inputProps = {
     ...base,
     ...(StartIcon ? { startIcon: <StartIcon /> } : {}),
@@ -214,13 +233,13 @@ function resolveExample(state: PlaygroundState) {
   ];
   return {
     inputProps,
-    jsx: "<Input " + attrs.filter(Boolean).join(" ") + " />",
+    jsx: "<" + component + " " + attrs.filter(Boolean).join(" ") + " />",
     icons: [startName, endName].filter((name): name is IconName => Boolean(name)),
   };
 }
 
-function exampleCode(states: readonly PlaygroundState[]) {
-  const examples = states.map(resolveExample);
+function exampleCode(states: readonly PlaygroundState[], component: InputComponentName = "Input") {
+  const examples = states.map((state) => resolveExample(state, component));
   const imports = [...new Set(examples.flatMap((example) => example.icons))];
   return [
     'import { Input } from "@kreattix/react-ui";',
@@ -230,26 +249,56 @@ function exampleCode(states: readonly PlaygroundState[]) {
   ].join("\n");
 }
 
-function InputPlayground() {
+const PASSWORD_GROUPS: readonly PlaygroundGroup[] = [
+  ...GROUPS.map((group) => ({
+    ...group,
+    fields: group.fields.filter((field) => field.key !== "type"),
+  })),
+  {
+    label: "Password behavior",
+    fields: [
+      { key: "showCapsLockWarning", options: [true, false] },
+      { key: "showStrength", options: [true, false] },
+      { key: "defaultVisible", options: [true, false] },
+      { key: "visible", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
+
+export function InputPlayground({ password = false }: { password?: boolean }) {
   const [resetVersion, setResetVersion] = useState(0);
+  const Field = password ? Input.Password : Input;
+  const component = password ? "Input.Password" : "Input";
   return (
     <LayoutPlayground
-      name="Input"
-      groups={GROUPS}
+      name={password ? "InputPassword" : "Input"}
+      groups={password ? PASSWORD_GROUPS : GROUPS}
       defaults={DEFAULTS}
       labels={[]}
       onReset={() => setResetVersion((version) => version + 1)}
-      description="The preview starts with the actual Input defaults and only an accessible name. Type directly into the uncontrolled field. Select props to see their effects and copy exact JSX. Reset also clears typed text; defaultValue is an initial value, not a controlled value."
+      description={
+        password
+          ? "The preview starts masked with the actual Input.Password defaults and only an accessible name. Type a sample value and toggle visibility. Set defaultVisible for initial visibility; visible is controlled by its select and takes precedence. Clear visible to let the toggle manage visibility. Reset clears the value and masks it again."
+          : "The preview starts with the actual Input defaults and only an accessible name. Type directly into the uncontrolled field. Select props to see their effects and copy exact JSX. Reset also clears typed text; defaultValue is an initial value, not a controlled value."
+      }
       renderPreview={(state) => (
         <Flex w="full" align="center" justify="center" style={{ minHeight: "100%" }}>
-          <Input
-            key={JSON.stringify([resetVersion, state.type, state.defaultValue])}
-            {...resolveExample(state).inputProps}
-            data-testid="input-playground-preview"
+          <Field
+            key={JSON.stringify([
+              resetVersion,
+              state.type,
+              state.defaultValue,
+              password ? state.defaultVisible : undefined,
+              password && state.visible !== undefined,
+            ])}
+            {...resolveExample(state, component).inputProps}
+            data-testid={
+              password ? "input-password-playground-preview" : "input-playground-preview"
+            }
           />
         </Flex>
       )}
-      formatCode={(_, __, state) => exampleCode([state])}
+      formatCode={(_, __, state) => exampleCode([state], component)}
     />
   );
 }
@@ -438,6 +487,37 @@ export function InputPage() {
         ]}
       />
       <ExampleGallery
+        title="Prefix & Suffix"
+        label="Leading and trailing content"
+        kind="adornments"
+        description="Render contextual content beside the input without adding it to the editable value. Prefix and suffix do not replace startIcon or endIcon."
+        examples={[
+          { label: "prefix", state: { "aria-label": "Price input", prefix: "$" } },
+          { label: "suffix", state: { "aria-label": "Weight input", suffix: "kg" } },
+        ]}
+      />
+      <ExampleGallery
+        title="Character Count"
+        label="Live count"
+        kind="count"
+        description="showCount tracks the current value as you type. With maxLength, the displayed count also includes the limit."
+        examples={[
+          {
+            label: "showCount",
+            state: { "aria-label": "Character count", showCount: true, defaultValue: "Kreattix" },
+          },
+          {
+            label: "maxLength",
+            state: {
+              "aria-label": "Character count with limit",
+              showCount: true,
+              defaultValue: "Kreattix",
+              maxLength: 20,
+            },
+          },
+        ]}
+      />
+      <ExampleGallery
         title="Placeholder & Initial Value"
         label="Content"
         kind="content"
@@ -492,7 +572,7 @@ export function InputPage() {
       />
       <PropsTable
         title="Input props"
-        rows={PROPS}
+        rows={INPUT_PROPS}
         description={
           <>
             Input accepts standard native input attributes and event handlers. Prefer an associated

@@ -135,6 +135,22 @@
   height: 1.125em;
 }
 
+.adornment {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--kx-text);
+  white-space: nowrap;
+}
+
+.count {
+  flex-shrink: 0;
+  color: var(--kx-text-muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .clearBtn {
   display: inline-flex;
   align-items: center;
