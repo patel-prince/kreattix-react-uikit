@@ -508,12 +508,28 @@ test.describe("Button in a real browser", () => {
     await expect(svg.locator("circle")).toHaveCount(1);
     await expect(svg).toHaveCSS("width", "14px");
     await expect(svg).toHaveCSS("height", "14px");
+    await expect(spinner).toHaveCSS("width", "14px");
+    await expect(spinner).toHaveCSS("height", "14px");
+    const larger = page
+      .locator("[data-kx-button-loading]")
+      .getByRole("button", { name: "Larger spinner", exact: true })
+      .locator('[class*="size-xs"][class*="color-current"]');
+    await expect(larger).toHaveCSS("width", "24px");
+    await expect(larger).toHaveCSS("height", "24px");
+    await expect(larger.locator("svg")).toHaveCSS("width", "24px");
+    await expect(larger.locator("svg")).toHaveCSS("height", "24px");
+    await button.evaluate((el) => el.style.setProperty("--kx-scale", "1.5"));
+    await expect(spinner).toHaveCSS("width", "21px");
+    await expect(spinner).toHaveCSS("height", "21px");
+    await expect(svg).toHaveCSS("width", "21px");
+    await expect(svg).toHaveCSS("height", "21px");
     await expect(svg).toHaveCSS("color", "rgb(255, 255, 255)");
     await expect(svg).not.toHaveCSS("animation-name", "none");
     await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
     await expect(svg).toHaveCSS("color", "rgb(0, 0, 0)");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(svg).toHaveCSS("animation-name", "none");
+    await expect(larger.locator("svg")).toHaveCSS("animation-name", "none");
   });
 
   test("delayed loading disables at once and shows the spinner later", async ({ page }) => {

@@ -612,6 +612,9 @@ function ButtonPageContent() {
             </Flex>
             <Flex gap={3} align="center" wrap="wrap">
               <Button loading>Default</Button>
+              <Button loading styles={{ spinner: { width: 24, height: 24 } }}>
+                Larger spinner
+              </Button>
               <Button loading loadingText="Saving">
                 Save
               </Button>
@@ -634,7 +637,7 @@ function ButtonPageContent() {
           </Stack>
         </DemoCard>
         <ExampleCode
-          code={`import { Save, Loader, Download } from "@kreattix/icons";\n\n<Button icon={<Save />}>Save</Button>\n<Button loading>Default</Button>\n<Button loading loadingIcon={<Loader />} loadingText="Syncing">Sync</Button>\n<Button loading={{ delay: 500, text: "Saving" }}>Load</Button>\n<Button fullWidth icon={<Download />}>Full width</Button>`}
+          code={`import { Save, Loader, Download } from "@kreattix/icons";\n\n<Button icon={<Save />}>Save</Button>\n<Button loading>Default</Button>\n<Button loading styles={{ spinner: { width: 24, height: 24 } }}>Larger spinner</Button>\n<Button loading loadingIcon={<Loader />} loadingText="Syncing">Sync</Button>\n<Button loading={{ delay: 500, text: "Saving" }}>Load</Button>\n<Button fullWidth icon={<Download />}>Full width</Button>`}
         />
       </section>
 

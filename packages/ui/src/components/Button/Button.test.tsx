@@ -48,7 +48,7 @@ describe("Button", () => {
         <Button
           loading
           classNames={{ spinner: "part-spinner" }}
-          styles={{ spinner: { marginInlineEnd: 3 } }}
+          styles={{ spinner: { marginInlineEnd: 3, width: 24, height: 20 } }}
         >
           Save
         </Button>
@@ -60,7 +60,7 @@ describe("Button", () => {
     expect(spinner).toHaveAttribute("role", "presentation");
     expect(spinner?.className).toContain("size-xs");
     expect(spinner?.className).toContain("color-current");
-    expect(spinner).toHaveStyle({ marginInlineEnd: "3px" });
+    expect(spinner).toHaveStyle({ marginInlineEnd: "3px", width: "24px", height: "20px" });
     expect(spinner?.querySelector("svg > circle")).not.toBeNull();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     rerender(<Button>Save</Button>);
