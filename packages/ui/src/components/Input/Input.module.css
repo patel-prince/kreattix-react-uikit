@@ -1,5 +1,8 @@
 .wrapper {
   position: relative;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   display: inline-flex;
   align-items: center;
   gap: calc(8px * var(--kx-scale, 1));
@@ -137,6 +140,9 @@
   align-items: center;
   justify-content: center;
   padding: 2px;
+  min-width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
   border: none;
   background: transparent;
   color: var(--kx-text-muted);
@@ -148,4 +154,15 @@
 
 .clearBtn:hover {
   color: var(--kx-text);
+}
+
+.clearBtn:focus-visible {
+  outline: 2px solid var(--kx-text);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    transition: none;
+  }
 }

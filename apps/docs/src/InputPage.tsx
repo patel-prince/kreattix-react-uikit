@@ -1,359 +1,506 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
-import { LuSearch, LuMail } from "react-icons/lu";
+import { Globe, Lock, Mail, Phone, Search, User } from "@kreattix/icons";
 import {
   Box,
-  Button,
   Flex,
   Input,
   Stack,
+  type InputProps,
   type InputRadius,
   type InputSize,
   type InputVariant,
 } from "@kreattix/react-ui";
+import { DemoCard } from "./components/DemoCard";
+import { ExampleCode } from "./components/ExampleCode";
+import {
+  LayoutPlayground,
+  jsxProps,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
 const VARIANTS: InputVariant[] = ["outline", "filled", "ghost"];
 const SIZES: InputSize[] = ["sm", "md", "lg"];
 const RADII: InputRadius[] = ["none", "sm", "md", "lg", "full"];
+const TYPES = ["text", "search", "email", "password", "tel", "url", "number", "date", "time"];
+const ICONS = { Search, Mail, User, Lock, Phone, Globe } as const;
+type IconName = keyof typeof ICONS;
 
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
+const DEFAULTS: PlaygroundState = {};
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Appearance",
+    fields: [
+      { key: "variant", options: VARIANTS },
+      { key: "size", options: SIZES },
+      { key: "radius", options: RADII },
+      { key: "fullWidth", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Content & icons",
+    fields: [
+      { key: "placeholder", text: true, placeholder: "Optional hint" },
+      { key: "defaultValue", text: true, placeholder: "Optional initial value" },
+      { key: "startIcon", options: Object.keys(ICONS) },
+      { key: "endIcon", options: Object.keys(ICONS) },
+      { key: "aria-label", text: true, placeholder: "Input playground" },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "State & validation",
+    fields: [
+      { key: "error", options: [true, false] },
+      { key: "success", options: [true, false] },
+      { key: "disabled", options: [true, false] },
+      { key: "readOnly", options: [true, false] },
+      { key: "clearable", options: [true, false] },
+      { key: "required", options: [true, false] },
+      { key: "aria-invalid", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Native input",
+    fields: [
+      { key: "type", options: TYPES },
+      { key: "dir", options: ["ltr", "rtl"] },
+      { key: "name", text: true },
+      { key: "autoComplete", text: true, placeholder: "email" },
+      {
+        key: "inputMode",
+        options: ["none", "text", "decimal", "numeric", "tel", "search", "email", "url"],
+      },
+      { key: "minLength", numeric: true },
+      { key: "maxLength", numeric: true },
+      { key: "min", numeric: true },
+      { key: "max", numeric: true },
+      { key: "step", numeric: true },
+      { key: "pattern", text: true },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
+
+const PROPS: readonly PropRow[] = [
+  ["variant", "'outline' | 'filled' | 'ghost'", "'outline'", "Field surface and border treatment."],
+  [
+    "size",
+    "'sm' | 'md' | 'lg'",
+    "'md'",
+    "Control height: 32, 38 or 44px at the default theme scale.",
+  ],
+  [
+    "radius",
+    "'none' | 'sm' | 'md' | 'lg' | 'full'",
+    "'md'",
+    "Corner radius, using shared theme tokens.",
+  ],
+  ["error", "boolean", "false", "Error styling and aria-invalid; takes precedence over success."],
+  ["success", "boolean", "false", "Success styling when error is not set."],
+  ["fullWidth", "boolean", "false", "Stretch the wrapper to the available container width."],
+  ["startIcon", "ReactNode", "Unset", "Decorative content at the logical start of the input."],
+  ["endIcon", "ReactNode", "Unset", "Decorative content at the logical end of the input."],
+  [
+    "clearable",
+    "boolean",
+    "false",
+    "Shows a clear button for a compatible input type with a nonempty value; hidden when disabled or read-only.",
+  ],
+  [
+    "onClear",
+    "() => void",
+    "Unset",
+    "Optional notification when the clear control is activated. Clearing also calls onChange; onClear is not required to update controlled value.",
+  ],
+  [
+    "value",
+    "string | number | readonly string[]",
+    "Unset",
+    "Controlled value; keep it in sync with onChange. The owner remains authoritative and may reject changes.",
+  ],
+  ["defaultValue", "string | number | readonly string[]", "Unset", "Initial uncontrolled value."],
+  [
+    "onChange",
+    "ChangeEventHandler<HTMLInputElement>",
+    "Unset",
+    "Receives native edits and clear actions; update the controlled value here.",
+  ],
+  [
+    "placeholder",
+    "string",
+    "Unset",
+    "Optional hint displayed when the field is empty; not a replacement for a label.",
+  ],
+  [
+    "type",
+    "HTML input type",
+    "'text'",
+    "Native input semantics, such as email, password, number, date and time.",
+  ],
+  ["disabled", "boolean", "false", "Disable focus, editing and native form submission."],
+  [
+    "readOnly",
+    "boolean",
+    "false",
+    "Prevent editing while keeping the value available for selection and form submission.",
+  ],
+  ["required", "boolean", "false", "Enable native required-field validation."],
+  ["name", "string", "Unset", "Field name used for native form submission."],
+  [
+    "dir",
+    "'ltr' | 'rtl' | 'auto'",
+    "Inherited",
+    "Text and logical start/end icon direction; propagated to both the wrapper and native input.",
+  ],
+  ["id", "string", "Unset", "Associate the input with an external label."],
+  [
+    "aria-label",
+    "string",
+    "Unset",
+    "Accessible name when a visible associated label is unavailable.",
+  ],
+  ["aria-describedby", "string", "Unset", "Associate instructions or validation messages."],
+  [
+    "aria-invalid",
+    "boolean | 'grammar' | 'spelling'",
+    "Unset",
+    "Expose native validation semantics in addition to automatic error state.",
+  ],
+  ["autoComplete", "string", "Unset", "Native autocomplete hint, such as email."],
+  ["inputMode", "HTML input mode", "Unset", "Hints which virtual keyboard should open."],
+  [
+    "minLength / maxLength",
+    "number",
+    "Unset",
+    "Native character length constraints on supported input types.",
+  ],
+  [
+    "min / max / step",
+    "number | string",
+    "Unset",
+    "Native range and step constraints on supported input types.",
+  ],
+  ["pattern", "string", "Unset", "Native pattern validation on supported text input types."],
+  [
+    "classNames",
+    "{ root?, input?, icon?, clearBtn? }",
+    "Unset",
+    "Additional classes for the named component parts.",
+  ],
+  ["className", "string", "Unset", "Additional wrapper class."],
+  ["style", "CSSProperties", "Unset", "Inline styles on the wrapper."],
+  ["ref", "Ref<HTMLInputElement>", "Unset", "Ref to the native input element."],
+];
+
+function resolveExample(state: PlaygroundState) {
+  const { startIcon, endIcon, "aria-label": ariaLabel, ...selected } = state;
+  const startName =
+    typeof startIcon === "string" && startIcon in ICONS ? (startIcon as IconName) : undefined;
+  const endName =
+    typeof endIcon === "string" && endIcon in ICONS ? (endIcon as IconName) : undefined;
+  const StartIcon = startName ? ICONS[startName] : undefined;
+  const EndIcon = endName ? ICONS[endName] : undefined;
+  const label = typeof ariaLabel === "string" && ariaLabel.trim() ? ariaLabel : "Input playground";
+  const base: PlaygroundState = { "aria-label": label, ...selected };
+  const inputProps = {
+    ...base,
+    ...(StartIcon ? { startIcon: <StartIcon /> } : {}),
+    ...(EndIcon ? { endIcon: <EndIcon /> } : {}),
+  } as InputProps;
+  const attrs = [
+    jsxProps(base),
+    startName ? "startIcon={<" + startName + " />}" : "",
+    endName ? "endIcon={<" + endName + " />}" : "",
+  ];
+  return {
+    inputProps,
+    jsx: "<Input " + attrs.filter(Boolean).join(" ") + " />",
+    icons: [startName, endName].filter((name): name is IconName => Boolean(name)),
+  };
+}
+
+function exampleCode(states: readonly PlaygroundState[]) {
+  const examples = states.map(resolveExample);
+  const imports = [...new Set(examples.flatMap((example) => example.icons))];
+  return [
+    'import { Input } from "@kreattix/react-ui";',
+    ...(imports.length ? ["import { " + imports.join(", ") + ' } from "@kreattix/icons";'] : []),
+    "",
+    ...examples.map((example) => example.jsx),
+  ].join("\n");
+}
+
+function InputPlayground() {
+  const [resetVersion, setResetVersion] = useState(0);
   return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
-        >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
+    <LayoutPlayground
+      name="Input"
+      groups={GROUPS}
+      defaults={DEFAULTS}
+      labels={[]}
+      onReset={() => setResetVersion((version) => version + 1)}
+      description="The preview starts with the actual Input defaults and only an accessible name. Type directly into the uncontrolled field. Select props to see their effects and copy exact JSX. Reset also clears typed text; defaultValue is an initial value, not a controlled value."
+      renderPreview={(state) => (
+        <Flex w="full" align="center" justify="center" style={{ minHeight: "100%" }}>
+          <Input
+            key={JSON.stringify([resetVersion, state.type, state.defaultValue])}
+            {...resolveExample(state).inputProps}
+            data-testid="input-playground-preview"
+          />
+        </Flex>
       )}
-    </Box>
+      formatCode={(_, __, state) => exampleCode([state])}
+    />
   );
 }
 
+type Example = { label: string; state: PlaygroundState };
+function examplesFor(prop: string, values: readonly (string | boolean)[]): Example[] {
+  return values.map((value) => ({
+    label: String(value),
+    state: { "aria-label": prop + " " + String(value), [prop]: value },
+  }));
+}
+
+function ExampleGallery({
+  title,
+  label,
+  kind,
+  description,
+  examples,
+  wide = false,
+}: {
+  title: string;
+  label: string;
+  kind: string;
+  description?: string;
+  examples: readonly Example[];
+  wide?: boolean;
+}) {
+  return (
+    <section data-kx-input-gallery={kind} {...{ ["data-kx-input-" + kind]: "" }}>
+      <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>{title}</h2>
+      <DemoCard label={label} description={description}>
+        <Flex gap={4} wrap="wrap" align="start">
+          {examples.map((example) => (
+            <Stack
+              key={example.label}
+              gap={1}
+              style={{ minWidth: 0, maxWidth: "100%", width: wide ? "100%" : undefined }}
+            >
+              <Box as="code" color="muted" style={{ fontSize: 12 }}>
+                {example.label}
+              </Box>
+              <Input {...resolveExample(example.state).inputProps} data-demo={example.label} />
+            </Stack>
+          ))}
+        </Flex>
+      </DemoCard>
+      <ExampleCode code={exampleCode(examples.map((example) => example.state))} />
+    </section>
+  );
+}
+
+function ControlledInputExample() {
+  const [value, setValue] = useState("Controlled value");
+  return (
+    <Input
+      aria-label="Controlled input"
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      clearable
+      data-demo="controlled"
+    />
+  );
+}
+
+const CONTROLLED_CODE = [
+  'import { useState } from "react";',
+  'import { Input } from "@kreattix/react-ui";',
+  "",
+  "function ControlledInputExample() {",
+  '  const [value, setValue] = useState("Controlled value");',
+  "  return (",
+  "    <Input",
+  '      aria-label="Controlled input"',
+  "      value={value}",
+  "      onChange={(event) => setValue(event.target.value)}",
+  "      clearable",
+  "    />",
+  "  );",
+  "}",
+].join("\n");
+
 export function InputPage() {
-  const [value, setValue] = useState("");
-  const [placeholder, setPlaceholder] = useState("Enter text...");
-  const [variant, setVariant] = useState<InputVariant | "">("");
-  const [size, setSize] = useState<InputSize | "">("");
-  const [radius, setRadius] = useState<InputRadius | "">("");
-  const [error, setError] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const [fullWidth, setFullWidth] = useState(false);
-  const [clearable, setClearable] = useState(true);
-  const [withStartIcon, setWithStartIcon] = useState(true);
-  const [withEndIcon, setWithEndIcon] = useState(false);
-  const [showCode, setShowCode] = useState(false);
-
-  const propsList: string[] = [];
-  if (placeholder) propsList.push(`placeholder="${placeholder}"`);
-  if (variant) propsList.push(`variant="${variant}"`);
-  if (size) propsList.push(`size="${size}"`);
-  if (radius) propsList.push(`radius="${radius}"`);
-  if (error) propsList.push("error");
-  if (success) propsList.push("success");
-  if (disabled) propsList.push("disabled");
-  if (fullWidth) propsList.push("fullWidth");
-  if (clearable) propsList.push("clearable");
-  if (withStartIcon) propsList.push("startIcon={<LuSearch />}");
-  if (withEndIcon) propsList.push("endIcon={<LuMail />}");
-
-  const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Input } from "@kreattix/react-ui";\n\n<Input${propsStr} />`;
-
   return (
     <Stack gap={8}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
+      <InputPlayground />
+      <ExampleGallery
+        title="Basic Usage"
+        label="Default Input"
+        kind="default"
+        description="The component has no placeholder, value, icon or visual override by default. Provide an accessible name or associate a visible label."
+        examples={[{ label: "Default", state: { "aria-label": "Default input" } }]}
+      />
+      <ExampleGallery
+        title="Variants"
+        label="Three variants"
+        kind="variants"
+        description="Each example changes only variant; all other props keep their defaults."
+        examples={examplesFor("variant", VARIANTS)}
+      />
+      <ExampleGallery
+        title="Sizes"
+        label="Control height"
+        kind="sizes"
+        description="At the default scale: 32, 38 and 44 pixels."
+        examples={examplesFor("size", SIZES)}
+      />
+      <ExampleGallery
+        title="Radius"
+        label="Corner radius"
+        kind="radius"
+        examples={examplesFor("radius", RADII)}
+      />
+      <ExampleGallery
+        title="Status"
+        label="Validation styling"
+        kind="status"
+        description="Error styling sets aria-invalid, and takes precedence over success if both are set. Provide an associated validation message when needed."
+        examples={[
+          { label: "error", state: { "aria-label": "Error input", error: true } },
+          { label: "success", state: { "aria-label": "Success input", success: true } },
+        ]}
+      />
+      <ExampleGallery
+        title="Disabled"
+        label="Disabled field"
+        kind="disabled"
+        examples={[
+          { label: "disabled", state: { "aria-label": "Disabled input", disabled: true } },
+        ]}
+      />
+      <ExampleGallery
+        title="Read Only"
+        label="Read-only field"
+        kind="readonly"
+        description="A read-only value remains selectable, but cannot be edited."
+        examples={[
+          {
+            label: "readOnly",
+            state: {
+              "aria-label": "Read-only input",
+              readOnly: true,
+              defaultValue: "Read-only value",
+            },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Clearable"
+        label="Uncontrolled clear button"
+        kind="clearable"
+        description="Clear the initial value, then type to make the clear button reappear."
+        examples={[
+          {
+            label: "clearable",
+            state: { "aria-label": "Clearable input", clearable: true, defaultValue: "Clear me" },
+          },
+        ]}
+      />
+      <section data-kx-input-controlled="">
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Controlled Value</h2>
+        <DemoCard
+          label="Owner-managed state"
+          description="Typing and clearing both notify onChange. The owner updates value; Input does not override it. onClear is an optional additional notification."
         >
-          <Flex p={6} bg="surface" align="center" justify="center" overflow="auto" minW={0}>
-            <Input
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              onClear={() => setValue("")}
-              placeholder={placeholder}
-              variant={variant || undefined}
-              size={size || undefined}
-              radius={radius || undefined}
-              error={error}
-              success={success}
-              disabled={disabled}
-              fullWidth={fullWidth}
-              clearable={clearable}
-              startIcon={withStartIcon ? <LuSearch /> : undefined}
-              endIcon={withEndIcon ? <LuMail /> : undefined}
-            />
-          </Flex>
-
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
-          >
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Placeholder</span>
-              <input
-                type="text"
-                value={placeholder}
-                onChange={(e) => setPlaceholder(e.target.value)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              />
-            </label>
-
-            {(
-              [
-                ["Variant", variant, setVariant, VARIANTS],
-                ["Size", size, setSize, SIZES],
-                ["Radius", radius, setRadius, RADII],
-              ] as const
-            ).map(([labelText, val, setter, opts]) => (
-              <label key={labelText} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span>{labelText}</span>
-                <select
-                  value={val}
-                  onChange={(e) => (setter as (v: string) => void)(e.target.value)}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: "var(--kx-radius-md)",
-                    border: "1px solid var(--kx-border)",
-                    backgroundColor: "var(--kx-bg)",
-                    color: "var(--kx-text)",
-                  }}
-                >
-                  <option value="">None (default)</option>
-                  {opts.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-
-            <Flex gap={3} wrap="wrap">
-              {(
-                [
-                  ["error", error, setError],
-                  ["success", success, setSuccess],
-                  ["disabled", disabled, setDisabled],
-                  ["fullWidth", fullWidth, setFullWidth],
-                  ["clearable", clearable, setClearable],
-                  ["startIcon", withStartIcon, setWithStartIcon],
-                  ["endIcon", withEndIcon, setWithEndIcon],
-                ] as const
-              ).map(([labelText, checked, setter]) => (
-                <label key={labelText} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={(e) => setter(e.target.checked)}
-                  />
-                  {labelText}
-                </label>
-              ))}
-            </Flex>
-          </Flex>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
+          <ControlledInputExample />
+        </DemoCard>
+        <ExampleCode code={CONTROLLED_CODE} />
       </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Variants</h2>
-        <Flex gap={3} wrap="wrap" align="center">
-          {VARIANTS.map((v) => (
-            <Input key={v} variant={v} placeholder={`variant="${v}"`} />
-          ))}
-        </Flex>
-        <ExampleCode
-          code={`<Input variant="outline" placeholder="outline" />\n<Input variant="filled" placeholder="filled" />\n<Input variant="ghost" placeholder="ghost" />`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes</h2>
-        <Flex gap={3} wrap="wrap" align="center">
-          {SIZES.map((s) => (
-            <Input key={s} size={s} placeholder={`size="${s}"`} />
-          ))}
-        </Flex>
-        <ExampleCode
-          code={`<Input size="sm" placeholder="sm" />\n<Input size="md" placeholder="md" />\n<Input size="lg" placeholder="lg" />`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Radius</h2>
-        <Flex gap={3} wrap="wrap" align="center">
-          {RADII.map((r) => (
-            <Input key={r} radius={r} placeholder={`radius="${r}"`} />
-          ))}
-        </Flex>
-        <ExampleCode
-          code={`<Input radius="none" />\n<Input radius="sm" />\n<Input radius="md" />\n<Input radius="lg" />\n<Input radius="full" />`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>States &amp; Icons</h2>
-        <Stack gap={3}>
-          <Flex gap={3} wrap="wrap" align="center">
-            <Input error placeholder="error" />
-            <Input success placeholder="success" />
-            <Input disabled placeholder="disabled" />
-            <Input startIcon={<LuSearch />} placeholder="startIcon" />
-            <Input endIcon={<LuMail />} placeholder="endIcon" />
-            <Input
-              clearable
-              value={value || "Clear me"}
-              onChange={(e) => setValue(e.target.value)}
-              onClear={() => setValue("")}
-            />
-          </Flex>
-          <Input fullWidth placeholder="fullWidth" />
-        </Stack>
-        <ExampleCode
-          code={`<Input error placeholder="error" />\n<Input success placeholder="success" />\n<Input disabled placeholder="disabled" />\n<Input startIcon={<LuSearch />} placeholder="startIcon" />\n<Input endIcon={<LuMail />} placeholder="endIcon" />\n<Input clearable value={value} onChange={(e) => setValue(e.target.value)} onClear={() => setValue("")} />\n<Input fullWidth placeholder="fullWidth" />`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["variant", "'outline' | 'filled' | 'ghost'", "'outline'"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                ["radius", "'none' | 'sm' | 'md' | 'lg' | 'full'", "'md'"],
-                ["error / success", "boolean", "false"],
-                ["fullWidth", "boolean", "false"],
-                ["startIcon / endIcon", "ReactNode", "—"],
-                ["clearable", "boolean", "false"],
-                ["onClear", "() => void", "—"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
-      </section>
+      <ExampleGallery
+        title="Full Width"
+        label="Fill the container"
+        kind="fullwidth"
+        wide
+        examples={[
+          { label: "fullWidth", state: { "aria-label": "Full-width input", fullWidth: true } },
+        ]}
+      />
+      <ExampleGallery
+        title="Icons"
+        label="Logical start and end"
+        kind="icons"
+        description="Use icons from @kreattix/icons. The icon is placed independently of the input's accessible text label."
+        examples={[
+          { label: "startIcon", state: { "aria-label": "Search input", startIcon: "Search" } },
+          { label: "endIcon", state: { "aria-label": "Mail input", endIcon: "Mail" } },
+        ]}
+      />
+      <ExampleGallery
+        title="Placeholder & Initial Value"
+        label="Content"
+        kind="content"
+        examples={[
+          {
+            label: "placeholder",
+            state: { "aria-label": "Input with placeholder", placeholder: "Enter a value" },
+          },
+          {
+            label: "defaultValue",
+            state: { "aria-label": "Input with initial value", defaultValue: "Initial value" },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Direction"
+        label="Logical icon placement"
+        kind="rtl"
+        description="The same start icon follows the logical start side as dir changes between left-to-right and right-to-left."
+        examples={[
+          {
+            label: "ltr",
+            state: { "aria-label": "Left-to-right input", startIcon: "Search", dir: "ltr" },
+          },
+          {
+            label: "rtl",
+            state: { "aria-label": "Right-to-left input", startIcon: "Search", dir: "rtl" },
+          },
+        ]}
+      />
+      <ExampleGallery
+        title="Native Types"
+        label="Native input types"
+        kind="types"
+        description="Native type controls browser behavior, keyboard modes and validation."
+        examples={examplesFor("type", TYPES)}
+      />
+      <ExampleGallery
+        title="Native Input Props"
+        label="Native constraints and hints"
+        kind="native"
+        description="Native input attributes are forwarded to the underlying input."
+        examples={[
+          { label: "required", state: { "aria-label": "Required input", required: true } },
+          { label: "maxLength", state: { "aria-label": "Five-character input", maxLength: 5 } },
+          {
+            label: "autoComplete",
+            state: { "aria-label": "Email autocomplete", autoComplete: "email" },
+          },
+          { label: "inputMode", state: { "aria-label": "Numeric keyboard", inputMode: "numeric" } },
+        ]}
+      />
+      <PropsTable
+        title="Input props"
+        rows={PROPS}
+        description={
+          <>
+            Input accepts standard native input attributes and event handlers. Prefer an associated
+            visible label; use aria-label when needed. <code>ThemeProvider</code> can set{" "}
+            <code>components.Input.defaultProps</code>.
+          </>
+        }
+      />
     </Stack>
   );
 }

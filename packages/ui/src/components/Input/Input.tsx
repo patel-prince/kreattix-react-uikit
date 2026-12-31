@@ -1,6 +1,14 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import clsx from "clsx";
-import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 import { useComponentProps } from "../ThemeProvider";
 import styles from "./Input.module.css";
 
@@ -29,9 +37,21 @@ export interface InputOwnProps {
   classNames?: InputClassNames;
 }
 
-export type InputProps = InputOwnProps &
-  Omit<ComponentProps<"input">, keyof InputOwnProps>;
+export type InputProps = InputOwnProps & Omit<ComponentProps<"input">, keyof InputOwnProps>;
 
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const NON_CLEARABLE_TYPES = new Set([
+  "button",
+  "checkbox",
+  "color",
+  "file",
+  "hidden",
+  "image",
+  "radio",
+  "range",
+  "reset",
+  "submit",
+]);
 export function Input(rawProps: InputProps) {
   const {
     variant,
@@ -45,6 +65,9 @@ export function Input(rawProps: InputProps) {
     clearable,
     onClear,
     disabled,
+    readOnly,
+    type,
+    dir,
     value,
     defaultValue,
     onChange,
@@ -77,41 +100,79 @@ export function Input(rawProps: InputProps) {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const isControlled = value !== undefined;
-  const [uncontrolledValue, setUncontrolledValue] = useState(() =>
-    defaultValue !== undefined ? String(defaultValue) : "",
+  const [hasValue, setHasValue] = useState(() => String(value ?? defaultValue ?? "") !== "");
+  const canClear = clearable && !disabled && !readOnly && !NON_CLEARABLE_TYPES.has(type ?? "text");
+  const showClear = canClear && hasValue;
+
+  const { ref: externalRef, ...restProps } = props;
+  const setRefs = useCallback(
+    (el: HTMLInputElement | null) => {
+      inputRef.current = el;
+      if (typeof externalRef === "function") {
+        const cleanup = externalRef(el);
+        if (typeof cleanup === "function") {
+          return () => {
+            inputRef.current = null;
+            cleanup();
+          };
+        }
+      } else if (externalRef) externalRef.current = el;
+    },
+    [externalRef],
   );
-  const currentValue = isControlled ? String(value) : uncontrolledValue;
-  const showClear = clearable && !disabled && currentValue !== "";
+
+  // Reflect the actual native value, including browser sanitization of typed inputs.
+  useIsomorphicLayoutEffect(() => {
+    setHasValue(Boolean(inputRef.current?.value));
+  }, [value, defaultValue, type]);
+
+  // Native form.reset() does not fire an input/change event. Observe its post-reset value.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input || !clearable || isControlled) return;
+    const onReset = (event: Event) => {
+      if (event.target !== input.form) return;
+      queueMicrotask(() => {
+        if (inputRef.current === input) setHasValue(Boolean(input.value));
+      });
+    };
+    input.ownerDocument.addEventListener("reset", onReset);
+    return () => input.ownerDocument.removeEventListener("reset", onReset);
+  }, [clearable, isControlled]);
 
   const handleChange: ComponentProps<"input">["onChange"] = (e) => {
-    if (!isControlled) setUncontrolledValue(e.target.value);
+    if (!isControlled) setHasValue(e.currentTarget.value !== "");
     onChange?.(e);
   };
 
   const handleClear = () => {
-    if (!isControlled) {
-      setUncontrolledValue("");
-      if (inputRef.current) inputRef.current.value = "";
-    }
+    const input = inputRef.current;
+    if (!canClear || !input || !input.value || input.readOnly || input.matches(":disabled")) return;
+    const view = input.ownerDocument.defaultView;
+    if (!view) return;
+    const setNativeValue = Object.getOwnPropertyDescriptor(
+      view.HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    if (!setNativeValue) return;
+    // Use the native setter and a real bubbling input event so React and Form receive onChange.
+    // Controlled parents remain authoritative; React restores the value if they reject clearing.
+    setNativeValue.call(input, "");
+    input.dispatchEvent(new view.Event("input", { bubbles: true }));
     onClear?.();
-    inputRef.current?.focus();
+    input.focus();
   };
-
-  const { ref: externalRef, ...restProps } = props;
-  const setRefs = (el: HTMLInputElement | null) => {
-    inputRef.current = el;
-    if (typeof externalRef === "function") externalRef(el);
-    else if (externalRef) externalRef.current = el;
-  };
-
   return (
-    <div className={wrapperClasses} style={style}>
+    <div className={wrapperClasses} style={style} dir={dir}>
       {startIcon ? <span className={clsx(styles.icon, classNames?.icon)}>{startIcon}</span> : null}
       <BaseInput
         {...restProps}
         ref={setRefs}
         className={clsx(styles.input, classNames?.input)}
         disabled={disabled}
+        readOnly={readOnly}
+        type={type}
+        dir={dir}
         value={value}
         defaultValue={defaultValue}
         onChange={handleChange}
