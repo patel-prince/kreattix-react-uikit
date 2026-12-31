@@ -1,0 +1,144 @@
+import { expect, test, type Page } from "@playwright/test";
+import axe from "axe-core";
+import { waitForVisualSettled } from "./settle-visuals";
+
+async function openCheckbox(page: Page) {
+  await page.goto("/", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Checkbox", exact: true }).click();
+  await expect(page.locator('[data-kx-checkbox-gallery="default"]')).toBeVisible();
+}
+const example = (page: Page, gallery: string, demo: string) =>
+  page.locator('[data-kx-checkbox-gallery="' + gallery + '"] [data-demo="' + demo + '"]');
+
+test.describe("Checkbox in a real browser", () => {
+  test.describe.configure({ timeout: 60000 });
+  test("native defaults, label click, keyboard, states, and sizes", async ({ page }) => {
+    await openCheckbox(page);
+    const cb = example(page, "default", "Default");
+    await expect(cb).not.toBeChecked();
+    await page.getByText("Accept terms", { exact: true }).click();
+    await expect(cb).toBeChecked();
+    await cb.focus();
+    await page.keyboard.press("Space");
+    await expect(cb).not.toBeChecked();
+    await expect(example(page, "states", "Mixed")).toHaveAttribute("aria-checked", "mixed");
+    await expect(example(page, "states", "Disabled")).toHaveAttribute("aria-disabled", "true");
+    const readonly = example(page, "states", "Read-only");
+    await readonly.click();
+    await expect(readonly).not.toBeChecked();
+    await expect(readonly).toHaveAttribute("aria-readonly", "true");
+    for (const [size, width] of [
+      ["sm", 16],
+      ["md", 18],
+      ["lg", 22],
+    ] as const) {
+      const el = example(page, "sizes", size);
+      const dimensions = await el.evaluate((node) => ({
+        width: node.getBoundingClientRect().width,
+        target: getComputedStyle(node, "::before").width,
+        labelHeight: node.parentElement!.getBoundingClientRect().height,
+      }));
+      expect(dimensions.width).toBeCloseTo(width, 0);
+      expect(parseFloat(dimensions.target)).toBeGreaterThanOrEqual(24);
+      expect(dimensions.labelHeight).toBeGreaterThanOrEqual(24);
+    }
+  });
+
+  test("native form submit, reset, required constraints and Form.Item binding", async ({
+    page,
+  }) => {
+    await openCheckbox(page);
+    const form = page.locator("[data-kx-checkbox-native]");
+    const cb = form.locator('[data-demo="native"]');
+    await expect(cb).toBeChecked();
+    expect(
+      await form.evaluate((node) => new FormData(node as HTMLFormElement).get("subscribe")),
+    ).toBe("yes");
+    expect(await form.evaluate((node) => (node as HTMLFormElement).checkValidity())).toBe(false);
+    await form.locator('[data-demo="required"]').click();
+    expect(await form.evaluate((node) => (node as HTMLFormElement).checkValidity())).toBe(true);
+    await cb.click();
+    expect(
+      await form.evaluate((node) => new FormData(node as HTMLFormElement).has("subscribe")),
+    ).toBe(false);
+    await form.getByRole("button", { name: "Reset form" }).click();
+    await expect(cb).toBeChecked();
+    await expect(form.locator('[data-demo="required"]')).not.toBeChecked();
+    const bound = page.locator("[data-kx-checkbox-form]");
+    await bound.locator('[data-demo="form-item"]').click();
+    await bound.getByRole("button", { name: "Submit Form" }).click();
+    await expect(bound.locator("output")).toHaveText("true");
+  });
+
+  test("default-first playground reset and mobile layout", async ({ page }) => {
+    await openCheckbox(page);
+    const preview = page.locator('[data-demo="playground"]');
+    await expect(preview).not.toBeChecked();
+    await preview.click();
+    await expect(preview).toBeChecked();
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(preview).not.toBeChecked();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(preview).toBeVisible();
+    // The shared docs shell retains a fixed desktop sidebar on mobile, a
+    // separately tracked issue. Check the Checkbox cards in their actual
+    // available content width rather than treating shell overflow as ours.
+    const widths = await page.locator("[data-kx-checkbox-gallery]").evaluateAll((sections) =>
+      sections.map((section) => ({
+        scroll: section.scrollWidth,
+        client: section.clientWidth,
+      })),
+    );
+    for (const width of widths) expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
+  });
+
+  test("checkbox examples have no axe violations in both themes", async ({ page }) => {
+    await openCheckbox(page);
+    await page.addScriptTag({ content: axe.source });
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      await waitForVisualSettled(page, "[data-kx-checkbox-gallery]");
+
+      const result = await page.evaluate(async () => {
+        const axe = (window as unknown as { axe: typeof import("axe-core") }).axe;
+        return axe.run(
+          { include: ["[data-kx-checkbox-gallery]"] },
+          { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } },
+        );
+      });
+      expect(result.violations).toEqual([]);
+      const contrasts = await page
+        .locator('[data-kx-checkbox-gallery="colors"] [role="checkbox"]')
+        .evaluateAll((elements) => {
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = 1;
+          const ctx = canvas.getContext("2d")!;
+          const luminance = (color: string) => {
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, 1, 1);
+            const [r, g, b] = Array.from(ctx.getImageData(0, 0, 1, 1).data)
+              .slice(0, 3)
+              .map((value) => {
+                const c = value / 255;
+                return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+              });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          return elements.map((el) => {
+            const style = getComputedStyle(el);
+            const fg = luminance(style.color);
+            const bg = luminance(style.backgroundColor);
+            return {
+              label: el.getAttribute("data-demo"),
+              ratio: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05),
+            };
+          });
+        });
+      for (const contrast of contrasts) {
+        expect(contrast.ratio, theme + " " + contrast.label).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+});

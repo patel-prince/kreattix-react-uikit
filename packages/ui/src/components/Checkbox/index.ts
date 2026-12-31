@@ -1,5 +1,6 @@
 export { Checkbox } from "./Checkbox";
 export type {
+  CheckboxClassNames,
   CheckboxColor,
   CheckboxOwnProps,
   CheckboxProps,
