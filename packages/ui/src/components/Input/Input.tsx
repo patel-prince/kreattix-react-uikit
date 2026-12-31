@@ -3,6 +3,7 @@ import clsx from "clsx";
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -21,6 +22,9 @@ export interface InputClassNames {
   input?: string;
   icon?: string;
   clearBtn?: string;
+  prefix?: string;
+  suffix?: string;
+  count?: string;
 }
 
 export interface InputOwnProps {
@@ -32,6 +36,9 @@ export interface InputOwnProps {
   fullWidth?: boolean;
   startIcon?: ReactNode;
   endIcon?: ReactNode;
+  prefix?: ReactNode;
+  suffix?: ReactNode;
+  showCount?: boolean;
   clearable?: boolean;
   onClear?: () => void;
   classNames?: InputClassNames;
@@ -52,6 +59,12 @@ const NON_CLEARABLE_TYPES = new Set([
   "reset",
   "submit",
 ]);
+const COUNTABLE_TYPES = new Set(["text", "search", "url", "tel", "email", "password"]);
+
+function getValueMeasure(value: string, count: boolean) {
+  return count ? value.length : Number(value.length > 0);
+}
+
 export function Input(rawProps: InputProps) {
   const {
     variant,
@@ -62,6 +75,10 @@ export function Input(rawProps: InputProps) {
     fullWidth,
     startIcon,
     endIcon,
+    prefix,
+    suffix,
+    showCount,
+    maxLength,
     clearable,
     onClear,
     disabled,
@@ -83,6 +100,7 @@ export function Input(rawProps: InputProps) {
     success: false,
     fullWidth: false,
     clearable: false,
+    showCount: false,
   });
 
   const wrapperClasses = clsx(
@@ -100,9 +118,15 @@ export function Input(rawProps: InputProps) {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const isControlled = value !== undefined;
-  const [hasValue, setHasValue] = useState(() => String(value ?? defaultValue ?? "") !== "");
-  const canClear = clearable && !disabled && !readOnly && !NON_CLEARABLE_TYPES.has(type ?? "text");
-  const showClear = canClear && hasValue;
+  const nativeType = (type ?? "text").toLowerCase();
+  const countVisible = Boolean(showCount && COUNTABLE_TYPES.has(nativeType));
+  const countId = useId();
+  const canClear = clearable && !disabled && !readOnly && !NON_CLEARABLE_TYPES.has(nativeType);
+  const tracksValue = Boolean(clearable || countVisible);
+  const [valueMeasure, setValueMeasure] = useState(() =>
+    getValueMeasure(String(value ?? defaultValue ?? ""), countVisible),
+  );
+  const showClear = canClear && valueMeasure > 0;
 
   const { ref: externalRef, ...restProps } = props;
   const setRefs = useCallback(
@@ -123,25 +147,26 @@ export function Input(rawProps: InputProps) {
 
   // Reflect the actual native value, including browser sanitization of typed inputs.
   useIsomorphicLayoutEffect(() => {
-    setHasValue(Boolean(inputRef.current?.value));
-  }, [value, defaultValue, type]);
+    if (tracksValue) setValueMeasure(getValueMeasure(inputRef.current?.value ?? "", countVisible));
+  }, [value, defaultValue, type, tracksValue, countVisible]);
 
   // Native form.reset() does not fire an input/change event. Observe its post-reset value.
   useEffect(() => {
     const input = inputRef.current;
-    if (!input || !clearable || isControlled) return;
+    if (!input || !tracksValue || isControlled) return;
     const onReset = (event: Event) => {
       if (event.target !== input.form) return;
       queueMicrotask(() => {
-        if (inputRef.current === input) setHasValue(Boolean(input.value));
+        if (inputRef.current === input) setValueMeasure(getValueMeasure(input.value, countVisible));
       });
     };
     input.ownerDocument.addEventListener("reset", onReset);
     return () => input.ownerDocument.removeEventListener("reset", onReset);
-  }, [clearable, isControlled]);
+  }, [tracksValue, isControlled, countVisible]);
 
   const handleChange: ComponentProps<"input">["onChange"] = (e) => {
-    if (!isControlled) setHasValue(e.currentTarget.value !== "");
+    if (!isControlled && tracksValue)
+      setValueMeasure(getValueMeasure(e.currentTarget.value, countVisible));
     onChange?.(e);
   };
 
@@ -165,6 +190,9 @@ export function Input(rawProps: InputProps) {
   return (
     <div className={wrapperClasses} style={style} dir={dir}>
       {startIcon ? <span className={clsx(styles.icon, classNames?.icon)}>{startIcon}</span> : null}
+      {prefix != null ? (
+        <span className={clsx(styles.adornment, classNames?.prefix)}>{prefix}</span>
+      ) : null}
       <BaseInput
         {...restProps}
         ref={setRefs}
@@ -175,9 +203,24 @@ export function Input(rawProps: InputProps) {
         dir={dir}
         value={value}
         defaultValue={defaultValue}
+        maxLength={maxLength}
+        aria-describedby={
+          countVisible
+            ? [restProps["aria-describedby"], countId].filter(Boolean).join(" ")
+            : restProps["aria-describedby"]
+        }
         onChange={handleChange}
         aria-invalid={error || restProps["aria-invalid"] || undefined}
       />
+      {suffix != null ? (
+        <span className={clsx(styles.adornment, classNames?.suffix)}>{suffix}</span>
+      ) : null}
+      {countVisible ? (
+        <span id={countId} className={clsx(styles.count, classNames?.count)}>
+          {valueMeasure}
+          {typeof maxLength === "number" && maxLength >= 0 ? " / " + maxLength : ""}
+        </span>
+      ) : null}
       {showClear ? (
         <button
           type="button"
