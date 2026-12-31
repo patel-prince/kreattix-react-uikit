@@ -14,6 +14,7 @@ type Field = {
   key: string;
   options?: readonly Scalar[];
   numeric?: boolean;
+  allowNegative?: boolean;
   text?: boolean;
   placeholder?: string;
   responsive?: boolean;
@@ -97,7 +98,8 @@ export function LayoutPlayground({
     | "IconButton"
     | "Input"
     | "InputPassword"
-    | "InputOTP";
+    | "InputOTP"
+    | "InputNumber";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
@@ -140,7 +142,11 @@ export function LayoutPlayground({
     if (text !== "") {
       if (field.numeric) {
         const n = Number(text);
-        if (!Number.isFinite(n) || (field.key === "order" ? !Number.isInteger(n) : n < 0)) return;
+        if (
+          !Number.isFinite(n) ||
+          (field.key === "order" ? !Number.isInteger(n) : !field.allowNegative && n < 0)
+        )
+          return;
         value = n;
       } else if (field.text) value = text;
       else value = field.options?.find((option) => String(option) === text);
@@ -281,7 +287,7 @@ export function LayoutPlayground({
                       <input
                         aria-label={field.key}
                         type="number"
-                        min={field.key === "order" ? undefined : 0}
+                        min={field.key === "order" || field.allowNegative ? undefined : 0}
                         step={field.key === "order" ? 1 : "any"}
                         value={value === undefined ? "" : String(value)}
                         placeholder="Unset"
