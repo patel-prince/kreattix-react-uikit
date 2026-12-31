@@ -1,7 +1,8 @@
 import { createRef } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Button } from "./Button";
+import { Button, type ButtonLinkProps, type ButtonProps } from "./Button";
+import { ThemeProvider } from "../ThemeProvider";
 
 describe("Button", () => {
   afterEach(() => {
@@ -39,6 +40,33 @@ describe("Button", () => {
     expect(loadingBtn).toHaveAttribute("data-loading", "true");
   });
 
+  it("uses the shared decorative Spinner without changing its size or color through theme defaults", () => {
+    const { rerender } = render(
+      <ThemeProvider
+        components={{ Spinner: { defaultProps: { size: "xl", color: "danger", variant: "dots" } } }}
+      >
+        <Button
+          loading
+          classNames={{ spinner: "part-spinner" }}
+          styles={{ spinner: { marginInlineEnd: 3, width: 24, height: 20 } }}
+        >
+          Save
+        </Button>
+      </ThemeProvider>,
+    );
+    const button = screen.getByRole("button", { name: "Save" });
+    const spinner = button.querySelector(".part-spinner");
+    expect(spinner).toHaveAttribute("aria-hidden", "true");
+    expect(spinner).toHaveAttribute("role", "presentation");
+    expect(spinner?.className).toContain("size-xs");
+    expect(spinner?.className).toContain("color-current");
+    expect(spinner).toHaveStyle({ marginInlineEnd: "3px", width: "24px", height: "20px" });
+    expect(spinner?.querySelector("svg > circle")).not.toBeNull();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    rerender(<Button>Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" }).querySelector("svg")).toBeNull();
+  });
+
   it("applies variant, color, size, radius and fullWidth classes", () => {
     render(
       <Button variant="outline" color="danger" size="lg" radius="full" fullWidth>
@@ -66,6 +94,42 @@ describe("Button", () => {
       </Button>,
     );
     expect(screen.getByRole("button", { name: "Delete" }).className).toContain("color-danger");
+  });
+
+  it("applies inverse as a semantic accent to all six existing variants", () => {
+    const variants = ["solid", "outline", "ghost", "soft", "dashed", "link"] as const;
+    const samples = (prefix: string) =>
+      variants.map((variant) => (
+        <Button key={variant} variant={variant} color="inverse">
+          {prefix + variant}
+        </Button>
+      ));
+    const { rerender } = render(
+      <ThemeProvider theme="light">
+        {samples("Outer ")}
+        <ThemeProvider theme="dark">{samples("Nested ")}</ThemeProvider>
+      </ThemeProvider>,
+    );
+    const check = (prefix: string, accent: string, on: string) => {
+      for (const variant of variants) {
+        const button = screen.getByRole("button", { name: prefix + variant });
+        expect(button.className).toContain("color-inverse");
+        expect(button.className).toContain("variant-" + variant);
+        expect(button.style.getPropertyValue("--kx-btn-inverse-accent")).toBe(accent);
+        expect(button.style.getPropertyValue("--kx-btn-inverse-on")).toBe(on);
+        expect(button.style.getPropertyValue("--kx-btn-on")).toBe(variant === "solid" ? on : "");
+      }
+    };
+    check("Outer ", "#000000", "#ffffff");
+    check("Nested ", "#ffffff", "#000000");
+    rerender(
+      <ThemeProvider theme="dark">
+        {samples("Outer ")}
+        <ThemeProvider theme="light">{samples("Nested ")}</ThemeProvider>
+      </ThemeProvider>,
+    );
+    check("Outer ", "#ffffff", "#000000");
+    check("Nested ", "#000000", "#ffffff");
   });
 
   it("applies round and circle shapes", () => {
@@ -163,10 +227,45 @@ describe("Button", () => {
       </Button>,
     );
     const disabledLink = screen.getByRole("link", { name: "Docs" });
+    expect(disabledLink).not.toHaveAttribute("href");
     expect(disabledLink).toHaveAttribute("aria-disabled", "true");
     expect(disabledLink).toHaveAttribute("tabindex", "-1");
+    expect(
+      fireEvent(
+        disabledLink,
+        new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }),
+      ),
+    ).toBe(false);
     fireEvent.click(disabledLink);
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks auxiliary activation of disabled non-native Base UI buttons", () => {
+    const onAuxClick = vi.fn();
+    const { rerender } = render(
+      <Button
+        render={<div />}
+        nativeButton={false}
+        disabled
+        focusableWhenDisabled
+        onAuxClick={onAuxClick}
+      >
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    fireEvent(button, new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }));
+    expect(onAuxClick).not.toHaveBeenCalled();
+    rerender(
+      <Button render={<div />} nativeButton={false} onAuxClick={onAuxClick}>
+        Save
+      </Button>,
+    );
+    fireEvent(
+      screen.getByRole("button"),
+      new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 }),
+    );
+    expect(onAuxClick).toHaveBeenCalledTimes(1);
   });
 
   it("keeps an explicit rel on links", () => {
@@ -199,7 +298,11 @@ describe("Button", () => {
         loading
         loadingText="Saving"
         loadingIcon={<span data-testid="loader" />}
-        classNames={{ spinner: "part-spinner", loadingIcon: "part-loader", loadingText: "part-text" }}
+        classNames={{
+          spinner: "part-spinner",
+          loadingIcon: "part-loader",
+          loadingText: "part-text",
+        }}
       >
         Save
       </Button>,
@@ -207,7 +310,11 @@ describe("Button", () => {
     expect(screen.getByTestId("loader").parentElement).toHaveClass("part-loader");
     expect(screen.getByText("Saving")).toHaveClass("part-text");
 
-    rerender(<Button loading classNames={{ spinner: "part-spinner" }}>Save</Button>);
+    rerender(
+      <Button loading classNames={{ spinner: "part-spinner" }}>
+        Save
+      </Button>,
+    );
     expect(document.querySelector(".part-spinner")).not.toBeNull();
   });
 
@@ -239,8 +346,88 @@ describe("Button", () => {
         Neutral
       </Button>,
     );
-    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("");
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
     computed.mockRestore();
+  });
+
+  it("keeps auto foreground stable and uses a safe hover surface after a hovered update", () => {
+    let rest = "rgb(250, 204, 21)";
+    let hover = "rgb(79, 70, 229)";
+    vi.spyOn(window, "getComputedStyle").mockImplementation(
+      (element) =>
+        ({
+          backgroundColor: (element as HTMLElement).style.backgroundColor.includes(
+            "--kx-btn-accent",
+          )
+            ? rest
+            : hover,
+        }) as CSSStyleDeclaration,
+    );
+    const { rerender } = render(
+      <Button color="warning" textColor="auto">
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    vi.spyOn(button, "matches").mockReturnValue(true);
+    rerender(
+      <Button color="yellow" textColor="auto">
+        Save
+      </Button>,
+    );
+    expect(button.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
+    expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#000000");
+    expect(button.style.getPropertyValue("--kx-btn-auto-hover")).toBe(rest);
+    rest = "rgb(79, 70, 229)";
+    hover = "rgb(250, 204, 21)";
+    rerender(
+      <Button color="indigo" textColor="auto">
+        Save
+      </Button>,
+    );
+    expect(button.style.getPropertyValue("--kx-btn-on")).toBe("#ffffff");
+    expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#ffffff");
+    expect(button.style.getPropertyValue("--kx-btn-auto-hover")).toBe(rest);
+  });
+
+  it("uses fixed default foreground from the nearest theme and keeps it on hover", () => {
+    const { rerender } = render(
+      <ThemeProvider theme="light">
+        <Button color="warning">Omitted</Button>
+        <Button textColor="default" color="neutral">
+          Explicit
+        </Button>
+        <ThemeProvider theme="dark">
+          <Button textColor="default" color="warning">
+            Nested
+          </Button>
+        </ThemeProvider>
+      </ThemeProvider>,
+    );
+    const check = (label: string, expected: string) => {
+      const button = screen.getByRole("button", { name: label });
+      expect(button.style.getPropertyValue("--kx-btn-on")).toBe(expected);
+      expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe(expected);
+    };
+    check("Omitted", "#ffffff");
+    check("Explicit", "#ffffff");
+    check("Nested", "#000000");
+    rerender(
+      <ThemeProvider theme="dark">
+        <Button color="warning">Omitted</Button>
+        <Button textColor="default" color="neutral">
+          Explicit
+        </Button>
+        <ThemeProvider theme="light">
+          <Button textColor="default" color="warning">
+            Nested
+          </Button>
+        </ThemeProvider>
+      </ThemeProvider>,
+    );
+    check("Omitted", "#000000");
+    check("Explicit", "#000000");
+    check("Nested", "#ffffff");
   });
 
   it("forces light or dark text on solid buttons and ignores it on other variants", () => {
@@ -279,7 +466,7 @@ describe("Button", () => {
     computed.mockRestore();
   });
 
-  it("applies all 13 preset colors", () => {
+  it("applies all 21 preset colors", () => {
     const presets = [
       "blue",
       "purple",
@@ -294,6 +481,14 @@ describe("Button", () => {
       "geekblue",
       "lime",
       "gold",
+      "amber",
+      "emerald",
+      "teal",
+      "sky",
+      "indigo",
+      "violet",
+      "fuchsia",
+      "rose",
     ] as const;
     const { rerender } = render(<Button color="blue">Preset</Button>);
     for (const preset of presets) {
@@ -336,7 +531,7 @@ describe("Button", () => {
     expect(ripple).toHaveAttribute("aria-hidden", "true");
 
     act(() => {
-      vi.advanceTimersByTime(799);
+      vi.advanceTimersByTime(499);
     });
     expect(container.querySelector('[class*="ripple"]')).not.toBeNull();
 
@@ -360,12 +555,12 @@ describe("Button", () => {
     expect(container.querySelector('[class*="ripple"]')).not.toBeNull();
 
     act(() => {
-      vi.advanceTimersByTime(499);
+      vi.advanceTimersByTime(311);
     });
     expect(container.querySelector('[class*="ripple"]')).not.toBeNull();
 
     act(() => {
-      vi.advanceTimersByTime(1);
+      vi.advanceTimersByTime(2);
     });
     expect(container.querySelector('[class*="ripple"]')).toBeNull();
     spy.mockRestore();
@@ -383,6 +578,133 @@ describe("Button", () => {
     rerender(<Button variant="link">Link</Button>);
     fireEvent.click(screen.getByRole("button", { name: "Link" }), { detail: 1 });
     expect(container.querySelector('[class*="ripple"]')).toBeNull();
+  });
+
+  it("composes state-based class and style callbacks with part styles", () => {
+    const { rerender } = render(
+      <Button
+        className={({ disabled }) => (disabled ? "inactive" : "ready")}
+        style={({ disabled }) => ({ marginLeft: disabled ? 8 : 4 })}
+        styles={{ root: { marginTop: 3 } }}
+        textColor="dark"
+      >
+        Save
+      </Button>,
+    );
+    const btn = screen.getByRole("button", { name: "Save" });
+    expect(btn).toHaveClass("ready");
+    expect(btn).toHaveStyle({ marginLeft: "4px", marginTop: "3px" });
+    expect(btn.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
+    rerender(
+      <Button
+        loading
+        href="/docs"
+        className={({ disabled }) => (disabled ? "inactive" : "ready")}
+        style={({ disabled }) => ({ marginLeft: disabled ? 8 : 4 })}
+        styles={{ root: { marginTop: 3 } }}
+        textColor="dark"
+      >
+        Save
+      </Button>,
+    );
+    const anchor = screen.getByRole("link", { name: "Save" });
+    expect(anchor).toHaveClass("inactive");
+    expect(anchor).toHaveStyle({ marginLeft: "8px", marginTop: "3px" });
+    expect(anchor).not.toHaveAttribute("href");
+  });
+
+  it("retains React 19 callback ref cleanup on button and link", () => {
+    const cleanup = vi.fn();
+    const ref = vi.fn(() => cleanup);
+    const { rerender, unmount } = render(<Button ref={ref}>Save</Button>);
+    expect(ref).toHaveBeenCalledWith(screen.getByRole("button"));
+    rerender(
+      <Button href="/docs" ref={ref}>
+        Docs
+      </Button>,
+    );
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(ref).toHaveBeenLastCalledWith(screen.getByRole("link"));
+    unmount();
+    expect(cleanup).toHaveBeenCalledTimes(2);
+  });
+
+  it("infers native anchor handlers and refs without Base UI methods", () => {
+    const linkRef = createRef<HTMLAnchorElement>();
+    const click = vi.fn();
+    const typedLink: ButtonLinkProps = { href: "/docs", ref: linkRef, ping: "/ping" };
+    const legacy: ButtonProps = {
+      href: "/docs",
+      form: "form-id",
+      formAction: "/submit",
+      formMethod: "post",
+      formTarget: "_blank",
+      formNoValidate: true,
+      name: "legacy",
+      value: "42",
+      type: "submit",
+      render: <span />,
+      nativeButton: false,
+    };
+    const { rerender } = render(
+      <Button
+        {...typedLink}
+        onClick={(event) => {
+          event.preventDefault();
+          click(event.currentTarget.href);
+          expect("preventBaseUIHandler" in event).toBe(false);
+        }}
+      >
+        Docs
+      </Button>,
+    );
+    expect(linkRef.current?.tagName).toBe("A");
+    expect(linkRef.current).toHaveAttribute("ping", "/ping");
+    fireEvent.click(linkRef.current!);
+    expect(click).toHaveBeenCalledWith(expect.stringContaining("/docs"));
+    rerender(<Button {...legacy}>Legacy</Button>);
+    const link = screen.getByRole("link", { name: "Legacy" });
+    expect(link).toHaveAttribute("name", "legacy");
+    for (const attribute of [
+      "form",
+      "formaction",
+      "formmethod",
+      "formtarget",
+      "formnovalidate",
+      "value",
+      "type",
+      "render",
+      "nativebutton",
+    ])
+      expect(link).not.toHaveAttribute(attribute);
+    rerender(<Button onClick={(event) => event.preventBaseUIHandler()}>Native button</Button>);
+    fireEvent.click(screen.getByRole("button"));
+  });
+
+  it("avoids contrast probes for fixed, non-solid and inline auto buttons", () => {
+    const computed = vi
+      .spyOn(window, "getComputedStyle")
+      .mockImplementation(() => ({ backgroundColor: "rgb(250, 204, 21)" }) as CSSStyleDeclaration);
+    const items = (mode: "default" | "auto", variant: "solid" | "outline", inline = false) =>
+      Array.from({ length: 100 }, (_, i) => (
+        <Button
+          key={i}
+          textColor={mode}
+          variant={variant}
+          style={inline ? { backgroundColor: "#facc15" } : undefined}
+        >
+          Sample
+        </Button>
+      ));
+    const { rerender } = render(<>{items("default", "solid")}</>);
+    expect(computed).toHaveBeenCalledTimes(0);
+    rerender(<>{items("auto", "outline")}</>);
+    expect(computed).toHaveBeenCalledTimes(0);
+    rerender(<>{items("auto", "solid", true)}</>);
+    expect(computed).toHaveBeenCalledTimes(100);
+    computed.mockClear();
+    rerender(<>{items("auto", "solid")}</>);
+    expect(computed).toHaveBeenCalledTimes(200);
   });
 
   it("forwards HTML props and ref to the button element", () => {

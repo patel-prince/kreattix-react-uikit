@@ -46,6 +46,7 @@ import { TooltipPage } from "./TooltipPage";
 import { TextPage } from "./TextPage";
 import { IconGuidelinesPage } from "./IconGuidelinesPage";
 import { IconsPage } from "./IconsPage";
+import { cssTokenToHex } from "./cssTokenToHex";
 
 const GRAY_SCALES = ["slate", "gray", "zinc", "neutral", "stone"] as const;
 
@@ -127,11 +128,20 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [editorScope, setEditorScope] = useState<"global" | "component">("global");
   const [globalTab, setGlobalTab] = useState<"color" | "size" | "style">("color");
-  const [primaryColor, setPrimaryColor] = useState("#6366f1");
-  const [successColor, setSuccessColor] = useState("#22c55e");
-  const [warningColor, setWarningColor] = useState("#f59e0b");
-  const [dangerColor, setDangerColor] = useState("#ef4444");
-  const [infoColor, setInfoColor] = useState("#0ea5e9");
+  const [primaryColor, setPrimaryColor] = useState<string | undefined>();
+  const [successColor, setSuccessColor] = useState<string | undefined>();
+  const [warningColor, setWarningColor] = useState<string | undefined>();
+  const [dangerColor, setDangerColor] = useState<string | undefined>();
+  const [infoColor, setInfoColor] = useState<string | undefined>();
+  const [defaultColorHex, setDefaultColorHex] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const defaults = ["indigo", "green", "amber", "red", "sky"];
+    setDefaultColorHex(
+      Object.fromEntries(
+        defaults.map((family) => [family, cssTokenToHex("--kx-" + family + "-500") ?? "#000000"]),
+      ),
+    );
+  }, []);
   const [globalRadius, setGlobalRadius] = useState(8);
   const [scale, setScale] = useState(1);
   const [btnRadiusOverride, setBtnRadiusOverride] = useState("");
@@ -169,6 +179,11 @@ export default function App() {
           return (
             <button
               key={shade}
+              type="button"
+              data-kx-color-swatch={token}
+              aria-label={
+                name + " " + shade + (shade === 500 ? " base" : "") + ", copy CSS variable"
+              }
               onClick={() => copyToken(token)}
               title={`Click to copy var(${token})`}
               style={{
@@ -196,6 +211,7 @@ export default function App() {
                 }}
               >
                 {shade}
+                {shade === 500 ? " · base" : ""}
               </div>
             </button>
           );
@@ -219,6 +235,8 @@ export default function App() {
         Button: {
           radius: btnRadiusOverride || undefined,
           fontWeight: btnWeightOverride || undefined,
+          // Keep documentation navigation and accessibility-oriented demos readable.
+          // ButtonPage explicitly previews the package default independently of this override.
           defaultProps: { textColor: "auto" },
         },
         IconButton: { defaultProps: { textColor: "auto" } },
@@ -429,31 +447,31 @@ export default function App() {
                             {
                               label: "colorPrimary",
                               value: primaryColor,
-                              def: "#6366f1",
+                              family: "indigo",
                               set: setPrimaryColor,
                             },
                             {
                               label: "colorSuccess",
                               value: successColor,
-                              def: "#22c55e",
+                              family: "green",
                               set: setSuccessColor,
                             },
                             {
                               label: "colorWarning",
                               value: warningColor,
-                              def: "#f59e0b",
+                              family: "amber",
                               set: setWarningColor,
                             },
                             {
                               label: "colorDanger",
                               value: dangerColor,
-                              def: "#ef4444",
+                              family: "red",
                               set: setDangerColor,
                             },
                             {
                               label: "colorInfo",
                               value: infoColor,
-                              def: "#0ea5e9",
+                              family: "sky",
                               set: setInfoColor,
                             },
                           ].map((item) => (
@@ -467,13 +485,13 @@ export default function App() {
                             >
                               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                                 <span style={{ fontWeight: 500 }}>{item.label}</span>
-                                {item.value !== item.def && (
+                                {item.value !== undefined && (
                                   <IconButton
                                     size="sm"
                                     variant="ghost"
                                     color="neutral"
                                     aria-label={`Reset ${item.label}`}
-                                    onClick={() => item.set(item.def)}
+                                    onClick={() => item.set(undefined)}
                                     icon={<LuRotateCcw size={12} />}
                                   />
                                 )}
@@ -492,7 +510,8 @@ export default function App() {
                               >
                                 <input
                                   type="color"
-                                  value={item.value}
+                                  aria-label={item.label}
+                                  value={item.value ?? defaultColorHex[item.family] ?? "#000000"}
                                   onChange={(e) => item.set(e.target.value)}
                                   style={{
                                     width: 24,
@@ -504,7 +523,7 @@ export default function App() {
                                   }}
                                 />
                                 <span style={{ fontFamily: "var(--kx-font-mono)", fontSize: 12 }}>
-                                  {item.value}
+                                  {item.value ?? defaultColorHex[item.family] ?? "Default"}
                                 </span>
                               </label>
                             </div>
@@ -675,11 +694,11 @@ export default function App() {
                       variant="outline"
                       color="neutral"
                       onClick={() => {
-                        setPrimaryColor("#6366f1");
-                        setSuccessColor("#22c55e");
-                        setWarningColor("#f59e0b");
-                        setDangerColor("#ef4444");
-                        setInfoColor("#0ea5e9");
+                        setPrimaryColor(undefined);
+                        setSuccessColor(undefined);
+                        setWarningColor(undefined);
+                        setDangerColor(undefined);
+                        setInfoColor(undefined);
                         setGlobalRadius(6);
                         setScale(1);
                         setBtnRadiusOverride("");
@@ -714,17 +733,36 @@ export default function App() {
                       <Component />
                     ) : (
                       <>
-                        <section style={{ marginBottom: 40 }}>
+                        <section style={{ marginBottom: 40 }} data-kx-color-group="gray">
                           <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
                             Gray Scales (5)
                           </h2>
                           {GRAY_SCALES.map(renderScale)}
                         </section>
 
-                        <section>
+                        <section data-kx-color-group="chromatic">
                           <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>
                             Rainbow Scales ({RAINBOW_SCALES.length})
                           </h2>
+                          <p
+                            style={{
+                              fontSize: 13,
+                              color: "var(--kx-text-muted)",
+                              margin: "0 0 20px",
+                            }}
+                          >
+                            The 500 shade is the source of truth: 17 bases follow the exact{" "}
+                            <a
+                              href="https://tailwindcss.com/docs/colors"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Tailwind v4.3 color palette
+                            </a>{" "}
+                            in OKLCH; Volcano, Gold, Geekblue and Magenta are original Kreattix
+                            colors. Lighter and darker shades use our existing white/black mix
+                            ratios. Click a swatch to copy its CSS variable.
+                          </p>
                           {RAINBOW_SCALES.map(renderScale)}
                         </section>
                       </>

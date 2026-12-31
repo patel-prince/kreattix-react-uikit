@@ -90,7 +90,8 @@ export function LayoutPlayground({
     | "Text"
     | "Heading"
     | "Display"
-    | "Label";
+    | "Label"
+    | "Button";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;

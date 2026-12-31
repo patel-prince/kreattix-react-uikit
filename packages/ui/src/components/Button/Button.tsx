@@ -1,24 +1,13 @@
 import { Button as BaseButton } from "@base-ui/react/button";
 import clsx from "clsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type {
-  ComponentPropsWithRef,
-  CSSProperties,
-  MouseEvent,
-  ReactNode,
-  Ref,
-} from "react";
+import type { ComponentPropsWithRef, CSSProperties, JSX, MouseEvent, ReactNode, Ref } from "react";
+import { Spinner } from "../Spinner";
 import { useComponentProps, useTheme } from "../ThemeProvider";
-import { needsDarkForeground, relativeLuminance } from "../../utils/color";
+import { resolveAutoContrast } from "./buttonContrast";
 import styles from "./Button.module.css";
 
-export type ButtonVariant =
-  | "solid"
-  | "outline"
-  | "ghost"
-  | "soft"
-  | "dashed"
-  | "link";
+export type ButtonVariant = "solid" | "outline" | "ghost" | "soft" | "dashed" | "link";
 export type ButtonPresetColor =
   | "red"
   | "volcano"
@@ -48,19 +37,14 @@ export type ButtonColor =
   | "danger"
   | "info"
   | "neutral"
+  | "inverse"
   | ButtonPresetColor;
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonTextColor = "default" | "auto" | "light" | "dark";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonShape = "default" | "round" | "circle";
 export type ButtonIconPosition = "start" | "end";
-export type ButtonPart =
-  | "root"
-  | "icon"
-  | "spinner"
-  | "loadingIcon"
-  | "loadingText"
-  | "ripple";
+export type ButtonPart = "root" | "icon" | "spinner" | "loadingIcon" | "loadingText" | "ripple";
 
 export interface ButtonLoadingConfig {
   /** Show the loading state after this many milliseconds. The button is disabled at once. */
@@ -71,9 +55,10 @@ export interface ButtonLoadingConfig {
 
 export interface ButtonOwnProps {
   variant?: ButtonVariant;
+  /** Selected accent. Inverse means black in light theme and white in dark theme. */
   color?: ButtonColor;
   size?: ButtonSize;
-  /** Text color on solid buttons. `auto` picks the color with the best contrast. */
+  /** Solid foreground: default follows theme; auto chooses one readable foreground for rest, hover and press. */
   textColor?: ButtonTextColor;
   radius?: ButtonRadius;
   shape?: ButtonShape;
@@ -104,11 +89,36 @@ export interface ButtonOwnProps {
 export type ButtonProps = ButtonOwnProps &
   Omit<ComponentPropsWithRef<typeof BaseButton>, keyof ButtonOwnProps | "color">;
 
+export type ButtonLinkProps = ButtonOwnProps &
+  Omit<
+    ComponentPropsWithRef<"a">,
+    keyof ButtonOwnProps | "color" | "type" | "className" | "style"
+  > &
+  Pick<ButtonProps, "className" | "style" | "disabled" | "focusableWhenDisabled"> & {
+    href: string;
+  };
+
+function connectRef<T extends HTMLElement>(
+  root: { current: HTMLElement | null },
+  ref: Ref<T> | undefined,
+  node: T | null,
+) {
+  root.current = node;
+  if (typeof ref === "function") {
+    const cleanup = ref(node);
+    if (typeof cleanup === "function")
+      return () => {
+        root.current = null;
+        cleanup();
+      };
+  } else if (ref) ref.current = node;
+}
+
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const TWO_CJK_CHARS = /^[\u4e00-\u9fa5]{2}$/;
-// Match the ripple CSS: calc(4 * var(--kx-duration-normal, 200ms)).
-const RIPPLE_DURATION_MULTIPLIER = 4;
+// Match the ripple CSS: calc(2.5 * var(--kx-duration-normal, 200ms)).
+const RIPPLE_DURATION_MULTIPLIER = 2.5;
 const RIPPLE_FALLBACK_MS = 200;
 
 function parseDurationMs(value: string): number | null {
@@ -144,7 +154,9 @@ function useDelayedLoading(loading: boolean, delay: number) {
   return loading && (delay <= 0 || visible);
 }
 
-export function Button(rawProps: ButtonProps) {
+export function Button(rawProps: ButtonLinkProps): JSX.Element;
+export function Button(rawProps: ButtonProps): JSX.Element;
+export function Button(rawProps: ButtonProps | ButtonLinkProps) {
   const {
     variant,
     color,
@@ -176,8 +188,12 @@ export function Button(rawProps: ButtonProps) {
     ref,
     onClick,
     type,
+    render,
+    nativeButton,
+    focusableWhenDisabled,
+    onAuxClick,
     ...props
-  } = useComponentProps("Button", rawProps, {
+  } = useComponentProps("Button", rawProps as ButtonProps, {
     variant: "solid",
     color: "primary",
     size: "md",
@@ -206,42 +222,51 @@ export function Button(rawProps: ButtonProps) {
   const isFullWidth = Boolean(fullWidth || block);
 
   const rootRef = useRef<HTMLElement | null>(null);
-  const setsRef = useCallback(
-    (node: HTMLElement | null) => {
-      rootRef.current = node;
-      if (typeof ref === "function") ref(node);
-      else if (ref) (ref as { current: HTMLElement | null }).current = node;
-    },
+  const buttonRef = useCallback(
+    (node: HTMLElement | null) => connectRef(rootRef, ref, node),
     [ref],
   );
+  const nativeAnchorRef = (rawProps as ButtonLinkProps).ref;
+  const anchorRef = useCallback(
+    (node: HTMLAnchorElement | null) => connectRef(rootRef, nativeAnchorRef, node),
+    [nativeAnchorRef],
+  );
 
-  // Solid buttons with textColor="auto" pick a readable foreground from the final
-  // background color, so light theme colors such as warning keep contrast.
-  const solidNeedsContrast = variant === "solid" && effectiveColor !== "neutral";
-  const [darkText, setDarkText] = useState<boolean | null>(null);
+  // Compute both surface states once per relevant prop/theme change, not on every hover.
+  // CSS provides a deterministic built-in palette fallback for SSR and first paint.
+  const autoContrast = variant === "solid" && textColor === "auto";
+  const [contrast, setContrast] = useState<ReturnType<typeof resolveAutoContrast> | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    if (!solidNeedsContrast || textColor !== "auto") {
-      setDarkText(null);
+    if (!autoContrast) {
+      setContrast((previous) => (previous === null ? previous : null));
       return;
     }
     const element = rootRef.current;
     if (!element) return;
-    const background = window.getComputedStyle(element).backgroundColor;
-    const luminance = relativeLuminance(background);
-    setDarkText(luminance === null ? null : needsDarkForeground(luminance));
+    const resolved = resolveAutoContrast(element);
+    setContrast((previous) =>
+      previous?.rest === resolved.rest && previous.hoverBackground === resolved.hoverBackground
+        ? previous
+        : resolved,
+    );
   }, [
-    solidNeedsContrast,
+    autoContrast,
+    isDisabled,
+    href,
+    render,
+    nativeButton,
     effectiveColor,
     theme,
-    colors,
-    components,
+    colors?.primary,
+    colors?.success,
+    colors?.warning,
+    colors?.danger,
+    colors?.info,
     className,
     classNames?.root,
     partStyles?.root,
     style,
-    textColor,
-    variant,
   ]);
 
   const [rippleState, setRippleState] = useState<{
@@ -300,7 +325,7 @@ export function Button(rawProps: ButtonProps) {
     />
   ) : null;
 
-  const classes = clsx(
+  const baseClasses = clsx(
     styles.button,
     styles[size],
     styles[`variant-${variant}`],
@@ -309,27 +334,37 @@ export function Button(rawProps: ButtonProps) {
     shape !== "default" && styles[`shape-${shape}`],
     isFullWidth && styles.fullWidth,
     classNames?.root,
-    className,
   );
+  const resolveClassName = (state: BaseButton.State) =>
+    clsx(baseClasses, typeof className === "function" ? className(state) : className);
 
   const forcedOn =
-    variant === "solid" && (textColor === "light" || textColor === "dark")
-      ? textColor === "light"
+    variant === "solid" && !autoContrast
+      ? textColor === "light" || (textColor === "default" && theme === "light")
         ? "#ffffff"
         : "#000000"
       : null;
-  const inlineOn = forcedOn ?? (solidNeedsContrast && textColor === "auto" && darkText !== null ? (darkText ? "#000000" : "#ffffff") : null);
+  const inlineOn = forcedOn ?? (autoContrast ? contrast?.rest : null);
+  const autoHoverBackground = autoContrast ? contrast?.hoverBackground : null;
 
-  const mergedStyle: CSSProperties | undefined =
-    inlineOn || partStyles?.root || (style && typeof style !== "function")
-      ? ({
-          ...(typeof style === "object" ? style : undefined),
-          ...partStyles?.root,
-          ...(inlineOn ? { "--kx-btn-on": inlineOn } : null),
-        } as CSSProperties)
-      : typeof style === "function"
-        ? (style as CSSProperties)
-        : undefined;
+  const resolveStyle = (state: BaseButton.State): CSSProperties | undefined => {
+    const userStyle = typeof style === "function" ? style(state) : style;
+    const inverse = effectiveColor === "inverse";
+    if (!userStyle && !partStyles?.root && !inlineOn && !autoHoverBackground && !inverse)
+      return undefined;
+    return {
+      ...userStyle,
+      ...partStyles?.root,
+      ...(inlineOn ? { "--kx-btn-on": inlineOn, "--kx-btn-on-hover": inlineOn } : null),
+      ...(autoHoverBackground ? { "--kx-btn-auto-hover": autoHoverBackground } : null),
+      ...(inverse
+        ? {
+            "--kx-btn-inverse-accent": theme === "dark" ? "#ffffff" : "#000000",
+            "--kx-btn-inverse-on": theme === "dark" ? "#000000" : "#ffffff",
+          }
+        : null),
+    } as CSSProperties;
+  };
 
   const renderIcon = (position: ButtonIconPosition) =>
     !showSpinner && icon && iconPosition === position ? (
@@ -354,9 +389,14 @@ export function Button(rawProps: ButtonProps) {
             {resolvedLoadingIcon}
           </span>
         ) : (
-          <span
+          <Spinner
+            variant="ring"
+            size="xs"
+            color="current"
             className={clsx(styles.spinner, classNames?.spinner)}
             style={partStyles?.spinner}
+            role="presentation"
+            aria-label=""
             aria-hidden="true"
           />
         ))}
@@ -376,37 +416,61 @@ export function Button(rawProps: ButtonProps) {
   );
 
   const sharedProps = {
-    className: classes,
-    style: mergedStyle,
     "data-kx-button": "",
     "data-loading": isLoading || undefined,
     "aria-busy": isLoading || undefined,
   };
 
+  const blockDisabledInteraction = (event: MouseEvent<HTMLElement>) => {
+    if (!isDisabled) return false;
+    event.preventDefault();
+    event.stopPropagation();
+    return true;
+  };
+
   if (href !== undefined) {
-    const anchorProps = props as unknown as ComponentPropsWithRef<"a">;
+    // Strip button-only attributes for legacy ButtonProps callers; all native anchor attrs remain.
+    const {
+      form: _form,
+      formAction: _formAction,
+      formEncType: _formEncType,
+      formMethod: _formMethod,
+      formNoValidate: _formNoValidate,
+      formTarget: _formTarget,
+      value: _value,
+      ...rest
+    } = props;
+    const anchorProps = rest as unknown as ComponentPropsWithRef<"a">;
+    const { onClick: onAnchorClick, onAuxClick: onAnchorAuxClick } = rawProps as ButtonLinkProps;
     return (
       <a
         {...anchorProps}
         {...sharedProps}
-        href={href}
+        className={resolveClassName({ disabled: isDisabled })}
+        style={resolveStyle({ disabled: isDisabled })}
+        href={isDisabled ? undefined : href}
+        role={isDisabled ? (anchorProps.role ?? "link") : anchorProps.role}
         target={target}
         rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
         download={download}
         referrerPolicy={referrerPolicy}
-        ref={setsRef as Ref<HTMLAnchorElement>}
+        ref={anchorRef}
         aria-disabled={isDisabled || undefined}
-        tabIndex={isDisabled ? -1 : anchorProps.tabIndex}
+        tabIndex={
+          isDisabled
+            ? focusableWhenDisabled
+              ? (anchorProps.tabIndex ?? 0)
+              : -1
+            : anchorProps.tabIndex
+        }
+        onAuxClick={(event) => {
+          if (blockDisabledInteraction(event)) return;
+          onAnchorAuxClick?.(event);
+        }}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-          if (isDisabled) {
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-          }
+          if (blockDisabledInteraction(event)) return;
           showRipple(event);
-          (onClick as unknown as ((event: MouseEvent<HTMLAnchorElement>) => void) | undefined)?.(
-            event,
-          );
+          onAnchorClick?.(event);
         }}
       >
         {content}
@@ -419,7 +483,20 @@ export function Button(rawProps: ButtonProps) {
     <BaseButton
       {...props}
       {...sharedProps}
-      ref={setsRef}
+      className={
+        typeof className === "function"
+          ? resolveClassName
+          : resolveClassName({ disabled: isDisabled })
+      }
+      style={typeof style === "function" ? resolveStyle : resolveStyle({ disabled: isDisabled })}
+      ref={buttonRef}
+      render={render}
+      nativeButton={nativeButton}
+      focusableWhenDisabled={focusableWhenDisabled}
+      onAuxClick={(event) => {
+        if (blockDisabledInteraction(event)) return;
+        onAuxClick?.(event);
+      }}
       type={type ?? "button"}
       disabled={isDisabled}
       onClick={(event) => {

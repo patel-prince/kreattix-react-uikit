@@ -27,6 +27,22 @@ describe("ButtonGroup", () => {
     expect(two.className).toContain("sm");
   });
 
+  it("inherits inverse color independently of chosen variant for Button and IconButton", () => {
+    render(
+      <ThemeProvider theme="dark">
+        <ButtonGroup variant="outline" color="inverse">
+          <Button>One</Button>
+          <IconButton icon={<span>*</span>} aria-label="More" />
+        </ButtonGroup>
+      </ThemeProvider>,
+    );
+    for (const button of screen.getAllByRole("button")) {
+      expect(button.className).toContain("variant-outline");
+      expect(button.className).toContain("color-inverse");
+      expect(button.style.getPropertyValue("--kx-btn-inverse-accent")).toBe("#ffffff");
+    }
+  });
+
   it("supports vertical orientation and detached mode with a gap", () => {
     render(
       <ButtonGroup orientation="vertical" attached={false} gap="lg">
@@ -79,7 +95,11 @@ describe("ButtonGroup", () => {
   it("forwards ref, classNames and styles to the root", () => {
     const ref = createRef<HTMLDivElement>();
     render(
-      <ButtonGroup ref={ref} classNames={{ root: "custom-root" }} styles={{ root: { opacity: 0.9 } }}>
+      <ButtonGroup
+        ref={ref}
+        classNames={{ root: "custom-root" }}
+        styles={{ root: { opacity: 0.9 } }}
+      >
         <Button>One</Button>
       </ButtonGroup>,
     );
@@ -92,7 +112,11 @@ describe("ButtonGroup", () => {
 
   it("reads ButtonGroup defaultProps from ThemeProvider", () => {
     render(
-      <ThemeProvider components={{ ButtonGroup: { defaultProps: { orientation: "vertical", attached: false, gap: "md" } } }}>
+      <ThemeProvider
+        components={{
+          ButtonGroup: { defaultProps: { orientation: "vertical", attached: false, gap: "md" } },
+        }}
+      >
         <ButtonGroup>
           <Button>One</Button>
         </ButtonGroup>

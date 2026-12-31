@@ -4,6 +4,7 @@ import * as Icons from "@kreattix/icons";
 import { iconCatalog } from "@kreattix/icons/catalog";
 import styles from "./IconsPage.module.css";
 import { orderIconConcepts } from "./iconSemanticOrder";
+import { cssTokenToHex } from "./cssTokenToHex";
 
 // Widen the generated literal catalog at the UI boundary. The public package keeps exact exports.
 type Variant = {
@@ -85,7 +86,9 @@ export function IconsPage() {
   const [size, setSize] = useState(24);
   const [strokeWidth, setStrokeWidth] = useState(1.5);
   const [color, setColor] = useState<ThemeColor>("inherit");
-  const [customColor, setCustomColor] = useState("#6366f1");
+  const [customColor, setCustomColor] = useState(
+    () => cssTokenToHex("--kx-indigo-500") ?? "#000000",
+  );
   const [selected, setSelected] = useState<string>("Tick");
   const [previewOverride, setPreviewOverride] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
