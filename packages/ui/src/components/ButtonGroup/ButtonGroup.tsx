@@ -38,7 +38,7 @@ export interface ButtonGroupOwnProps {
   radius?: ButtonRadius;
   /** Default shape for child Button and IconButton elements. */
   shape?: ButtonShape;
-  /** Disable every child Button and IconButton element. */
+  /** Default disabled state for descendant Button and IconButton elements. Explicit child props win. */
   disabled?: boolean;
   classNames?: Partial<Record<ButtonGroupPart, string>>;
   styles?: Partial<Record<ButtonGroupPart, CSSProperties>>;
@@ -129,10 +129,8 @@ function ButtonGroupRoot(rawProps: ButtonGroupProps) {
     </div>
   );
 
-  return groupComponents ? (
+  return (
     <ComponentDefaultsProvider components={groupComponents}>{content}</ComponentDefaultsProvider>
-  ) : (
-    content
   );
 }
 
@@ -149,12 +147,7 @@ export type ButtonGroupSplitProps = ButtonGroupSplitOwnProps &
 function ButtonGroupSplit(rawProps: ButtonGroupSplitProps) {
   const { trigger, children, className, ...props } = rawProps;
   return (
-    <ButtonGroup
-      {...props}
-      attached={false}
-      gap="none"
-      className={clsx(styles.split, className)}
-    >
+    <ButtonGroup {...props} attached={false} gap="none" className={clsx(styles.split, className)}>
       {children}
       {trigger}
     </ButtonGroup>

@@ -7,11 +7,7 @@ async function loadAxe(page: Page) {
   await page.addScriptTag({ content: axe.source });
 }
 
-async function runAxe(
-  page: Page,
-  selector: string,
-  options?: { contrastOnly?: boolean },
-) {
+async function runAxe(page: Page, selector: string, options?: { contrastOnly?: boolean }) {
   await waitForVisualSettled(page, selector);
   return page.evaluate(
     async ({ selector, contrastOnly }) => {
@@ -93,6 +89,20 @@ test.describe("ButtonGroup in a real browser", () => {
     await expect(detached.locator("button").first()).toHaveCSS("border-top-right-radius", "8px");
   });
 
+  test("keyboard focus stays visible above a hovered adjacent button", async ({ page }) => {
+    await openButtonGroupPage(page);
+    const group = page.locator('[data-kx-buttongroup-connected] [data-demo="horizontal"]');
+    const first = group.getByRole("button", { name: "Left" });
+    const second = group.getByRole("button", { name: "Center" });
+    await first.focus();
+    await page.keyboard.press("Tab");
+    await expect(second).toBeFocused();
+    await first.hover();
+    await expect(first).toHaveCSS("z-index", "1");
+    await expect(second).toHaveCSS("z-index", "2");
+    await expect(second).toHaveCSS("outline-style", "solid");
+  });
+
   test("block stretches the group and disabled disables every child", async ({ page }) => {
     await openButtonGroupPage(page);
     const connected = page.locator("[data-kx-buttongroup-connected]");
@@ -148,10 +158,7 @@ test.describe("ButtonGroup in a real browser", () => {
     await expect(trigger).toHaveCSS("border-bottom-left-radius", "4px");
     await expect(trigger).toHaveCSS("border-top-right-radius", "8px");
 
-    const [mainBox, triggerBox] = await Promise.all([
-      main.boundingBox(),
-      trigger.boundingBox(),
-    ]);
+    const [mainBox, triggerBox] = await Promise.all([main.boundingBox(), trigger.boundingBox()]);
     const gap = (triggerBox?.x ?? 0) - ((mainBox?.x ?? 0) + (mainBox?.width ?? 0));
     expect(Math.abs(gap - 1) < 1).toBe(true);
   });
