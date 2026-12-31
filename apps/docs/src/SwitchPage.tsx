@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
 import {
   Box,
   Button,
@@ -10,297 +9,334 @@ import {
   type SwitchLabelPosition,
   type SwitchSize,
 } from "@kreattix/react-ui";
+import { DemoCard } from "./components/DemoCard";
+import { ExampleCode } from "./components/ExampleCode";
+import {
+  LayoutPlayground,
+  jsxProps,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
-const SIZES: SwitchSize[] = ["sm", "md", "lg"];
-const COLORS: SwitchColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
-const LABEL_POSITIONS: SwitchLabelPosition[] = ["start", "end"];
+const SIZES: readonly SwitchSize[] = ["sm", "md", "lg"];
+const COLORS: readonly SwitchColor[] = [
+  "primary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+  "neutral",
+];
+const POSITIONS: readonly SwitchLabelPosition[] = ["start", "end"];
+const DEFAULTS: PlaygroundState = {};
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Appearance",
+    fields: [
+      { key: "size", options: SIZES },
+      { key: "color", options: COLORS },
+      { key: "labelPosition", options: POSITIONS },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Content",
+    fields: [
+      { key: "label", text: true, placeholder: "Enable notifications" },
+      { key: "dir", options: ["ltr", "rtl"] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "State & form",
+    fields: [
+      { key: "defaultChecked", options: [true, false] },
+      { key: "disabled", options: [true, false] },
+      { key: "readOnly", options: [true, false] },
+      { key: "required", options: [true, false] },
+      { key: "error", options: [true, false] },
+      { key: "name", text: true },
+      { key: "value", text: true },
+      { key: "uncheckedValue", text: true },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
 
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
+const PROPS: readonly PropRow[] = [
+  [
+    "checked",
+    "boolean",
+    "Unset",
+    "Controlled checked state; the owner updates it in onCheckedChange.",
+  ],
+  [
+    "defaultChecked",
+    "boolean",
+    "false",
+    "Initial uncontrolled state, restored by native form reset.",
+  ],
+  [
+    "onCheckedChange",
+    "(checked: boolean) => void",
+    "Unset",
+    "Called exactly once per user toggle, not when resetting or changing controlled props.",
+  ],
+  [
+    "size",
+    "'sm' | 'md' | 'lg'",
+    "'md'",
+    "Track dimensions 32×18, 40×22 or 48×26px at default scale; the pointer target is at least 24px tall.",
+  ],
+  [
+    "color",
+    "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+    "'primary'",
+    "Checked track color from the active theme.",
+  ],
+  [
+    "label",
+    "ReactNode",
+    "Unset",
+    "Visible associated label; use aria-label or aria-labelledby if omitted.",
+  ],
+  [
+    "labelPosition",
+    "'start' | 'end'",
+    "'end'",
+    "Logical placement of the visible label, respecting reading direction.",
+  ],
+  [
+    "disabled",
+    "boolean",
+    "false",
+    "Prevents interaction and excludes the value from native form submission.",
+  ],
+  [
+    "readOnly",
+    "boolean",
+    "false",
+    "Prevents changes while remaining focusable and preserving native submission; required validation is bypassed.",
+  ],
+  [
+    "required",
+    "boolean",
+    "false",
+    "Requires the switch to be checked for native form validity when editable.",
+  ],
+  [
+    "error",
+    "boolean",
+    "false",
+    "Adds visible invalid styling and aria-invalid; compatible with Form.Item.",
+  ],
+  ["name", "string", "Unset", "Native submitted field name."],
+  [
+    "form",
+    "string",
+    "Unset",
+    "ID of the native form that owns the switch, including forms outside its DOM ancestry.",
+  ],
+  ["value", "string", "'on'", "Value submitted when checked, using native checkbox semantics."],
+  [
+    "uncheckedValue",
+    "string",
+    "Unset",
+    "Optional submitted value when unchecked; otherwise omitted.",
+  ],
+  ["id", "string", "Generated", "ID of the native switch button; supports an external label."],
+  [
+    "dir",
+    "'ltr' | 'rtl'",
+    "Inherited",
+    "Text direction, including thumb movement and label placement.",
+  ],
+  [
+    "ref",
+    "Ref<HTMLButtonElement>",
+    "Unset",
+    "Ref to the visible native button with switch semantics.",
+  ],
+  ["className", "string", "Unset", "Class applied to the wrapper."],
+  ["classNames", "SwitchClassNames", "Unset", "Named classes for root, control, thumb and label."],
+  ["style", "CSSProperties", "Unset", "Inline wrapper styles."],
+  ["aria-label", "string", "Unset", "Accessible name when a visible label is not available."],
+  ["aria-labelledby", "string", "Unset", "IDs of elements providing the accessible name."],
+  ["aria-describedby", "string", "Unset", "IDs of elements describing the switch."],
+  [
+    "aria-invalid",
+    "boolean | 'grammar' | 'spelling'",
+    "Unset",
+    "Assistive-technology invalid state.",
+  ],
+];
+
+function SwitchPlayground() {
+  const [resetKey, setResetKey] = useState(0);
   return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
-        >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
+    <LayoutPlayground
+      name="Switch"
+      groups={GROUPS}
+      defaults={DEFAULTS}
+      labels={[]}
+      description="Start with package defaults. Toggle the switch or modify its appearance and native state; the generated JSX matches the preview. Changing the initial state resets the uncontrolled example."
+      onReset={() => setResetKey((key) => key + 1)}
+      formatCode={(_attrs, _itemAttrs, state) => {
+        const props = state.label ? state : { ...state, "aria-label": "Switch" };
+        return `import { Switch } from "@kreattix/react-ui";\n\n<Switch ${jsxProps(props)} />`;
+      }}
+      renderPreview={(state) => (
+        <Switch
+          key={`${resetKey}:${String(state.defaultChecked)}`}
+          label={state.label as string | undefined}
+          aria-label={state.label ? undefined : "Switch"}
+          size={state.size as SwitchSize | undefined}
+          color={state.color as SwitchColor | undefined}
+          labelPosition={state.labelPosition as SwitchLabelPosition | undefined}
+          dir={state.dir as "ltr" | "rtl" | undefined}
+          defaultChecked={state.defaultChecked as boolean | undefined}
+          disabled={state.disabled as boolean | undefined}
+          readOnly={state.readOnly as boolean | undefined}
+          required={state.required as boolean | undefined}
+          error={state.error as boolean | undefined}
+          name={state.name as string | undefined}
+          value={state.value as string | undefined}
+          uncheckedValue={state.uncheckedValue as string | undefined}
+        />
       )}
-    </Box>
+    />
+  );
+}
+
+function ControlledDemo() {
+  const [checked, setChecked] = useState(false);
+  return (
+    <Flex gap={3} align="center" wrap="wrap">
+      <Switch label="Controlled notifications" checked={checked} onCheckedChange={setChecked} />
+      <Box as="output" aria-live="polite">
+        {checked ? "On" : "Off"}
+      </Box>
+    </Flex>
+  );
+}
+
+function NativeFormDemo() {
+  const [result, setResult] = useState("Not submitted");
+  return (
+    <form
+      data-demo="switch-native-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
+      }}
+      onReset={() => setResult("Not submitted")}
+    >
+      <Stack gap={3} align="start">
+        <Switch name="agreement" label="Accept terms" required />
+        <Switch
+          name="notifications"
+          value="yes"
+          uncheckedValue="no"
+          defaultChecked
+          label="Email updates"
+        />
+        <Switch name="disabled" disabled defaultChecked label="Disabled option" />
+        <Switch name="readonly" readOnly defaultChecked label="Read-only setting" />
+        <Flex gap={2} wrap="wrap">
+          <Button type="submit">Submit switch form</Button>
+          <Button type="reset" variant="outline" color="neutral">
+            Reset switch form
+          </Button>
+        </Flex>
+        <Box as="output" aria-live="polite" data-demo="switch-form-result">
+          {result}
+        </Box>
+      </Stack>
+    </form>
   );
 }
 
 export function SwitchPage() {
-  const [label, setLabel] = useState("Enable notifications");
-  const [checked, setChecked] = useState(true);
-  const [size, setSize] = useState<SwitchSize | "">("");
-  const [color, setColor] = useState<SwitchColor | "">("");
-  const [labelPosition, setLabelPosition] = useState<SwitchLabelPosition | "">("");
-  const [disabled, setDisabled] = useState(false);
-  const [showCode, setShowCode] = useState(false);
-
-  const propsList: string[] = [];
-  if (label) propsList.push(`label="${label}"`);
-  if (checked) propsList.push("defaultChecked");
-  if (size) propsList.push(`size="${size}"`);
-  if (color) propsList.push(`color="${color}"`);
-  if (labelPosition) propsList.push(`labelPosition="${labelPosition}"`);
-  if (disabled) propsList.push("disabled");
-
-  const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Switch } from "@kreattix/react-ui";\n\n<Switch${propsStr} />`;
-
   return (
     <Stack gap={8}>
+      <SwitchPlayground />
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
-        >
-          <Flex p={6} bg="surface" align="center" justify="center" overflow="auto" minW={0}>
-            <Switch
-              label={label}
-              checked={checked}
-              onCheckedChange={setChecked}
-              size={size || undefined}
-              color={color || undefined}
-              labelPosition={labelPosition || undefined}
-              disabled={disabled}
-            />
-          </Flex>
-
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
-          >
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Label</span>
-              <input
-                type="text"
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              />
-            </label>
-
-            {(
-              [
-                ["Size", size, setSize, SIZES],
-                ["Color", color, setColor, COLORS],
-                ["Label Position", labelPosition, setLabelPosition, LABEL_POSITIONS],
-              ] as const
-            ).map(([labelText, val, setter, opts]) => (
-              <label key={labelText} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span>{labelText}</span>
-                <select
-                  value={val}
-                  onChange={(e) => (setter as (v: string) => void)(e.target.value)}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: "var(--kx-radius-md)",
-                    border: "1px solid var(--kx-border)",
-                    backgroundColor: "var(--kx-bg)",
-                    color: "var(--kx-text)",
-                  }}
-                >
-                  <option value="">None (default)</option>
-                  {opts.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </label>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes and colors</h2>
+        <DemoCard label="Sizes" data-demo="switch-sizes">
+          <Flex gap={4} wrap="wrap" align="center">
+            {SIZES.map((size) => (
+              <Switch key={size} size={size} defaultChecked label={size} />
             ))}
-
-            <Flex gap={3} wrap="wrap">
-              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={(e) => setChecked(e.target.checked)}
-                />
-                checked
-              </label>
-              <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <input
-                  type="checkbox"
-                  checked={disabled}
-                  onChange={(e) => setDisabled(e.target.checked)}
-                />
-                disabled
-              </label>
-            </Flex>
           </Flex>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Colors</h2>
-        <Flex gap={4} wrap="wrap" align="center">
-          {COLORS.map((c) => (
-            <Switch key={c} color={c} defaultChecked label={c} />
-          ))}
-        </Flex>
+        </DemoCard>
         <ExampleCode
-          code={COLORS.map((c) => `<Switch color="${c}" defaultChecked label="${c}" />`).join("\n")}
+          code={SIZES.map(
+            (size) => `<Switch size="${size}" defaultChecked label="${size}" />`,
+          ).join("\n")}
         />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes &amp; States</h2>
-        <Flex gap={5} wrap="wrap" align="center">
-          {SIZES.map((s) => (
-            <Switch key={s} size={s} defaultChecked label={`size="${s}"`} />
-          ))}
-          <Switch labelPosition="start" defaultChecked label="Label start" />
-          <Switch disabled defaultChecked label="Disabled" />
-        </Flex>
-        <ExampleCode
-          code={`<Switch size="sm" defaultChecked label="sm" />\n<Switch size="md" defaultChecked label="md" />\n<Switch size="lg" defaultChecked label="lg" />\n<Switch labelPosition="start" defaultChecked label="Label start" />\n<Switch disabled defaultChecked label="Disabled" />`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["checked / defaultChecked", "boolean", "false"],
-                ["onCheckedChange", "(checked: boolean) => void", "—"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                [
-                  "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
-                  "'primary'",
-                ],
-                ["label", "ReactNode", "—"],
-                ["labelPosition", "'start' | 'end'", "'end'"],
-                ["disabled", "boolean", "false"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
-                </tr>
+        <Box mt={3}>
+          <DemoCard label="Colors" data-demo="switch-colors">
+            <Flex gap={4} wrap="wrap" align="center">
+              {COLORS.map((color) => (
+                <Switch key={color} color={color} defaultChecked label={color} />
               ))}
-            </tbody>
-          </table>
+            </Flex>
+          </DemoCard>
         </Box>
+        <ExampleCode
+          code={COLORS.map(
+            (color) => `<Switch color="${color}" defaultChecked label="${color}" />`,
+          ).join("\n")}
+        />
       </section>
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>States and labels</h2>
+        <DemoCard label="State and direction" data-demo="switch-states">
+          <Stack gap={3} align="start">
+            <Switch label="Off" />
+            <Switch defaultChecked label="On" />
+            <Switch disabled label="Disabled off" />
+            <Switch defaultChecked disabled label="Disabled on" />
+            <Switch readOnly defaultChecked label="Read-only" />
+            <Switch error label="Invalid" />
+            <Switch labelPosition="start" label="Label start" />
+            <Switch dir="rtl" defaultChecked label="RTL direction" />
+          </Stack>
+        </DemoCard>
+        <ExampleCode
+          code={
+            '<Switch label="Off" />\n<Switch defaultChecked label="On" />\n<Switch disabled label="Disabled off" />\n<Switch defaultChecked disabled label="Disabled on" />\n<Switch readOnly defaultChecked label="Read-only" />\n<Switch error label="Invalid" />\n<Switch labelPosition="start" label="Label start" />\n<Switch dir="rtl" defaultChecked label="RTL direction" />'
+          }
+        />
+      </section>
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Controlled state</h2>
+        <DemoCard label="Controlled switch">
+          <ControlledDemo />
+        </DemoCard>
+        <ExampleCode
+          code={
+            'const [checked, setChecked] = useState(false);\n<Switch label="Controlled notifications" checked={checked} onCheckedChange={setChecked} />'
+          }
+        />
+      </section>
+      <section>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Native form integration</h2>
+        <DemoCard
+          label="Name, value, required, reset"
+          description="The required agreement must be on. Disabled fields are omitted, read-only fields retain their values, and uncheckedValue is optional."
+        >
+          <NativeFormDemo />
+        </DemoCard>
+        <ExampleCode
+          code={
+            '<form>\n  <Switch name="agreement" label="Accept terms" required />\n  <Switch name="notifications" value="yes" uncheckedValue="no" defaultChecked label="Email updates" />\n  <Switch name="disabled" defaultChecked disabled label="Disabled option" />\n  <Switch name="readonly" defaultChecked readOnly label="Read-only setting" />\n  <Button type="submit">Submit</Button>\n  <Button type="reset">Reset</Button>\n</form>'
+          }
+        />
+      </section>
+      <PropsTable
+        title="Switch props"
+        rows={PROPS}
+        description="Switch is a native button with switch semantics and an associated native form field. Use a visible label or an accessible name. For Form.Item set valuePropName to checked."
+      />
     </Stack>
   );
 }
