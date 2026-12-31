@@ -79,6 +79,7 @@ export function LayoutPlayground({
   renderPreview,
   description,
   formatCode,
+  onReset,
 }: {
   name:
     | "Grid"
@@ -93,7 +94,8 @@ export function LayoutPlayground({
     | "Label"
     | "Button"
     | "ButtonGroup"
-    | "IconButton";
+    | "IconButton"
+    | "Input";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
@@ -101,6 +103,7 @@ export function LayoutPlayground({
   renderPreview: (root: PlaygroundState, item: PlaygroundState) => ReactNode;
   description?: string;
   formatCode?: (rootAttrs: string, itemAttrs: string, root: PlaygroundState) => string;
+  onReset?: () => void;
 }) {
   const key = name.toLowerCase();
   const hasResponsiveFields = groups.some((group) =>
@@ -171,6 +174,7 @@ export function LayoutPlayground({
                 setItem(itemDefaults);
                 setMode("static");
                 setCopyStatus("");
+                onReset?.();
               }}
             >
               Reset
