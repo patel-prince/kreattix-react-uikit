@@ -99,7 +99,8 @@ export function LayoutPlayground({
     | "Input"
     | "InputPassword"
     | "InputOTP"
-    | "InputNumber";
+    | "InputNumber"
+    | "Textarea";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;
