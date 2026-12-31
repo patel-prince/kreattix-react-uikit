@@ -1,4 +1,6 @@
 .textarea {
+  box-sizing: border-box;
+  max-inline-size: 100%;
   font-family: inherit;
   color: var(--kx-text);
   background-color: var(--kx-bg);
@@ -11,6 +13,76 @@
     background-color var(--kx-duration-fast, 150ms);
 }
 
+/* Preserve the existing standalone flow when no optional wrapper parts are active. */
+.field {
+  display: contents;
+}
+
+.fieldWithControls {
+  --kx-textarea-clear-size: max(24px, calc(24px * var(--kx-scale, 1)));
+  --kx-textarea-clear-offset: max(16px, calc(16px * var(--kx-scale, 1)));
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  max-inline-size: 100%;
+  gap: calc(4px * var(--kx-scale, 1));
+}
+
+.fieldFullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.count {
+  align-self: flex-end;
+  color: var(--kx-text-muted);
+  font-size: calc(0.75rem * var(--kx-scale, 1));
+  font-variant-numeric: tabular-nums;
+}
+
+.clearBtn {
+  position: absolute;
+  inset-block-start: calc(
+    var(--kx-textarea-clear-center, 20px) - var(--kx-textarea-clear-size) / 2
+  );
+  inset-inline-start: calc(
+    var(--kx-textarea-field-end, 100%) - var(--kx-textarea-clear-size) -
+      var(--kx-textarea-clear-inset, var(--kx-textarea-clear-offset))
+  );
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kx-textarea-clear-size);
+  height: var(--kx-textarea-clear-size);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--kx-radius-sm);
+  color: var(--kx-text-muted);
+  font-size: calc(1.125rem * var(--kx-scale, 1));
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  color: var(--kx-text);
+}
+
+.clearBtn:focus-visible {
+  outline: 2px solid var(--kx-primary);
+  outline-offset: 1px;
+}
+
+.autoSize {
+  height: var(--kx-textarea-auto-height, auto);
+  overflow-y: hidden;
+  resize: none;
+}
+
+.autoSizeCapped {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 .textarea::placeholder {
   color: var(--kx-text-muted);
 }
@@ -18,6 +90,13 @@
 .textarea:focus:not(:disabled) {
   border-color: var(--kx-primary);
   box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-primary) 20%, transparent);
+}
+
+@media (forced-colors: active) {
+  .textarea:focus-visible,
+  .clearBtn:focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 .textarea:disabled {
@@ -87,6 +166,13 @@
 }
 .resize-both {
   resize: both;
+}
+
+.withClear {
+  padding-inline-end: calc(
+    var(--kx-textarea-clear-size) +
+      max(var(--kx-textarea-clear-offset), var(--kx-textarea-clear-inset, 0px)) + 4px
+  );
 }
 
 /* States */
