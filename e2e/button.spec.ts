@@ -413,7 +413,7 @@ test.describe("Button in a real browser", () => {
     await verify("rgb(0, 0, 0)");
   });
 
-  test("auto custom CSS colors and known alpha backdrops remain readable; inverse press is distinct", async ({
+  test("auto custom CSS colors and known alpha backdrops remain readable; inverse press has no inset border", async ({
     page,
   }) => {
     await openButtonPage(page);
@@ -446,7 +446,7 @@ test.describe("Button in a real browser", () => {
       await inverse.hover();
       expect(await inverse.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("1px");
       await page.mouse.down();
-      expect(await inverse.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("2px");
+      await expect(inverse).toHaveCSS("box-shadow", "none");
       await page.mouse.up();
     }
   });

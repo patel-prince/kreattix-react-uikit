@@ -1,5 +1,8 @@
-.iconButton {
+/* Icon-only controls retain the Button size token even for the compact Link variant. */
+.iconButton.iconButton {
   padding: 0;
   flex-shrink: 0;
   width: var(--kx-btn-height);
+  min-height: var(--kx-btn-height);
+  height: var(--kx-btn-height);
 }
