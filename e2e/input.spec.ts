@@ -439,3 +439,160 @@ test.describe("Input.OTP", () => {
       .toBe(true);
   });
 });
+
+test.describe("Input.Number", () => {
+  test("stepper, keyboard, bounds, parsed values and locale-aware formatting", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Input.Number", exact: true }).click();
+    const input = page.getByRole("textbox", { name: "Number", exact: true });
+    const group = wrapper(input);
+    await expect(input).toHaveValue("");
+    await expect(group).toHaveCSS("height", "38px");
+    const inc = group.getByRole("button", { name: "Increase value" });
+    const dec = group.getByRole("button", { name: "Decrease value" });
+    await input.fill("4");
+    await inc.click();
+    await expect(input).toHaveValue("5");
+    await dec.click();
+    await expect(input).toHaveValue("4");
+    await input.press("ArrowUp");
+    await expect(input).toHaveValue("5");
+    const minimum = page.getByRole("textbox", { name: "Minimum only", exact: true });
+    const maximum = page.getByRole("textbox", { name: "Maximum only", exact: true });
+    await minimum.fill("2");
+    await minimum.blur();
+    await expect(minimum).toHaveValue("5");
+    await maximum.fill("12");
+    await maximum.blur();
+    await expect(maximum).toHaveValue("10");
+    const bounded = page.getByRole("textbox", { name: "Bounded", exact: true });
+    await bounded.fill("12");
+    await bounded.blur();
+    await expect(bounded).toHaveValue("10");
+    await expect(wrapper(bounded).getByRole("button", { name: "Increase value" })).toBeDisabled();
+    const decimal = page.getByRole("textbox", { name: "Two decimals", exact: true });
+    await expect(decimal).toHaveValue("12.50");
+    await wrapper(decimal).getByRole("button", { name: "Increase value" }).click();
+    await expect(decimal).toHaveValue("12.51");
+    await expect(page.getByRole("textbox", { name: "Currency USD", exact: true })).toHaveValue(
+      "$1,234.50",
+    );
+    await expect(page.getByRole("textbox", { name: "German number", exact: true })).toHaveValue(
+      "1.234,5",
+    );
+    const controlled = page.getByRole("textbox", { name: "Controlled number", exact: true });
+    await controlled.fill("7.25");
+    await controlled.blur();
+    await expect(page.getByRole("status").filter({ hasText: "Value: 7.25" })).toContainText(
+      "Committed: 7.25",
+    );
+    await controlled.fill("");
+    await controlled.blur();
+    await expect(page.getByRole("status").filter({ hasText: "Value: empty" })).toContainText(
+      "Committed: empty",
+    );
+  });
+
+  test("split controls, responsive sizing and light/dark accessible states", async ({ page }) => {
+    await page.goto("/input-number");
+    const split = page.getByRole("textbox", { name: "Split controls", exact: true });
+    const group = wrapper(split);
+    const dec = group.getByRole("button", { name: "Decrease value" });
+    const inc = group.getByRole("button", { name: "Increase value" });
+    const start = page.getByRole("textbox", { name: "Start controls", exact: true });
+    const end = page.getByRole("textbox", { name: "End controls", exact: true });
+    const rtl = page.getByRole("textbox", { name: "RTL start controls", exact: true });
+    for (const [field, left] of [
+      [start, true],
+      [end, false],
+      [rtl, false],
+    ] as const) {
+      const fieldBox = (await field.boundingBox())!;
+      const controls = wrapper(field).getByRole("button");
+      for (const control of await controls.all()) {
+        const controlBox = (await control.boundingBox())!;
+        expect(
+          left
+            ? controlBox.x + controlBox.width <= fieldBox.x
+            : controlBox.x >= fieldBox.x + fieldBox.width,
+        ).toBe(true);
+      }
+    }
+
+    await expect(split).toHaveCSS("text-align", "center");
+    const a = (await dec.boundingBox())!,
+      b = (await split.boundingBox())!,
+      c = (await inc.boundingBox())!;
+    expect(a.x + a.width).toBeLessThan(b.x);
+    expect(b.x + b.width).toBeLessThan(c.x);
+    expect(a.width).toBeGreaterThanOrEqual(24);
+    await split.fill("3");
+    await inc.click();
+    await expect(split).toHaveValue("4");
+    await dec.click();
+    await expect(split).toHaveValue("3");
+    await expect(
+      wrapper(page.getByRole("textbox", { name: "No controls", exact: true })).getByRole("button"),
+    ).toHaveCount(0);
+    const full = page.getByRole("textbox", { name: "Full width", exact: true });
+    await full.locator("xpath=../../..").evaluate((el) => {
+      (el as HTMLElement).style.width = "160px";
+    });
+    const fullRoot = full.locator("xpath=../..");
+    expect((await fullRoot.boundingBox())!.width).toBeLessThanOrEqual(161);
+    expect((await full.boundingBox())!.width).toBeGreaterThan(20);
+    await page.addScriptTag({ content: axe.source });
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      await expect(split).toHaveAccessibleName("Split controls");
+      await expect(inc).toHaveAccessibleName("Increase value");
+      await expect(page.getByRole("textbox", { name: "Disabled", exact: true })).toBeDisabled();
+      await expect(page.getByRole("textbox", { name: "Read only", exact: true })).toHaveAttribute(
+        "readonly",
+      );
+      const violations = await page.evaluate(async () => {
+        const axeGlobal = (window as unknown as { axe: typeof axe }).axe;
+        const result = await axeGlobal.run("[data-kx-input-number-section]", {
+          runOnly: {
+            type: "rule",
+            values: [
+              "label",
+              "button-name",
+              "aria-valid-attr",
+              "aria-valid-attr-value",
+              "color-contrast",
+            ],
+          },
+        });
+        return result.violations.map((item) => ({
+          id: item.id,
+          targets: item.nodes.map((n) => n.target),
+        }));
+      });
+      expect(violations).toEqual([]);
+    }
+  });
+
+  test("Number playground starts with defaults, resets and emits selected split prop only", async ({
+    page,
+  }) => {
+    await page.goto("/input-number");
+    const playground = page.locator("[data-kx-inputnumber-playground]");
+    const preview = playground.getByTestId("input-number-playground-preview");
+    await expect(preview).toHaveValue("");
+    await preview.fill("42");
+    await playground.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(preview).toHaveValue("");
+    await playground.getByRole("button", { name: "Show Code", exact: true }).click();
+    await expect(playground.locator("pre")).toContainText("Input.Number");
+    await expect(playground.locator("pre")).not.toContainText("controlsPosition=");
+    await playground.getByLabel("controlsPosition", { exact: true }).selectOption("split");
+    await expect(playground.locator("pre")).toContainText('controlsPosition="split"');
+    await playground.getByRole("button", { name: "Number", exact: true }).click();
+    await playground.getByLabel("min", { exact: true }).fill("-10");
+    await expect(playground.locator("pre")).toContainText("min={-10}");
+    await playground.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(playground.locator("pre")).not.toContainText("min=");
+  });
+});
