@@ -4,6 +4,7 @@
   min-block-size: 24px;
   min-inline-size: 24px;
   max-inline-size: 100%;
+  vertical-align: middle;
   gap: calc(8px * var(--kx-scale, 1));
   cursor: pointer;
   user-select: none;
@@ -22,7 +23,7 @@
   padding: 0;
   border: 1.5px solid var(--kx-text-muted);
   background-color: var(--kx-bg);
-  color: var(--kx-cb-fg, #000);
+  color: var(--kx-cb-theme-glyph, #fff);
   position: relative;
   box-sizing: border-box;
   cursor: inherit;
@@ -98,20 +99,20 @@
   --kx-cb-color: var(--kx-primary);
 }
 .color-success {
-  --kx-cb-color: var(--kx-success);
+  --kx-cb-color: color-mix(in oklch, var(--kx-success) var(--kx-cb-success-pct, 84%), black);
 }
 .color-warning {
-  --kx-cb-color: var(--kx-warning);
+  --kx-cb-color: color-mix(in oklch, var(--kx-warning) var(--kx-cb-warning-pct, 83%), black);
 }
 .color-danger {
   --kx-cb-color: var(--kx-danger);
 }
 .color-info {
-  --kx-cb-color: var(--kx-info);
+  --kx-cb-color: color-mix(in oklch, var(--kx-info) var(--kx-cb-info-pct, 92%), black);
 }
 .color-neutral {
   --kx-cb-color: var(--kx-text);
-  --kx-cb-fg: var(--kx-bg);
+  --kx-cb-auto-fallback: var(--kx-cb-theme-glyph, #fff);
 }
 
 .indicator {
@@ -135,11 +136,20 @@
   transform: translate(-50%, -50%);
 }
 
-@supports (color: contrast-color(red)) {
-  .root[data-checked],
-  .root[data-indeterminate] {
-    color: contrast-color(var(--kx-cb-color, var(--kx-primary)));
-  }
+/* Theme-based glyphs match the Solid Button default. Bright accents use
+   a slightly darker checked fill only in light mode for non-text contrast. */
+:global([data-theme="light"]) {
+  --kx-cb-theme-glyph: #fff;
+  --kx-cb-success-pct: 84%;
+  --kx-cb-warning-pct: 83%;
+  --kx-cb-info-pct: 92%;
+}
+
+:global([data-theme="dark"]) {
+  --kx-cb-theme-glyph: #000;
+  --kx-cb-success-pct: 100%;
+  --kx-cb-warning-pct: 100%;
+  --kx-cb-info-pct: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,9 +158,26 @@
   }
 }
 
+.check-light {
+  color: #fff;
+}
+.check-dark {
+  color: #000;
+}
+.check-auto {
+  color: var(--kx-cb-auto-fg, var(--kx-cb-auto-fallback, #000));
+}
+@supports (color: contrast-color(red)) {
+  .root.check-auto[data-checked],
+  .root.check-auto[data-indeterminate] {
+    color: var(--kx-cb-auto-fg, contrast-color(var(--kx-cb-color, var(--kx-primary))));
+  }
+}
 @media (forced-colors: active) {
   .root[data-checked],
-  .root[data-indeterminate] {
+  .root[data-indeterminate],
+  .root.check-auto[data-checked],
+  .root.check-auto[data-indeterminate] {
     forced-color-adjust: none;
     background: Highlight;
     border-color: Highlight;

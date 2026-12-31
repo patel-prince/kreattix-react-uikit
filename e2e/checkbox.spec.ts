@@ -92,6 +92,115 @@ test.describe("Checkbox in a real browser", () => {
     for (const width of widths) expect(width.scroll).toBeLessThanOrEqual(width.client + 1);
   });
 
+  test("checked, unchecked and mixed indicators never shift surrounding layout", async ({
+    page,
+  }) => {
+    test.setTimeout(120000);
+    await openCheckbox(page);
+    const geometry = async (field: ReturnType<Page["locator"]>) =>
+      field.evaluate((node) => {
+        const rect = (element: Element | null) => {
+          if (!element) return null;
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return [x + window.scrollX, y + window.scrollY, width, height];
+        };
+        const wrapper = node.parentElement!;
+        const row = wrapper.parentElement!;
+        return {
+          control: rect(node),
+          wrapper: rect(wrapper),
+          label: rect(wrapper.querySelector(":scope > span:not([role])")),
+          row: rect(row),
+          next: rect(row.parentElement?.nextElementSibling ?? null),
+        };
+      });
+    const stable = async (field: ReturnType<Page["locator"]>) => {
+      await field.scrollIntoViewIfNeeded();
+      const before = await geometry(field);
+      await field.click();
+      expect(await geometry(field)).toEqual(before);
+      await field.click();
+      expect(await geometry(field)).toEqual(before);
+    };
+    const unlabeled = page.locator('[data-demo="playground"]');
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      await waitForVisualSettled(page, "[data-kx-checkbox-gallery]");
+      for (const gallery of ["default", "colors", "check-colors", "sizes", "radius"]) {
+        const items = page.locator(
+          '[data-kx-checkbox-gallery="' + gallery + '"] [role="checkbox"]',
+        );
+        for (const item of await items.all()) await stable(item);
+      }
+      await stable(example(page, "states", "Mixed"));
+      for (const size of ["sm", "md", "lg"]) {
+        await page.getByLabel("size", { exact: true }).selectOption(size);
+        await stable(unlabeled);
+      }
+    }
+  });
+  test("checkColor default, auto, light and dark update check and mixed indicators without changing fill", async ({
+    page,
+  }) => {
+    await openCheckbox(page);
+    const paint = (field: ReturnType<Page["locator"]>) =>
+      field.evaluate((node) => {
+        const style = getComputedStyle(node);
+        return { glyph: style.color, background: style.backgroundColor };
+      });
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      await waitForVisualSettled(page, "[data-kx-checkbox-gallery]");
+      const defaultGlyph = theme === "light" ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)";
+      const expected = { default: defaultGlyph, light: "rgb(255, 255, 255)", dark: "rgb(0, 0, 0)" };
+      const fill = (await paint(example(page, "check-colors", "default"))).background;
+      for (const mode of ["default", "auto", "light", "dark"] as const) {
+        const actual = await paint(example(page, "check-colors", mode));
+        expect(actual.background).toBe(fill);
+        if (mode !== "auto") expect(actual.glyph).toBe(expected[mode]);
+        else expect(["rgb(0, 0, 0)", "rgb(255, 255, 255)"]).toContain(actual.glyph);
+      }
+      for (const color of ["primary", "success", "warning", "danger", "info", "neutral"]) {
+        expect((await paint(example(page, "colors", color))).glyph).toBe(defaultGlyph);
+      }
+      expect((await paint(example(page, "states", "Mixed"))).glyph).toBe(defaultGlyph);
+      for (const name of ["Reset form", "Submit Form"]) {
+        await expect(page.getByRole("button", { name, exact: true })).toHaveCSS(
+          "color",
+          defaultGlyph,
+        );
+      }
+    }
+    const playground = page.locator("[data-kx-checkbox-playground]");
+    await playground.getByLabel("checkColor", { exact: true }).selectOption("light");
+    await playground.getByRole("button", { name: "Show Code", exact: true }).click();
+    await expect(page.getByTestId("checkbox-playground-code")).toContainText('checkColor="light"');
+    await playground.getByRole("button", { name: "Show Preview", exact: true }).click();
+    const preview = page.locator('[data-demo="playground"]');
+    await page.getByRole("button", { name: "State", exact: true }).click();
+    await page.getByLabel("indeterminate", { exact: true }).selectOption("true");
+    await expect(preview).toHaveAttribute("aria-checked", "mixed");
+    await expect(preview).toHaveCSS("color", "rgb(255, 255, 255)");
+    await page.getByRole("button", { name: "Appearance", exact: true }).click();
+    await page.getByLabel("checkColor", { exact: true }).selectOption("dark");
+    await expect(preview).toHaveCSS("color", "rgb(0, 0, 0)");
+    // Custom ThemeProvider accent: auto adapts to the real token; the
+    // explicit modes retain their promised glyph regardless of that token.
+    const auto = example(page, "check-colors", "auto");
+    for (const [accent, expectedGlyph] of [
+      ["#fff", "rgb(0, 0, 0)"],
+      ["#000", "rgb(255, 255, 255)"],
+    ] as const) {
+      await auto.evaluate((node, color) => {
+        (node.closest("[data-theme]") as HTMLElement).style.setProperty("--kx-primary", color);
+      }, accent);
+      await expect(auto).toHaveCSS("color", expectedGlyph);
+      await expect(example(page, "check-colors", "light")).toHaveCSS("color", "rgb(255, 255, 255)");
+      await expect(example(page, "check-colors", "dark")).toHaveCSS("color", "rgb(0, 0, 0)");
+    }
+  });
   test("checkbox examples have no axe violations in both themes", async ({ page }) => {
     await openCheckbox(page);
     await page.addScriptTag({ content: axe.source });
@@ -109,7 +218,9 @@ test.describe("Checkbox in a real browser", () => {
       });
       expect(result.violations).toEqual([]);
       const contrasts = await page
-        .locator('[data-kx-checkbox-gallery="colors"] [role="checkbox"]')
+        .locator(
+          '[data-kx-checkbox-gallery="colors"] [role="checkbox"], [data-kx-checkbox-gallery="check-colors"] [data-demo="auto"]',
+        )
         .evaluateAll((elements) => {
           const canvas = document.createElement("canvas");
           canvas.width = canvas.height = 1;
@@ -133,11 +244,13 @@ test.describe("Checkbox in a real browser", () => {
             return {
               label: el.getAttribute("data-demo"),
               ratio: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05),
+              maxRatio: Math.max((bg + 0.05) / 0.05, 1.05 / (bg + 0.05)),
             };
           });
         });
       for (const contrast of contrasts) {
         expect(contrast.ratio, theme + " " + contrast.label).toBeGreaterThanOrEqual(3);
+        if (contrast.label === "auto") expect(contrast.ratio).toBeCloseTo(contrast.maxRatio, 1);
       }
     }
   });

@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { Box, Button, Checkbox, Flex, Form, Stack, type CheckboxProps } from "@kreattix/react-ui";
+import {
+  Box,
+  Button,
+  Checkbox,
+  ComponentDefaultsProvider,
+  Flex,
+  Form,
+  Stack,
+  type CheckboxProps,
+} from "@kreattix/react-ui";
 import { DemoCard, appearanceGrid } from "./components/DemoCard";
 import { ExampleCode } from "./components/ExampleCode";
 import {
@@ -12,6 +21,7 @@ import { PropsTable, type PropRow } from "./components/PropsTable";
 
 const SIZES = ["sm", "md", "lg"] as const;
 const COLORS = ["primary", "success", "warning", "danger", "info", "neutral"] as const;
+const CHECK_COLORS = ["default", "auto", "light", "dark"] as const;
 const RADII = ["none", "sm", "md", "full"] as const;
 const GROUPS: readonly PlaygroundGroup[] = [
   {
@@ -19,6 +29,7 @@ const GROUPS: readonly PlaygroundGroup[] = [
     fields: [
       { key: "size", options: SIZES },
       { key: "color", options: COLORS },
+      { key: "checkColor", options: CHECK_COLORS },
       { key: "radius", options: RADII },
       { key: "label", text: true },
     ].map((field) => ({ ...field, responsive: false })),
@@ -63,6 +74,12 @@ const PROPS: readonly PropRow[] = [
     "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
     "'primary'",
     "Checked and mixed state accent.",
+  ],
+  [
+    "checkColor",
+    '"default" | "auto" | "light" | "dark"',
+    "default",
+    "Check and mixed glyph: theme-based white in light/black in dark, auto contrast, or fixed light/dark. Forced glyphs can reduce contrast.",
   ],
   ["radius", "'none' | 'sm' | 'md' | 'full'", "'sm'", "Shape of the visible control."],
   ["label", "ReactNode", "Unset", "Visible label; clicking its text toggles the checkbox."],
@@ -133,7 +150,7 @@ function Examples({
   description?: string;
 }) {
   return (
-    <section data-kx-checkbox-gallery={hook}>
+    <section data-kx-checkbox-gallery={hook} style={{ overflowWrap: "anywhere" }}>
       <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>{title}</h2>
       {description && (
         <Box as="p" color="muted">
@@ -208,6 +225,19 @@ function FormExample() {
 
 export function CheckboxPage() {
   return (
+    <ComponentDefaultsProvider
+      components={{
+        Button: { defaultProps: { textColor: "default" } },
+        IconButton: { defaultProps: { textColor: "default" } },
+      }}
+    >
+      <CheckboxPageContent />
+    </ComponentDefaultsProvider>
+  );
+}
+
+function CheckboxPageContent() {
+  return (
     <Stack gap={8}>
       <CheckboxPlayground />
       <Examples
@@ -218,8 +248,17 @@ export function CheckboxPage() {
       <Examples
         title="Colors"
         hook="colors"
-        description="Checked boxes show each semantic accent."
+        description="Checked boxes show each semantic accent. Light mode uses a darker checked fill on success, warning and info for readable white glyphs; dark mode retains the base accent."
         items={gallery("color", COLORS)}
+      />
+      <Examples
+        title="Check Color"
+        hook="check-colors"
+        description="Default is white in light mode and black in dark mode. Auto chooses the higher contrast from the checked background; light and dark force a glyph color and may not meet contrast on every accent. For custom theme colors, use auto and verify contrast."
+        items={CHECK_COLORS.map((checkColor) => ({
+          label: checkColor,
+          props: { label: checkColor, defaultChecked: true, checkColor },
+        }))}
       />
       <Examples title="Sizes" hook="sizes" items={gallery("size", SIZES)} />
       <Examples title="Radius" hook="radius" items={gallery("radius", RADII)} />

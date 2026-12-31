@@ -104,4 +104,20 @@ describe("Checkbox", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit" }));
     await waitFor(() => expect(finish).toHaveBeenCalledWith({ agree: true }));
   });
+
+  it("supports all checkColor modes, theme defaults and mixed glyph without leaking props", () => {
+    const { rerender } = render(
+      <ThemeProvider components={{ Checkbox: { defaultProps: { checkColor: "light" } } }}>
+        <Checkbox label="Themed" defaultChecked />
+      </ThemeProvider>,
+    );
+    expect(screen.getByRole("checkbox").className).toContain("check-light");
+    rerender(<Checkbox label="Themed" checkColor="auto" indeterminate />);
+    const control = screen.getByRole("checkbox");
+    expect(control.className).toContain("check-auto");
+    expect(control).toHaveAttribute("aria-checked", "mixed");
+    expect(control).not.toHaveAttribute("checkColor");
+    rerender(<Checkbox label="Themed" checkColor="dark" checked />);
+    expect(screen.getByRole("checkbox").className).toContain("check-dark");
+  });
 });
