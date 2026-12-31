@@ -42,8 +42,14 @@ describe("Button", () => {
 
   it("uses the shared decorative Spinner without changing its size or color through theme defaults", () => {
     const { rerender } = render(
-      <ThemeProvider components={{ Spinner: { defaultProps: { size: "xl", color: "danger", variant: "dots" } } }}>
-        <Button loading classNames={{ spinner: "part-spinner" }} styles={{ spinner: { marginInlineEnd: 3 } }}>
+      <ThemeProvider
+        components={{ Spinner: { defaultProps: { size: "xl", color: "danger", variant: "dots" } } }}
+      >
+        <Button
+          loading
+          classNames={{ spinner: "part-spinner" }}
+          styles={{ spinner: { marginInlineEnd: 3 } }}
+        >
           Save
         </Button>
       </ThemeProvider>,
@@ -344,7 +350,7 @@ describe("Button", () => {
     computed.mockRestore();
   });
 
-  it("uses separate auto contrast colors for rest and hover after a hovered update", () => {
+  it("keeps auto foreground stable and uses a safe hover surface after a hovered update", () => {
     let rest = "rgb(250, 204, 21)";
     let hover = "rgb(79, 70, 229)";
     vi.spyOn(window, "getComputedStyle").mockImplementation(
@@ -370,7 +376,8 @@ describe("Button", () => {
       </Button>,
     );
     expect(button.style.getPropertyValue("--kx-btn-on")).toBe("#000000");
-    expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#ffffff");
+    expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#000000");
+    expect(button.style.getPropertyValue("--kx-btn-auto-hover")).toBe(rest);
     rest = "rgb(79, 70, 229)";
     hover = "rgb(250, 204, 21)";
     rerender(
@@ -379,7 +386,8 @@ describe("Button", () => {
       </Button>,
     );
     expect(button.style.getPropertyValue("--kx-btn-on")).toBe("#ffffff");
-    expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#000000");
+    expect(button.style.getPropertyValue("--kx-btn-on-hover")).toBe("#ffffff");
+    expect(button.style.getPropertyValue("--kx-btn-auto-hover")).toBe(rest);
   });
 
   it("uses fixed default foreground from the nearest theme and keeps it on hover", () => {

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { ComponentPropsWithRef, CSSProperties, JSX, MouseEvent, ReactNode, Ref } from "react";
 import { Spinner } from "../Spinner";
 import { useComponentProps, useTheme } from "../ThemeProvider";
-import { resolveAutoForegrounds } from "./buttonContrast";
+import { resolveAutoContrast } from "./buttonContrast";
 import styles from "./Button.module.css";
 
 export type ButtonVariant = "solid" | "outline" | "ghost" | "soft" | "dashed" | "link";
@@ -58,7 +58,7 @@ export interface ButtonOwnProps {
   /** Selected accent. Inverse means black in light theme and white in dark theme. */
   color?: ButtonColor;
   size?: ButtonSize;
-  /** Solid foreground: default follows theme (white in light, black in dark); auto adapts contrast. */
+  /** Solid foreground: default follows theme; auto chooses one readable foreground for rest, hover and press. */
   textColor?: ButtonTextColor;
   radius?: ButtonRadius;
   shape?: ButtonShape;
@@ -234,27 +234,24 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
 
   // Compute both surface states once per relevant prop/theme change, not on every hover.
   // CSS provides a deterministic built-in palette fallback for SSR and first paint.
-  const solidNeedsContrast = variant === "solid";
-  const adaptiveText = textColor === "auto";
-  const [foregrounds, setForegrounds] = useState<{
-    rest: string | null;
-    hover: string | null;
-  } | null>(null);
+  const autoContrast = variant === "solid" && textColor === "auto";
+  const [contrast, setContrast] = useState<ReturnType<typeof resolveAutoContrast> | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    if (!solidNeedsContrast || !adaptiveText) {
-      setForegrounds((previous) => (previous === null ? previous : null));
+    if (!autoContrast) {
+      setContrast((previous) => (previous === null ? previous : null));
       return;
     }
     const element = rootRef.current;
     if (!element) return;
-    const { rest, hover } = resolveAutoForegrounds(element);
-    setForegrounds((previous) =>
-      previous?.rest === rest && previous.hover === hover ? previous : { rest, hover },
+    const resolved = resolveAutoContrast(element);
+    setContrast((previous) =>
+      previous?.rest === resolved.rest && previous.hoverBackground === resolved.hoverBackground
+        ? previous
+        : resolved,
     );
   }, [
-    solidNeedsContrast,
-    adaptiveText,
+    autoContrast,
     isDisabled,
     href,
     render,
@@ -340,27 +337,26 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
   );
   const resolveClassName = (state: BaseButton.State) =>
     clsx(baseClasses, typeof className === "function" ? className(state) : className);
-  const classes =
-    typeof className === "function" ? resolveClassName : resolveClassName({ disabled: isDisabled });
 
   const forcedOn =
-    variant === "solid" && !adaptiveText
+    variant === "solid" && !autoContrast
       ? textColor === "light" || (textColor === "default" && theme === "light")
         ? "#ffffff"
         : "#000000"
       : null;
-  const inlineOn = forcedOn ?? (solidNeedsContrast && adaptiveText ? foregrounds?.rest : null);
-  const inlineHover = forcedOn ?? (solidNeedsContrast && adaptiveText ? foregrounds?.hover : null);
+  const inlineOn = forcedOn ?? (autoContrast ? contrast?.rest : null);
+  const autoHoverBackground = autoContrast ? contrast?.hoverBackground : null;
 
   const resolveStyle = (state: BaseButton.State): CSSProperties | undefined => {
     const userStyle = typeof style === "function" ? style(state) : style;
     const inverse = effectiveColor === "inverse";
-    if (!userStyle && !partStyles?.root && !inlineOn && !inlineHover && !inverse) return undefined;
+    if (!userStyle && !partStyles?.root && !inlineOn && !autoHoverBackground && !inverse)
+      return undefined;
     return {
       ...userStyle,
       ...partStyles?.root,
-      ...(inlineOn ? { "--kx-btn-on": inlineOn } : null),
-      ...(inlineHover ? { "--kx-btn-on-hover": inlineHover } : null),
+      ...(inlineOn ? { "--kx-btn-on": inlineOn, "--kx-btn-on-hover": inlineOn } : null),
+      ...(autoHoverBackground ? { "--kx-btn-auto-hover": autoHoverBackground } : null),
       ...(inverse
         ? {
             "--kx-btn-inverse-accent": theme === "dark" ? "#ffffff" : "#000000",
@@ -369,8 +365,6 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
         : null),
     } as CSSProperties;
   };
-  const mergedStyle =
-    typeof style === "function" ? resolveStyle : resolveStyle({ disabled: isDisabled });
 
   const renderIcon = (position: ButtonIconPosition) =>
     !showSpinner && icon && iconPosition === position ? (
@@ -422,11 +416,16 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
   );
 
   const sharedProps = {
-    className: classes,
-    style: mergedStyle,
     "data-kx-button": "",
     "data-loading": isLoading || undefined,
     "aria-busy": isLoading || undefined,
+  };
+
+  const blockDisabledInteraction = (event: MouseEvent<HTMLElement>) => {
+    if (!isDisabled) return false;
+    event.preventDefault();
+    event.stopPropagation();
+    return true;
   };
 
   if (href !== undefined) {
@@ -465,19 +464,11 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
             : anchorProps.tabIndex
         }
         onAuxClick={(event) => {
-          if (isDisabled) {
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-          }
+          if (blockDisabledInteraction(event)) return;
           onAnchorAuxClick?.(event);
         }}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-          if (isDisabled) {
-            event.preventDefault();
-            event.stopPropagation();
-            return;
-          }
+          if (blockDisabledInteraction(event)) return;
           showRipple(event);
           onAnchorClick?.(event);
         }}
@@ -492,16 +483,18 @@ export function Button(rawProps: ButtonProps | ButtonLinkProps) {
     <BaseButton
       {...props}
       {...sharedProps}
+      className={
+        typeof className === "function"
+          ? resolveClassName
+          : resolveClassName({ disabled: isDisabled })
+      }
+      style={typeof style === "function" ? resolveStyle : resolveStyle({ disabled: isDisabled })}
       ref={buttonRef}
       render={render}
       nativeButton={nativeButton}
       focusableWhenDisabled={focusableWhenDisabled}
       onAuxClick={(event) => {
-        if (isDisabled) {
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
+        if (blockDisabledInteraction(event)) return;
         onAuxClick?.(event);
       }}
       type={type ?? "button"}

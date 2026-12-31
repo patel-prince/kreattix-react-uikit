@@ -1,10 +1,15 @@
 .button {
   --kx-btn-accent: var(--kx-primary);
   --kx-btn-on: #000000;
-  --kx-btn-on-hover: #000000;
+  --kx-btn-on-hover: var(--kx-btn-on);
+  --kx-btn-auto-hover: initial;
   --kx-btn-text: var(--kx-btn-accent);
   --kx-btn-border: var(--kx-btn-text);
-  --kx-btn-hover: color-mix(in oklch, var(--kx-btn-accent) var(--kx-btn-theme-hover-pct, var(--kx-hover-pct)), var(--kx-btn-theme-hover-mix, var(--kx-hover-mix)));
+  --kx-btn-hover: color-mix(
+    in oklch,
+    var(--kx-btn-accent) var(--kx-btn-theme-hover-pct, var(--kx-hover-pct)),
+    var(--kx-btn-theme-hover-mix, var(--kx-hover-mix))
+  );
   --kx-btn-tint: color-mix(in oklch, var(--kx-btn-accent) 12%, transparent);
   --kx-btn-tint-hover: color-mix(in oklch, var(--kx-btn-accent) 18%, transparent);
   position: relative;
@@ -145,26 +150,19 @@
   --kx-btn-tint-hover: color-mix(in oklch, var(--kx-text) 12%, transparent);
 }
 
-/* Built-in palette contrast fallback for browsers without contrast-color(), including SSR. */
-.color-primary, .color-danger, .color-red, .color-blue, .color-indigo,
-.color-geekblue, .color-violet, .color-purple, .color-pink, .color-rose {
-  --kx-btn-on-hover: var(--kx-btn-deep-hover-on, #ffffff);
-}
 /* Inherited at each theme boundary; nested light/dark themes cannot leak ancestor selectors. */
 :global([data-theme="light"]) {
-  --kx-btn-deep-hover-on: #ffffff;
   --kx-btn-theme-hover-mix: black;
   --kx-btn-theme-hover-pct: 90%;
 }
 :global([data-theme="dark"]) {
-  --kx-btn-deep-hover-on: #000000;
   --kx-btn-theme-hover-mix: white;
   --kx-btn-theme-hover-pct: 88%;
 }
 @supports (color: contrast-color(red)) {
   .button:not(.color-neutral) {
     --kx-btn-on: contrast-color(var(--kx-btn-accent));
-    --kx-btn-on-hover: contrast-color(var(--kx-btn-hover));
+    --kx-btn-on-hover: var(--kx-btn-on);
   }
 }
 
@@ -228,10 +226,12 @@
 }
 .variant-solid:hover:not(:disabled):not([data-disabled]):not([aria-disabled="true"]),
 .variant-solid:active:not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
-  background-color: var(--kx-btn-hover);
+  background-color: var(--kx-btn-auto-hover, var(--kx-btn-hover));
   color: var(--kx-btn-on-hover);
 }
-.variant-solid.color-inverse:hover:not(:active):not(:disabled):not([data-disabled]):not([aria-disabled="true"]) {
+.variant-solid.color-inverse:hover:not(:active):not(:disabled):not([data-disabled]):not(
+    [aria-disabled="true"]
+  ) {
   /* Monochrome accent already matches its hover mix; provide feedback without changing paint. */
   box-shadow: inset 0 0 0 1px color-mix(in oklch, currentColor 22%, transparent);
 }
@@ -308,7 +308,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button { transition: none; }
+  .button {
+    transition: none;
+  }
   .loadingIcon,
   .loadingText::after {
     animation: none;
@@ -321,7 +323,8 @@
   background-color: currentColor;
   pointer-events: none;
   transform: translate(-50%, -50%) scale(0);
-  animation: ripple calc(2.5 * var(--kx-duration-normal, 200ms)) var(--kx-ease-default, ease) forwards;
+  animation: ripple calc(2.5 * var(--kx-duration-normal, 200ms)) var(--kx-ease-default, ease)
+    forwards;
 }
 
 @keyframes ripple {

@@ -1,6 +1,6 @@
 import { needsDarkForeground, relativeLuminance } from "../../utils/color";
 
-type Foregrounds = { rest: string | null; hover: string | null };
+type AutoContrast = { rest: string | null; hoverBackground: string | null };
 type Pixel = [number, number, number, number];
 const contexts = new WeakMap<Document, CanvasRenderingContext2D | null>();
 
@@ -93,9 +93,9 @@ function choose(element: HTMLElement, color: string) {
   return luminance === null ? null : needsDarkForeground(luminance) ? "#000000" : "#ffffff";
 }
 
-export function resolveAutoForegrounds(element: HTMLElement): Foregrounds {
+export function resolveAutoContrast(element: HTMLElement): AutoContrast {
   const view = element.ownerDocument.defaultView;
-  if (!view) return { rest: null, hover: null };
+  if (!view) return { rest: null, hoverBackground: null };
   const computed = view.getComputedStyle(element);
   if (
     !isSimplePaint(computed) ||
@@ -103,30 +103,54 @@ export function resolveAutoForegrounds(element: HTMLElement): Foregrounds {
       Number(computed.opacity) !== 1 &&
       !element.matches(":disabled, [data-disabled], [aria-disabled=true]"))
   )
-    return { rest: null, hover: null };
+    return { rest: null, hoverBackground: null };
   // Explicit inline background wins both ordinary CSS interaction selectors,
   // so it needs one sample and no temporary DOM insertion.
   if (element.style.backgroundColor) {
     const foreground = choose(element, computed.backgroundColor);
-    return { rest: foreground, hover: foreground };
+    return { rest: foreground, hoverBackground: null };
   }
 
   const hovered = element.matches(":hover, :active");
-  const restingForeground = hovered ? null : choose(element, computed.backgroundColor);
-  // Resolve color-mix tokens via the browser; one probe per adaptive button, and
-  // only one computed probe read unless already hovered during a prop change.
+  const restingColor = hovered ? null : computed.backgroundColor;
+  // Reuse one probe for token resolution. Only sample an alternative hover
+  // surface when the ordinary hover paint fails the resting foreground's contrast.
   const probe = element.ownerDocument.createElement("span");
   probe.setAttribute("aria-hidden", "true");
   probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
   element.appendChild(probe);
   try {
-    let rest = restingForeground;
+    let restColor = restingColor;
     if (hovered) {
       probe.style.backgroundColor = "var(--kx-btn-accent)";
-      rest = choose(element, view.getComputedStyle(probe).backgroundColor);
+      restColor = view.getComputedStyle(probe).backgroundColor;
     }
+    const rest = restColor ? choose(element, restColor) : null;
+    if (!rest || !restColor) return { rest, hoverBackground: null };
+
+    // Keep the resting foreground stable. Preserve the ordinary hover paint
+    // whenever it is readable; otherwise mix away from the foreground instead.
     probe.style.backgroundColor = "var(--kx-btn-hover)";
-    return { rest, hover: choose(element, view.getComputedStyle(probe).backgroundColor) };
+    const hoverLuminance = luminanceOnBackdrop(
+      element,
+      view.getComputedStyle(probe).backgroundColor,
+    );
+    const readable = (luminance: number | null) =>
+      luminance !== null &&
+      (rest === "#000000" ? (luminance + 0.05) / 0.05 : 1.05 / (luminance + 0.05)) >= 4.5;
+    if (readable(hoverLuminance)) return { rest, hoverBackground: null };
+
+    probe.style.backgroundColor =
+      "color-mix(in oklch, " +
+      restColor +
+      " 90%, " +
+      (rest === "#000000" ? "white" : "black") +
+      ")";
+    const safeHoverColor = view.getComputedStyle(probe).backgroundColor;
+    const hoverBackground = readable(luminanceOnBackdrop(element, safeHoverColor))
+      ? safeHoverColor
+      : restColor;
+    return { rest, hoverBackground };
   } finally {
     probe.remove();
   }

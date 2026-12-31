@@ -119,7 +119,7 @@ const PROPS: readonly PropRow[] = [
     "textColor",
     "'default' | 'auto' | 'light' | 'dark'",
     "'default'",
-    "Default is white in light mode, black in dark mode; auto adapts on known solid backgrounds; light/dark force white/black.",
+    "Default is white in light mode, black in dark mode; auto selects one readable foreground on known solid backgrounds and keeps it on hover/press; light/dark force white/black.",
   ],
   [
     "radius",
@@ -141,7 +141,12 @@ const PROPS: readonly PropRow[] = [
     "false",
     "Disables immediately; optional delayed spinner.",
   ],
-  ["loadingIcon", "ReactNode", "Spinner (ring, xs)", "Custom loading indicator; otherwise uses the shared Spinner in the button foreground color."],
+  [
+    "loadingIcon",
+    "ReactNode",
+    "Spinner (ring, xs)",
+    "Custom loading indicator; otherwise uses the shared Spinner in the button foreground color.",
+  ],
   ["loadingText", "ReactNode", "—", "Optional replacement label while loading."],
   ["fullWidth", "boolean", "false", "Fill available parent width."],
   ["block", "boolean (alias for fullWidth)", "false", "Alias for fullWidth."],
@@ -419,7 +424,7 @@ function ButtonPageContent() {
         </Stack>
         <DemoCard
           label="solid (auto contrast)"
-          description="Opt-in adaptive foreground; recommended for accessibility."
+          description="Adaptive foreground stays the same on hover and press; recommended for accessibility."
           data-kx-button-auto-semantic=""
         >
           <Flex gap={3} wrap="wrap" align="center">
@@ -498,7 +503,7 @@ function ButtonPageContent() {
         </Stack>
         <DemoCard
           label="solid (auto contrast)"
-          description="All 21 presets with adaptive contrast."
+          description="All 21 presets with adaptive contrast; text stays the same on hover and press."
           data-kx-button-auto-presets=""
         >
           <Flex gap={3} wrap="wrap" align="center">

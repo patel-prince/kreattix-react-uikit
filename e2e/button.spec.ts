@@ -451,9 +451,57 @@ test.describe("Button in a real browser", () => {
     }
   });
 
-  test("shared Spinner inherits the button foreground and respects reduced motion", async ({ page }) => {
+  test("auto solid foreground stays stable and readable on hover and press", async ({ page }) => {
+    test.setTimeout(90000);
     await openButtonPage(page);
-    const button = page.locator("[data-kx-button-loading]").getByRole("button", { name: "Default", exact: true });
+    const examples = page.locator(
+      "[data-kx-button-auto-semantic] button, [data-kx-button-auto-presets] button",
+    );
+    await expect(examples).toHaveCount(28);
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      for (const button of await examples.all()) {
+        await page.mouse.move(0, 0);
+        const rest = await button.evaluate((el) => getComputedStyle(el).color);
+        await button.hover();
+        await expect(button).toHaveCSS("color", rest);
+        await page.mouse.down();
+        await expect(button).toHaveCSS("color", rest);
+        const ratio = await button.evaluate((el) => {
+          const style = getComputedStyle(el);
+          const canvas = document.createElement("canvas");
+          canvas.width = canvas.height = 1;
+          const context = canvas.getContext("2d")!;
+          const luminance = (color: string) => {
+            context.clearRect(0, 0, 1, 1);
+            context.fillStyle = color;
+            context.fillRect(0, 0, 1, 1);
+            const rgb = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+            const linear = rgb.map((v) => {
+              const n = v / 255;
+              return n <= 0.04045 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+          };
+          const a = luminance(style.color);
+          const b = luminance(style.backgroundColor);
+          return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        });
+        await page.mouse.up();
+        expect(ratio, theme + " " + (await button.innerText())).toBeGreaterThanOrEqual(4.5);
+      }
+      await page.mouse.move(0, 0);
+    }
+  });
+
+  test("shared Spinner inherits the button foreground and respects reduced motion", async ({
+    page,
+  }) => {
+    await openButtonPage(page);
+    const button = page
+      .locator("[data-kx-button-loading]")
+      .getByRole("button", { name: "Default", exact: true });
     const spinner = button.locator('[class*="size-xs"][class*="color-current"]');
     const svg = spinner.locator("svg");
     await expect(spinner).toHaveAttribute("aria-hidden", "true");
