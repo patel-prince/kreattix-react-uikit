@@ -31,6 +31,7 @@ import { HeadingPage } from "./HeadingPage";
 import { IconButtonPage } from "./IconButtonPage";
 import { InputPage } from "./InputPage";
 import { InputPasswordPage } from "./InputPasswordPage";
+import { InputOTPPage } from "./InputOTPPage";
 import { LabelPage } from "./LabelPage";
 import { MenuPage } from "./MenuPage";
 import { ModalPage } from "./ModalPage";
@@ -99,6 +100,7 @@ const DOCS_PAGES = [
   { key: "icon-button", label: "IconButton", component: IconButtonPage },
   { key: "input", label: "Input", component: InputPage },
   { key: "input-password", label: "Input.Password", component: InputPasswordPage },
+  { key: "input-otp", label: "Input.OTP", component: InputOTPPage },
   { key: "label", label: "Label", component: LabelPage },
   { key: "menu", label: "Menu", component: MenuPage },
   { key: "modal", label: "Modal", component: ModalPage },

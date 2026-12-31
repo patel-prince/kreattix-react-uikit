@@ -311,3 +311,131 @@ test.describe("Input in a real browser", () => {
     }
   });
 });
+
+test.describe("Input.OTP", () => {
+  test("single native code input supports typing, editing, paste and completion", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Input.OTP", exact: true }).click();
+    const section = page.locator('[data-kx-input-otp-section="default"]');
+    const input = section.getByRole("textbox", { name: "Verification code" });
+    const root = wrapper(input);
+    const slots = root.locator("[data-kx-otp-slot]");
+    await expect(slots).toHaveCount(6);
+    await expect(input).toHaveAttribute("autocomplete", "one-time-code");
+    await expect(slots.first()).toHaveCSS("height", "38px");
+    await expect(slots.first()).toHaveCSS("width", "38px");
+    await input.focus();
+    await page.keyboard.type("012345");
+    await expect(input).toHaveValue("012345");
+    expect(await slots.allTextContents()).toEqual(["0", "1", "2", "3", "4", "5"]);
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("Backspace");
+    await expect(input).toHaveValue("01235");
+    await page.keyboard.press("Control+a");
+    await page.keyboard.type("12a3");
+    await expect(input).toHaveValue("123");
+    await input.evaluate((node) => {
+      const clipboard = new DataTransfer();
+      clipboard.setData("text/plain", "00-12 34");
+      node.dispatchEvent(
+        new ClipboardEvent("paste", { clipboardData: clipboard, bubbles: true, cancelable: true }),
+      );
+    });
+    await expect(input).toHaveValue("001234");
+    const thirdCell = (await slots.nth(2).boundingBox())!;
+    await page.mouse.click(thirdCell.x + thirdCell.width / 2, thirdCell.y + thirdCell.height / 2);
+    await page.keyboard.type("9");
+    await expect(input).toHaveValue("009234");
+    await expect(input).toBeFocused();
+    const controlled = page.getByRole("textbox", { name: "Controlled code" });
+    await controlled.fill("000001");
+    await expect(page.getByRole("status").filter({ hasText: "Code complete" })).toBeVisible();
+    await controlled.press("Backspace");
+    await expect(
+      page.getByRole("status").filter({ hasText: "Enter the six-digit code" }),
+    ).toBeVisible();
+  });
+
+  test("OTP playground, states and light/dark accessibility", async ({ page }) => {
+    await page.goto("/input-otp");
+    const playground = page.locator("[data-kx-inputotp-playground]");
+    const preview = playground.getByTestId("input-otp-playground-preview");
+    await expect(preview).toHaveValue("");
+    await expect(wrapper(preview).locator("[data-kx-otp-slot]")).toHaveCount(6);
+    await preview.fill("123456");
+    await playground.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(preview).toHaveValue("");
+    await playground.getByRole("button", { name: "Show Code", exact: true }).click();
+    await expect(playground.locator("pre")).toContainText("Input.OTP");
+    await expect(playground.locator("pre")).not.toContainText("length=");
+    await expect(page.getByRole("textbox", { name: "Disabled", exact: true })).toBeDisabled();
+    await expect(page.getByRole("textbox", { name: "Read only", exact: true })).toHaveAttribute(
+      "readonly",
+    );
+    await expect(page.getByRole("textbox", { name: "Error", exact: true })).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    const alpha = page.getByRole("textbox", { name: "Alphanumeric", exact: true });
+    await alpha.fill("A1 B-Cd2");
+    await expect(alpha).toHaveValue("A1BCd2");
+    const masked = page.getByLabel("Masked code", { exact: true });
+    await masked.fill("123456");
+    await expect(masked).toHaveAttribute("type", "password");
+    expect(await wrapper(masked).locator("[data-kx-otp-slot]").allTextContents()).toEqual(
+      Array(6).fill("•"),
+    );
+    await page.addScriptTag({ content: axe.source });
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark")
+        await page.getByRole("button", { name: "Dark Mode", exact: true }).click();
+      const filled = page
+        .locator('[data-kx-input-otp-section="default"]')
+        .getByRole("textbox", { name: "Verification code" });
+      await filled.fill("123456");
+      await filled.focus();
+      const slots = wrapper(filled).locator("[data-kx-otp-slot]");
+      await expect(slots.first()).toHaveCSS("height", "38px");
+      await expect(wrapper(filled).locator("[data-active]")).toHaveCount(1);
+      await expect(filled).toHaveAccessibleName("Verification code");
+      const violations = await page.evaluate(async () => {
+        const axeGlobal = (window as unknown as { axe: typeof axe }).axe;
+        const result = await axeGlobal.run("[data-kx-input-otp-section]", {
+          runOnly: {
+            type: "rule",
+            values: ["label", "aria-valid-attr", "aria-valid-attr-value", "color-contrast"],
+          },
+        });
+        return result.violations.map((item) => item.id);
+      });
+      expect(violations).toEqual([]);
+    }
+  });
+
+  test("narrow layouts preserve readable OTP cells and scroll the active digit into view", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/input-otp");
+    const input = page.getByRole("textbox", { name: "Eight digits", exact: true });
+    const root = input.locator("xpath=../..");
+    const slots = root.locator("[data-kx-otp-slot]");
+    await expect(slots).toHaveCount(8);
+    expect((await slots.first().boundingBox())!.width).toBeGreaterThanOrEqual(24);
+    await input.focus();
+    await input.fill("12345678");
+    await expect(input).toHaveValue("12345678");
+    await expect(root.locator("[data-active]")).toHaveCount(1);
+    await expect
+      .poll(async () =>
+        root.evaluate((el) => {
+          const active = el.querySelector("[data-active]")!.getBoundingClientRect();
+          const outer = el.getBoundingClientRect();
+          return active.left >= outer.left - 1 && active.right <= outer.right + 1;
+        }),
+      )
+      .toBe(true);
+  });
+});
