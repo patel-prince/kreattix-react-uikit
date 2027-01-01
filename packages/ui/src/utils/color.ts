@@ -29,13 +29,11 @@ export function relativeLuminance(color: string): number | null {
     return luminanceFromLinear(channels[0], channels[1], channels[2]);
   }
 
-  const oklch = value.match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+)/i);
+  const oklch = value.match(/^oklch\(\s*([\d.]+%?)\s+([\d.e+-]+)\s+([\d.e+-]+|none)/i);
   if (oklch) {
-    const lightness = oklch[1].endsWith("%")
-      ? parseFloat(oklch[1]) / 100
-      : parseFloat(oklch[1]);
+    const lightness = oklch[1].endsWith("%") ? parseFloat(oklch[1]) / 100 : parseFloat(oklch[1]);
     const chroma = parseFloat(oklch[2]);
-    const hue = (parseFloat(oklch[3]) * Math.PI) / 180;
+    const hue = ((oklch[3].toLowerCase() === "none" ? 0 : parseFloat(oklch[3])) * Math.PI) / 180;
     const a = chroma * Math.cos(hue);
     const b = chroma * Math.sin(hue);
     const l = Math.pow(lightness + 0.3963377774 * a + 0.2158037573 * b, 3);

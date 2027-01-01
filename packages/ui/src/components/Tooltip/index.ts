@@ -6,4 +6,8 @@ export type {
   TooltipProps,
   TooltipRadius,
   TooltipSide,
+  TooltipVariant,
+  TooltipTextColor,
+  TooltipSize,
+  TooltipPart,
 } from "./Tooltip";
