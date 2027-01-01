@@ -1,313 +1,311 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
 import {
   Box,
   Button,
   Checkbox,
+  ComponentDefaultsProvider,
   Flex,
+  Form,
   Stack,
-  type CheckboxColor,
-  type CheckboxRadius,
-  type CheckboxSize,
+  type CheckboxProps,
 } from "@kreattix/react-ui";
+import { DemoCard, appearanceGrid } from "./components/DemoCard";
+import { ExampleCode } from "./components/ExampleCode";
+import {
+  LayoutPlayground,
+  jsxProps,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
-const SIZES: CheckboxSize[] = ["sm", "md", "lg"];
-const COLORS: CheckboxColor[] = ["primary", "success", "warning", "danger", "info", "neutral"];
-const RADII: CheckboxRadius[] = ["none", "sm", "md", "full"];
+const SIZES = ["sm", "md", "lg"] as const;
+const COLORS = ["primary", "success", "warning", "danger", "info", "neutral"] as const;
+const CHECK_COLORS = ["default", "auto", "light", "dark"] as const;
+const RADII = ["none", "sm", "md", "full"] as const;
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Appearance",
+    fields: [
+      { key: "size", options: SIZES },
+      { key: "color", options: COLORS },
+      { key: "checkColor", options: CHECK_COLORS },
+      { key: "radius", options: RADII },
+      { key: "label", text: true },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "State",
+    fields: ["defaultChecked", "indeterminate", "disabled", "readOnly", "required", "error"].map(
+      (key) => ({ key, options: [true, false], responsive: false }),
+    ),
+  },
+  {
+    label: "Native form",
+    fields: [
+      { key: "name", text: true },
+      { key: "value", text: true },
+      { key: "dir", options: ["ltr", "rtl"] },
+      { key: "aria-label", text: true },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
+const PROPS: readonly PropRow[] = [
+  ["checked", "boolean", "Unset", "Controlled checked state; owner must update on change."],
+  ["defaultChecked", "boolean", "false", "Initial unchecked/checked state and native reset value."],
+  [
+    "onCheckedChange",
+    "(checked: boolean) => void",
+    "Unset",
+    "Notifies when user requests a change.",
+  ],
+  ["indeterminate", "boolean", "false", "Show the mixed state; owner decides when it ends."],
+  ["disabled", "boolean", "false", "Disable interaction and exclude from native submission."],
+  [
+    "readOnly",
+    "boolean",
+    "false",
+    "Prevent state changes while preserving focus and form submission.",
+  ],
+  ["required", "boolean", "false", "Native form constraint; the box must be checked."],
+  ["size", "'sm' | 'md' | 'lg'", "'md'", "Visible control and label size; minimum 24px target."],
+  [
+    "color",
+    "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
+    "'primary'",
+    "Checked and mixed state accent.",
+  ],
+  [
+    "checkColor",
+    '"default" | "auto" | "light" | "dark"',
+    "default",
+    "Check and mixed glyph: theme-based white in light/black in dark, auto contrast, or fixed light/dark. Forced glyphs can reduce contrast.",
+  ],
+  ["radius", "'none' | 'sm' | 'md' | 'full'", "'sm'", "Shape of the visible control."],
+  ["label", "ReactNode", "Unset", "Visible label; clicking its text toggles the checkbox."],
+  ["error", "boolean", "false", "Error border and aria-invalid state."],
+  ["name", "string", "Unset", "Native submitted field name."],
+  ["value", "string", "'on'", "Value submitted when checked."],
+  ["form", "string", "Unset", "ID of native owning form when outside it."],
+  ["id", "string", "Generated", "Native checkbox input ID."],
+  ["ref", "Ref<HTMLElement>", "Unset", "Ref to the focusable visible checkbox."],
+  ["inputRef", "Ref<HTMLInputElement>", "Unset", "Ref to the native input."],
+  [
+    "aria-label / aria-labelledby",
+    "string",
+    "Unset",
+    "Accessible name if a visible label is not provided.",
+  ],
+  ["aria-describedby", "string", "Unset", "Associate supplementary instructions."],
+  ["className", "string", "Unset", "Wrapper class."],
+  ["classNames", "{ root?, control?, indicator?, label? }", "Unset", "Styling slots."],
+  ["style", "CSSProperties", "Unset", "Inline style of the visible control."],
+  ["dir", "'ltr' | 'rtl' | 'auto'", "Inherited", "Logical label direction."],
+];
 
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
+function stateProps(state: PlaygroundState): CheckboxProps {
+  return { "aria-label": "Checkbox playground", ...state } as CheckboxProps;
+}
+function CheckboxPlayground() {
+  const [version, setVersion] = useState(0);
   return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
-        >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
-            </pre>
-          )}
-        </Highlight>
+    <LayoutPlayground
+      name="Checkbox"
+      groups={GROUPS}
+      defaults={{}}
+      labels={[]}
+      description="Interact with the actual unchecked component default. Only selected properties appear in JSX; Reset also resets the checkbox."
+      onReset={() => setVersion((n) => n + 1)}
+      renderPreview={(state) => (
+        <Checkbox
+          key={JSON.stringify([version, state.defaultChecked])}
+          {...stateProps(state)}
+          data-demo="playground"
+        />
       )}
-    </Box>
+      formatCode={(_, __, state) =>
+        'import { Checkbox } from "@kreattix/react-ui";\n\n<Checkbox ' +
+        jsxProps({ "aria-label": "Checkbox playground", ...state }) +
+        " />"
+      }
+    />
+  );
+}
+type Example = { label: string; props: CheckboxProps };
+function gallery(prop: "size" | "color" | "radius", values: readonly string[]): Example[] {
+  return values.map((value) => ({
+    label: value,
+    props: { label: value, [prop]: value, ...(prop === "color" ? { defaultChecked: true } : {}) },
+  }));
+}
+function Examples({
+  title,
+  hook,
+  items,
+  description,
+}: {
+  title: string;
+  hook: string;
+  items: Example[];
+  description?: string;
+}) {
+  return (
+    <section data-kx-checkbox-gallery={hook} style={{ overflowWrap: "anywhere" }}>
+      <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>{title}</h2>
+      {description && (
+        <Box as="p" color="muted">
+          {description}
+        </Box>
+      )}
+      <div
+        style={{
+          ...appearanceGrid,
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 175px), 1fr))",
+        }}
+      >
+        {items.map(({ label, props }) => (
+          <DemoCard key={label} label={label}>
+            <Checkbox {...props} data-demo={label} />
+          </DemoCard>
+        ))}
+      </div>
+      <ExampleCode
+        code={items
+          .map(({ props }) => "<Checkbox " + jsxProps(props as PlaygroundState) + " />")
+          .join("\n")}
+      />
+    </section>
+  );
+}
+function ControlledExample() {
+  const [checked, setChecked] = useState(false);
+  return (
+    <Checkbox
+      label="Controlled"
+      checked={checked}
+      onCheckedChange={setChecked}
+      data-demo="controlled"
+    />
+  );
+}
+function NativeFormExample() {
+  return (
+    <form data-kx-checkbox-native>
+      <Stack gap={3}>
+        <Checkbox
+          label="Subscribe"
+          name="subscribe"
+          value="yes"
+          defaultChecked
+          data-demo="native"
+        />
+        <Checkbox label="Required agreement" name="agreement" required data-demo="required" />
+        <Flex gap={2}>
+          <Button type="reset">Reset form</Button>
+        </Flex>
+      </Stack>
+    </form>
+  );
+}
+function FormExample() {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    <Form
+      initialValues={{ agreement: false }}
+      onFinish={(values) => setSubmitted(values.agreement)}
+    >
+      <Form.Item name="agreement" valuePropName="checked">
+        <Checkbox label="Form agreement" data-demo="form-item" />
+      </Form.Item>
+      <Button type="submit">Submit Form</Button>
+      <output>{String(submitted)}</output>
+    </Form>
   );
 }
 
 export function CheckboxPage() {
-  const [label, setLabel] = useState("Accept terms and conditions");
-  const [checked, setChecked] = useState(true);
-  const [indeterminate, setIndeterminate] = useState(false);
-  const [size, setSize] = useState<CheckboxSize | "">("");
-  const [color, setColor] = useState<CheckboxColor | "">("");
-  const [radius, setRadius] = useState<CheckboxRadius | "">("");
-  const [error, setError] = useState(false);
-  const [disabled, setDisabled] = useState(false);
-  const [showCode, setShowCode] = useState(false);
+  return (
+    <ComponentDefaultsProvider
+      components={{
+        Button: { defaultProps: { textColor: "default" } },
+        IconButton: { defaultProps: { textColor: "default" } },
+      }}
+    >
+      <CheckboxPageContent />
+    </ComponentDefaultsProvider>
+  );
+}
 
-  const propsList: string[] = [];
-  if (label) propsList.push(`label="${label}"`);
-  if (checked) propsList.push("defaultChecked");
-  if (indeterminate) propsList.push("indeterminate");
-  if (size) propsList.push(`size="${size}"`);
-  if (color) propsList.push(`color="${color}"`);
-  if (radius) propsList.push(`radius="${radius}"`);
-  if (error) propsList.push("error");
-  if (disabled) propsList.push("disabled");
-
-  const propsStr = propsList.length ? ` ${propsList.join(" ")}` : "";
-  const code = `import { Checkbox } from "@kreattix/react-ui";\n\n<Checkbox${propsStr} />`;
-
+function CheckboxPageContent() {
   return (
     <Stack gap={8}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
-        >
-          <Flex p={6} bg="surface" align="center" justify="center" overflow="auto" minW={0}>
-            <Checkbox
-              label={label}
-              checked={checked}
-              onCheckedChange={setChecked}
-              indeterminate={indeterminate}
-              size={size || undefined}
-              color={color || undefined}
-              radius={radius || undefined}
-              error={error}
-              disabled={disabled}
-            />
-          </Flex>
-
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
-          >
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Label</span>
-              <input
-                type="text"
-                value={label}
-                onChange={(e) => setLabel(e.target.value)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              />
-            </label>
-
-            {(
-              [
-                ["Size", size, setSize, SIZES],
-                ["Color", color, setColor, COLORS],
-                ["Radius", radius, setRadius, RADII],
-              ] as const
-            ).map(([labelText, val, setter, opts]) => (
-              <label key={labelText} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span>{labelText}</span>
-                <select
-                  value={val}
-                  onChange={(e) => (setter as (v: string) => void)(e.target.value)}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: "var(--kx-radius-md)",
-                    border: "1px solid var(--kx-border)",
-                    backgroundColor: "var(--kx-bg)",
-                    color: "var(--kx-text)",
-                  }}
-                >
-                  <option value="">None (default)</option>
-                  {opts.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ))}
-
-            <Flex gap={3} wrap="wrap">
-              {(
-                [
-                  ["checked", checked, setChecked],
-                  ["indeterminate", indeterminate, setIndeterminate],
-                  ["error", error, setError],
-                  ["disabled", disabled, setDisabled],
-                ] as const
-              ).map(([labelText, val, setter]) => (
-                <label key={labelText} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <input type="checkbox" checked={val} onChange={(e) => setter(e.target.checked)} />
-                  {labelText}
-                </label>
-              ))}
-            </Flex>
-          </Flex>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
-              )}
-            </Highlight>
-          )}
-        </Box>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Colors</h2>
-        <Flex gap={4} wrap="wrap" align="center">
-          {COLORS.map((c) => (
-            <Checkbox key={c} color={c} defaultChecked label={c} />
-          ))}
-        </Flex>
+      <CheckboxPlayground />
+      <Examples
+        title="Default"
+        hook="default"
+        items={[{ label: "Default", props: { label: "Accept terms" } }]}
+      />
+      <Examples
+        title="Colors"
+        hook="colors"
+        description="Checked boxes show each semantic accent. Light mode uses a darker checked fill on success, warning and info for readable white glyphs; dark mode retains the base accent."
+        items={gallery("color", COLORS)}
+      />
+      <Examples
+        title="Check Color"
+        hook="check-colors"
+        description="Default is white in light mode and black in dark mode. Auto chooses the higher contrast from the checked background; light and dark force a glyph color and may not meet contrast on every accent. For custom theme colors, use auto and verify contrast."
+        items={CHECK_COLORS.map((checkColor) => ({
+          label: checkColor,
+          props: { label: checkColor, defaultChecked: true, checkColor },
+        }))}
+      />
+      <Examples title="Sizes" hook="sizes" items={gallery("size", SIZES)} />
+      <Examples title="Radius" hook="radius" items={gallery("radius", RADII)} />
+      <Examples
+        title="States"
+        hook="states"
+        items={[
+          { label: "Checked", props: { defaultChecked: true, label: "Checked" } },
+          { label: "Mixed", props: { indeterminate: true, label: "Mixed" } },
+          { label: "Disabled", props: { disabled: true, label: "Disabled" } },
+          { label: "Read-only", props: { readOnly: true, label: "Read-only" } },
+          { label: "Error", props: { error: true, label: "Error" } },
+          { label: "RTL", props: { dir: "rtl", label: "RTL" } },
+        ]}
+      />
+      <section data-kx-checkbox-controlled>
+        <h2>Controlled</h2>
+        <ControlledExample />
         <ExampleCode
-          code={COLORS.map((c) => `<Checkbox color="${c}" defaultChecked label="${c}" />`).join(
-            "\n",
-          )}
+          code={
+            'const [checked, setChecked] = useState(false);\n<Checkbox label="Controlled" checked={checked} onCheckedChange={setChecked} />'
+          }
         />
       </section>
-
       <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Sizes &amp; States</h2>
-        <Flex gap={5} wrap="wrap" align="center">
-          {SIZES.map((s) => (
-            <Checkbox key={s} size={s} defaultChecked label={`size="${s}"`} />
-          ))}
-          <Checkbox indeterminate label="Indeterminate" />
-          <Checkbox error label="Error" />
-          <Checkbox disabled defaultChecked label="Disabled" />
-        </Flex>
+        <h2>Native form</h2>
+        <NativeFormExample />
         <ExampleCode
-          code={`<Checkbox size="sm" defaultChecked label="sm" />\n<Checkbox size="md" defaultChecked label="md" />\n<Checkbox size="lg" defaultChecked label="lg" />\n<Checkbox indeterminate label="Indeterminate" />\n<Checkbox error label="Error" />\n<Checkbox disabled defaultChecked label="Disabled" />`}
+          code={
+            '<form>\n  <Checkbox label="Subscribe" name="subscribe" value="yes" defaultChecked />\n  <Checkbox label="Required agreement" name="agreement" required />\n  <Button type="reset">Reset form</Button>\n</form>'
+          }
         />
       </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["checked / defaultChecked", "boolean", "false"],
-                ["onCheckedChange", "(checked: boolean) => void", "—"],
-                ["indeterminate", "boolean", "false"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                [
-                  "color",
-                  "'primary' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'",
-                  "'primary'",
-                ],
-                ["radius", "'none' | 'sm' | 'md' | 'full'", "'sm'"],
-                ["label", "ReactNode", "—"],
-                ["error / disabled", "boolean", "false"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
+      <section data-kx-checkbox-form>
+        <h2>Form.Item</h2>
+        <FormExample />
+        <ExampleCode
+          code={
+            'const [submitted, setSubmitted] = useState(false);\n<Form initialValues={{ agreement: false }} onFinish={values => setSubmitted(values.agreement)}>\n  <Form.Item name="agreement" valuePropName="checked">\n    <Checkbox label="Form agreement" />\n  </Form.Item>\n  <Button type="submit">Submit Form</Button>\n  <output>{String(submitted)}</output>\n</Form>'
+          }
+        />
       </section>
+      <PropsTable
+        title="Checkbox props"
+        rows={PROPS}
+        description="Additional native span attributes and keyboard/focus handlers are forwarded to the visible control. Supply an accessible name."
+      />
     </Stack>
   );
 }

@@ -101,7 +101,8 @@ export function LayoutPlayground({
     | "InputOTP"
     | "InputNumber"
     | "Textarea"
-    | "Select";
+    | "Select"
+    | "Checkbox";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;

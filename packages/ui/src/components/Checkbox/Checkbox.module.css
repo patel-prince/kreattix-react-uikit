@@ -1,6 +1,10 @@
 .wrapper {
   display: inline-flex;
   align-items: center;
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  max-inline-size: 100%;
+  vertical-align: middle;
   gap: calc(8px * var(--kx-scale, 1));
   cursor: pointer;
   user-select: none;
@@ -17,9 +21,11 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1.5px solid var(--kx-border);
+  border: 1.5px solid var(--kx-text-muted);
   background-color: var(--kx-bg);
-  color: #fff;
+  color: var(--kx-cb-theme-glyph, #fff);
+  position: relative;
+  box-sizing: border-box;
   cursor: inherit;
   outline: 2px solid transparent;
   flex-shrink: 0;
@@ -30,7 +36,8 @@
 }
 
 .root:focus-visible:not([data-disabled]) {
-  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-primary) 25%, transparent);
+  outline: 2px solid var(--kx-primary);
+  outline-offset: 2px;
 }
 
 .root[data-checked],
@@ -39,11 +46,16 @@
   background-color: var(--kx-cb-color, var(--kx-primary));
 }
 
-.error {
+.root.error {
   border-color: var(--kx-danger);
 }
 
 /* Sizes */
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 .size-sm .root {
   width: calc(16px * var(--kx-scale, 1));
   height: calc(16px * var(--kx-scale, 1));
@@ -87,23 +99,91 @@
   --kx-cb-color: var(--kx-primary);
 }
 .color-success {
-  --kx-cb-color: var(--kx-success);
+  --kx-cb-color: color-mix(in oklch, var(--kx-success) var(--kx-cb-success-pct, 84%), black);
 }
 .color-warning {
-  --kx-cb-color: var(--kx-warning);
+  --kx-cb-color: color-mix(in oklch, var(--kx-warning) var(--kx-cb-warning-pct, 83%), black);
 }
 .color-danger {
   --kx-cb-color: var(--kx-danger);
 }
 .color-info {
-  --kx-cb-color: var(--kx-info);
+  --kx-cb-color: color-mix(in oklch, var(--kx-info) var(--kx-cb-info-pct, 92%), black);
 }
 .color-neutral {
   --kx-cb-color: var(--kx-text);
+  --kx-cb-auto-fallback: var(--kx-cb-theme-glyph, #fff);
 }
 
 .indicator {
+  inline-size: 75%;
+  block-size: 75%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.readOnly {
+  cursor: default;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: max(100%, 24px);
+  block-size: max(100%, 24px);
+  transform: translate(-50%, -50%);
+}
+
+/* Theme-based glyphs match the Solid Button default. Bright accents use
+   a slightly darker checked fill only in light mode for non-text contrast. */
+:global([data-theme="light"]) {
+  --kx-cb-theme-glyph: #fff;
+  --kx-cb-success-pct: 84%;
+  --kx-cb-warning-pct: 83%;
+  --kx-cb-info-pct: 92%;
+}
+
+:global([data-theme="dark"]) {
+  --kx-cb-theme-glyph: #000;
+  --kx-cb-success-pct: 100%;
+  --kx-cb-warning-pct: 100%;
+  --kx-cb-info-pct: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}
+
+.check-light {
+  color: #fff;
+}
+.check-dark {
+  color: #000;
+}
+.check-auto {
+  color: var(--kx-cb-auto-fg, var(--kx-cb-auto-fallback, #000));
+}
+@supports (color: contrast-color(red)) {
+  .root.check-auto[data-checked],
+  .root.check-auto[data-indeterminate] {
+    color: var(--kx-cb-auto-fg, contrast-color(var(--kx-cb-color, var(--kx-primary))));
+  }
+}
+@media (forced-colors: active) {
+  .root[data-checked],
+  .root[data-indeterminate],
+  .root.check-auto[data-checked],
+  .root.check-auto[data-indeterminate] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  .root:focus-visible:not([data-disabled]) {
+    outline-color: Highlight;
+  }
 }
