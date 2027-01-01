@@ -155,6 +155,8 @@ test.describe("Alert in a real browser", () => {
   });
 
   test("all variants keep color contrast in light and dark mode", async ({ page }) => {
+    // The complete 56-case axe matrix can exceed 30 seconds on slower browsers.
+    test.setTimeout(90_000);
     await openAlertPage(page);
     await loadAxe(page);
     const variantSelect = page.getByLabel("Variant");

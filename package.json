@@ -7,7 +7,7 @@
     "test": "turbo run test",
     "lint": "oxlint . && turbo run lint",
     "format": "oxfmt --write .",
-    "test:e2e": "playwright test e2e/accordion.spec.ts e2e/alert.spec.ts e2e/avatar.spec.ts e2e/badge.spec.ts e2e/box.spec.ts e2e/button.spec.ts e2e/buttongroup.spec.ts e2e/iconbutton.spec.ts e2e/input.spec.ts e2e/textarea.spec.ts e2e/select.spec.ts e2e/checkbox.spec.ts e2e/switch.spec.ts e2e/form-field.spec.ts e2e/tooltip.spec.ts e2e/menu.spec.ts e2e/tabs.spec.ts e2e/card.spec.ts e2e/flex.spec.ts e2e/grid.spec.ts e2e/stack.spec.ts e2e/container.spec.ts e2e/row-col.spec.ts e2e/divider.spec.ts e2e/text.spec.ts e2e/heading.spec.ts e2e/display.spec.ts e2e/label.spec.ts e2e/icon-guidelines.spec.ts e2e/icon-catalog.spec.ts",
+    "test:e2e": "playwright test e2e/accordion.spec.ts e2e/alert.spec.ts e2e/avatar.spec.ts e2e/badge.spec.ts e2e/box.spec.ts e2e/button.spec.ts e2e/buttongroup.spec.ts e2e/iconbutton.spec.ts e2e/input.spec.ts e2e/textarea.spec.ts e2e/select.spec.ts e2e/checkbox.spec.ts e2e/switch.spec.ts e2e/form-field.spec.ts e2e/tooltip.spec.ts e2e/menu.spec.ts e2e/tabs.spec.ts e2e/modal-drawer.spec.ts e2e/overlay-scroll-lock.spec.ts e2e/drawer-native-features.spec.ts e2e/card.spec.ts e2e/flex.spec.ts e2e/grid.spec.ts e2e/stack.spec.ts e2e/container.spec.ts e2e/row-col.spec.ts e2e/divider.spec.ts e2e/text.spec.ts e2e/heading.spec.ts e2e/display.spec.ts e2e/label.spec.ts e2e/icon-guidelines.spec.ts e2e/icon-catalog.spec.ts",
     "test:visual": "playwright test e2e/accordion.visual.spec.ts e2e/alert.visual.spec.ts",
     "changeset": "changeset",
     "version-packages": "changeset version"

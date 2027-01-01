@@ -108,7 +108,9 @@ export function LayoutPlayground({
     | "Field"
     | "Tooltip"
     | "Menu"
-    | "Tabs";
+    | "Tabs"
+    | "Modal"
+    | "Drawer";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;

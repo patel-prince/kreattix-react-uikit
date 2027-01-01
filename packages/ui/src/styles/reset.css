@@ -47,3 +47,13 @@ canvas {
   display: block;
   max-width: 100%;
 }
+
+/* Keep document content width stable while the native scrollbar is hidden.
+   Equivalent padding lets fixed overlay backdrops cover the full viewport. */
+html[data-kx-overlay-scroll-lock] {
+  scrollbar-gutter: auto !important;
+  padding-left: calc(var(--kx-lock-padding-left, 0px) + var(--kx-lock-gutter-left, 0px)) !important;
+  padding-right: calc(
+    var(--kx-lock-padding-right, 0px) + var(--kx-lock-gutter-right, 0px)
+  ) !important;
+}
