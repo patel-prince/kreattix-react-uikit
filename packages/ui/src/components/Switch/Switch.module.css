@@ -1,10 +1,29 @@
+/* A private Switch color follows the nearest theme host, including nested themes. */
+:global([data-theme="light"]) {
+  --kx-sw-thumb-color: #fff;
+}
+
+:global([data-theme="dark"]) {
+  --kx-sw-thumb-color: #000;
+}
 .wrapper {
+  --kx-sw-gap: 3px;
+  --kx-sw-padding: calc(var(--kx-sw-gap) * var(--kx-scale, 1));
+  --kx-sw-thumb-size: calc(var(--kx-sw-height) - var(--kx-sw-gap) * 2);
+  --kx-sw-travel-direction: 1;
   display: inline-flex;
   align-items: center;
   gap: calc(8px * var(--kx-scale, 1));
+  min-block-size: 24px;
+  min-inline-size: 24px;
+  max-inline-size: 100%;
   cursor: pointer;
   user-select: none;
   color: var(--kx-text);
+}
+
+.wrapper:dir(rtl) {
+  --kx-sw-travel-direction: -1;
 }
 
 .disabled {
@@ -12,85 +31,146 @@
   cursor: not-allowed;
 }
 
+.readOnly:not(.disabled) {
+  cursor: default;
+}
+
 .root {
+  --kx-sw-track-bg: var(--kx-text-muted);
   position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  padding: 2px;
+  inline-size: calc(var(--kx-sw-width) * var(--kx-scale, 1));
+  block-size: calc(var(--kx-sw-height) * var(--kx-scale, 1));
+  padding: var(--kx-sw-padding);
   border: none;
   border-radius: 9999px;
-  background-color: var(--kx-border);
+  /* The single track paint includes its perimeter, so ON/OFF never desynchronizes. */
+  background-color: var(--kx-sw-track-bg);
   cursor: inherit;
   outline: 2px solid transparent;
-  flex-shrink: 0;
-  transition:
-    background-color var(--kx-duration-fast, 150ms),
-    box-shadow var(--kx-duration-fast, 150ms);
+  flex: none;
+  transition: background-color var(--kx-duration-fast, 150ms);
+}
+
+/* Expand the interactive area to at least 24px without distorting the track. */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  block-size: max(100%, 24px);
+  inline-size: max(100%, 24px);
+  transform: translate(-50%, -50%);
 }
 
 .root:focus-visible:not([data-disabled]) {
-  box-shadow: 0 0 0 2px color-mix(in oklch, var(--kx-primary) 25%, transparent);
+  outline-color: var(--kx-text);
+  outline-offset: 2px;
 }
 
 .root[data-checked] {
-  background-color: var(--kx-sw-color, var(--kx-primary));
+  --kx-sw-track-bg: var(--kx-sw-color, var(--kx-primary));
+}
+
+.root[aria-invalid="true"] {
+  outline: 1px solid var(--kx-danger);
+  outline-offset: 1px;
+}
+
+.root[aria-invalid="true"]:focus-visible {
+  outline: 2px solid var(--kx-text);
+  outline-offset: 2px;
 }
 
 .thumb {
   display: block;
+  box-sizing: border-box;
+  flex: none;
+  inline-size: calc(var(--kx-sw-thumb-size) * var(--kx-scale, 1));
+  block-size: calc(var(--kx-sw-thumb-size) * var(--kx-scale, 1));
   border-radius: 9999px;
-  background-color: #fff;
+  background-color: var(--kx-sw-thumb-color, #fff);
+  border: none;
   box-shadow: var(--kx-shadow-sm);
   transition: transform var(--kx-duration-fast, 150ms) ease;
 }
 
-/* Sizes */
-.size-sm .root {
-  width: calc(32px * var(--kx-scale, 1));
-  height: calc(18px * var(--kx-scale, 1));
-}
-.size-sm .thumb {
-  width: calc(14px * var(--kx-scale, 1));
-  height: calc(14px * var(--kx-scale, 1));
-}
-.size-sm .root[data-checked] .thumb {
-  transform: translateX(calc(14px * var(--kx-scale, 1)));
-}
-.size-sm .label {
-  font-size: calc(0.8125rem * var(--kx-scale, 1));
+.root[data-checked] .thumb {
+  transform: translateX(
+    calc(
+      (var(--kx-sw-width) - var(--kx-sw-thumb-size) - var(--kx-sw-gap) * 2) * var(--kx-scale, 1) *
+        var(--kx-sw-travel-direction)
+    )
+  );
 }
 
-.size-md .root {
-  width: calc(40px * var(--kx-scale, 1));
-  height: calc(22px * var(--kx-scale, 1));
-}
-.size-md .thumb {
-  width: calc(18px * var(--kx-scale, 1));
-  height: calc(18px * var(--kx-scale, 1));
-}
-.size-md .root[data-checked] .thumb {
-  transform: translateX(calc(18px * var(--kx-scale, 1)));
-}
-.size-md .label {
-  font-size: calc(0.875rem * var(--kx-scale, 1));
+/* The native control retains the same size and movement. Thin draws the track
+ * behind a full-height thumb, so the larger circle overhangs symmetrically. */
+.wrapper.variant-thin {
+  --kx-sw-height: var(--kx-sw-thin-control-height);
+  --kx-sw-gap: 0px;
 }
 
-.size-lg .root {
-  width: calc(48px * var(--kx-scale, 1));
-  height: calc(26px * var(--kx-scale, 1));
-}
-.size-lg .thumb {
-  width: calc(22px * var(--kx-scale, 1));
-  height: calc(22px * var(--kx-scale, 1));
-}
-.size-lg .root[data-checked] .thumb {
-  transform: translateX(calc(22px * var(--kx-scale, 1)));
-}
-.size-lg .label {
-  font-size: calc(1rem * var(--kx-scale, 1));
+.variant-thin .root {
+  background: transparent;
+  box-shadow: none;
 }
 
-/* Colors */
+.variant-thin .root::after {
+  content: "";
+  position: absolute;
+  /* Align the thumb center with the rounded cap center at both ends. */
+  inset-inline: calc((var(--kx-sw-height) - var(--kx-sw-thin-height)) * var(--kx-scale, 1) / 2);
+  top: 50%;
+  block-size: calc(var(--kx-sw-thin-height) * var(--kx-scale, 1));
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background-color: var(--kx-sw-track-bg);
+  transition: background-color var(--kx-duration-fast, 150ms);
+  pointer-events: none;
+}
+
+.variant-thin .thumb {
+  position: relative;
+  z-index: 1;
+  box-shadow: none;
+  border: 2px solid var(--kx-sw-track-bg);
+  transition:
+    transform var(--kx-duration-fast, 150ms) ease,
+    border-color var(--kx-duration-fast, 150ms) ease;
+}
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: calc(var(--kx-sw-label-size) * var(--kx-scale, 1));
+}
+
+.size-sm {
+  --kx-sw-width: 32px;
+  --kx-sw-height: 18px;
+  --kx-sw-thin-control-height: 18px;
+  --kx-sw-thin-height: 12px;
+  --kx-sw-label-size: 0.8125rem;
+}
+
+.size-md {
+  --kx-sw-width: 40px;
+  --kx-sw-height: 22px;
+  --kx-sw-thin-control-height: 22px;
+  --kx-sw-thin-height: 14px;
+  --kx-sw-label-size: 0.875rem;
+}
+
+.size-lg {
+  --kx-sw-width: 48px;
+  --kx-sw-height: 26px;
+  --kx-sw-thin-control-height: 26px;
+  --kx-sw-thin-height: 16px;
+  --kx-sw-label-size: 1rem;
+}
+
+/* Checked track and perimeter both use the exact selected semantic accent. */
 .color-primary {
   --kx-sw-color: var(--kx-primary);
 }
@@ -108,4 +188,37 @@
 }
 .color-neutral {
   --kx-sw-color: var(--kx-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .thumb,
+  .variant-thin .thumb,
+  .variant-thin .root::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .root {
+    --kx-sw-track-bg: Canvas;
+    box-shadow: inset 0 0 0 1px ButtonText;
+    forced-color-adjust: none;
+  }
+  .root[data-checked] {
+    --kx-sw-track-bg: Highlight;
+  }
+  .variant-thin .root::after {
+    box-shadow: inset 0 0 0 1px ButtonText;
+  }
+  .thumb {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+  }
+  .variant-thin .thumb {
+    border-color: ButtonText;
+  }
+  .root:focus-visible:not([data-disabled]) {
+    outline-color: Highlight;
+  }
 }
