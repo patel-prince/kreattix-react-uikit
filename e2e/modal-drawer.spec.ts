@@ -239,8 +239,11 @@ test.describe("recursive overlay stacking", () => {
             )
             .toBe(-12 * count || 0);
         }
-        const activeInside = await top.evaluate((el) => el.contains(document.activeElement));
-        expect(activeInside).toBe(true);
+        // Base UI completes focus placement asynchronously after the portal opens.
+        // Require focus to settle inside the newest overlay, not merely visibility.
+        await expect
+          .poll(() => top.evaluate((el) => el.contains(document.activeElement)))
+          .toBe(true);
       }
       await page.screenshot({ path: info.outputPath(root + "-mixed-stack.png") });
       for (let depth = stack.length - 1; depth >= 0; depth--) {
