@@ -107,3 +107,116 @@ describe("Form", () => {
     await expect(form.validateFields(["code"])).resolves.toEqual({ code: "ABC" });
   });
 });
+
+describe("Form.List bounds", () => {
+  it("resets list-level initialValue and respects the Form initialValues baseline", () => {
+    const form = createFormStore();
+    render(
+      <Form form={form} initialValues={{ preferred: ["form"] }}>
+        <Form.List name="rows" initialValue={["initial"]}>
+          {(fields, { add }) => (
+            <>
+              {fields.map((field, index) => (
+                <FieldRow key={field.key} field={field} index={index} />
+              ))}
+              <Button type="button" onClick={() => add("added")}>
+                Add
+              </Button>
+            </>
+          )}
+        </Form.List>
+        <Form.List name="preferred" initialValue={["list"]}>
+          {() => null}
+        </Form.List>
+        <Button type="reset">Reset</Button>
+      </Form>,
+    );
+    expect(form.getFieldValue("preferred")).toEqual(["form"]);
+    expect(form.getFieldValue("rows")).toEqual(["initial"]);
+    expect(form.isFieldsTouched()).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(form.getFieldValue("rows")).toEqual(["initial", "added"]);
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(form.getFieldValue("rows")).toEqual(["initial"]);
+    expect(form.getFieldValue("preferred")).toEqual(["form"]);
+    expect(form.isFieldsTouched()).toBe(false);
+  });
+  it("enforces min and max, exposes flags, and guards repeated imperative operations", async () => {
+    const onFinish = vi.fn();
+    render(
+      <Form initialValues={{ rows: ["a", "b"] }} onFinish={onFinish}>
+        <Form.List name="rows" minItems={2} maxItems={3}>
+          {(fields, operations) => (
+            <>
+              {fields.map((field, index) => (
+                <FieldRow key={field.key} field={field} index={index} />
+              ))}
+              <output>
+                {String(operations.canAdd)}:{String(operations.canRemove)}
+              </output>
+              <Button
+                type="button"
+                onClick={() => {
+                  operations.add("c");
+                  operations.add("d");
+                }}
+              >
+                Add twice
+              </Button>
+              <Button
+                type="button"
+                onClick={() => {
+                  operations.remove(0);
+                  operations.remove(0);
+                }}
+              >
+                Remove twice
+              </Button>
+            </>
+          )}
+        </Form.List>
+        <Button type="submit">Save</Button>
+      </Form>,
+    );
+    expect(screen.getByText("true:false")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Remove twice" }));
+    expect(screen.getAllByRole("textbox")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Add twice" }));
+    expect(screen.getByText("false:true")).toBeInTheDocument();
+    expect(screen.getAllByRole("textbox")).toHaveLength(3);
+    fireEvent.click(screen.getByRole("button", { name: "Remove twice" }));
+    expect(screen.getByText("true:false")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(onFinish).toHaveBeenCalledWith({ rows: ["b", "c"] }));
+  });
+  it("rejects submission with external values below minimum and exposes list errors", async () => {
+    const onFinish = vi.fn();
+    render(
+      <Form initialValues={{ rows: [] }} onFinish={onFinish}>
+        <Form.List name="rows" minItems={1}>
+          {(_, { errors, canAdd, canRemove }) => (
+            <>
+              <span>
+                {String(canAdd)}:{String(canRemove)}
+              </span>
+              {errors.map((error) => (
+                <span key={error}>{error}</span>
+              ))}
+            </>
+          )}
+        </Form.List>
+        <Button type="submit">Save</Button>
+      </Form>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("Add at least 1 item.")).toBeInTheDocument();
+    expect(onFinish).not.toHaveBeenCalled();
+  });
+});
+function FieldRow({ field, index }: { field: { name: string }; index: number }) {
+  return (
+    <Form.Item name={field.name}>
+      <Input aria-label={"Row " + index} />
+    </Form.Item>
+  );
+}

@@ -11,6 +11,7 @@ export * from "./components/Divider";
 export * from "./components/Display";
 export * from "./components/Flex";
 export * from "./components/Form";
+export * from "./components/Field";
 export * from "./components/Grid";
 export * from "./components/Row";
 export * from "./components/Col";
