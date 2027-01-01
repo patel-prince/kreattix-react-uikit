@@ -35,6 +35,7 @@
 .itemControl {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: calc(4px * var(--kx-scale, 1));
   min-width: 0;
 }
@@ -47,7 +48,7 @@
 
 .errorText {
   font-size: calc(0.75rem * var(--kx-scale, 1));
-  color: var(--kx-danger);
+  color: var(--kx-danger-text);
   line-height: 1.4;
 }
 
@@ -55,4 +56,56 @@
   font-size: calc(0.75rem * var(--kx-scale, 1));
   color: var(--kx-text-muted);
   line-height: 1.4;
+}
+
+.labelRow {
+  min-block-size: max(24px, calc(24px * var(--kx-scale, 1)));
+  display: flex;
+  align-items: center;
+  gap: calc(4px * var(--kx-scale, 1));
+  min-width: 0;
+}
+.labelRowEnd {
+  justify-content: space-between;
+}
+.labelInfo {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  border: 0;
+  padding: 0;
+  border-radius: var(--kx-radius-sm);
+  color: var(--kx-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.labelInfo:hover {
+  color: var(--kx-text);
+}
+.labelInfo:focus-visible {
+  outline: 2px solid var(--kx-text);
+  outline-offset: 2px;
+}
+.layout-horizontal .item {
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+}
+@media (max-width: 575px) {
+  .layout-horizontal .item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(6px * var(--kx-scale, 1));
+  }
+}
+
+.fieldActions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: calc(6px * var(--kx-scale, 1));
+}
+.fieldActionsReserve::before {
+  content: "";
+  flex: 0 0 max(24px, calc(24px * var(--kx-scale, 1)));
 }

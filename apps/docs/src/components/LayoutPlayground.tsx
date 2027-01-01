@@ -103,7 +103,9 @@ export function LayoutPlayground({
     | "Textarea"
     | "Select"
     | "Checkbox"
-    | "Switch";
+    | "Switch"
+    | "Form"
+    | "Field";
   groups: readonly PlaygroundGroup[];
   defaults: PlaygroundState;
   itemDefaults?: PlaygroundState;

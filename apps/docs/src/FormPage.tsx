@@ -1,410 +1,438 @@
 import { useState } from "react";
-import { Highlight, themes } from "prism-react-renderer";
-import { LuPlus, LuTrash2 } from "react-icons/lu";
 import {
   Box,
   Button,
   Checkbox,
-  Flex,
+  Col,
+  ComponentDefaultsProvider,
+  Field,
   Form,
-  IconButton,
   Input,
+  Row,
   Select,
   Stack,
   Switch,
-  type FormLayout,
-  type FormSize,
+  Textarea,
+  type FormProps,
 } from "@kreattix/react-ui";
+import { DemoCard } from "./components/DemoCard";
+import { ExampleCode } from "./components/ExampleCode";
+import {
+  LayoutPlayground,
+  type PlaygroundGroup,
+  type PlaygroundState,
+} from "./components/LayoutPlayground";
+import { PropsTable, type PropRow } from "./components/PropsTable";
 
-const LAYOUTS: FormLayout[] = ["vertical", "horizontal", "inline"];
-const SIZES: FormSize[] = ["sm", "md", "lg"];
-
-function ExampleCode({ code }: { code: string }) {
-  const [open, setOpen] = useState(false);
+export const FORM_ACTION_DEFAULTS = {
+  Button: { defaultProps: { textColor: "default" } },
+  IconButton: { defaultProps: { textColor: "default" } },
+} as const;
+const OPTIONS = [
+  { value: "admin", label: "Admin" },
+  { value: "user", label: "User" },
+] as const;
+const GROUPS: readonly PlaygroundGroup[] = [
+  {
+    label: "Layout",
+    fields: [
+      { key: "layout", options: ["vertical", "horizontal", "inline"] },
+      { key: "size", options: ["sm", "md", "lg"] },
+      { key: "dir", options: ["ltr", "rtl"] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+  {
+    label: "Behavior",
+    fields: [
+      { key: "validationMode", options: ["onSubmit", "onBlur", "onChange"] },
+      { key: "disabled", options: [true, false] },
+    ].map((field) => ({ ...field, responsive: false })),
+  },
+];
+const DEFAULTS: PlaygroundState = {};
+const FORM_PROPS: readonly PropRow[] = [
+  ["form", "FormInstance<T>", "Internal instance", "Optional controlled store from Form.useForm."],
+  ["initialValues", "Partial<T>", "{}", "Initial values and reset baseline."],
+  [
+    "layout",
+    "'vertical' | 'horizontal' | 'inline'",
+    "'vertical'",
+    "Field label layout; horizontal becomes stacked on narrow screens.",
+  ],
+  ["size", "'sm' | 'md' | 'lg'", "'md'", "Inherited control and label size."],
+  ["disabled", "boolean", "false", "Disables form controls and managed submission."],
+  [
+    "validationMode",
+    "'onSubmit' | 'onBlur' | 'onChange'",
+    "'onSubmit'",
+    "Select when registered fields validate. Field can override.",
+  ],
+  ["onFinish", "(values: T) => void", "Unset", "Runs after all registered rules pass."],
+  [
+    "onFinishFailed",
+    "(info: FormFinishFailedInfo<T>) => void",
+    "Unset",
+    "Receives values and failed fields.",
+  ],
+  ["onValuesChange", "(changed, all) => void", "Unset", "Notifies on value edits."],
+  [
+    "noValidate",
+    "boolean",
+    "true",
+    "Managed field validation shows inline errors. Set false to also enable native constraint validation.",
+  ],
+  [
+    "onReset",
+    "React.FormEventHandler",
+    "Unset",
+    "Native reset event; managed values reset unless prevented.",
+  ],
+  [
+    "...formProps",
+    "Native form attributes",
+    "—",
+    "id, className, aria-label, dir and native callbacks.",
+  ],
+];
+const LIST_PROPS: readonly PropRow[] = [
+  [
+    "minItems",
+    "number",
+    "0",
+    "Removal is blocked at or below the minimum; canRemove becomes false.",
+  ],
+  [
+    "maxItems",
+    "number",
+    "Unlimited",
+    "Adding is blocked at or above the maximum; canAdd becomes false.",
+  ],
+  ["name", "string", "Required", "Path to the list in the form values."],
+  ["initialValue", "unknown[]", "Unset", "List default when not supplied in Form.initialValues."],
+  [
+    "children",
+    "(fields, { add, remove, move }) => ReactNode",
+    "Required",
+    "Layout-independent rows with stable keys, names, canAdd, canRemove and list errors.",
+  ],
+];
+function FormPlayground() {
+  const [form] = Form.useForm();
+  const [submitted, setSubmitted] = useState("");
+  const watched = Form.useWatch<string>("email", form);
   return (
-    <Box mt={3} radius="md" border overflow="hidden">
-      <Flex justify="between" align="center" p={3} bg="surface">
-        <Button variant="ghost" color="neutral" size="sm" onClick={() => setOpen(!open)}>
-          {open ? "Hide Code" : "Show Code"}
-        </Button>
-        <Button
-          variant="outline"
-          color="neutral"
-          size="sm"
-          onClick={() => navigator.clipboard.writeText(code)}
+    <LayoutPlayground
+      name="Form"
+      groups={GROUPS}
+      defaults={DEFAULTS}
+      labels={["Form"]}
+      description="Default-first form with automatic field binding, inline validation and reset."
+      onReset={() => {
+        form.resetFields();
+        setSubmitted("");
+      }}
+      formatCode={(attrs) =>
+        [
+          'import { Form, Field, Input, Select, Switch, Checkbox, Button } from "@kreattix/react-ui";',
+          "const [form] = Form.useForm();",
+          "<Form form={form}" +
+            (attrs ? " " + attrs : "") +
+            " onFinish={(values) => console.log(values)}>",
+          '  <Field name="email" label="Email" required><Input type="email" /></Field>',
+          '  <Field name="role" label="Role" required><Select options={[{ value: "admin", label: "Admin" }, { value: "user", label: "User" }]} /></Field>',
+          '  <Field name="notifications"><Switch label="Email notifications" /></Field>',
+          '  <Field name="agree"><Checkbox label="I agree to terms" /></Field>',
+          '  <Button type="submit">Submit</Button>',
+          '  <Button type="reset" variant="outline" color="neutral">Reset</Button>',
+          "</Form>",
+        ].join("\n")
+      }
+      renderPreview={(root) => (
+        <Form
+          {...(root as Omit<FormProps, "form">)}
+          form={form}
+          onFinish={(values) => setSubmitted(JSON.stringify(values, null, 2))}
+          onReset={() => setSubmitted("")}
         >
-          Copy
-        </Button>
-      </Flex>
-      {open && (
-        <Highlight theme={themes.vsDark} code={code} language="tsx">
-          {({ style, tokens, getLineProps, getTokenProps }) => (
-            <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-              {tokens.map((line, i) => (
-                <div key={i} {...getLineProps({ line })}>
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token })} />
-                  ))}
-                </div>
-              ))}
+          <Field name="email" label="Email" required>
+            <Input type="email" />
+          </Field>
+          <Field name="role" label="Role" required>
+            <Select options={OPTIONS} />
+          </Field>
+          <Field name="notifications">
+            <Switch label="Email notifications" />
+          </Field>
+          <Field name="agree">
+            <Checkbox label="I agree to terms" />
+          </Field>
+          <Box>
+            <Button type="submit">Submit</Button>{" "}
+            <Button type="reset" variant="outline" color="neutral">
+              Reset
+            </Button>
+          </Box>
+          {watched && (
+            <Box as="p" color="muted" m={0}>
+              Watched email: {watched}
+            </Box>
+          )}
+          {submitted && (
+            <pre aria-live="polite" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+              {submitted}
             </pre>
           )}
-        </Highlight>
+        </Form>
       )}
-    </Box>
+    />
   );
 }
-
-export function FormPage() {
-  const [form] = Form.useForm();
-  const watchedEmail = Form.useWatch<string>("email", form);
-  const [layout, setLayout] = useState<FormLayout>("vertical");
-  const [size, setSize] = useState<FormSize>("md");
-  const [disabled, setDisabled] = useState(false);
-  const [submitted, setSubmitted] = useState<string>("");
-  const [showCode, setShowCode] = useState(false);
-
-  const code = `import { Button, Checkbox, Form, Input, Select } from "@kreattix/react-ui";
-
-const [form] = Form.useForm();
-
-<Form form={form} layout="${layout}" size="${size}"${disabled ? " disabled" : ""} onFinish={(v) => console.log(v)}>
-  <Form.Item name="email" label="Email" rules={[{ required: true }]}>
-    <Input placeholder="you@example.com" fullWidth />
-  </Form.Item>
-  <Form.Item name="role" label="Role" rules={[{ required: true }]}>
-    <Select options={[{ value: "admin", label: "Admin" }, { value: "user", label: "User" }]} fullWidth />
-  </Form.Item>
-  <Form.Item name="agree" valuePropName="checked">
-    <Checkbox label="I agree to terms" />
-  </Form.Item>
-  <Button type="submit">Submit</Button>
-</Form>`;
-
+const CONTACTS = { contacts: [{ name: "", email: "" }] };
+function ContactList({ table = false }: { table?: boolean }) {
+  const [result, setResult] = useState("");
   return (
-    <Stack gap={8}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Playground</h2>
-        <Box
-          border
-          radius="lg"
-          overflow="hidden"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 300px",
-            height: 460,
-          }}
-        >
-          <Box p={6} bg="surface" overflow="auto" minW={0}>
-            <Form
-              form={form}
-              layout={layout}
-              size={size}
-              disabled={disabled}
-              initialValues={{ role: "user", notifications: true }}
-              onFinish={(vals) => setSubmitted(JSON.stringify(vals, null, 2))}
-            >
-              <Form.Item
-                name="email"
-                label="Email"
-                rules={[{ required: true, message: "Please enter your email" }]}
-              >
-                <Input placeholder="you@example.com" fullWidth />
-              </Form.Item>
+    <Form
+      data-demo={table ? "form-list-table" : "form-list-row"}
+      initialValues={CONTACTS}
+      onFinish={(values) => setResult(JSON.stringify(values, null, 2))}
+    >
+      <Form.List name="contacts" minItems={1} maxItems={4}>
+        {(fields, { add, remove, move, canAdd, canRemove }) => (
+          <Stack gap={3}>
+            {table ? (
+              <Box overflowX="auto" role="region" aria-label="Editable contacts table" tabIndex={0}>
+                <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 460 }}>
+                  <thead>
+                    <tr>
+                      <th scope="col">Name</th>
+                      <th scope="col">Email</th>
+                      {canRemove && <th scope="col">Actions</th>}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fields.map((field, index) => (
+                      <tr key={field.key}>
+                        <td style={{ padding: 4 }}>
+                          <Field name={field.name + ".name"} required>
+                            <Input aria-label={"Contact " + (index + 1) + " name"} />
+                          </Field>
+                        </td>
+                        <td style={{ padding: 4 }}>
+                          <Field name={field.name + ".email"} required>
+                            <Input
+                              type="email"
 
-              <Form.Item
-                name="role"
-                label="Role"
-                rules={[{ required: true, message: "Please select a role" }]}
-              >
-                <Select
-                  options={[
-                    { value: "admin", label: "Admin" },
-                    { value: "user", label: "User" },
-                  ]}
-                  fullWidth
-                />
-              </Form.Item>
-
-              <Form.Item name="notifications" valuePropName="checked">
-                <Switch label="Email notifications" />
-              </Form.Item>
-
-              <Form.Item name="agree" valuePropName="checked">
-                <Checkbox label="I agree to terms" />
-              </Form.Item>
-
-              <Flex gap={3}>
-                <Button type="submit">Submit</Button>
+                              aria-label={"Contact " + (index + 1) + " email"}
+                            />
+                          </Field>
+                        </td>
+                        {canRemove && (
+                          <td style={{ padding: 4, verticalAlign: "top" }}>
+                            <Button
+                              type="button"
+                              color="neutral"
+                              variant="outline"
+                              onClick={() => remove(index)}
+                            >
+                              Remove {index + 1}
+                            </Button>
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Box>
+            ) : (
+              fields.map((field, index) => (
+                <Row key={field.key} gutter={2}>
+                  <Col span={{ xs: 12, md: 4 }}>
+                    <Field name={field.name + ".name"} label="Name" required>
+                      <Input />
+                    </Field>
+                  </Col>
+                  <Col span={{ xs: 12, md: 5 }}>
+                    <Field name={field.name + ".email"} label="Email" required>
+                      <Input type="email" />
+                    </Field>
+                  </Col>
+                  <Col span={{ xs: 12, md: 3 }}>
+                    <Field.Actions>
+                      <Stack gap={1}>
+                        {canRemove && (
+                          <Button
+                            type="button"
+                            color="neutral"
+                            variant="outline"
+                            onClick={() => remove(index)}
+                          >
+                            Remove {index + 1}
+                          </Button>
+                        )}
+                        <Button
+                          type="button"
+                          color="neutral"
+                          variant="outline"
+                          disabled={index === 0}
+                          ripple={false}
+                          onClick={() => move(index, index - 1)}
+                        >
+                          Move up {index + 1}
+                        </Button>
+                      </Stack>
+                    </Field.Actions>
+                  </Col>
+                </Row>
+              ))
+            )}
+            <Box>
+              {canAdd && (
                 <Button
                   type="button"
                   variant="outline"
-                  color="neutral"
-                  onClick={() => form.resetFields()}
+                  onClick={() => add({ name: "", email: "" })}
                 >
-                  Reset
+                  Add contact
                 </Button>
-              </Flex>
-
-              {watchedEmail ? (
-                <div style={{ fontSize: 12, color: "var(--kx-text-muted)" }}>
-                  Watched email: <code>{watchedEmail}</code>
-                </div>
-              ) : null}
-
-              {submitted ? (
-                <Box
-                  p={3}
-                  bg="body"
-                  border
-                  radius="md"
-                  style={{ fontFamily: "var(--kx-font-mono)", fontSize: 12 }}
-                >
-                  {submitted}
-                </Box>
-              ) : null}
-            </Form>
-          </Box>
-
-          <Flex
-            direction="column"
-            gap={3}
-            p={4}
-            borderLeft
-            overflowY="auto"
-            style={{ fontSize: 13 }}
-          >
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Layout</span>
-              <select
-                value={layout}
-                onChange={(e) => setLayout(e.target.value as FormLayout)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              >
-                {LAYOUTS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span>Size</span>
-              <select
-                value={size}
-                onChange={(e) => setSize(e.target.value as FormSize)}
-                style={{
-                  padding: "6px 8px",
-                  borderRadius: "var(--kx-radius-md)",
-                  border: "1px solid var(--kx-border)",
-                  backgroundColor: "var(--kx-bg)",
-                  color: "var(--kx-text)",
-                }}
-              >
-                {SIZES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <input
-                type="checkbox"
-                checked={disabled}
-                onChange={(e) => setDisabled(e.target.checked)}
-              />
-              disabled
-            </label>
-          </Flex>
-        </Box>
-
-        <Box mt={3} radius="md" border overflow="hidden">
-          <Flex justify="between" align="center" p={3} bg="surface">
-            <Button
-              variant="ghost"
-              color="neutral"
-              size="sm"
-              onClick={() => setShowCode(!showCode)}
-            >
-              {showCode ? "Hide Code" : "Show Code"}
-            </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="sm"
-              onClick={() => navigator.clipboard.writeText(code)}
-            >
-              Copy
-            </Button>
-          </Flex>
-          {showCode && (
-            <Highlight theme={themes.vsDark} code={code} language="tsx">
-              {({ style, tokens, getLineProps, getTokenProps }) => (
-                <pre style={{ ...style, margin: 0, padding: 16, fontSize: 13, overflowX: "auto" }}>
-                  {tokens.map((line, i) => (
-                    <div key={i} {...getLineProps({ line })}>
-                      {line.map((token, key) => (
-                        <span key={key} {...getTokenProps({ token })} />
-                      ))}
-                    </div>
-                  ))}
-                </pre>
               )}
-            </Highlight>
-          )}
-        </Box>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>
-          Form.List (Dynamic Array)
-        </h2>
-        <Box p={4} bg="surface" border radius="lg" maxW={500}>
-          <Form initialValues={{ members: ["Alice", "Bob"] }}>
-            <Form.List name="members">
-              {(fields, { add, remove }) => (
-                <Stack gap={3}>
-                  {fields.map((field, index) => (
-                    <Flex key={field.key} gap={2} align="center">
-                      <Flex.Item grow>
-                        <Form.Item name={field.name}>
-                          <Input placeholder={`Member ${index + 1}`} fullWidth />
-                        </Form.Item>
-                      </Flex.Item>
-                      <IconButton
-                        type="button"
-                        variant="ghost"
-                        color="danger"
-                        aria-label="Remove member"
-                        icon={<LuTrash2 />}
-                        onClick={() => remove(index)}
-                      />
-                    </Flex>
-                  ))}
-                  <Button type="button" variant="outline" icon={<LuPlus />} onClick={() => add("")}>
-                    Add Member
-                  </Button>
-                </Stack>
-              )}
-            </Form.List>
-          </Form>
-        </Box>
-        <ExampleCode
-          code={`<Form initialValues={{ members: ["Alice"] }}>\n  <Form.List name="members">\n    {(fields, { add, remove }) => (\n      <Stack gap={3}>\n        {fields.map((field, i) => (\n          <Flex key={field.key} gap={2}>\n            <Form.Item name={field.name}><Input fullWidth /></Form.Item>\n            <IconButton type="button" onClick={() => remove(i)} icon={<LuTrash2 />} aria-label="Remove" />\n          </Flex>\n        ))}\n        <Button type="button" onClick={() => add("")}>Add Member</Button>\n      </Stack>\n    )}\n  </Form.List>\n</Form>`}
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>With React Hook Form</h2>
-        <Box p={4} bg="surface" border radius="lg">
-          <p style={{ margin: 0, fontSize: 13, color: "var(--kx-text-muted)" }}>
-            All form controls (<code>Input</code>, <code>Textarea</code>, <code>Select</code>,{" "}
-            <code>Checkbox</code>, <code>Switch</code>) also work standalone with{" "}
-            <code>react-hook-form</code> via <code>register</code> or <code>Controller</code>.
-          </p>
-          <ExampleCode
-            code={`import { Controller, useForm } from "react-hook-form";
-import { Button, Checkbox, Input, Select } from "@kreattix/react-ui";
-
-function MyForm() {
-  const { register, control, handleSubmit, formState: { errors } } = useForm();
-  return (
-    <form onSubmit={handleSubmit((data) => console.log(data))}>
-      <Input {...register("email", { required: true })} error={!!errors.email} />
-      <Controller
-        name="role"
-        control={control}
-        render={({ field }) => (
-          <Select options={[{ value: "admin", label: "Admin" }]} value={field.value} onValueChange={field.onChange} />
+            </Box>
+          </Stack>
         )}
-      />
-      <Controller
-        name="agree"
-        control={control}
-        render={({ field }) => (
-          <Checkbox checked={field.value} onCheckedChange={field.onChange} label="I agree" />
-        )}
-      />
-      <Button type="submit">Submit</Button>
-    </form>
+      </Form.List>
+      <Button type="submit">Save contacts</Button>
+      {result && <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{result}</pre>}
+    </Form>
   );
-}`}
+}
+const ROW_CODE = `<Form initialValues={{ contacts: [{ name: "", email: "" }] }}>
+  <Form.List name="contacts" minItems={1} maxItems={4}>
+    {(fields, { add, remove, move, canAdd, canRemove }) => (
+      <>
+        {fields.map((field, index) => (
+          <Row key={field.key} gutter={2}>
+            <Col span={{ xs: 12, md: 4 }}>
+              <Field name={field.name + ".name"} label="Name" required><Input /></Field>
+            </Col>
+            <Col span={{ xs: 12, md: 5 }}>
+              <Field name={field.name + ".email"} label="Email" required><Input type="email" /></Field>
+            </Col>
+            <Col span={{ xs: 12, md: 3 }}>
+              <Field.Actions><Stack gap={1}>{canRemove && <Button type="button" color="neutral" variant="outline" onClick={() => remove(index)}>Remove {index + 1}</Button>}
+              <Button type="button" color="neutral" variant="outline" disabled={index === 0} ripple={false} onClick={() => move(index, index - 1)}>Move up {index + 1}</Button></Stack></Field.Actions>
+            </Col>
+          </Row>
+        ))}
+        {canAdd && <Button type="button" variant="outline" onClick={() => add({ name: "", email: "" })}>Add contact</Button>}
+      </>
+    )}
+  </Form.List>
+  <Button type="submit">Save contacts</Button>
+</Form>`;
+const TABLE_CODE = `<Form initialValues={{ contacts: [{ name: "", email: "" }] }}>
+  <Form.List name="contacts" minItems={1} maxItems={4}>
+    {(fields, { add, remove, canAdd, canRemove }) => (
+      <>
+        <table>
+          <thead><tr><th scope="col">Name</th><th scope="col">Email</th>{canRemove && <th scope="col">Actions</th>}</tr></thead>
+          <tbody>{fields.map((field, index) => (
+            <tr key={field.key}>
+              <td><Field name={field.name + ".name"} required><Input aria-label={"Contact " + (index + 1) + " name"} /></Field></td>
+              <td><Field name={field.name + ".email"} required><Input type="email" aria-label={"Contact " + (index + 1) + " email"} /></Field></td>
+              {canRemove && <td style={{ verticalAlign: "top" }}><Button type="button" color="neutral" variant="outline" onClick={() => remove(index)}>Remove {index + 1}</Button></td>}
+            </tr>
+          ))}</tbody>
+        </table>
+        {canAdd && <Button type="button" variant="outline" onClick={() => add({ name: "", email: "" })}>Add contact</Button>}
+      </>
+    )}
+  </Form.List>
+  <Button type="submit">Save contacts</Button>
+</Form>`;
+export function FormPage() {
+  return (
+    <ComponentDefaultsProvider components={FORM_ACTION_DEFAULTS}>
+      <Stack gap={8}>
+        <FormPlayground />
+        <section>
+          <h2>Control integration</h2>
+          <DemoCard
+            label="Native and compound controls"
+            description="Values bind automatically; Form.Item and Form.Field reuse Field."
+          >
+            <Form>
+              <Field name="password" label="Password" required rules={[{ min: 8 }]}>
+                <Input.Password />
+              </Field>
+              <Field name="quantity" label="Quantity">
+                <Input.Number />
+              </Field>
+              <Field name="code" label="Code">
+                <Input.OTP length={4} />
+              </Field>
+              <Field name="note" label="Notes" description="Optional additional information.">
+                <Textarea />
+              </Field>
+              <Button type="submit">Submit</Button>
+            </Form>
+          </DemoCard>
+          <ExampleCode
+            code={
+              '<Form>\n  <Field name="password" label="Password" required rules={[{ min: 8 }]}><Input.Password /></Field>\n  <Field name="quantity" label="Quantity"><Input.Number /></Field>\n  <Field name="code" label="Code"><Input.OTP length={4} /></Field>\n  <Field name="note" label="Notes" description="Optional additional information."><Textarea /></Field>\n  <Button type="submit">Submit</Button>\n</Form>'
+            }
           />
-        </Box>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 14 }}>Form Props</h2>
-        <Box mt={3} radius="md" border overflow="hidden">
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-            <thead>
-              <tr style={{ backgroundColor: "var(--kx-surface)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Prop
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Type
-                </th>
-                <th style={{ padding: "10px 12px", borderBottom: "1px solid var(--kx-border)" }}>
-                  Default
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["form", "FormInstance<T>", "Internal"],
-                ["initialValues", "Partial<T>", "—"],
-                ["layout", "'vertical' | 'horizontal' | 'inline'", "'vertical'"],
-                ["size", "'sm' | 'md' | 'lg'", "'md'"],
-                ["disabled", "boolean", "false"],
-                ["onFinish", "(values: T) => void", "—"],
-                ["onFinishFailed", "(info) => void", "—"],
-                ["onValuesChange", "(changed, all) => void", "—"],
-              ].map(([prop, type, def]) => (
-                <tr key={prop}>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {prop}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                      color: "var(--kx-text-muted)",
-                    }}
-                  >
-                    {type}
-                  </td>
-                  <td
-                    style={{
-                      padding: "10px 12px",
-                      borderBottom: "1px solid var(--kx-border)",
-                      fontFamily: "var(--kx-font-mono)",
-                    }}
-                  >
-                    {def}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Box>
-      </section>
-    </Stack>
+        </section>
+        <section>
+          <h2>Form.List · Dynamic rows</h2>
+          <DemoCard
+            label="Responsive Row and Col"
+            description="Each row has a stable key; add, remove or move entries. Minimum 1 and maximum 4 contacts; actions hide at the limits."
+          >
+            <ContactList />
+          </DemoCard>
+          <ExampleCode code={ROW_CODE} />
+          <DemoCard
+            label="Table-shaped form"
+            description="Native semantic rows and cells; Form.List does not control layout. Minimum 1, maximum 4."
+          >
+            <ContactList table />
+          </DemoCard>
+          <ExampleCode code={TABLE_CODE} />
+        </section>
+        <section>
+          <h2>External form libraries</h2>
+          <Box as="p" color="muted">
+            Use standalone Field and explicit controlled inputs with React Hook Form or TanStack
+            Form. Do not bind the same input to two stores.
+          </Box>
+          <ExampleCode
+            code={
+              '<Field label="Email" errors={errors.email?.message}>\n  <Input {...register("email", { required: true })} />\n</Field>'
+            }
+          />
+        </section>
+        <PropsTable
+          title="Form Props"
+          rows={FORM_PROPS}
+          description="Form owns the value store, validation and submission."
+        />
+        <PropsTable
+          title="Form.List Props"
+          rows={LIST_PROPS}
+          description="Repeatable fields with add, remove and move operations."
+        />
+        <section>
+          <h2>Form methods</h2>
+          <Box as="p" color="muted">
+            Form.useForm, Form.useWatch, getFieldValue, getFieldsValue, setFieldValue,
+            setFieldsValue, validateFields, resetFields, getFieldError, isFieldsTouched and submit.
+          </Box>
+          <ExampleCode
+            code={
+              'const [form] = Form.useForm();\nconst email = Form.useWatch<string>("email", form);\nform.setFieldValue("email", "name@example.com");\nawait form.validateFields();\nform.resetFields();'
+            }
+          />
+        </section>
+      </Stack>
+    </ComponentDefaultsProvider>
   );
 }

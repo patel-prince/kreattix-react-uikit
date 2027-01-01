@@ -25,6 +25,7 @@ import { DisplayPage } from "./DisplayPage";
 import { DrawerPage } from "./DrawerPage";
 import { FlexPage } from "./FlexPage";
 import { FormPage } from "./FormPage";
+import { FieldPage } from "./FieldPage";
 import { GridPage } from "./GridPage";
 import { RowPage } from "./RowPage";
 import { HeadingPage } from "./HeadingPage";
@@ -96,6 +97,7 @@ const DOCS_PAGES = [
   { key: "drawer", label: "Drawer", component: DrawerPage },
   { key: "flex", label: "Flex", component: FlexPage },
   { key: "form", label: "Form", component: FormPage },
+  { key: "field", label: "Field", component: FieldPage },
   { key: "grid", label: "Grid", component: GridPage },
   { key: "heading", label: "Heading", component: HeadingPage },
   { key: "icon-button", label: "IconButton", component: IconButtonPage },
