@@ -1,33 +1,28 @@
-.backdrop {
+/* The primitive owns the viewport, interaction and gesture state.
+   Only the popup receives pointer events so backdrop dismissal remains native. */
+.viewport {
   position: fixed;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(2px);
-  z-index: var(--kx-z-modal-backdrop, 90);
-  transition: opacity var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+  inset: 0 0 var(--drawer-keyboard-inset, 0px) 0;
+  pointer-events: none;
+  z-index: calc(var(--kx-z-modal, 100) + var(--kx-overlay-depth, 0) * 2);
 }
 
-.backdrop[data-starting-style],
-.backdrop[data-ending-style] {
-  opacity: 0;
+.viewport > .popup {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate3d(
+    var(--drawer-swipe-movement-x, 0px),
+    var(--drawer-swipe-movement-y, 0px),
+    0
+  );
 }
 
-.popup {
-  position: fixed;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--kx-bg);
-  color: var(--kx-text);
-  border: 1px solid var(--kx-border);
-  box-shadow: var(--kx-shadow-xl, 0 20px 25px -5px rgba(0, 0, 0, 0.15));
-  z-index: var(--kx-z-modal, 100);
-  overflow: hidden;
-  transition:
-    opacity var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
-    transform var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+.popup[data-swiping] {
+  transition: none;
 }
 
 .placement-right {
+  translate: calc(-1 * min(var(--nested-drawers, 0) * 12px, 60px, 12vw)) 0;
   top: 0;
   right: 0;
   bottom: 0;
@@ -39,6 +34,7 @@
 }
 
 .placement-left {
+  translate: min(var(--nested-drawers, 0) * 12px, 60px, 12vw) 0;
   top: 0;
   left: 0;
   bottom: 0;
@@ -50,10 +46,12 @@
 }
 
 .placement-top {
+  translate: 0 min(var(--nested-drawers, 0) * 12px, 60px, 12vh);
   top: 0;
   left: 0;
   right: 0;
   max-height: 100vh;
+  max-height: 100dvh;
 }
 .placement-top[data-starting-style],
 .placement-top[data-ending-style] {
@@ -61,10 +59,12 @@
 }
 
 .placement-bottom {
+  translate: 0 calc(-1 * min(var(--nested-drawers, 0) * 12px, 60px, 12vh));
   bottom: 0;
   left: 0;
   right: 0;
   max-height: 100vh;
+  max-height: 100dvh;
 }
 .placement-bottom[data-starting-style],
 .placement-bottom[data-ending-style] {
@@ -72,79 +72,57 @@
 }
 
 .placement-left.size-sm,
-.placement-right.size-sm { width: 320px; }
+.placement-right.size-sm {
+  width: 320px;
+}
 .placement-left.size-md,
-.placement-right.size-md { width: 420px; }
+.placement-right.size-md {
+  width: 420px;
+}
 .placement-left.size-lg,
-.placement-right.size-lg { width: 560px; }
+.placement-right.size-lg {
+  width: 560px;
+}
 .placement-left.size-xl,
-.placement-right.size-xl { width: 720px; }
+.placement-right.size-xl {
+  width: 720px;
+}
 .placement-left.size-full,
-.placement-right.size-full { width: 100vw; }
+.placement-right.size-full {
+  width: 100vw;
+}
 
 .placement-top.size-sm,
-.placement-bottom.size-sm { height: 240px; }
+.placement-bottom.size-sm {
+  height: 240px;
+}
 .placement-top.size-md,
-.placement-bottom.size-md { height: 340px; }
+.placement-bottom.size-md {
+  height: 340px;
+}
 .placement-top.size-lg,
-.placement-bottom.size-lg { height: 480px; }
+.placement-bottom.size-lg {
+  height: 480px;
+}
 .placement-top.size-xl,
-.placement-bottom.size-xl { height: 640px; }
+.placement-bottom.size-xl {
+  height: 640px;
+}
 .placement-top.size-full,
-.placement-bottom.size-full { height: 100vh; }
-
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--kx-space-3);
-  padding: var(--kx-space-4) var(--kx-space-5);
+.placement-bottom.size-full {
+  height: 100vh;
+  height: 100dvh;
 }
 
-.divided .header {
-  border-bottom: 1px solid var(--kx-border);
+/* Native snap points refer to viewport height and are used for bottom sheets. */
+.viewport > .snapPoints {
+  height: 100%;
+  max-height: 100%;
+  transform: translateY(
+    calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))
+  );
 }
-
-.titleWrap {
-  flex: 1;
-  min-width: 0;
-}
-
-.title {
-  margin: 0;
-  font-size: calc(1.125rem * var(--kx-scale, 1));
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.description {
-  margin: 4px 0 0;
-  font-size: calc(0.875rem * var(--kx-scale, 1));
-  color: var(--kx-text-muted);
-}
-
-.body {
-  padding: var(--kx-space-4) var(--kx-space-5);
-  overflow-y: auto;
-  flex: 1;
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--kx-space-2);
-  padding: var(--kx-space-3) var(--kx-space-5);
-}
-
-.divided .footer {
-  border-top: 1px solid var(--kx-border);
-}
-
-.popup:not(.divided) .header {
-  padding-bottom: 0;
-}
-
-.popup:not(.divided) .footer {
-  padding-top: 0;
+.viewport > .snapPoints[data-starting-style],
+.viewport > .snapPoints[data-ending-style] {
+  transform: translateY(100%);
 }

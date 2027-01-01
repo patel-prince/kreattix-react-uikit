@@ -321,8 +321,9 @@ test.describe("Tooltip production behavior", () => {
     for (const side of SIDES)
       for (const align of ALIGNS) {
         await placement.getByRole("button", { name: side + "-" + align, exact: true }).hover();
-        const tip = active(page, "solid", "inverse");
+        const tip = active(page, "solid", "inverse").filter({ hasText: side + " - " + align });
         await expect(tip).toHaveText(side + " - " + align);
+        await expect(active(page, "solid", "inverse")).toHaveCount(1);
         const box = await tip.boundingBox();
         expect(box).not.toBeNull();
         expect(box!.x).toBeGreaterThanOrEqual(-1);
@@ -331,7 +332,9 @@ test.describe("Tooltip production behavior", () => {
       }
     const configs = page.locator('[data-kx-tooltip-gallery="configuration"]');
     await configs.getByRole("button", { name: "No arrow", exact: true }).hover();
-    await expect(active(page, "solid", "inverse")).toHaveText("No arrow");
+    const noArrow = active(page, "solid", "inverse").filter({ hasText: "No arrow" });
+    await expect(noArrow).toHaveText("No arrow");
+    await expect(active(page, "solid", "inverse")).toHaveCount(1);
     await expect(active(page, "solid", "inverse").locator("svg")).toHaveCount(0);
     await expect(active(page, "solid", "inverse")).toHaveCSS("transition-property", "none");
     await configs.getByRole("button", { name: "Disabled tooltip", exact: true }).hover();

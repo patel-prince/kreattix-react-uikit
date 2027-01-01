@@ -13,6 +13,7 @@ import type { PartStyleProps, Radius, SemanticColor, Size } from "../../types/co
 import { useComponentProps, usePortalContainer, useTheme } from "../ThemeProvider";
 import { needsDarkForeground, relativeLuminance } from "../../utils/color";
 import styles from "./Menu.module.css";
+import { useOverlayScrollLockCompensation } from "../../internal/useOverlayScrollLockCompensation";
 
 export type MenuSide = "top" | "bottom" | "left" | "right" | "inline-start" | "inline-end";
 export type MenuAlign = "start" | "center" | "end";
@@ -39,6 +40,7 @@ export interface MenuProps extends Pick<
 }
 
 function MenuRoot({ dir, children, ...props }: MenuProps) {
+  useOverlayScrollLockCompensation(usePortalContainer());
   const inherited = useDirection();
   return (
     <DirectionProvider direction={dir ?? inherited}>

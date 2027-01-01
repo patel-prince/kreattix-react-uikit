@@ -5,7 +5,12 @@ import { Drawer } from "./Drawer";
 describe("Drawer", () => {
   it("renders title, description, body, and footer when open", () => {
     render(
-      <Drawer open title="Filters" description="Refine results" footer={<button type="button">Apply</button>}>
+      <Drawer
+        open
+        title="Filters"
+        description="Refine results"
+        footer={<button type="button">Apply</button>}
+      >
         Drawer body
       </Drawer>,
     );
@@ -25,7 +30,7 @@ describe("Drawer", () => {
       </Drawer>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Close drawer" }));
-    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
