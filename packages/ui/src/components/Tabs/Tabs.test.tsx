@@ -90,10 +90,10 @@ describe("Tabs", () => {
     );
     const root = document.getElementById("settings-tabs") as HTMLElement;
     expect(root.className).toContain("custom-root");
-    expect(root.className).toContain("variant-pill");
+    expect(root).toHaveAttribute("data-variant", "pill");
     expect(root.className).toContain("color-success");
     expect(root.className).toContain("orientation-vertical");
-    expect(root.className).toContain("fullWidth");
+    expect(root).toHaveAttribute("data-full-width", "true");
     expect(screen.getByRole("tablist", { name: "Sections" })).toBeInTheDocument();
     expect(root).toHaveAttribute("data-orientation", "vertical");
   });
@@ -111,5 +111,119 @@ describe("Tabs", () => {
     );
     expect(screen.getByTestId("tab-icon")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Tab A" }).className).toContain("custom-tab");
+  });
+  it("isolates nested appearance from an outer vertical full-width pill", () => {
+    render(
+      <Tabs
+        defaultValue="outer"
+        variant="pill"
+        orientation="vertical"
+        size="lg"
+        fullWidth
+        color="danger"
+      >
+        <Tabs.List aria-label="Outer">
+          <Tabs.Tab value="outer">Outer</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="outer">
+          <Tabs defaultValue="inner" variant="underline" size="sm" color="success">
+            <Tabs.List aria-label="Inner">
+              <Tabs.Tab value="inner">Inner</Tabs.Tab>
+            </Tabs.List>
+            <Tabs.Panel value="inner">Inner content</Tabs.Panel>
+          </Tabs>
+        </Tabs.Panel>
+      </Tabs>,
+    );
+    expect(screen.getByRole("tablist", { name: "Outer" })).toHaveAttribute(
+      "data-kx-orientation",
+      "vertical",
+    );
+    const inner = screen.getByRole("tablist", { name: "Inner" });
+    expect(inner).toHaveAttribute("data-variant", "underline");
+    expect(inner).toHaveAttribute("data-kx-orientation", "horizontal");
+    expect(inner).not.toHaveAttribute("data-full-width");
+    expect(screen.getByRole("tab", { name: "Inner" })).toHaveAttribute("data-size", "sm");
+  });
+
+  it("preserves native state callbacks and supports no active tab", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Tabs
+        value={null}
+        onValueChange={onValueChange}
+        className={(state) => state.orientation + "-root"}
+      >
+        <Tabs.List align="end" aria-label="Zero">
+          <Tabs.Tab value="a" endIcon={<span data-testid="trailing" />}>
+            A
+          </Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="a">Panel A</Tabs.Panel>
+      </Tabs>,
+    );
+    const tab = screen.getByRole("tab", { name: "A" });
+    expect(tab).toHaveAttribute("aria-selected", "false");
+    expect(screen.queryByText("Panel A")).toBeNull();
+    expect(screen.getByRole("tablist", { name: "Zero" })).toHaveAttribute("data-align", "end");
+    expect(screen.getByTestId("trailing")).toBeInTheDocument();
+    fireEvent.click(tab);
+    expect(onValueChange).toHaveBeenCalledWith("a", expect.anything());
+  });
+  it("supports wrap on horizontal lists and preserves vertical scrolling", () => {
+    const { rerender } = render(
+      <Tabs defaultValue="a">
+        <Tabs.List aria-label="Wrap" overflow="wrap">
+          <Tabs.Tab value="a">A</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="a">Panel</Tabs.Panel>
+      </Tabs>,
+    );
+    expect(screen.getByRole("tablist", { name: "Wrap" })).toHaveAttribute("data-overflow", "wrap");
+    rerender(
+      <Tabs defaultValue="a" orientation="vertical">
+        <Tabs.List aria-label="Wrap" overflow="wrap">
+          <Tabs.Tab value="a">A</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="a">Panel</Tabs.Panel>
+      </Tabs>,
+    );
+    expect(screen.getByRole("tablist", { name: "Wrap" })).toHaveAttribute(
+      "data-overflow",
+      "scroll",
+    );
+  });
+  it("renders add outside tablist and closes with an independent sibling control or Delete key", () => {
+    const onAdd = vi.fn(),
+      onClose = vi.fn(),
+      onChange = vi.fn();
+    render(
+      <Tabs defaultValue="a" onValueChange={onChange}>
+        <Tabs.List aria-label="Documents" addable onAdd={onAdd}>
+          <Tabs.Tab value="a" closable onClose={onClose}>
+            Doc A
+          </Tabs.Tab>
+          <Tabs.Tab value="b" closable onClose={onClose}>
+            Doc B
+          </Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="a">A content</Tabs.Panel>
+        <Tabs.Panel value="b">B content</Tabs.Panel>
+      </Tabs>,
+    );
+    const list = screen.getByRole("tablist", { name: "Documents" });
+    const add = screen.getByRole("button", { name: "Add tab" });
+    expect(list.contains(add)).toBe(false);
+    fireEvent.click(add);
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    const tab = screen.getByRole("tab", { name: "Doc B" });
+    const close = screen.getByLabelText("Close Doc B");
+    expect(tab.contains(close)).toBe(false);
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenLastCalledWith("b", expect.anything());
+    expect(onChange).not.toHaveBeenCalled();
+    expect(tab).toHaveAttribute("aria-keyshortcuts", "Delete");
+    fireEvent.keyDown(tab, { key: "Delete" });
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

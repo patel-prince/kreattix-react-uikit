@@ -340,10 +340,11 @@ export default function App() {
           </Flex>
         </Flex>
 
-        <Flex gap={6} align="start">
+        <Flex gap={6} align="start" className="kx-docs-layout">
           {!isGuidelines && !isIcons && (
             <Stack
               as="nav"
+              className="kx-docs-sidebar"
               gap={1}
               p={3}
               border
@@ -368,7 +369,7 @@ export default function App() {
             </Stack>
           )}
 
-          <Flex.Item grow minW={0}>
+          <Flex.Item grow minW={0} className="kx-docs-content">
             {showSettings && (
               <Flex
                 position="fixed"
