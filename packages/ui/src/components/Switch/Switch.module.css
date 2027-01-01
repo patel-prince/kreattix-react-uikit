@@ -7,6 +7,7 @@
   --kx-sw-thumb-color: #000;
 }
 .wrapper {
+  --kx-sw-gap: 3px;
   --kx-sw-padding: calc(var(--kx-sw-gap) * var(--kx-scale, 1));
   --kx-sw-thumb-size: calc(var(--kx-sw-height) - var(--kx-sw-gap) * 2);
   --kx-sw-travel-direction: 1;
@@ -133,7 +134,11 @@
 .variant-thin .thumb {
   position: relative;
   z-index: 1;
-  box-shadow: 0 0 6px color-mix(in srgb, var(--kx-text) 28%, transparent);
+  box-shadow: none;
+  border: 2px solid var(--kx-sw-track-bg);
+  transition:
+    transform var(--kx-duration-fast, 150ms) ease,
+    border-color var(--kx-duration-fast, 150ms) ease;
 }
 .label {
   min-inline-size: 0;
@@ -145,7 +150,6 @@
   --kx-sw-width: 32px;
   --kx-sw-height: 18px;
   --kx-sw-thin-control-height: 18px;
-  --kx-sw-gap: 3px;
   --kx-sw-thin-height: 12px;
   --kx-sw-label-size: 0.8125rem;
 }
@@ -154,7 +158,6 @@
   --kx-sw-width: 40px;
   --kx-sw-height: 22px;
   --kx-sw-thin-control-height: 22px;
-  --kx-sw-gap: 3px;
   --kx-sw-thin-height: 14px;
   --kx-sw-label-size: 0.875rem;
 }
@@ -163,7 +166,6 @@
   --kx-sw-width: 48px;
   --kx-sw-height: 26px;
   --kx-sw-thin-control-height: 26px;
-  --kx-sw-gap: 4px;
   --kx-sw-thin-height: 16px;
   --kx-sw-label-size: 1rem;
 }
@@ -191,6 +193,7 @@
 @media (prefers-reduced-motion: reduce) {
   .root,
   .thumb,
+  .variant-thin .thumb,
   .variant-thin .root::after {
     transition: none;
   }
@@ -211,6 +214,9 @@
   .thumb {
     border: 1px solid ButtonText;
     background: ButtonFace;
+  }
+  .variant-thin .thumb {
+    border-color: ButtonText;
   }
   .root:focus-visible:not([data-disabled]) {
     outline-color: Highlight;

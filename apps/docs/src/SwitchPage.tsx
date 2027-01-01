@@ -94,7 +94,7 @@ const PROPS: readonly PropRow[] = [
     "variant",
     "'default' | 'thin'",
     "'default'",
-    "Default pill or slim track with a larger circular thumb (18, 22, 26px). Interaction and native form behavior are identical.",
+    "Default pill or slim track with a larger circular thumb (18, 22, 26px) and a 2px track-colored border, no shadow. Interaction and native form behavior are identical.",
   ],
   [
     "color",
@@ -280,7 +280,7 @@ function SwitchAppearanceGallery({ variant }: { variant: SwitchVariant }) {
         data-demo={`${demo}-sizes`}
         description={
           thin
-            ? "Slim track, larger thumb covers the rounded terminal cap at either end. Same control footprint."
+            ? "Slim track, 2px track-colored thumb border, no shadow. The thumb covers the terminal cap without changing the control footprint."
             : undefined
         }
       >

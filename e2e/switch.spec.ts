@@ -105,7 +105,7 @@ test.describe("Switch in a real browser", () => {
     for (const [name, width, height, gap] of [
       ["sm", 32, 18, 3],
       ["md", 40, 22, 3],
-      ["lg", 48, 26, 4],
+      ["lg", 48, 26, 3],
     ] as const) {
       const sw = sizes.getByRole("switch", { name, exact: true });
       await expect(sw).toBeChecked();
@@ -226,7 +226,7 @@ test.describe("Switch in a real browser", () => {
         for (const [name, width, defaultHeight, thinHeight, defaultGap, thinControlHeight] of [
           ["sm", 32, 18, 12, 3, 18],
           ["md", 40, 22, 14, 3, 22],
-          ["lg", 48, 26, 16, 4, 26],
+          ["lg", 48, 26, 16, 3, 26],
         ] as const) {
           const height = thin ? thinControlHeight : defaultHeight;
           const control = sizes.getByRole("switch", { name, exact: true });
@@ -393,6 +393,8 @@ test.describe("Switch in a real browser", () => {
                   fillMatches: rgb(track.backgroundColor).join(",") === rgb(token).join(","),
                   thumb: rgb(thumb.backgroundColor),
                   thumbBorder: thumb.borderTopWidth,
+                  thumbBorderMatches: rgb(thumb.borderTopColor).join(",") === rgb(token).join(","),
+                  thumbShadow: thumb.boxShadow,
                   thumbContrast: contrast(track.backgroundColor, thumb.backgroundColor),
                   surroundingContrast: contrast(track.backgroundColor, background),
                 };
@@ -403,7 +405,11 @@ test.describe("Switch in a real browser", () => {
             expect(result.onePaintedTrack, context).toBe(true);
             expect(result.fillMatches, context).toBe(true);
             expect(result.thumb).toEqual(theme === "light" ? [255, 255, 255] : [0, 0, 0]);
-            expect(result.thumbBorder).toBe("0px");
+            expect(result.thumbBorder).toBe(thin ? "2px" : "0px");
+            if (thin) {
+              expect(result.thumbBorderMatches, context).toBe(true);
+              expect(result.thumbShadow).toBe("none");
+            }
             // The requested exact accent/white thumb on bright light-mode tracks is
             // intentionally preserved; report its measured contrast rather than hiding it.
             const intentionalBrightLight =
@@ -461,25 +467,37 @@ test.describe("Switch in a real browser", () => {
               (node as HTMLButtonElement).click();
               await new Promise(requestAnimationFrame);
               const frame = style().backgroundColor;
-              const animation = node
+              const animations = node
                 .getAnimations({ subtree: true })
-                .find(
-                  (a) => a instanceof CSSTransition && a.transitionProperty === "background-color",
+                .filter(
+                  (a) =>
+                    a instanceof CSSTransition &&
+                    (a.transitionProperty === "background-color" ||
+                      (thin && /^border-.+-color$/.test(a.transitionProperty))),
                 );
-              if (!animation || !animation.effect)
-                throw new Error("Missing interpolated track transition");
-              animation.pause();
-              animation.currentTime = Number(animation.effect.getTiming().duration) / 2;
+              if (animations.length !== (thin ? 5 : 1))
+                throw new Error("Missing synchronized color transitions");
+              for (const animation of animations) {
+                animation.pause();
+                animation.currentTime = Number(animation.effect!.getTiming().duration) / 2;
+              }
               const middle = style().backgroundColor;
+              const midBorder = getComputedStyle(node.firstElementChild!).borderTopColor;
               const onePaint = style().boxShadow === "none" && style().borderTopWidth === "0px";
-              animation.finish();
-              await animation.finished;
-              return { start, frame, middle, end: style().backgroundColor, onePaint };
+              for (const animation of animations) animation.finish();
+              await Promise.all(animations.map((animation) => animation.finished));
+              const end = style().backgroundColor;
+              const endBorder = getComputedStyle(node.firstElementChild!).borderTopColor;
+              return { start, frame, middle, end, midBorder, endBorder, onePaint };
             }, thin);
             expect(sample.onePaint).toBe(true);
             expect(sample.frame).toBeTruthy();
             expect(sample.middle).not.toBe(sample.start);
             expect(sample.middle).not.toBe(sample.end);
+            if (thin) {
+              expect(sample.midBorder).toBe(sample.middle);
+              expect(sample.endBorder).toBe(sample.end);
+            }
             expect(sample.start).not.toBe(sample.end);
             if (next) await expect(control).toBeChecked();
             else await expect(control).not.toBeChecked();
@@ -499,8 +517,7 @@ test.describe("Switch in a real browser", () => {
         .locator(":scope > span");
       const thinShadow = await thinThumb.evaluate((node) => getComputedStyle(node).boxShadow);
       const defaultShadow = await defaultThumb.evaluate((node) => getComputedStyle(node).boxShadow);
-      expect(thinShadow).toMatch(/0px 0px 6px 0px$/);
-      expect(thinShadow).toContain("/ 0.28)");
+      expect(thinShadow).toBe("none");
       expect(defaultShadow).toMatch(/0px 1px 2px 0px$/);
     }
     await page.emulateMedia({ reducedMotion: "reduce" });
