@@ -23,3 +23,28 @@ select option {
 input {
   accent-color: var(--kx-primary);
 }
+
+/* Keep the documentation examples usable on phones instead of sacrificing
+   the content width to a desktop-only fixed sidebar. */
+@media (max-width: 767px) {
+  .kx-docs-layout.kx-docs-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .kx-docs-sidebar.kx-docs-sidebar {
+    width: 100% !important;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+  .kx-docs-sidebar > button {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .kx-docs-content.kx-docs-content {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

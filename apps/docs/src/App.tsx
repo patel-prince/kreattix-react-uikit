@@ -262,7 +262,7 @@ export default function App() {
         color: "var(--kx-text)",
         fontFamily: "var(--kx-font-sans)",
         padding: "16px 40px 32px",
-        transition: "background-color 150ms, color 150ms",
+        // Apply foreground and background theme tokens atomically.
       }}
     >
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -340,10 +340,11 @@ export default function App() {
           </Flex>
         </Flex>
 
-        <Flex gap={6} align="start">
+        <Flex gap={6} align="start" className="kx-docs-layout">
           {!isGuidelines && !isIcons && (
             <Stack
               as="nav"
+              className="kx-docs-sidebar"
               gap={1}
               p={3}
               border
@@ -368,7 +369,7 @@ export default function App() {
             </Stack>
           )}
 
-          <Flex.Item grow minW={0}>
+          <Flex.Item grow minW={0} className="kx-docs-content">
             {showSettings && (
               <Flex
                 position="fixed"

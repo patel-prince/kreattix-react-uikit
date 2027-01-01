@@ -1,24 +1,56 @@
 .root {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
   --kx-tabs-color: var(--kx-text);
+  --kx-tabs-fg: var(--kx-text);
   --kx-tabs-radius: var(--kx-radius-md);
   --kx-tabs-inner-radius: var(--kx-radius-sm);
 }
+.radius-none {
+  --kx-tabs-radius: 0;
+  --kx-tabs-inner-radius: 0;
+}
+.radius-sm {
+  --kx-tabs-radius: var(--kx-radius-sm);
+  --kx-tabs-inner-radius: var(--kx-radius-xs, 2px);
+}
+.radius-md {
+  --kx-tabs-radius: var(--kx-radius-md);
+  --kx-tabs-inner-radius: var(--kx-radius-sm);
+}
+.radius-lg {
+  --kx-tabs-radius: var(--kx-radius-lg);
+  --kx-tabs-inner-radius: var(--kx-radius-md);
+}
+.radius-full {
+  --kx-tabs-radius: var(--kx-radius-full);
+  --kx-tabs-inner-radius: var(--kx-radius-full);
+}
 
-.radius-none { --kx-tabs-radius: var(--kx-radius-none); --kx-tabs-inner-radius: var(--kx-radius-none); }
-.radius-sm { --kx-tabs-radius: var(--kx-radius-sm); --kx-tabs-inner-radius: var(--kx-radius-xs, 2px); }
-.radius-md { --kx-tabs-radius: var(--kx-radius-md); --kx-tabs-inner-radius: var(--kx-radius-sm); }
-.radius-lg { --kx-tabs-radius: var(--kx-radius-lg); --kx-tabs-inner-radius: var(--kx-radius-md); }
-.radius-full { --kx-tabs-radius: var(--kx-radius-full); --kx-tabs-inner-radius: var(--kx-radius-full); }
-
-.color-primary { --kx-tabs-color: var(--kx-primary); }
-.color-success { --kx-tabs-color: var(--kx-success); }
-.color-warning { --kx-tabs-color: var(--kx-warning); }
-.color-danger { --kx-tabs-color: var(--kx-danger); }
-.color-info { --kx-tabs-color: var(--kx-info); }
-.color-neutral { --kx-tabs-color: var(--kx-text); }
+.color-primary {
+  --kx-tabs-color: var(--kx-primary);
+}
+.color-success {
+  --kx-tabs-color: var(--kx-success);
+}
+.color-warning {
+  --kx-tabs-color: var(--kx-warning);
+}
+.color-danger {
+  --kx-tabs-color: var(--kx-danger);
+}
+.color-info {
+  --kx-tabs-color: var(--kx-info);
+}
+.color-neutral {
+  --kx-tabs-color: var(--kx-text);
+}
+.root[data-colored="true"] {
+  --kx-tabs-fg: color-mix(in srgb, var(--kx-tabs-color) 45%, var(--kx-text));
+}
 
 .orientation-vertical {
   flex-direction: row;
@@ -27,236 +59,240 @@
 
 .list {
   display: flex;
-  align-items: center;
-  position: relative;
-}
-
-.orientation-vertical .list {
-  flex-direction: column;
   align-items: stretch;
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
   flex-shrink: 0;
 }
-
-.fullWidth .tab {
-  flex: 1;
-  justify-content: center;
+.list[data-align="center"] {
+  justify-content: safe center;
 }
-
+.list[data-align="end"] {
+  justify-content: safe end;
+}
+.list[data-kx-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+  max-inline-size: min(45%, 280px);
+  min-block-size: 0;
+  overscroll-behavior-block: contain;
+}
+.list[data-kx-orientation="vertical"][data-full-width="true"] {
+  max-inline-size: 45%;
+}
 .tab {
+  position: relative;
+  box-sizing: border-box;
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
+  justify-content: center;
   gap: var(--kx-space-2);
-  border: none;
+  border: 0;
   background: transparent;
   color: var(--kx-text-muted);
+  font-family: inherit;
   font-weight: 500;
+  line-height: 1.4;
   cursor: pointer;
   white-space: nowrap;
   outline: 2px solid transparent;
+  outline-offset: -2px;
   transition:
     color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
-    background-color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
-    border-color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
+    background-color var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
 }
-
+.tab[data-full-width="true"][data-kx-orientation="horizontal"] {
+  flex: 1 0 0;
+  min-inline-size: max-content;
+}
+.tab[data-kx-orientation="vertical"] {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: start;
+  min-inline-size: 0;
+}
 .tab:hover:not([data-disabled]):not([data-active]) {
   color: var(--kx-text);
 }
-
 .tab[data-active] {
-  color: var(--kx-tabs-color);
+  color: var(--kx-tabs-fg);
 }
-
 .tab[data-disabled] {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
 .tab:focus-visible {
-  outline: 2px solid var(--kx-tabs-color);
-  outline-offset: -2px;
+  outline-color: var(--kx-tabs-fg);
+  z-index: 2;
+}
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
-/* Sizes */
-.size-sm .tab {
+.tab[data-size="sm"] {
+  min-block-size: calc(32px * var(--kx-scale, 1));
   font-size: calc(0.8125rem * var(--kx-scale, 1));
   padding: 6px 10px;
 }
-
-.size-md .tab {
+.tab[data-size="md"] {
+  min-block-size: calc(38px * var(--kx-scale, 1));
   font-size: calc(0.875rem * var(--kx-scale, 1));
   padding: 8px 14px;
 }
-
-.size-lg .tab {
+.tab[data-size="lg"] {
+  min-block-size: calc(44px * var(--kx-scale, 1));
   font-size: calc(1rem * var(--kx-scale, 1));
   padding: 10px 18px;
 }
 
-/* Variant: underline */
-.variant-underline .list {
-  border-bottom: 1px solid var(--kx-border);
+/* Each list and tab carries its own appearance; no ancestor variant selectors. */
+.list:is([data-variant="underline"], [data-variant="soft"]) {
+  border-block-end: 1px solid var(--kx-border);
   gap: var(--kx-space-1);
 }
-
-.variant-underline.orientation-vertical .list {
-  border-bottom: none;
-  border-right: 1px solid var(--kx-border);
+.list:is([data-variant="underline"], [data-variant="soft"])[data-kx-orientation="vertical"] {
+  border-block-end: 0;
+  border-inline-end: 1px solid var(--kx-border);
 }
 
-.variant-underline .tab {
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+.tab:is([data-variant="underline"], [data-variant="soft"]) {
+  border-block-end: 2px solid transparent;
 }
-
-.variant-underline.orientation-vertical .tab {
-  border-bottom: none;
-  border-right: 2px solid transparent;
-  margin-bottom: 0;
-  margin-right: -1px;
-  justify-content: flex-start;
+.tab:is([data-variant="underline"], [data-variant="soft"])[data-kx-orientation="vertical"] {
+  border-block-end: 0;
+  border-inline-end: 2px solid transparent;
 }
-
-.variant-underline .tab[data-active] {
-  border-bottom-color: transparent;
+.tab[data-variant="soft"] {
+  border-start-start-radius: var(--kx-tabs-radius);
+  border-start-end-radius: var(--kx-tabs-radius);
 }
-
-.variant-underline.orientation-vertical .tab[data-active] {
-  border-bottom-color: transparent;
-  border-right-color: transparent;
+.tab[data-variant="soft"][data-kx-orientation="vertical"] {
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--kx-tabs-radius);
 }
-
-/* Variant: soft */
-.variant-soft .list {
-  border-bottom: 1px solid var(--kx-border);
-  gap: var(--kx-space-1);
-}
-
-.variant-soft.orientation-vertical .list {
-  border-bottom: none;
-  border-right: 1px solid var(--kx-border);
-}
-
-.variant-soft .tab {
-  border-bottom: 2px solid transparent;
-  border-radius: var(--kx-tabs-radius) var(--kx-tabs-radius) 0 0;
-  margin-bottom: -1px;
-}
-
-.variant-soft.orientation-vertical .tab {
-  border-bottom: none;
-  border-right: 2px solid transparent;
-  border-radius: var(--kx-tabs-radius) 0 0 var(--kx-tabs-radius);
-  margin-bottom: 0;
-  margin-right: -1px;
-  justify-content: flex-start;
-}
-
-.variant-soft .tab:hover:not([data-disabled]):not([data-active]) {
+.tab[data-variant="soft"]:hover:not([data-disabled]):not([data-active]) {
   background-color: color-mix(in srgb, var(--kx-tabs-color) 6%, transparent);
 }
-
-.variant-soft .tab[data-active] {
-  background-color: var(--kx-bg);
-}
-
-.variant-soft[class*="color-"] .tab[data-active] {
+.tab[data-variant="soft"][data-active] {
   background-color: color-mix(in srgb, var(--kx-tabs-color) 12%, transparent);
 }
-
-.variant-soft.orientation-vertical .tab[data-active] {
-  border-bottom-color: transparent;
+.tab:is([data-variant="soft"], [data-variant="pill"])[data-colored="true"][data-active] {
+  background-color: color-mix(in srgb, var(--kx-tabs-color) 12%, transparent);
 }
-
-/* Variant: pill */
-.variant-pill .list {
+.list:is([data-variant="pill"], [data-variant="segmented"]) {
   background-color: var(--kx-surface);
   padding: 4px;
   border-radius: var(--kx-tabs-radius);
   gap: 4px;
 }
-
-.variant-pill .tab {
+.tab:is([data-variant="pill"], [data-variant="segmented"]) {
   border-radius: var(--kx-tabs-inner-radius);
 }
-
-.variant-pill .tab[data-active] {
+.tab[data-variant="pill"][data-active] {
   background-color: var(--kx-bg);
   box-shadow: var(--kx-shadow-sm);
 }
-
-.variant-pill[class*="color-"] .tab[data-active] {
-  background-color: color-mix(in srgb, var(--kx-tabs-color) 12%, transparent);
+.tab[data-variant="pill"][data-colored="true"][data-active] {
   box-shadow: none;
 }
 
-/* Variant: enclosed */
-.variant-enclosed .list {
-  border-bottom: 1px solid var(--kx-border);
-  gap: 2px;
+/* Enclosed family: one baseline and a real, three-sided tab border.
+   All tabs reserve identical border space. Selection changes paint, not layout. */
+.list:is([data-variant="enclosed"], [data-variant="enclosed-soft"]) {
+  gap: var(--kx-space-1);
+  box-shadow: inset 0 -1px 0 var(--kx-border);
+}
+.list:is(
+    [data-variant="enclosed"],
+    [data-variant="enclosed-soft"]
+  )[data-kx-orientation="vertical"] {
+  box-shadow: inset -1px 0 0 var(--kx-border);
+}
+.list:is(
+    [data-variant="enclosed"],
+    [data-variant="enclosed-soft"]
+  )[data-kx-orientation="vertical"]:dir(rtl) {
+  box-shadow: inset 1px 0 0 var(--kx-border);
 }
 
-.variant-enclosed .tab {
+.tab:is([data-variant="enclosed"], [data-variant="enclosed-soft"]) {
   border: 1px solid transparent;
-  border-radius: var(--kx-tabs-radius) var(--kx-tabs-radius) 0 0;
-  margin-bottom: -1px;
+  border-block-end: 0;
+  border-start-start-radius: var(--kx-tabs-radius);
+  border-start-end-radius: var(--kx-tabs-radius);
+  background-origin: border-box;
+  background-clip: border-box;
+  transition-property: color;
 }
-
-.variant-enclosed .tab[data-active] {
-  background-color: var(--kx-bg);
+.tab:is([data-variant="enclosed"], [data-variant="enclosed-soft"])[data-kx-orientation="vertical"] {
+  border-block-end: 1px solid transparent;
+  border-inline-end: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--kx-tabs-radius);
+}
+.tab:is([data-variant="enclosed"], [data-variant="enclosed-soft"])[data-active] {
   border-color: var(--kx-border);
-  border-bottom: 1px solid var(--kx-bg);
-}
-
-/* Variant: enclosed-soft */
-.variant-enclosed-soft .list {
-  border-bottom: 1px solid var(--kx-border);
-  gap: 2px;
-}
-
-.variant-enclosed-soft .tab {
-  border: 1px solid transparent;
-  border-radius: var(--kx-tabs-radius) var(--kx-tabs-radius) 0 0;
-  margin-bottom: -1px;
-}
-
-.variant-enclosed-soft .tab:hover:not([data-disabled]):not([data-active]) {
-  background-color: color-mix(in srgb, var(--kx-tabs-color) 6%, transparent);
-}
-
-.variant-enclosed-soft .tab[data-active] {
   background-color: var(--kx-bg);
-  border-color: var(--kx-border);
-  border-bottom: 1px solid var(--kx-bg);
+}
+.tab[data-variant="enclosed-soft"][data-active] {
+  background-color: color-mix(in srgb, var(--kx-tabs-color) 12%, var(--kx-bg));
+}
+.tab[data-variant="enclosed-soft"]:hover:not([data-disabled]):not([data-active]) {
+  --kx-tabs-hover: color-mix(in srgb, var(--kx-tabs-color) 6%, transparent);
+  background-image: linear-gradient(var(--kx-tabs-hover), var(--kx-tabs-hover));
+  background-size: 100% calc(100% - 1px);
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+.tab[data-variant="enclosed-soft"][data-kx-orientation="vertical"]:hover:not([data-disabled]):not(
+    [data-active]
+  ) {
+  background-size: calc(100% - 1px) 100%;
+}
+.tab[data-variant="enclosed-soft"][data-kx-orientation="vertical"]:dir(rtl):hover:not(
+    [data-disabled]
+  ):not([data-active]) {
+  background-position: top right;
 }
 
-.variant-enclosed-soft[class*="color-"] .tab[data-active] {
-  background-color: color-mix(in srgb, var(--kx-tabs-color) 12%, transparent);
+/* Keyboard focus is separate from the selected tab outline. Keep it around
+   the label, never along the shared baseline or the selected tab's edge. */
+.tab:is([data-variant="enclosed"], [data-variant="enclosed-soft"]):focus-visible {
+  outline-color: transparent;
 }
-
-/* Variant: segmented */
-.variant-segmented .list {
-  background-color: var(--kx-surface);
-  padding: 4px;
-  border-radius: var(--kx-tabs-radius);
-  gap: 4px;
+.tab:is([data-variant="enclosed"], [data-variant="enclosed-soft"]):focus-visible > .label {
+  outline: 2px solid var(--kx-tabs-fg);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
-
-.variant-segmented .tab {
-  position: relative;
+.panel:is([data-variant="enclosed"], [data-variant="enclosed-soft"]):focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  box-shadow: inset 0 -2px 0 var(--kx-tabs-fg);
+}
+@media (forced-colors: active) {
+  .panel:is([data-variant="enclosed"], [data-variant="enclosed-soft"]):focus-visible {
+    outline-color: Highlight;
+  }
+}
+.tab[data-variant="segmented"] {
   z-index: 1;
-  border-radius: var(--kx-tabs-inner-radius);
 }
-
 .indicator {
   display: none;
+  pointer-events: none;
 }
-
-.variant-underline .indicator,
-.variant-soft .indicator {
+.list:is([data-variant="underline"], [data-variant="soft"]) > .indicator {
   display: block;
+  z-index: 1;
   position: absolute;
-  bottom: -1px;
+  inset-block-end: 0;
   left: var(--active-tab-left);
   width: var(--active-tab-width);
   height: 2px;
@@ -267,18 +303,16 @@
     width var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
     height var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
 }
-
-.variant-underline.orientation-vertical .indicator,
-.variant-soft.orientation-vertical .indicator {
-  bottom: auto;
-  right: -1px;
-  left: auto;
+.list:is([data-variant="underline"], [data-variant="soft"])[data-kx-orientation="vertical"]
+  > .indicator {
+  inset-block-end: auto;
+  inset-inline-end: 0;
+  inset-inline-start: auto;
   top: var(--active-tab-top);
   width: 2px;
   height: var(--active-tab-height);
 }
-
-.variant-segmented .indicator {
+.list[data-variant="segmented"] > .indicator {
   display: block;
   position: absolute;
   top: var(--active-tab-top);
@@ -294,23 +328,135 @@
     width var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease),
     height var(--kx-duration-fast, 150ms) var(--kx-ease-default, ease);
 }
-
-.variant-segmented[class*="color-"] .indicator {
+.list[data-variant="segmented"][data-colored="true"] > .indicator {
   background-color: color-mix(in srgb, var(--kx-tabs-color) 12%, transparent);
   box-shadow: none;
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .list > .indicator {
+    transition: none !important;
+  }
+}
 .panel {
   padding: var(--kx-space-4) 0;
-  flex: 1;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow-wrap: anywhere;
 }
-
-.orientation-vertical .panel {
+.panel[data-kx-orientation="vertical"] {
   padding: 0;
 }
-
+.panel:focus-visible {
+  outline: 2px solid var(--kx-tabs-fg);
+  outline-offset: 2px;
+}
 .icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+}
+
+/* Wrapped tab lists have one indicator anchored to the selected tab's own row. */
+.list[data-overflow="wrap"] {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: var(--kx-space-1);
+}
+.list[data-overflow="wrap"] > .tab {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.list[data-overflow="wrap"] > .tab[data-full-width="true"] {
+  flex: 1 0 auto;
+}
+.list[data-overflow="wrap"]:is([data-variant="underline"], [data-variant="soft"]) > .indicator {
+  inset-block-end: auto;
+  top: calc(var(--active-tab-top) + var(--active-tab-height) - 2px);
+}
+
+/* Close controls are visually anchored to tabs but semantically beside the
+   tablist. This preserves the ARIA tablist/ tab relationship and keyboard order. */
+.closableTab {
+  padding-inline-end: calc(24px * var(--kx-scale, 1) + 10px) !important;
+}
+.closeButton,
+.addButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--kx-text-muted);
+  border-radius: var(--kx-tabs-inner-radius);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+.closeButton {
+  inline-size: calc(24px * var(--kx-scale, 1));
+  block-size: calc(24px * var(--kx-scale, 1));
+  position: absolute;
+  pointer-events: auto;
+  visibility: hidden;
+}
+.closeButton:hover:not(:disabled),
+.addButton:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--kx-text) 9%, transparent);
+  color: var(--kx-text);
+}
+.closeButton:focus-visible,
+.addButton:focus-visible {
+  outline-color: var(--kx-tabs-fg);
+}
+.closeButton:disabled,
+.addButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.listWithAdd {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kx-space-2);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.listViewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.closeOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.listWithAdd[data-kx-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+  max-inline-size: min(45%, 280px);
+}
+.listViewport > .list[data-kx-orientation="vertical"] {
+  max-inline-size: 100%;
+}
+.addButton[data-size="sm"] {
+  inline-size: 32px;
+  block-size: 32px;
+}
+.addButton[data-size="md"] {
+  inline-size: 38px;
+  block-size: 38px;
+}
+.addButton[data-size="lg"] {
+  inline-size: 44px;
+  block-size: 44px;
 }

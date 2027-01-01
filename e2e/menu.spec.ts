@@ -289,7 +289,13 @@ test.describe("Menu production behavior", () => {
     await page.getByRole("menuitemradio", { name: "Second and close" }).click();
     await expect(menu).not.toBeVisible();
     await edge.getByRole("button", { name: "Dismissal options" }).click();
-    await page.getByRole("menuitem", { name: "Advanced" }).hover();
+    const advanced = page.getByRole("menuitem", { name: "Advanced" });
+    await expect(advanced).toBeVisible();
+    // Start on another item so hover actually enters the submenu trigger
+    // even if a mobile popup opens underneath the existing mouse position.
+    await page.getByRole("menuitemcheckbox", { name: "Toggle and close" }).hover();
+    await advanced.hover();
+    await expect(advanced).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByRole("menuitem", { name: "Reset preferences" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(menu).not.toBeVisible();
