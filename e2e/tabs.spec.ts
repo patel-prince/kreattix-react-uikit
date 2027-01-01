@@ -235,6 +235,8 @@ test.describe("Tabs production behavior", () => {
   test("light and dark keyboard/accessibility check and no horizontal body overflow", async ({
     page,
   }) => {
+    // Audit settled colors in both themes, independently of transition frames.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/tabs");
     for (const theme of ["light", "dark"]) {
       if (theme === "dark")
@@ -246,7 +248,11 @@ test.describe("Tabs production behavior", () => {
         const r = await (window as unknown as { axe: typeof axe }).axe.run({
           include: [["[data-kx-tabs-playground]"], ["[data-demo=nested]"], ["[data-demo=icons]"]],
         });
-        return r.violations.map((v) => ({ id: v.id, impact: v.impact }));
+        return r.violations.map((v) => ({
+          id: v.id,
+          impact: v.impact,
+          nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })),
+        }));
       }, axe.source);
       expect(results.filter((v) => v.impact === "critical" || v.impact === "serious")).toEqual([]);
     }

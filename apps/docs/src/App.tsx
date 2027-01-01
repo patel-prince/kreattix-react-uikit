@@ -262,7 +262,7 @@ export default function App() {
         color: "var(--kx-text)",
         fontFamily: "var(--kx-font-sans)",
         padding: "16px 40px 32px",
-        transition: "background-color 150ms, color 150ms",
+        // Apply foreground and background theme tokens atomically.
       }}
     >
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
