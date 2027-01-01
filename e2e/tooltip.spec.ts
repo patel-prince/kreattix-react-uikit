@@ -224,8 +224,13 @@ test.describe("Tooltip production behavior", () => {
     for (const dir of ["LTR", "RTL"]) {
       const button = rtl.getByRole("button", { name: dir, exact: true });
       await button.hover();
-      const tip = active(page, "solid", "inverse");
+      // Neighboring hover targets can briefly overlap while the previous popup closes.
+      // Measure the popup associated with this trigger, and verify the old one settles.
+      await expect(button).toHaveAttribute("aria-describedby", /^kx-tooltip-/);
+      const tooltipId = await button.getAttribute("aria-describedby");
+      const tip = active(page, "solid", "inverse").and(page.locator(`[id="${tooltipId}"]`));
       await expect(tip).toBeVisible();
+      await expect(active(page, "solid", "inverse")).toHaveCount(1);
       const a = await button.boundingBox(),
         p = await tip.boundingBox();
       expect(a).not.toBeNull();
