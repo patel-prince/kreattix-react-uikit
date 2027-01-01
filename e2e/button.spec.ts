@@ -677,17 +677,26 @@ test.describe("Button in a real browser", () => {
     await playground.getByRole("button", { name: "Reset", exact: true }).click();
     await expect(preview).toHaveText("Save Changes");
     await expect(preview).toHaveClass(/variant-solid/);
-    // The existing docs sidebar occupies 200px; exercise the shared responsive workspace at a narrow content width.
-    await page.setViewportSize({ width: 760, height: 844 });
+    // The mobile sidebar reclaims horizontal space but the shared workspace
+    // still stacks at tablet and phone widths. Desktop keeps two columns.
     const workspace = playground.getByTestId("button-playground-workspace");
-    const layout = await workspace.evaluate((node) => {
-      const [preview, controls] = Array.from(node.children).map((el) => el.getBoundingClientRect());
-      return {
-        stacked: controls.top >= preview.bottom - 1,
-        fits: node.scrollWidth <= node.clientWidth + 1,
-      };
-    });
-    expect(layout).toEqual({ stacked: true, fits: true });
+    for (const width of [760, 375, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect
+        .poll(() =>
+          workspace.evaluate((node) => {
+            const [preview, controls] = Array.from(node.children).map((el) =>
+              el.getBoundingClientRect(),
+            );
+            return {
+              stacked: controls.top >= preview.bottom - 1,
+              fits: node.scrollWidth <= node.clientWidth + 1,
+            };
+          }),
+        )
+        .toEqual({ stacked: width < 768, fits: true });
+    }
+    await page.setViewportSize({ width: 760, height: 844 });
     const table = page.getByRole("table", { name: "Button Props", exact: true });
     await expect(table.getByRole("columnheader")).toHaveText([
       "Prop",

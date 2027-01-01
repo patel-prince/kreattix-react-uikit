@@ -219,8 +219,14 @@ test.describe("Tabs production behavior", () => {
       await page.keyboard.press("Enter");
       await selected(list, "Section 12");
       await expect(dialog.getByRole("tabpanel")).toHaveText("Section 12 content");
-      const rect = await list.boundingBox();
-      expect(rect!.x + rect!.width).toBeLessThanOrEqual(376);
+      // Drawer retains its entrance animation even under reduced-motion today.
+      // Assert the final geometry, not an intermediate translated frame.
+      await expect
+        .poll(async () => {
+          const rect = await list.boundingBox();
+          return rect !== null && rect.x >= -1 && rect.x + rect.width <= 376;
+        })
+        .toBe(true);
       await page.screenshot({ path: info.outputPath("tabs-" + kind + ".png") });
       await dialog.getByRole("button", { name: "Close " + kind.toLowerCase() }).click();
       await expect(dialog).not.toBeVisible();

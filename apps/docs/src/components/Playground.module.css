@@ -229,3 +229,21 @@
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
 }
+
+/* The docs sidebar becomes a horizontal strip at this viewport width.
+   Keep the workspace stacked even when the reclaimed content width exceeds
+   the compact container breakpoint. Desktop container behavior is unchanged. */
+@media (max-width: 767px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(100px, 42%) minmax(0, 1fr);
+    height: clamp(250px, 37vh, 340px);
+  }
+  .settings {
+    border-inline-start: 0;
+    border-top: 1px solid var(--kx-border);
+  }
+  .controls {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
